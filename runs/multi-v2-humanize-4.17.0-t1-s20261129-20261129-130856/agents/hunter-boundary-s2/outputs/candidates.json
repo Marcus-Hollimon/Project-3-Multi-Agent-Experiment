@@ -1,0 +1,20 @@
+{"candidates": [
+{"file":"src/humanize/time.py","function":"naturaldelta","line":172,"bug_class":"boundary",
+"description":"The sub-day branch uses `days <= 1` instead of `days < 1`, so deltas of one day or more are handled as if they were under a day. Only delta.seconds is used, and the whole days are dropped. Exactly 86400s gives 'a moment', 1 day + 1s gives 'a second', and 36h gives '12 hours'. The 'a day' branch below it is unreachable for days == 1.",
+"trigger_input":"naturaldelta(86400); naturaldelta(timedelta(days=1, seconds=1)); naturaldelta(timedelta(hours=36))",
+"expected":"'a day' for 86400; 'a day' for 1 day + 1s and for 36h",
+"actual":"'a moment'; 'a second'; '12 hours'",
+"contract_citation":"docstring: 'The timedelta will be rounded to the nearest unit that makes sense.'"},
+{"file":"src/humanize/time.py","function":"naturaldate","line":381,"bug_class":"boundary",
+"description":"The threshold test is inverted. Dates within about 5 months get the year appended, and dates farther away do not.",
+"trigger_input":"naturaldate(date.today()+timedelta(days=200)); naturaldate(date.today()+timedelta(days=10))",
+"expected":"year on the 200-day date ('Jun 17 2027'), none on the 10-day date ('Dec 09')",
+"actual":"'Jun 17' and 'Dec 09 2026'",
+"contract_citation":"docstring: 'Like `naturalday`, but append a year for dates more than ~five months away.'"},
+{"file":"src/humanize/time.py","function":"precisedelta","line":623,"bug_class":"boundary",
+"description":"The seconds-to-minutes promotion uses `secs > 60` while its sibling checks use `>=`. Seconds that round to exactly 60 are not promoted, so output like '60 seconds' is possible. I could not run this to confirm, because precisedelta crashes first on unrelated bugs: _suppress_lower_units returns `unit`, and _rounding_by_fmt returns a str.",
+"trigger_input":"precisedelta(timedelta(seconds=59.999))",
+"expected":"'1 minute' (59.999 rounds to 60.00 seconds, which should carry into a minute)",
+"actual":"not observed (crashes before reaching this line)",
+"contract_citation":"code comment: 'Due to rounding, it could be that a unit is high enough to be promoted to a higher unit. Example: 59.9 minutes was rounded to 60 minutes'"}
+]}

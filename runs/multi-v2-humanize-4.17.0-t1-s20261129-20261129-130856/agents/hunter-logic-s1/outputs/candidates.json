@@ -1,0 +1,48 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 202,
+   "bug_class": "logic",
+   "description": "Returns the input `value` rather than the formatted `result`, so no commas are added.",
+   "trigger_input": "intcomma(1000)",
+   "expected": "'1,000'",
+   "actual": "1000 (raw int, not even str)",
+   "contract_citation": "docstring: \">>> intcomma(\\\"1000\\\")\" -> '1,000'"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 107,
+   "bug_class": "logic",
+   "description": "Condition for incrementing exp is inverted: exp is bumped when NO rounding carry occurs, giving the wrong suffix.",
+   "trigger_input": "naturalsize(3000000)",
+   "expected": "'3.0 MB'",
+   "actual": "'0.0 GB'",
+   "contract_citation": "docstring: \">>> naturalsize(3000000)\" -> '3.0 MB'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 401,
+   "bug_class": "logic",
+   "description": "Branches swapped: nonzero whole part prints only the fraction, and zero whole part prints '0 n/d'.",
+   "trigger_input": "fractional(1.3) / fractional(0.3)",
+   "expected": "'1 3/10' / '3/10'",
+   "actual": "'3/10' / '0 3/10'",
+   "contract_citation": "docstring: \">>> fractional(0.3)\" -> '3/10'; \">>> fractional(1.3)\" -> '1 3/10'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 272,
+   "bug_class": "logic",
+   "description": "Boundary uses <= so exactly 1000 is returned unconverted; thousand is documented as a unit.",
+   "trigger_input": "intword(1000)",
+   "expected": "'1.0 thousand'",
+   "actual": "'1000'",
+   "contract_citation": "docstring: \"intword('12400') -> '12.4 thousand'\"; powers start at thousand"
+  }
+ ]
+}

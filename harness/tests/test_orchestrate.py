@@ -167,3 +167,39 @@ def test_prompts_fill_without_leftover_placeholders():
                        ("skeptic", {})]:
         for v in ("v1", "v2"):
             assert "{{" not in orchestrate.prompt_text(role, v, **fill)
+
+
+def test_no_prover_ablation_reports_claims_and_scores_them_by_location(toy):
+    import grade_claims
+    tmp, cfg = toy
+    cfg.no_prover = True
+    run = orchestrate.Run(cfg, runner=fake_runner, run_id="np", runs_dir=tmp / "runs")
+    run.execute()
+    assert not any(p.name.startswith(("prover", "skeptic")) for p in (run.dir / "agents").iterdir())
+    rep = json.loads((run.dir / "report.json").read_text(encoding="utf-8"))
+    assert [f["state"] for f in rep["findings"]] == ["unproven"] * 3
+    bugs = [{"bug_id": "BUG-1", "file": FILE, "function": "clamp", "line": 6},
+            {"bug_id": "BUG-2", "file": FILE, "function": "first", "line": 12},
+            {"bug_id": "BUG-3", "file": FILE, "function": "other", "line": 20}]
+    src, claims = grade_claims.claims_of(run.dir)
+    s = grade_claims.score(claims, bugs)
+    assert src == "triaged.json" and s["claims"] == 3 and s["hits"] == 3   # imagined clamp bug still "hits"
+    assert s["bugs_at_claimed_location"] == 2 and s["location_recall"] == round(2 / 3, 4)
+    s = grade_claims.score([{"file": FILE, "function": "nowhere"}], bugs)
+    assert s["false_alarms"] == 1 and s["claim_precision"] == 0.0
+
+
+def test_generalist_ablation_one_hunter_per_shard_with_the_same_allowance(toy):
+    tmp, cfg = toy
+    cfg.specialists = ["generalist"]
+    prompts = {}
+    def runner(**k):
+        prompts[Path(k["agent_dir"]).name] = k["prompt"]
+        return fake_runner(**k)
+    run = orchestrate.Run(cfg, runner=runner, run_id="g", runs_dir=tmp / "runs")
+    run.execute()
+    hunters = sorted(p.name for p in (run.dir / "agents").iterdir() if p.name.startswith("hunter"))
+    assert hunters == ["hunter-generalist-s1"]
+    prompt = prompts["hunter-generalist-s1"]
+    assert f"up to {4 * cfg.max_candidates_per_hunter} candidates" in prompt
+    assert all(t.lower() in prompt for t, _ in orchestrate.SPECIALISTS.values())

@@ -1,0 +1,2 @@
+{"time": "2026-11-29T13:14:46", "tool": "Bash", "input": {"command": "cat candidate.json; ls; touch NOTES.md"}, "decision": "allow"}
+{"time": "2026-11-29T13:14:49", "tool": "Bash", "input": {"command": "sed -n 150,215p src/humanize/time.py; python -c \"\nimport humanize,datetime as d\nprint(humanize.naturaldelta(86400),humanize.naturaldelta(d.timedelta(days=1,seconds=1)),humanize.naturaldelta(d.timedelta(hours=36)))\""}, "decision": "allow"}

@@ -1,0 +1,59 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 104,
+   "bug_class": "boundary",
+   "description": "Rounding-carry check is inverted (`if not (...)`: exp+=1 on the normal path), so every value gets one suffix too large; at the top range it IndexErrors.",
+   "trigger_input": "naturalsize(3000000)",
+   "expected": "'3.0 MB'",
+   "actual": "'0.0 GB'",
+   "contract_citation": "docstring: >>> naturalsize(3000000) -> '3.0 MB'"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 104,
+   "bug_class": "boundary",
+   "description": "Top-of-range: 3*10**34 crashes with IndexError instead of '30000.0 QB'; and 999999 gives '1000.0 kB' (carry not handled).",
+   "trigger_input": "naturalsize(10**34*3)",
+   "expected": "'30000.0 QB'",
+   "actual": "IndexError: tuple index out of range",
+   "contract_citation": "docstring: >>> naturalsize(10**34 * 3) -> '30000.0 QB'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 272,
+   "bug_class": "boundary",
+   "description": "`value <= powers[0]` treats exactly 1000 as below the thousand threshold; should be `<`.",
+   "trigger_input": "intword(1000)",
+   "expected": "'1.0 thousand'",
+   "actual": "'1000'",
+   "contract_citation": "docstring: >>> intword(\"12400\") -> '12.4 thousand' (thousand is the first unit; 1000 is its lower bound)"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 401,
+   "bug_class": "boundary",
+   "description": "Branch for whole/non-whole is swapped: with a nonzero whole part the whole part is dropped.",
+   "trigger_input": "fractional(1.3)",
+   "expected": "'1 3/10'",
+   "actual": "'3/10' (and fractional(-1.3) -> '-3/10')",
+   "contract_citation": "docstring: >>> fractional(1.3) -> '1 3/10'"
+  },
+  {
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 28,
+   "bug_class": "boundary",
+   "description": "Empty input returns a single space instead of an empty string.",
+   "trigger_input": "natural_list([])",
+   "expected": "''",
+   "actual": "' '",
+   "contract_citation": "docstring: 'Convert an iterable of items into a human-readable string' (no items -> no text)"
+  }
+ ]
+}

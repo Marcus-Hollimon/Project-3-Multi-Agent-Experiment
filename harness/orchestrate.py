@@ -58,6 +58,10 @@ SPECIALISTS = {
     "state": ("State & data", "wrong return value, wrong default or constant, wrong rounding or "
               "precision, mutated inputs, aliasing."),
 }
+# Ablation `generalist` (spec 04): one hunter per shard covering all four specialties, with the
+# same total candidate allowance per shard as the four specialists together.
+SPECIALISTS["generalist"] = ("Generalist", "every kind of bug: " + " Also ".join(
+    f"{t.lower()}: {f}" for t, f in (v for k, v in SPECIALISTS.items())))
 DEFAULT_SHARDS = [["number.py", "filesize.py", "lists.py"], ["time.py", "i18n.py"]]
 PROMPT_VERSION = "v2"   # v1 -> v2: specs/ITERATIONS.md, iteration 1
 
@@ -75,6 +79,7 @@ class Config:
     max_triaged: int = 20
     skeptic_rounds: int = 2
     no_skeptic: bool = False
+    no_prover: bool = False              # ablation: triaged candidates reported without proof
     workers: int = 4
     agent_budget_usd: float = 3.0
     run_budget_usd: float = 40.0
@@ -216,8 +221,9 @@ class Run:
             title, focus = SPECIALISTS[spec]
             agent_id = f"hunter-{spec}-s{si + 1}"
             ws = self.workspace(agent_id, {"map.json": sub})
+            cap = self.cfg.max_candidates_per_hunter * (4 if spec == "generalist" else 1)
             prompt = prompt_text("hunter", self.cfg.prompt_version, specialist=title, focus=focus,
-                                 bug_class=spec, max_candidates=str(self.cfg.max_candidates_per_hunter),
+                                 bug_class=spec, max_candidates=str(cap),
                                  shard_files=", ".join(f"`{self.cfg.package_dir}/{m}`" for m in shard))
             data = self.call("hunt", "hunter", agent_id, prompt, ws, "candidates.json", "candidates")
             return [{**c, "hunter": agent_id} for c in (data or {}).get("candidates", [])]
@@ -318,6 +324,9 @@ class Run:
         return {"state": "unproven", "reason": "rounds exhausted", "history": history}
 
     def stage_prove(self, cands: list[dict], cmap: dict) -> list[dict]:
+        if self.cfg.no_prover:     # classic AI reviewer: claims only, scored by harness/grade_claims.py
+            return [{"candidate": c, "state": "unproven", "history": [],
+                     "reason": "no-prover ablation: reported without a proof"} for c in cands]
         def job(c):
             try:
                 return self.prove_one(c, cmap)
@@ -411,6 +420,8 @@ def main() -> int:
     ap.add_argument("--benchmark", required=True)
     ap.add_argument("--grade", action="store_true", help="run harness/grade.py afterwards")
     ap.add_argument("--no-skeptic", action="store_true")
+    ap.add_argument("--no-prover", action="store_true", help="ablation: report triaged claims without proof")
+    ap.add_argument("--generalist", action="store_true", help="ablation: one generalist hunter per shard")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--run-budget-usd", type=float, default=40.0)
     ap.add_argument("--model", default=DEFAULT_MODEL)
@@ -418,10 +429,13 @@ def main() -> int:
     ap.add_argument("--note", default="")
     ap.add_argument("--prompt-version", default=PROMPT_VERSION)
     a = ap.parse_args()
-    cfg = Config(benchmark=a.benchmark, no_skeptic=a.no_skeptic, workers=a.workers,
+    suffix = "".join(s for s, on in (("-no-skeptic", a.no_skeptic), ("-no-prover", a.no_prover),
+                                      ("-generalist", a.generalist)) if on)
+    cfg = Config(benchmark=a.benchmark, no_skeptic=a.no_skeptic, no_prover=a.no_prover, workers=a.workers,
                  run_budget_usd=a.run_budget_usd, model=a.model, effort=a.effort, note=a.note,
                  prompt_version=a.prompt_version,
-                 system=f"multi-{a.prompt_version}" + ("-no-skeptic" if a.no_skeptic else ""))
+                 system=f"multi-{a.prompt_version}{suffix}",
+                 **({"specialists": ["generalist"]} if a.generalist else {}))
     run = Run(cfg)
     status = run.execute()
     print(json.dumps({"run_dir": run.dir.relative_to(ROOT).as_posix(), **status,
@@ -429,6 +443,8 @@ def main() -> int:
     if a.grade:
         subprocess.run([grade.DEFAULT_PYTHON, str(ROOT / "harness" / "grade.py"), "--run-dir", str(run.dir)],
                        check=True)
+        subprocess.run([grade.DEFAULT_PYTHON, str(ROOT / "harness" / "grade_claims.py"), "--run-dir",
+                        str(run.dir)], check=True)
     return 0
 
 

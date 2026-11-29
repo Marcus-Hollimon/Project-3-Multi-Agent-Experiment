@@ -18,7 +18,7 @@ Each run directory is append-only and contains:
 | `multi-vN` | The full pipeline in `01-agents.md`, version N | The system under test |
 | Ablation: `no-skeptic` | Multi-agent without the Skeptic stage | Does maker-checker add precision? |
 | Ablation: `generalist` | One generalist hunter per shard instead of 4 specialists | Does specialization add recall? |
-| Ablation: `no-prover` | Hunters' candidates reported directly (classic "AI reviewer") | Shows the false-alarm problem we set out to fix |
+| Ablation: `no-prover` | Hunters' candidates reported directly (classic "AI reviewer"), after triage; scored by location, `harness/grade_claims.py` (D-034) | Shows the false-alarm problem we set out to fix |
 
 `no-prover` is likely the first thing the site shows: "this is what an ordinary AI reviewer looks like," next to our system.
 

@@ -1,0 +1,81 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 78,
+   "bug_class": "errors",
+   "description": "Condition `locale is None and locale.startswith('en')` dereferences None; activate(None) raises instead of deactivating.",
+   "trigger_input": "activate(None)",
+   "expected": "resets to no translation, like deactivate()",
+   "actual": "AttributeError: 'NoneType' object has no attribute 'startswith'",
+   "contract_citation": "docstring: 'If `None`, defaults to no translation. Similar to calling ``deactivate()``.'"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "_get_default_locale_path",
+   "line": 46,
+   "bug_class": "errors",
+   "description": "Inverted check: returns None when a package exists, so default locale path never found; activate('fr_FR') without path raises.",
+   "trigger_input": "activate('fr_FR')",
+   "expected": "loads bundled locale",
+   "actual": "FileNotFoundError: Humanize cannot determinate the default location...",
+   "contract_citation": "activate docstring: Raises FileNotFoundError only 'If humanize cannot find the locale folder' (bundled folder exists)"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 321,
+   "bug_class": "errors",
+   "description": "Calls .timestamp() on non-datetime values (ints, floats, timedeltas), crashing naturaltime for numeric input.",
+   "trigger_input": "naturaltime(3)",
+   "expected": "'3 seconds ago'",
+   "actual": "AttributeError: 'int' object has no attribute 'timestamp'",
+   "contract_citation": "naturaltime docstring: 'value (datetime.datetime, datetime.timedelta, int or float)'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 473,
+   "bug_class": "errors",
+   "description": "Returns loop variable `unit` instead of the suppress set, so precisedelta crashes for any call.",
+   "trigger_input": "precisedelta(90)",
+   "expected": "'1 minute and 30 seconds'",
+   "actual": "TypeError: argument of type 'Unit' is not iterable",
+   "contract_citation": "precisedelta docstring: precisedelta(delta, suppress=['days']) -> '49 hours and 33.12 seconds'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 452,
+   "bug_class": "errors",
+   "description": "When min unit is suppressed, returns min_unit instead of the found replacement unit; never raises/replaces properly.",
+   "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS])",
+   "expected": "Unit.DAYS",
+   "actual": "Unit.HOURS",
+   "contract_citation": "docstring: '>>> _suitable_minimum_unit(Unit.HOURS, [Unit.HOURS]).name' -> 'DAYS'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 701,
+   "bug_class": "errors",
+   "description": "Returns the formatted string `result` rather than the converted numeric `value`, contradicting its documented int/float return.",
+   "trigger_input": "_rounding_by_fmt('%d', 1.5)",
+   "expected": "1 (int)",
+   "actual": "'1' (str)",
+   "contract_citation": "docstring: 'the returned value will be of type `int`'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "Unit.__lt__",
+   "line": 46,
+   "bug_class": "errors",
+   "description": "Returns `other` instead of NotImplemented for mismatched types, so comparison with non-Unit yields a truthy object rather than TypeError.",
+   "trigger_input": "Unit.HOURS < 5",
+   "expected": "TypeError",
+   "actual": "returns 5 (truthy)",
+   "contract_citation": "Python comparison protocol; total_ordering relies on NotImplemented"
+  }
+ ]
+}
