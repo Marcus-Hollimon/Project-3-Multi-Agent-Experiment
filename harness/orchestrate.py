@@ -59,13 +59,14 @@ SPECIALISTS = {
               "precision, mutated inputs, aliasing."),
 }
 DEFAULT_SHARDS = [["number.py", "filesize.py", "lists.py"], ["time.py", "i18n.py"]]
+PROMPT_VERSION = "v2"   # v1 -> v2: specs/ITERATIONS.md, iteration 1
 
 
 @dataclass
 class Config:
     benchmark: str
-    system: str = "multi-v1"
-    prompt_version: str = "v1"
+    system: str = f"multi-{PROMPT_VERSION}"
+    prompt_version: str = PROMPT_VERSION
     model: str = DEFAULT_MODEL
     effort: str = DEFAULT_EFFORT
     shards: list[list[str]] = field(default_factory=lambda: [list(s) for s in DEFAULT_SHARDS])
@@ -411,10 +412,12 @@ def main() -> int:
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--effort", default=DEFAULT_EFFORT)
     ap.add_argument("--note", default="")
+    ap.add_argument("--prompt-version", default=PROMPT_VERSION)
     a = ap.parse_args()
     cfg = Config(benchmark=a.benchmark, no_skeptic=a.no_skeptic, workers=a.workers,
                  run_budget_usd=a.run_budget_usd, model=a.model, effort=a.effort, note=a.note,
-                 system="multi-v1" + ("-no-skeptic" if a.no_skeptic else ""))
+                 prompt_version=a.prompt_version,
+                 system=f"multi-{a.prompt_version}" + ("-no-skeptic" if a.no_skeptic else ""))
     run = Run(cfg)
     status = run.execute()
     print(json.dumps({"run_dir": run.dir.relative_to(ROOT).as_posix(), **status,

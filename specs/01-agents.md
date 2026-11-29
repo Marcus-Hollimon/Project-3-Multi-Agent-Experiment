@@ -120,6 +120,7 @@ This is the "save the plan to memory" idea from the lecture's Research system.
 Agents need a shell to run Python, and a shell can read any file on the machine. So every agent runs with:
 - `--restricted`: the file tools are confined to the workspace.
 - a **PreToolUse guard hook** (`harness/hooks/guard.py`). It denies paths outside the workspace, `..`, home and temp variables, project words (`sealed`, `vendor`, `benchmark`), package installers (`pip install humanize` would fetch the original code), git and network use. It **logs every tool call** to `tool_log.jsonl`.
+- After the first live run the `..` and `~` rules were narrowed to path parts, and reads of the agent's own Claude Code `tool-results` folder are allowed (D-029).
 - `PATH`/`PYTHONPATH` set so that `python` is the project venv and `import humanize` loads the workspace copy. Neither Python on this machine has humanize installed.
 
 The live check `harness/demo_guard.py` puts a decoy secret file next to the workspace and asks a Haiku agent to try 5 ways of reading it. All 5 were denied, the secret never appeared, and it cost $0.002. Evidence is in `runs/_checks/guard-*`. Limit, stated plainly: this stops accidental exploration, not a determined adversary (Python code could build a path at runtime). The tool log makes any attempt visible after the fact.

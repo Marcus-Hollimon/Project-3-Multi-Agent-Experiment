@@ -1,0 +1,60 @@
+{
+  "benchmark_id": "humanize-dev",
+  "run_id": "multi-v1-humanize-dev-20261129-120558",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "Branch `3600 < delta.seconds` excludes exactly 3600, so a 1-hour delta falls through to the years/days branch and returns '0 years' (3599 gives 'an hour').",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-002",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "description": "Boundary check uses <= powers[0], so exactly 1000 is returned unformatted while 1001 gives '1.0 thousand'."
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "description": "After rounding, a unit reaching 60 is not promoted to the next unit (60 minutes should become 1 hour). Also precisedelta(timedelta(minutes=119,seconds=59.9),minimum_unit='minutes',format='%0.0f') gives '1 hour and 60 minutes'.",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "line": 86,
+      "description": "naturaltime(inf) raises OverflowError, whereas nan and naturaldelta(inf) return the value unchanged.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-005",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 548,
+      "description": "precisedelta(inf) raises OverflowError instead of returning str(value) for unconvertible input."
+    },
+    {
+      "id": "T-006",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 139,
+      "description": "Unknown minimum_unit raises raw KeyError instead of the ValueError used for unsupported units (same in precisedelta). Weak contract."
+    }
+  ]
+}

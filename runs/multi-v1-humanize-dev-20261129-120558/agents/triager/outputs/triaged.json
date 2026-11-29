@@ -1,0 +1,113 @@
+{
+ "candidates": [
+  {
+   "merged_from": [
+    "H-007",
+    "H-009",
+    "H-016"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 206,
+   "description": "Branch `3600 < delta.seconds` excludes exactly 3600, so a 1-hour delta falls through to the years/days branch and returns '0 years' (3599 gives 'an hour').",
+   "trigger_input": "naturaldelta(3600); naturaldelta(timedelta(hours=1))",
+   "expected": "'an hour'",
+   "actual": "'0 years'",
+   "contract_citation": "docstring: returns natural representation of timedelta rounded to nearest sensible unit",
+   "rank": 1
+  },
+  {
+   "merged_from": [
+    "H-001",
+    "H-002",
+    "H-006"
+   ],
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 274,
+   "description": "Boundary check uses <= powers[0], so exactly 1000 is returned unformatted while 1001 gives '1.0 thousand'.",
+   "trigger_input": "intword(1000)",
+   "expected": "'1.0 thousand'",
+   "actual": "'1000'",
+   "contract_citation": "docstring: intword('12400') -> '12.4 thousand'; power boundaries switch unit (1_000_000 -> '1.0 million')",
+   "rank": 2
+  },
+  {
+   "merged_from": [
+    "H-008",
+    "H-010",
+    "H-015",
+    "H-017"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "precisedelta",
+   "line": 626,
+   "description": "After rounding, a unit reaching 60 is not promoted to the next unit (60 minutes should become 1 hour). Also precisedelta(timedelta(minutes=119,seconds=59.9),minimum_unit='minutes',format='%0.0f') gives '1 hour and 60 minutes'.",
+   "trigger_input": "precisedelta(3570, minimum_unit='minutes', format='%0.0f'); precisedelta(timedelta(minutes=59,seconds=59.9), format='%0.0f')",
+   "expected": "'1 hour'",
+   "actual": "'60 minutes'",
+   "contract_citation": "code comment near line 617: 'Due to rounding, it could be that a unit is high enough to be promoted to a higher unit. Example: 59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more.'",
+   "rank": 3
+  },
+  {
+   "merged_from": [
+    "H-011"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "naturaltime",
+   "line": 86,
+   "description": "naturaltime(inf) raises OverflowError, whereas nan and naturaldelta(inf) return the value unchanged.",
+   "trigger_input": "naturaltime(float('inf'))",
+   "expected": "'inf' (value returned unchanged)",
+   "actual": "OverflowError: cannot convert float infinity to integer",
+   "contract_citation": "naturaldelta docstring: value returned unchanged if not a timedelta or cannot be converted to int (inf/nan)",
+   "rank": 4
+  },
+  {
+   "merged_from": [
+    "H-012"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "precisedelta",
+   "line": 548,
+   "description": "precisedelta(inf) raises OverflowError instead of returning str(value) for unconvertible input.",
+   "trigger_input": "precisedelta(float('inf'))",
+   "expected": "'inf'",
+   "actual": "OverflowError: cannot convert float infinity to integer",
+   "contract_citation": "_date_and_delta docstring: if not possible, return (None, value); precisedelta then returns str(value), but OverflowError is not caught",
+   "rank": 5
+  },
+  {
+   "merged_from": [
+    "H-014"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 139,
+   "description": "Unknown minimum_unit raises raw KeyError instead of the ValueError used for unsupported units (same in precisedelta). Weak contract.",
+   "trigger_input": "naturaldelta(1, minimum_unit='foo')",
+   "expected": "ValueError",
+   "actual": "KeyError: 'FOO'",
+   "contract_citation": "code raises ValueError for unsupported minimum_unit (weak; not in docstring)",
+   "rank": 6
+  }
+ ],
+ "dropped": [
+  {
+   "id": "H-003",
+   "reason": "weak: only cites consistency; naturalsize docstring says nothing about non-finite values"
+  },
+  {
+   "id": "H-004",
+   "reason": "weak: no documented behavior for invalid input in naturalsize"
+  },
+  {
+   "id": "H-005",
+   "reason": "weak: no documented behavior; signature says float"
+  },
+  {
+   "id": "H-013",
+   "reason": "no contract cited; Raises is documented only for naturaldelta, overflow comes from datetime arithmetic"
+  }
+ ]
+}

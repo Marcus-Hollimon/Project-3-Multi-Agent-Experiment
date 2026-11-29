@@ -25,14 +25,15 @@ FILE_TOOLS = {"Read": "file_path", "Write": "file_path", "Edit": "file_path",
               "NotebookEdit": "notebook_path", "Glob": "path", "Grep": "path"}
 
 BASH_DENY = [
-    (r"\.\.", "parent-directory paths ('..') are not allowed"),
+    # ".." and "~" only as path parts: "..." or "~l.617" in prose or JSON text is fine (D-029)
+    (r"(^|[\s'\"=/\\(])\.\.($|[\s'\";)/\\])", "parent-directory paths ('..') are not allowed"),
     (r"(?i)\b(sealed|vendor|manifest\.json|candidate_log|benchmark|runs[/\\])", "refers to project internals"),
     (r"(?i)\b(pip|pip3|uv|conda|poetry|easy_install)\b", "installing packages is not allowed"),
     (r"(?i)\b(curl|wget|Invoke-WebRequest|iwr|git|ssh|scp|ftp)\b", "network and git tools are not allowed"),
     (r"(?i)https?://|urllib|requests\b|http\.client|socket\b", "network access is not allowed"),
     (r"(?i)\$\{?(HOME|USERPROFILE|LOCALAPPDATA|APPDATA|TEMP|TMP|TMPDIR|PROGRAMDATA|OLDPWD)\b|%\w+%",
      "environment paths outside the workspace are not allowed"),
-    (r"(^|[\s'\"=(])~", "home-directory paths are not allowed"),
+    (r"(^|[\s'\"=(])~($|[\s'\"/\\])", "home-directory paths are not allowed"),
     (r"(?i)\bfind\s+/(\s|$)", "searching the whole disk is not allowed"),
 ]
 ABS_PATH = re.compile(r"(?i)(?<![\w.])([a-z]:[\\/][^\s'\"]*|/[a-z]/[^\s'\"]*|/(?:usr|etc|home|tmp|mnt|users)\b[^\s'\"]*)")
@@ -57,12 +58,27 @@ def inside(path: str, workspace: str, cwd: str) -> bool:
     return rp == ws or rp.startswith(ws + "/")
 
 
+def own_tool_result(path: str, workspace: str) -> bool:
+    """Claude Code saves a long tool output under ~/.claude/projects/<workspace path with every
+    non-alphanumeric character as '-'>/<session>/tool-results/ and tells the agent to Read it.
+    That folder belongs to this agent's own session, so reading it is allowed (D-029)."""
+    proj = re.sub(r"[^A-Za-z0-9]", "-", str(Path(workspace).resolve()))
+    root = norm(str(Path.home() / ".claude" / "projects" / proj)).rstrip("/")
+    try:
+        rp = norm(str(Path(path).resolve()))
+    except OSError:
+        return False
+    return rp.startswith(root + "/") and "/tool-results/" in rp
+
+
 def check(call: dict, workspace: str) -> str | None:
     """Reason to deny, or None to allow."""
     tool, inp = call.get("tool_name", ""), call.get("tool_input", {}) or {}
     cwd = call.get("cwd") or workspace
     if tool in FILE_TOOLS:
         target = inp.get(FILE_TOOLS[tool])
+        if target and tool == "Read" and own_tool_result(target, workspace):
+            return None
         if target and not inside(target, workspace, cwd):
             return f"{tool} outside the workspace is not allowed"
         pat = inp.get("pattern", "")

@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "precisedelta does not promote a unit that rounds up to 60 minutes into the next unit: precisedelta(3570, minimum_unit='minutes', format='%0.0f') returns '60 minutes' instead of '1 hour'; timedelta(minutes=119, seconds=59.9) gives '1 hour and 60 minutes' instead of '2 hours'",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "AssertionError: assert '1 hour and 60 minutes' == '2 hours'; the first test fails because '60 minutes' != '1 hour'",
+ "notes": "Run with PYTHONPATH=src. The contract is the code comment near time.py line 617 about promoting units after rounding. The comment's own example is 59.9 minutes rounding to 60 minutes, which should become one hour."}

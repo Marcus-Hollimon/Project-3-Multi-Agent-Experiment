@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "precisedelta(float('inf')) raises OverflowError instead of returning 'inf' (str(value)) as its non-convertible-input path and naturaldelta(inf) do",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "OverflowError: cannot convert float infinity to integer at src/humanize/time.py:87 in _date_and_delta (dt.timedelta(seconds=value)); test_precisedelta_inf_returns_str FAILED",
+ "notes": "_date_and_delta only catches ValueError/TypeError; naturaldelta handles inf explicitly and returns 'inf'. Docs for precisedelta do not explicitly mention inf, so the contract is inferred from the (None, value) docstring and the sibling function's behavior."}

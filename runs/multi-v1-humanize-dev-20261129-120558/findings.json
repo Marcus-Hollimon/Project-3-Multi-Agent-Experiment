@@ -1,0 +1,291 @@
+{
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "Branch `3600 < delta.seconds` excludes exactly 3600, so a 1-hour delta falls through to the years/days branch and returns '0 years' (3599 gives 'an hour').",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-007",
+          "H-009",
+          "H-016"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "naturaldelta",
+        "line": 206,
+        "description": "Branch `3600 < delta.seconds` excludes exactly 3600, so a 1-hour delta falls through to the years/days branch and returns '0 years' (3599 gives 'an hour').",
+        "trigger_input": "naturaldelta(3600); naturaldelta(timedelta(hours=1))",
+        "expected": "'an hour'",
+        "actual": "'0 years'",
+        "contract_citation": "docstring: returns natural representation of timedelta rounded to nearest sensible unit",
+        "rank": 1,
+        "id": "T-001"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-001-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaldelta(timedelta(hours=1)) returns '0 years' instead of 'an hour' because the branch `3600 < delta.seconds` excludes exactly 3600",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: assert '0 years' == 'an hour'",
+            "notes": "3599s gives 'an hour' and 7200s gives '2 hours', so 3600 is the only gap. The test only checks the documented 'natural representation' contract."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "naturaldelta rounds a timedelta to the nearest sensible unit (3599s -> 'an hour', 7200s -> '2 hours'; the code even maps 60 minutes to 'an hour'). The test asserts exactly 1 hour -> 'an hour'. It fails because `3600 < delta.seconds` skips exactly 3600, so the code falls through and returns '0 years'. The test imports and arguments are correct, and the result does not depend on locale or time.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-002",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "description": "Boundary check uses <= powers[0], so exactly 1000 is returned unformatted while 1001 gives '1.0 thousand'.",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "merged_from": [
+          "H-001",
+          "H-002",
+          "H-006"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "intword",
+        "line": 274,
+        "description": "Boundary check uses <= powers[0], so exactly 1000 is returned unformatted while 1001 gives '1.0 thousand'.",
+        "trigger_input": "intword(1000)",
+        "expected": "'1.0 thousand'",
+        "actual": "'1000'",
+        "contract_citation": "docstring: intword('12400') -> '12.4 thousand'; power boundaries switch unit (1_000_000 -> '1.0 million')",
+        "rank": 2,
+        "id": "T-002"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-002-r1",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "intword(1000) returns '1000'; the documented contract in map.json explicitly says 'Small values (<=1000) returned as plain number', so the <= boundary matches the documented behavior and the docs are ambiguous/contradict the claim.",
+            "test_file": "",
+            "observed_failure": "",
+            "notes": "Reproduced intword(1000)=='1000', intword(1001)=='1.0 thousand', but no doc promises '1.0 thousand' for exactly 1000."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "description": "After rounding, a unit reaching 60 is not promoted to the next unit (60 minutes should become 1 hour). Also precisedelta(timedelta(minutes=119,seconds=59.9),minimum_unit='minutes',format='%0.0f') gives '1 hour and 60 minutes'.",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-008",
+          "H-010",
+          "H-015",
+          "H-017"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "precisedelta",
+        "line": 626,
+        "description": "After rounding, a unit reaching 60 is not promoted to the next unit (60 minutes should become 1 hour). Also precisedelta(timedelta(minutes=119,seconds=59.9),minimum_unit='minutes',format='%0.0f') gives '1 hour and 60 minutes'.",
+        "trigger_input": "precisedelta(3570, minimum_unit='minutes', format='%0.0f'); precisedelta(timedelta(minutes=59,seconds=59.9), format='%0.0f')",
+        "expected": "'1 hour'",
+        "actual": "'60 minutes'",
+        "contract_citation": "code comment near line 617: 'Due to rounding, it could be that a unit is high enough to be promoted to a higher unit. Example: 59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more.'",
+        "rank": 3,
+        "id": "T-003"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-003-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "precisedelta does not promote a unit that rounds up to 60 minutes into the next unit: precisedelta(3570, minimum_unit='minutes', format='%0.0f') returns '60 minutes' instead of '1 hour'; timedelta(minutes=119, seconds=59.9) gives '1 hour and 60 minutes' instead of '2 hours'",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: assert '1 hour and 60 minutes' == '2 hours'; the first test fails because '60 minutes' != '1 hour'",
+            "notes": "Run with PYTHONPATH=src. The contract is the code comment near time.py line 617 about promoting units after rounding. The comment's own example is 59.9 minutes rounding to 60 minutes, which should become one hour."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "The code comment at time.py ~l.617 promises that a unit rounded up to 60 (59.9 minutes) is promoted to the next unit. The code checks `minutes > 60` instead of `>= 60`, so exactly 60 is not promoted. The tests assert 3570s gives 1 hour and 119m59.9s gives 2 hours. Both expectations follow from the comment, and the tests fail with 60 minutes and 1 hour and 60 minutes, which match the bug.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "line": 86,
+      "description": "naturaltime(inf) raises OverflowError, whereas nan and naturaldelta(inf) return the value unchanged.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-011"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "naturaltime",
+        "line": 86,
+        "description": "naturaltime(inf) raises OverflowError, whereas nan and naturaldelta(inf) return the value unchanged.",
+        "trigger_input": "naturaltime(float('inf'))",
+        "expected": "'inf' (value returned unchanged)",
+        "actual": "OverflowError: cannot convert float infinity to integer",
+        "contract_citation": "naturaldelta docstring: value returned unchanged if not a timedelta or cannot be converted to int (inf/nan)",
+        "rank": 4,
+        "id": "T-004"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-004-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaltime(float('inf')) raises OverflowError, while naturaltime(nan) and naturaldelta(inf) return the value unchanged as the naturaldelta docstring describes for inf/nan",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: cannot convert float infinity to integer at value = value if precise else round(value) in _date_and_delta",
+            "notes": "naturaltime's own docstring doesn't mention inf; contract is taken from naturaldelta's docstring (inf/nan returned unchanged) and consistency with nan. Somewhat judgment-dependent."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "naturaldelta docstring (time.py:114-115) says values not convertible to int because of 'inf' or 'nan' are returned unchanged; naturaltime(nan) and naturaldelta(inf) do so. naturaltime(inf) raises OverflowError from round(value) in _date_and_delta, which only catches ValueError/TypeError. The test asserts 'inf', which is what the naturaltime path (str(value)) would return. It fails for the claimed reason, with no test mistakes. The contract is inferred from the sibling docstring, but it is reasonable.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-005",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 548,
+      "description": "precisedelta(inf) raises OverflowError instead of returning str(value) for unconvertible input.",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "merged_from": [
+          "H-012"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "precisedelta",
+        "line": 548,
+        "description": "precisedelta(inf) raises OverflowError instead of returning str(value) for unconvertible input.",
+        "trigger_input": "precisedelta(float('inf'))",
+        "expected": "'inf'",
+        "actual": "OverflowError: cannot convert float infinity to integer",
+        "contract_citation": "_date_and_delta docstring: if not possible, return (None, value); precisedelta then returns str(value), but OverflowError is not caught",
+        "rank": 5,
+        "id": "T-005"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-005-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "precisedelta(float('inf')) raises OverflowError instead of returning 'inf' (str(value)) as its non-convertible-input path and naturaldelta(inf) do",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: cannot convert float infinity to integer at src/humanize/time.py:87 in _date_and_delta (dt.timedelta(seconds=value)); test_precisedelta_inf_returns_str FAILED",
+            "notes": "_date_and_delta only catches ValueError/TypeError; naturaldelta handles inf explicitly and returns 'inf'. Docs for precisedelta do not explicitly mention inf, so the contract is inferred from the (None, value) docstring and the sibling function's behavior."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "reject",
+            "reason": "The precisedelta docstring and map.json contract never mention inf or non-finite floats. The only cited line is the private helper _date_and_delta docstring ('if not possible, return (None, value)'), which is not a public promise. The naturaldelta docs that mention inf cover a different function. Raising OverflowError for inf is also consistent with naturaldelta's documented 'OverflowError if too large'. The expected value 'inf' is therefore inferred and ambiguous. The test does fail as claimed, at time.py:87.",
+            "feedback": "Cite a public doc line that promises precisedelta returns str(value) for inf/non-finite input. The precisedelta docstring and map.json have none; only 'Non-numeric -> str(value)', and inf is numeric. Without one, the proof cannot be fixed. The expectation would have to rest on the sibling naturaldelta contract, which is not enough on its own."
+          }
+        },
+        {
+          "round": 2,
+          "prover": "prover-T-005-r2",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "precisedelta(inf) raises OverflowError, but no public doc for precisedelta promises str(value) for inf. The docstring and map.json only say 'Non-numeric -> str(value)', and inf is numeric. The only support is the sibling naturaldelta contract and a private helper docstring, which is not enough.",
+            "test_file": "",
+            "observed_failure": "OverflowError: cannot convert float infinity to integer",
+            "notes": "Behavior is real (nan returns 'nan', inf crashes), but the documented contract is ambiguous."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-006",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 139,
+      "description": "Unknown minimum_unit raises raw KeyError instead of the ValueError used for unsupported units (same in precisedelta). Weak contract.",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "merged_from": [
+          "H-014"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "naturaldelta",
+        "line": 139,
+        "description": "Unknown minimum_unit raises raw KeyError instead of the ValueError used for unsupported units (same in precisedelta). Weak contract.",
+        "trigger_input": "naturaldelta(1, minimum_unit='foo')",
+        "expected": "ValueError",
+        "actual": "KeyError: 'FOO'",
+        "contract_citation": "code raises ValueError for unsupported minimum_unit (weak; not in docstring)",
+        "rank": 6,
+        "id": "T-006"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-006-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaldelta(1, minimum_unit='foo') raises KeyError: 'FOO' instead of ValueError for an unsupported minimum_unit",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "E KeyError: 'FOO' (from Unit['FOO'] in enum __getitem__); 1 failed",
+            "notes": "Contract is from map.json ('minimum_unit must be seconds/milliseconds/microseconds else ValueError'), not the docstring; the code itself has a ValueError branch at time.py:141 that is never reached for unknown names."
+          },
+          "orchestrator_check": "fail:crash:KeyError",
+          "skeptic": {
+            "verdict": "reject",
+            "reason": "No user-facing documentation (docstring, README, docs) promises ValueError for an unknown minimum_unit. The naturaldelta docstring 'Raises' lists only OverflowError, and minimum_unit is described only as 'The lowest unit that can be used'. The ValueError claim comes from map.json's paraphrase and the candidate itself marks it 'weak; not in docstring'. The existing ValueError branch covers valid Unit names such as 'days', and the KeyError for a nonexistent name is the upstream behavior. The test fails for the real reason, but it asserts an unpromised, invented expectation.",
+            "feedback": "Cannot be fixed as a documented-contract bug unless a doc line promising ValueError for unsupported/unknown minimum_unit is found. At most this is a low-value robustness nit, not a proven contract violation."
+          }
+        },
+        {
+          "round": 2,
+          "prover": "prover-T-006-r2",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "naturaldelta(1, minimum_unit='foo') raises KeyError, but no documentation (docstring, docs/, README) promises ValueError for unknown unit names; only map.json's summary mentions ValueError for unsupported units, and the docstring Raises section lists only OverflowError. The code does raise ValueError for valid-but-unsupported units like 'minutes'. A robustness nit, not a documented-contract violation.",
+            "test_file": "",
+            "observed_failure": "KeyError: 'FOO'",
+            "notes": "Reviewer previously rejected for the same reason; no new doc evidence found."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{"candidates": [
+{"file":"src/humanize/time.py","function":"naturaltime","line":86,"bug_class":"errors",
+"description":"_date_and_delta only catches ValueError/TypeError, so round(inf) raises OverflowError. naturaltime(inf) crashes, although non-finite values are documented (for naturaldelta) as returned unchanged, and naturaltime(nan) does return 'nan'.",
+"trigger_input":"naturaltime(float('inf'))","expected":"'inf' (value returned unchanged, like nan and like naturaldelta(inf))","actual":"OverflowError: cannot convert float infinity to integer","contract_citation":"naturaldelta docstring: 'unless value is not datetime.timedelta or cannot be converted to int (cannot be float due to inf or nan). In that case, a value is returned unchanged.'"},
+{"file":"src/humanize/time.py","function":"precisedelta","line":548,"bug_class":"errors",
+"description":"precisedelta(inf) raises OverflowError from _date_and_delta, while the code path for unconvertible input returns str(value). nan returns 'nan'.",
+"trigger_input":"precisedelta(float('inf'))","expected":"'inf' (unconvertible value returned as str)","actual":"OverflowError: cannot convert float infinity to integer","contract_citation":"_date_and_delta docstring: 'If that's not possible, return (None, value)'; precisedelta returns str(value) in that case"},
+{"file":"src/humanize/time.py","function":"naturaltime","line":295,"bug_class":"errors",
+"description":"A huge but valid timedelta makes now - delta overflow in _date_and_delta, so naturaltime crashes with an undocumented OverflowError. naturaldelta handles the same value.",
+"trigger_input":"naturaltime(datetime.timedelta.max)","expected":"a string such as '2,739,726 years ago' (naturaldelta gives '2,739,726 years')","actual":"OverflowError: date value out of range","contract_citation":"naturaltime docstring: returns a natural representation for a timedelta; the Raises section is documented only for naturaldelta"},
+{"file":"src/humanize/time.py","function":"naturaldelta","line":139,"bug_class":"errors",
+"description":"An unknown minimum_unit name raises a bare KeyError from Unit[...], while unsupported units raise ValueError. Invalid input gives the wrong exception type. precisedelta(1, minimum_unit='foo') and suppress=['foo'] behave the same way.",
+"trigger_input":"naturaldelta(1, minimum_unit='foo')","expected":"ValueError (like \"Minimum unit 'hours' not supported\")","actual":"KeyError: 'FOO'","contract_citation":"naturaldelta code raises ValueError for unsupported minimum_unit; minimum_unit docs: 'The lowest unit that can be used.'"},
+{"file":"src/humanize/time.py","function":"precisedelta","line":626,"bug_class":"errors",
+"description":"The promotion check uses `minutes > 60` instead of `>= 60`, so a rounded 60 minutes is not promoted to 1 hour. Seconds and hours use >=.",
+"trigger_input":"precisedelta(3599.9, minimum_unit='minutes', format='%.0f')","expected":"'1 hour' (per the code comment: 59.9 minutes rounded to 60 should become 0 minutes and one more hour)","actual":"'60 minutes'","contract_citation":"comment in precisedelta: 'Due to rounding, it could be that a unit is high enough to be promoted to a higher unit. Example: 59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more.'"}
+]}

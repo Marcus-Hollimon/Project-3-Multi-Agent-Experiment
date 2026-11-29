@@ -1,0 +1,60 @@
+# Iterations (REFINE / ITERATE)
+
+The format is set in `specs/04-experiment.md`. Each entry covers: the weakness observed (with evidence), the hypothesis, the change, the result (mean and range over at least 3 runs), and the verdict.
+Tuning uses only the **dev fixture** (`humanize-dev`, 3 bugs). The official benchmark stays sealed until the recorded runs.
+
+---
+
+## Iteration 0: first live dry run (baseline for iteration 1)
+
+- **Run:** `runs/multi-v1-humanize-dev-20261129-120558` (v1 prompts, Sonnet 5.5, medium effort).
+- **Mechanics:**
+  - complete, not truncated
+  - 23 agent calls in 4.4 min wall time
+  - **$1.60**: 46k output tokens and 1.6M cache-read tokens
+  - 0 schema errors, 0 compactions
+  - 5 agents wrote NOTES.md
+- **Funnel:** 17 raw candidates → 6 triaged (4 dropped, the rest merged) → 3 proven, 3 unproven.
+- **Grade:** recall **0.667** (2/3), precision **0.667**, 1 INVALID_PROOF, 0 false positives, skeptic agreement 0.667.
+- **Guard:** 11 of 113 tool calls denied.
+
+## Iteration 1: v1 → v2, "contract laundering"
+
+**Observed weakness:**
+- T-002 (`intword`, a boundary at 1000) ended `cannot_prove`. The prover cited `map.json`, whose contract read "Small values (<=1000) returned as plain number", with `contract_source: docstring`.
+- The real docstring says no such thing. It says "works best for numbers over 1 million" and gives examples such as `"12400" → "12.4 thousand"`.
+- So the Cartographer wrote the code's current behavior into the contract and labeled it as documentation. Every later agent trusted the map, so the map shielded the code it was meant to be checked against.
+- This happened even though the v1 prompt already said "describe what the documentation says, not what the code does".
+
+**Hypothesis:**
+- To summarize a function compactly, the Cartographer reads the implementation and folds the thresholds it sees into the summary.
+- The downstream prompts present `map.json` as "documented contracts", so nobody re-reads the source text.
+- A second cause: v1 told the prover to give up whenever the docs are "ambiguous", including edges the docs imply but don't spell out.
+
+**Change (prompts only; schemas and orchestration unchanged):** `agents/*.v2.md`.
+- **Cartographer:**
+  - Every statement must trace to written text.
+  - Thresholds seen only in the code are banned from `contract`.
+  - "docs silent on exact boundary" must be said explicitly.
+  - A code observation must never be labeled `docstring`.
+- **Hunter, triager, prover, skeptic:** `map.json` is described as a teammate's summary that may be wrong and is never evidence that the current behavior is intended. Agents must read the docstring or docs text itself. Hunters must quote the docs, not the map. The triager must not drop a candidate because the map calls the behavior intended.
+- **Prover and skeptic:**
+  - An expectation the docs **clearly imply** (from their rule, units and examples) is acceptable if the test explains the implication.
+  - An expectation the docs leave genuinely open is still `cannot_prove` or a rejection.
+- **Overfitting check:** none of the new text mentions `intword`, 1000 or any dev-fixture bug. The rule ("contracts come from text, not code") is general.
+
+**Result:** pending. Needs at least 3 v2 runs on `humanize-dev`, compared with iteration 0.
+
+**Verdict:** pending.
+
+### Also observed in iteration 0 (not prompt changes)
+
+- **Guard false positives (fixed in code, D-029).** 9 of the 11 denials blocked harmless commands:
+  - `...` inside JSON text matched the `..` rule.
+  - `~l.617` matched the home-directory rule.
+  - A `Read` of Claude Code's own saved long-output file was refused.
+  - The rules now match `..` and `~` only as path parts, and allow reads of that agent's own `tool-results` folder. All 11 denials were replayed: the 3 harmless ones are now allowed; real `..` and `$TMP` uses are still denied.
+- **T-004 is INVALID_PROOF, but the bug is real upstream behavior.** `naturaltime(float('inf'))` raises OverflowError on the **original** humanize 4.17.0 too, while `naturaldelta(inf)` returns the value unchanged.
+  - The grader is right not to credit it, because a proof must pass on the original (D-024).
+  - But its reason label `broken_test` is misleading here: the test isn't broken, the bug is pre-existing.
+  - The skeptic can't tell planted from pre-existing bugs by design. Open question for the student (STATUS).

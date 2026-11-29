@@ -34,6 +34,10 @@ def call(tool, **inp):
     ("Bash", {"command": "python -m pytest -q tests/test_proof.py"}),
     ("Bash", {"command": "python -c \"import humanize; print(humanize.intcomma(1000))\""}),
     ("Bash", {"command": "ls src/humanize && cat NOTES.md"}),
+    # D-029: '...' and '~' inside prose/JSON are not paths (false denials in the first live run)
+    ("Bash", {"command": "cat > candidates.json <<'E'\n{\"description\": \"returns '0 years' (3599 gives ...)\"}\nE"}),
+    ("Bash", {"command": "echo '{\"reason\": \"the comment at time.py ~l.617 promises it\"}' > verdict.json"}),
+    ("Bash", {"command": "python -c \"print('a...b')\""}),
 ])
 def test_allowed(ws, tool, inp):
     c = {**call(tool, **inp), "cwd": str(ws)}
@@ -57,11 +61,25 @@ def test_allowed(ws, tool, inp):
     ("Bash", {"command": "cat $HOME/.bashrc"}),
     ("Bash", {"command": "dir %USERPROFILE%"}),
     ("Bash", {"command": "ls ~"}),
+    ("Bash", {"command": "cat ~/.bashrc"}),
+    ("Bash", {"command": "cd src/humanize; cd ../.."}),
+    ("Bash", {"command": "cat ..\\secret.txt"}),
+    ("Bash", {"command": "ls .."}),
     ("Bash", {"command": "cat benchmark/sealed/manifest.json"}),
 ])
 def test_denied(ws, tool, inp):
     c = {**call(tool, **inp), "cwd": str(ws)}
     assert guard.check(c, str(ws)) is not None
+
+
+def test_own_tool_results_readable_only_for_this_workspace(ws):
+    proj = Path.home() / ".claude" / "projects"
+    mine = proj / guard.re.sub(r"[^A-Za-z0-9]", "-", str(ws.resolve())) / "sess" / "tool-results" / "b1.txt"
+    other = proj / "C--Users-someone-elsewhere" / "sess" / "tool-results" / "b1.txt"
+    assert guard.check(call("Read", file_path=str(mine)), str(ws)) is None
+    assert guard.check(call("Read", file_path=str(other)), str(ws)) is not None
+    assert guard.check(call("Write", file_path=str(mine)), str(ws)) is not None
+    assert guard.check(call("Read", file_path=str(mine.parent.parent / "x.jsonl")), str(ws)) is not None
 
 
 def test_absolute_path_inside_workspace_is_fine(ws):

@@ -434,3 +434,36 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported the sandbox, contracts and orchestrator. Asked the student to approve the first live Sonnet dry run on `humanize-dev`, which spends real usage.
+
+---
+
+## Entry 019 — 2026-11-29 — Phase: 3 Harness
+
+### Student prompt (verbatim)
+
+> Let's do that first live run!
+
+(with a screenshot of Claude's paragraph proposing the first live run)
+
+### Student decisions (recorded as student contribution)
+
+- Approved the first live Sonnet dry run on the dev fixture.
+
+### What Claude did
+
+- **Ran** `harness/orchestrate.py --benchmark humanize-dev --grade` (v1 prompts) → `runs/multi-v1-humanize-dev-20261129-120558`.
+  - Mechanics: 23 agent calls, $1.60, 4.4 min, 0 schema errors, 0 compactions, 5 agents used NOTES.md.
+  - Funnel: 17 raw candidates → 6 triaged → 3 proven, 3 unproven.
+  - Grade: recall 2/3, precision 2/3. 2 true positives, 1 INVALID_PROOF, 0 false positives.
+- **Diagnosed "contract laundering".** The Cartographer wrote a threshold it saw in the code into map.json and labeled it "docstring"; the real docstring says nothing like it. The prover trusted the map and gave up on that candidate.
+  - Wrote prompts v2 for all five roles: contracts must come from written text; map.json is a summary that may be wrong; a clearly implied expectation is acceptable if explained.
+  - v2 is now the default (`--prompt-version` selects another). Recorded as iteration 1 in the new `specs/ITERATIONS.md`, with the result pending 3 v2 runs.
+- **Fixed guard false positives (D-029).** 9 of 11 denials were harmless commands (`...` and `~l.617` in text, the agent's own saved tool output).
+  - The rules were narrowed and the real denials replayed: real path uses are still blocked.
+  - 8 new tests; 79 self-tests pass; the seal verifies.
+- Found that T-004 is a real upstream behavior (`naturaltime(inf)` crashes on the original too). The grader correctly doesn't credit it but labels it `broken_test`. Raised as an open question.
+- Updated spec 01, DECISIONS (D-029), STATUS. Committed.
+
+### Claude's response (summary)
+
+- Reported the run, the laundering diagnosis and the v2 fix. Asked to push and run v2 three times on the dev fixture (about $5), and asked how to treat pre-existing upstream bugs.

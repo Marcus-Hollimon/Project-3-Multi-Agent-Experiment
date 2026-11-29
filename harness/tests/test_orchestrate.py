@@ -115,7 +115,7 @@ def test_full_pipeline_then_grade(toy):
     assert u["by_stage"]["hunt"]["agents"] == 2 and u["by_stage"]["map"]["agents"] == 2
     assert u["total"]["agents"] == len(list((run.dir / "agents").iterdir()))
     cfg_rec = json.loads((run.dir / "config.json").read_text(encoding="utf-8"))
-    assert "prover.v1.md" in cfg_rec["prompts"] and cfg_rec["work_tree_sha256"]
+    assert f"prover.{orchestrate.PROMPT_VERSION}.md" in cfg_rec["prompts"] and cfg_rec["work_tree_sha256"]
     # the workspaces were outside the repo and are cleaned up
     assert not run.base.exists() and orchestrate.ROOT not in run.base.parents
 
@@ -165,4 +165,5 @@ def test_prompts_fill_without_leftover_placeholders():
                                    "max_candidates": "8", "shard_files": "x"}),
                        ("triager", {"max_triaged": "20"}), ("prover", {"retry_block": ""}),
                        ("skeptic", {})]:
-        assert "{{" not in orchestrate.prompt_text(role, "v1", **fill)
+        for v in ("v1", "v2"):
+            assert "{{" not in orchestrate.prompt_text(role, v, **fill)
