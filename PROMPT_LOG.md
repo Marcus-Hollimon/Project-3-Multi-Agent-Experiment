@@ -205,3 +205,29 @@ This file is meant to become the data source for the project-timeline / contribu
 - Added a "Resume brief" to `specs/STATUS.md` with the conversation context that isn't in any other file: the student's preferences, the instructor's reviewer framing, lecture concepts, rejected ideas, machine setup, and the next log entry number.
 - Wrote a ready-to-paste `/compact` instruction for the student, and explained what compacting can and can't do about a cold cache.
 - Committed and pushed.
+
+---
+
+## Entry 011 — 2026-11-29 — Phase: 1 Specs → 2 Benchmark
+
+### Student prompt (verbatim)
+
+> Alright I have read through all the files and I agree. Let's go do it. But one thing. For the github page, feel free to use react (or whatever else) to make a fun, easy to use, intutitive site. Keep things digestible, and try not to through straight word salad and data at the person's face. Cleanly separate each thing. Also really try and use data visualization, that is so much easier to read and digest than reading through all this. Alright. Let's go.
+
+### Student decisions (recorded as student contribution)
+
+- Approved all Phase 1 specs (D-014).
+- Site direction: React (or similar) allowed; fun, intuitive, digestible; no walls of text or raw data; cleanly separated sections; heavy use of data visualization (D-013).
+
+### What Claude did
+
+- Confirmed the Claude CLI is signed in: a headless test call returned `is_error: false` with token usage ($0.0032 on haiku, about 43k tokens of cached context per call).
+- Rewrote the site spec's tech section and added a "Student direction" section to `specs/05-site.md`: React + Vite + TypeScript, Recharts, deployed by GitHub Actions; chart first, one idea per card, stat tiles, interactive filters, one featured bug animated through the pipeline, a fixed color and icon per agent, and a planned visual for every page.
+- Installed Node.js 26.13.1 LTS with `winget install --id OpenJS.NodeJS.LTS` (official nodejs.org installer, hash verified).
+- Surveyed the six candidate libraries: cloned each, measured source and test size, license and fix commits that touch tests, and ran the test suites of the top two on Windows. Results are in `specs/02-benchmark.md`.
+- Picked `humanize` 4.17.0 as the primary library and `python-tabulate` as the secondary (D-009), with the student able to veto.
+- Updated `DECISIONS.md` (D-009, D-013, D-014), `STATUS.md` and `CLAUDE.md`. Committed and pushed.
+
+### Claude's response (summary)
+
+- Explained the library pick and the site plan, and asked whether to go ahead with the mutation script (`benchmark/inject.py`) next.

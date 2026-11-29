@@ -30,4 +30,5 @@ Pipeline agents follow the same idea (see `specs/01-agents.md`, "State files"): 
 ## Environment notes (Windows)
 - Git: `C:\Program Files\Git\cmd\git.exe` (may not be on PATH in old shells).
 - Python: `%LOCALAPPDATA%\Programs\Python\Python313\python.exe` (3.13).
+- Node.js 26 LTS: `C:\Program Files\nodejs\node.exe`, `npm.cmd` (for the React site in `site/`).
 - Shell: PowerShell 5.1 (no `&&`; use `;` or `if ($?) { }`).

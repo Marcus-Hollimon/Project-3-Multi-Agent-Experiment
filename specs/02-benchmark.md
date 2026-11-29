@@ -14,6 +14,20 @@
 Candidates to evaluate: `humanize`, `python-slugify`, `tabulate`, `more-itertools`, `toolz`, `inflect`, `boltons` (one module).
 The choice and its reasons go in `DECISIONS.md`.
 
+### Survey results (2026-11-29)
+Measured from each repo's default branch. "Source lines" excludes tests, docs and build files. "Fix commits with tests" = commits whose message mentions "fix" and that touch a test file (candidates for historical bugs).
+
+| Library | Latest tag | Source lines | Test lines | Fix commits (with tests) | License | Test suite on Windows |
+|---|---|---|---|---|---|---|
+| **humanize** | 4.17.0 | 1,737 | 1,969 | 202 (65) | MIT | **732 passed in 2.7 s** (benchmark tests need an extra plugin; ignored) |
+| python-tabulate | v0.10.0 | 3,130 | 6,078 | 241 (108) | MIT | 306 passed in 4.9 s |
+| toolz | 1.2.0 | 3,988 | 3,141 | 150 (45) | BSD | not run |
+| inflect | v7.6.0 | 4,157 | 2,650 | 165 (66) | MIT | not run |
+| more-itertools | v11.2.1 | 7,290 | 9,258 | 406 (111) | MIT | not run (too big) |
+| python-slugify | v9.2.0 | 993 | 1,303 | 29 (10) | MIT | not run (too few historical fixes) |
+
+**Pick: `humanize` primary, `python-tabulate` secondary** (D-009).
+
 ## The three bug sources
 
 ### Source 1: Real historical bugs
