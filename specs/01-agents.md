@@ -91,11 +91,18 @@ Each agent's full prompt lives in `agents/<name>.md` and is versioned. The run r
 See `03-grading.md`. Runs after all agents finish, in a separate process with access to the sealed answer key.
 
 ## State files and compaction (long-running agents)
-Each agent works in its own workspace folder: `runs/<run_id>/agents/<agent_id>/`.
-Every agent that may run long (Hunters, Provers in a retry loop) keeps a `NOTES.md` there: its task, what it has tried, its current hypothesis, its next step.
-The agent prompt tells it to update `NOTES.md` after each meaningful step and to re-read it if its context was compacted.
-This lets auto-compaction happen mid-task without losing the plan. It is the "save the plan to memory" idea from the lecture's Research system.
-**To verify in Phase 3:** the exact mechanism the chosen runner offers for triggering auto-compaction earlier.
+Student requirement (PROMPT_LOG 013): every subagent auto-compacts at **300k tokens** and keeps its own state file to re-read afterwards (D-019).
+
+Implemented in `harness/agent_runner.py`:
+- **Two folders per agent.** The *workspace* (its working directory) is a temp folder **outside the repo**, so this project's `CLAUDE.md`, specs and sealed answer key can never load into its context. The *record* folder `runs/<run_id>/agents/<agent_id>/` gets the prompt, raw output, `usage.json`, `compactions.jsonl` and a final copy of `NOTES.md`.
+- **Compaction at 300k:** every agent is launched with `claude -p --autocompact 300000`. The CLI's minimum is 100k.
+- **State file:** `NOTES.md` in the workspace, with Goal / Plan / Done / Findings so far / Next. A fixed "state file protocol" block is appended to every agent's system prompt (`--append-system-prompt`): create it first, update it after every meaningful step, and trust it after a compaction.
+- **Re-read is enforced, not just requested:** a `SessionStart` hook with matcher `compact` (`harness/hooks/after_compact.py`) runs right after each compaction and injects the current `NOTES.md` into the agent's context. The agent doesn't have to remember to re-read it.
+- **Compactions are logged:** a `PreCompact` hook (`harness/hooks/pre_compact.py`) appends one line per compaction to `compactions.jsonl`, so the Tokens page can mark them.
+- **Isolation flags:** `--setting-sources ""` (no user or project settings), `--strict-mcp-config` (no MCP servers), `--tools` / `--allowedTools` (only the role's tools), `--permission-mode dontAsk`, `--no-session-persistence`, and an optional `--max-budget-usd` cap.
+- **Proof it works:** `harness/demo_compaction.py` runs a cheap agent at the 100k minimum on a task that overflows it. It passes only if a compaction was logged, `NOTES.md` was re-injected, and the final answer still contains facts that were only kept in `NOTES.md`.
+
+This is the "save the plan to memory" idea from the lecture's Research system.
 
 ## How agents are specified (the process; this is reported on the site)
 1. **Role card first**: job, inputs, outputs, tools, forbidden actions, in this file.

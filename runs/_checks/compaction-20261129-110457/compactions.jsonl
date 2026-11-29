@@ -1,0 +1,6 @@
+{"time": "2026-11-29T11:05:14", "role": "compaction-check", "trigger": "auto", "session_id": "b4dbf55b-c9a7-41c6-87f5-59baef9ac587"}
+{"time": "2026-11-29T11:05:24", "event": "notes_reinjected", "notes_chars": 555}
+{"time": "2026-11-29T11:05:32", "role": "compaction-check", "trigger": "auto", "session_id": "b4dbf55b-c9a7-41c6-87f5-59baef9ac587"}
+{"time": "2026-11-29T11:05:42", "event": "notes_reinjected", "notes_chars": 817}
+{"time": "2026-11-29T11:05:50", "role": "compaction-check", "trigger": "auto", "session_id": "b4dbf55b-c9a7-41c6-87f5-59baef9ac587"}
+{"time": "2026-11-29T11:06:00", "event": "notes_reinjected", "notes_chars": 1146}

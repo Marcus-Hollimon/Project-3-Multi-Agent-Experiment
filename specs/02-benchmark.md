@@ -59,6 +59,8 @@ Implementation: `benchmark/inject.py` (self-tests in `benchmark/test_inject.py`)
 Size limit found while building: humanize has only 37 functions, 25 with mutation sites, so one-bug-per-function caps a humanize variant near 20–25 bugs.
 
 **Layout:** bugs are spread so that each function has **at most one** planted bug, which makes matching unambiguous.
+
+**Bug-type balance (D-020):** counts per type are random, but sampling picks a *type* uniformly first, then a site of that type, so types with few sites aren't crowded out. `benchmark/operator_spread.py` builds several seeds and flags any type that is consistently low (under 2 bugs in most seeds); a flagged type gets first pick up to a floor (`BOOST_FLOOR` in `inject.py`). Results are in `benchmark/spread.json`.
 Target: 15–25 injected bugs per variant.
 
 ### Source 3: Clean controls

@@ -1,7 +1,7 @@
 # STATUS — read this first after a compact or a clear
 
 **Last updated:** 2026-11-29
-**Current phase:** 2 — Benchmark. Specs approved (D-014). Claude CLI is signed in and works headless. Library picked (D-009: humanize, tabulate secondary). Site stack decided (D-013: React + Vite + Recharts, visual-first). Models fixed (D-015: Sonnet 5.5, effort medium, for every agent and the baseline). `benchmark/inject.py` works: seed 1 built `humanize-4.17.0-t1-s1` with 20 valid bugs (git-ignored, unsealed). **Next:** historical bugs (`benchmark/historical.py`), then the dev fixture (`--seed 0 --count 3 --id humanize-dev`), then seal.
+**Current phase:** 2 — Benchmark. Specs approved (D-014). Claude CLI is signed in and works headless. Library picked (D-009: humanize, tabulate secondary). Site stack decided (D-013: React + Vite + Recharts, visual-first). Models fixed (D-015: Sonnet 5.5, effort medium, for every agent and the baseline). `benchmark/inject.py` works with operator balancing (D-020); 5 seeds each give 20 valid bugs. Subagent runner `harness/agent_runner.py` compacts at 300k with NOTES.md re-injection (D-019), verified live. No benchmark is built or sealed yet (the old seed-1 build was deleted after the sampling change). **Next:** historical bugs (`benchmark/historical.py`), then the dev fixture (`--seed 0 --count 3 --id humanize-dev`), then seal.
 
 ## Resume brief (context that isn't written down anywhere else)
 - **Student:** Marcus Hollimon (GitHub `Marcus-Hollimon`). Repo: https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment (public, branch `main`, pushes work without a prompt). Commit identity is set per repo to the noreply email.
@@ -14,8 +14,8 @@
 - **Headless cost note:** a trivial `claude -p` call on haiku cost $0.0032 and loaded ~43k tokens of cached context (Claude Code's own system prompt). Each agent call pays this fixed overhead; count it in budgets.
 - **Survey clones** were in the session scratchpad (temporary). humanize 4.17.0 is now vendored in `benchmark/vendor/` (D-018). Historical-bug mining needs the full git history: re-clone `https://github.com/python-humanize/humanize` with `--filter=blob:none` into a scratch folder.
 - **Project venv:** `.venv\Scripts\python.exe` has pytest 9.2 + freezegun only (humanize deliberately NOT installed; tests use `PYTHONPATH=<copy>/src`).
-- **Injector facts:** 253 candidate sites in 25 of humanize's 37 functions, so one-bug-per-function caps a variant near 20–25 bugs. Seed 1 run: 20 kept, 1 rejected as equivalent, ~4 s per candidate. Seed 1 happened to pick 0 comparison-boundary bugs; consider a per-operator minimum if that matters. Avoid printing `sealed/` contents into the conversation; use `build/<id>/summary.json` (location-free).
-- **Last exchange:** PROMPT_LOG entry 012. The next entry is 013.
+- **Injector facts:** 253 candidate sites in 25 of humanize's 37 functions, so one-bug-per-function caps a variant near 20–25 bugs. ~4 s per candidate. Spread over seeds 1-5 is in `benchmark/spread.json`. Avoid printing `sealed/` contents into the conversation; use `build/<id>/summary.json` (location-free).
+- **Last exchange:** PROMPT_LOG entry 013. The next entry is 014.
 
 ## Done
 - Project chosen: proof-backed bug hunt (D-005)
@@ -26,10 +26,10 @@
 1. ~~Student reviews the specs~~ done (D-014)
 2. ~~Runner sign-in~~ done: `claude.exe` at `%LOCALAPPDATA%\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe\claude.exe` returns `is_error: false` with usage
 3. Phase 2: ~~survey and pick library (D-009)~~ → ~~vendor humanize 4.17.0~~ → ~~write `benchmark/inject.py` + self-tests (11 passing)~~ → find historical bugs → build and seal the benchmark
-4. Phase 3: harness (orchestrator skeleton, grader and its fixture tests, token logging)
+4. Phase 3: harness (orchestrator skeleton, grader and its fixture tests, token logging). Already done early: `harness/agent_runner.py` (headless call, 300k compaction, NOTES.md hooks, usage.json) and its live check `harness/demo_compaction.py` (evidence in `runs/_checks/`)
 
 ## Open questions
-- Should each variant guarantee a minimum per operator (seed 1 has no comparison-boundary bug)?
+- arith_off_by_one (mean 1.4) and wrong_constant (1.6) are borderline low; not flagged under the "<2 in most seeds" rule. Revisit if a later spread flags them.
 - How the runner supports earlier auto-compaction (verify in Phase 3)
 
 ## Phase checklist

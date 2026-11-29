@@ -54,6 +54,12 @@ OPERATORS = [
     "return_swap",
 ]
 
+# D-020: operators that operator_spread.py showed to be consistently low get first pick until
+# they reach this many bugs (if enough valid sites exist). comparison_boundary has 31 sites but
+# only 18 valid mutants in 5 functions, so other operators usually took those functions first
+# (mean 0.8 per build over seeds 1-5 before this boost).
+BOOST_FLOOR = {"comparison_boundary": 3}
+
 
 # --------------------------------------------------------------------------- #
 # Candidate discovery
@@ -365,17 +371,31 @@ def build(seed: int, count: int, bench_id: str, python: str) -> dict:
     op_counts = {op: 0 for op in OPERATORS}
     originals = {m: (VENDOR / PKG_REL / m).read_bytes() for m in TARGET_MODULES}
 
-    for idx in order:
-        if len(selected) >= count:
+    # D-019: operator-stratified sampling. Each step picks an operator uniformly at random
+    # (among operators that still have untried candidates and quota), then that operator's next
+    # candidate in seeded-shuffle order. Counts per operator stay random, but an operator with
+    # few sites (e.g. return_swap) is no longer crowded out by one with many (condition_negation).
+    pools = {op: [i for i in order if candidates[i].operator == op] for op in OPERATORS}
+
+    def next_candidate() -> int | None:
+        # Boosted operators get first pick until they reach their floor (D-020).
+        boosted = [op for op, floor in BOOST_FLOOR.items() if pools[op] and op_counts[op] < floor]
+        if boosted:
+            return pools[boosted[0]].pop(0)
+        live = [op for op in OPERATORS if pools[op] and op_counts[op] < per_op_cap]
+        if not live:
+            return None
+        return pools[rng.choice(live)].pop(0)
+
+    while len(selected) < count:
+        idx = next_candidate()
+        if idx is None:
             break
         c = candidates[idx]
         entry = {"candidate": idx, "operator": c.operator, "file": c.file,
                  "function": c.function, "line": c.line}
         if (c.file, c.function) in used_funcs:
             log.append({**entry, "result": "skipped_function_already_has_bug"})
-            continue
-        if op_counts[c.operator] >= per_op_cap:
-            log.append({**entry, "result": "skipped_operator_quota"})
             continue
         mod = Path(c.file).name
         mutated = apply_edits(originals[mod], [c.edit])

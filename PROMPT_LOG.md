@@ -261,3 +261,38 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Agreed with Sonnet 5.5 medium (with the same-model baseline rule), explained the difficulty ladder, and reported the first benchmark build. Noted that humanize's small size caps a variant near 20–25 bugs and that seed 1 has no comparison-boundary bugs.
+
+---
+
+## Entry 013 — 2026-11-29 — Phase: 2 Benchmark (+ early Phase 3 runner)
+
+### Student prompt (verbatim)
+
+> Lets leave the number of bugs random, but if a type is consistently too low, find a way to plant more. This sounds good, Commit it. But also ensure that these subagents  autocompact at let's say.... 300k tokens? If you haven't already set that feature. And of course they would have to have their own state files to reread after compacting. Continue.
+
+### Student decisions (recorded as student contribution)
+
+- Bug counts per type stay random; a type that is consistently too low must get more (D-020).
+- Approved committing the line-ending fix.
+- Every subagent auto-compacts at 300k tokens and re-reads its own state file afterwards (D-019).
+
+### What Claude did
+
+- Committed and pushed `.gitattributes`, which keeps the vendored library byte-exact on every OS.
+- Searched the Claude CLI for compaction controls: it has a `--autocompact <tokens>` flag (minimum 100k) and `PreCompact` / `SessionStart` (matcher `compact`) hooks.
+- Wrote `harness/agent_runner.py`. Each agent runs `claude -p` with Sonnet 5.5 at medium effort, `--autocompact 300000`, a state-file protocol added to its system prompt, and two hooks:
+  - `after_compact.py` puts the agent's `NOTES.md` back into its context after every compaction.
+  - `pre_compact.py` logs each compaction to `compactions.jsonl`.
+- Isolated each agent: its workspace is outside the repo (so this project's `CLAUDE.md` and the answer key can't load), no user or project settings, no MCP servers, only the listed tools, an optional dollar cap, and token usage written to `usage.json`.
+- Proved it live with `harness/demo_compaction.py` (haiku, 100k window, six long files to read). **Passed:** 3 compactions, `NOTES.md` re-injected 3 times, all 6 code words correct, $0.06. Evidence is in `runs/_checks/`.
+- Found that the runner's recorded `settings.json` contained local paths with the Windows username. Changed the runner to record a redacted copy and redacted the check's copy before committing. (The username also appears in the verbatim student prompts in entries 001 and 006, which are already public; left as is under the verbatim rule.)
+- Bug-type balance:
+  - Changed `inject.py` to pick a bug type at random first, then a site of that type.
+  - Wrote `benchmark/operator_spread.py`, which builds 5 seeds in parallel and flags types under 2 bugs in most seeds.
+  - It flagged comparison boundary (mean 0.8). A probe showed 31 sites but only 18 valid mutants, in just 5 functions, which other types usually took first.
+  - Added a boost (boundary bugs get first pick up to 3): the mean rose to 3.2, with no type flagged and 20 valid bugs in every seed.
+- Updated `01-agents.md`, `02-benchmark.md`, `DECISIONS.md` (D-019, D-020) and `STATUS.md`. Committed and pushed.
+
+### Claude's response (summary)
+
+- Reported that 300k compaction with `NOTES.md` re-injection is built and verified live, and showed the before/after bug-type spread. Noted that off-by-one and wrong-constant bugs are borderline low but not flagged. Next: historical bugs, then the dev fixture, then sealing.
