@@ -1,0 +1,33 @@
+{
+  "benchmark_id": "humanize-dev",
+  "run_id": "single-v1-humanize-dev-20261129-130012",
+  "findings": [
+    {
+      "id": "S-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "if 3600 < delta.seconds skips exactly 3600 s and falls through to the years branch",
+      "test_file": "proofs/S-001.py"
+    },
+    {
+      "id": "S-002",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "description": "`minutes > 60` should be >= 60, so 60 rounded minutes are not promoted to an hour",
+      "test_file": "proofs/S-002.py"
+    },
+    {
+      "id": "S-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "description": "`value <= powers[0]` excludes 1000 from thousand conversion",
+      "test_file": "proofs/S-003.py"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "total": {
+    "input_tokens": 20,
+    "output_tokens": 5811,
+    "cache_read_input_tokens": 268203,
+    "cache_creation_input_tokens": 32831,
+    "cost_usd": 0.2163,
+    "wall_seconds": 66.2,
+    "compactions": 0,
+    "agents": 1
+  },
+  "by_stage": {
+    "single": {
+      "input_tokens": 20,
+      "output_tokens": 5811,
+      "cache_read_input_tokens": 268203,
+      "cache_creation_input_tokens": 32831,
+      "cost_usd": 0.2163,
+      "wall_seconds": 66.2,
+      "compactions": 0,
+      "agents": 1
+    }
+  },
+  "by_role": {
+    "single": {
+      "input_tokens": 20,
+      "output_tokens": 5811,
+      "cache_read_input_tokens": 268203,
+      "cache_creation_input_tokens": 32831,
+      "cost_usd": 0.2163,
+      "wall_seconds": 66.2,
+      "compactions": 0,
+      "agents": 1
+    }
+  },
+  "agents": [
+    {
+      "role": "single",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "compact_at": 300000,
+      "input_tokens": 20,
+      "output_tokens": 5811,
+      "cache_read_input_tokens": 268203,
+      "cache_creation_input_tokens": 32831,
+      "cost_usd": 0.21629430000000002,
+      "num_turns": 13,
+      "wall_seconds": 66.2,
+      "compactions": 0,
+      "is_error": false,
+      "exit_code": 0,
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 20,
+          "outputTokens": 5811,
+          "cacheReadInputTokens": 268203,
+          "cacheCreationInputTokens": 32831,
+          "webSearchRequests": 0,
+          "costUSD": 0.21629430000000002,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 1801,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 32831,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "stage": "single",
+      "agent_id": "single"
+    }
+  ]
+}

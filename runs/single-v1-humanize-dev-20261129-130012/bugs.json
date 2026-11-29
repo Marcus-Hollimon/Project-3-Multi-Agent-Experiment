@@ -1,0 +1,41 @@
+{
+  "findings": [
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "if 3600 < delta.seconds skips exactly 3600 s and falls through to the years branch",
+      "trigger_input": "naturaldelta(3600)",
+      "expected": "'an hour'",
+      "actual": "'0 years'",
+      "contract_citation": "docstring: natural representation of a delta",
+      "status": "proven",
+      "test_file": "tests/proof_1.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "description": "`minutes > 60` should be >= 60, so 60 rounded minutes are not promoted to an hour",
+      "trigger_input": "precisedelta(timedelta(minutes=59,seconds=40), minimum_unit='minutes', format='%.0f')",
+      "expected": "'1 hour'",
+      "actual": "'60 minutes'",
+      "contract_citation": "code comment/promotion rule: 59.9 minutes rounded to 60 becomes one hour",
+      "status": "proven",
+      "test_file": "tests/proof_2.py"
+    },
+    {
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "description": "`value <= powers[0]` excludes 1000 from thousand conversion",
+      "trigger_input": "intword(1000)",
+      "expected": "'1.0 thousand'",
+      "actual": "'1000'",
+      "contract_citation": "docstring: intword('12400') -> '12.4 thousand'; thousands converted",
+      "status": "proven",
+      "test_file": "tests/proof_3.py"
+    }
+  ],
+  "salvaged": false
+}

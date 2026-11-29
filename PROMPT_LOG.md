@@ -523,3 +523,31 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Explained what comes next: the single-agent baseline (one agent, same model, tools and sandbox, budget equal to the multi-agent mean), its dev-fixture check, then the official runs and ablations.
+
+---
+
+## Entry 022 — 2026-11-29 — Phase: 3 Harness
+
+### Student prompt (verbatim)
+
+> Push and build it
+
+### Student decisions (recorded as student contribution)
+
+- Push cf70f2e, then build the single-agent baseline.
+
+### What Claude did
+
+- Pushed cf70f2e.
+- **Built the single-agent baseline (D-032):** `harness/single.py`, prompt `agents/single.v1.md`, schema `agents/schemas/bugs.json`.
+  - One agent does the whole task with the same model, effort, tools, sandbox, compaction and leak check as the team.
+  - One task-wide spending cap equal to the mean cost of the complete multi-agent runs on the same benchmark; a schema-repair call only gets what is left.
+  - The same code pre-check of proofs; no skeptic, no retry loop. Partly written output is salvaged entry by entry.
+  - The prompt carries the same guidance as the team's prompts (contracts from written text, the four bug kinds, proof rules) and nothing about the fixture.
+  - 5 offline tests; 85 self-tests pass. The orchestrator now records only its own role prompts in `config.json`.
+- **Live dev check** `runs/single-v1-humanize-dev-20261129-130012`: budget $1.46 (mean of the 3 v2 runs). Found and proved all 3 dev bugs, precision 1.0, 0 false positives. It spent $0.22 in 66 s (13 turns, 1 guard denial), then stopped; it read 4 of the 5 modules and never opened `i18n.py`.
+- Updated DECISIONS (D-032), spec 04, STATUS. Committed and pushed.
+
+### Claude's response (summary)
+
+- Reported that the baseline matches the team on the dev fixture at about a seventh of the cost, so the 3-bug fixture can't separate the systems; the official benchmark will. Asked whether the baseline prompt should require it to examine every listed module before stopping (the team covers every module by construction).
