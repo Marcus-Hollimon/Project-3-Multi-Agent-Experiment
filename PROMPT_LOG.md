@@ -501,3 +501,25 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported the v2 results, and asked whether the site should also show a second precision figure that excludes possible pre-existing bugs. Next up: the single-agent baseline.
+
+---
+
+## Entry 021 — 2026-11-29 — Phase: 3 Harness
+
+### Student prompt (verbatim)
+
+> Have the site show precisions without possible pre-existing bugs. What's next?
+
+### Student decisions (recorded as student contribution)
+
+- **D-031:** the site shows two precision figures: the official, pre-registered one, and a secondary one that leaves out possible pre-existing bugs.
+
+### What Claude did
+
+- Added `precision_excl_preexisting` to the grader's metrics (same true positives; possible pre-existing findings removed from the denominator). The official `precision` is unchanged. One new assertion in the fixture test; 80 self-tests pass.
+- Did not regrade old runs (append-only); the site can compute the same figure from fields already in their `grade.json`.
+- Updated spec 03, spec 05, DECISIONS (D-031), STATUS. Committed.
+
+### Claude's response (summary)
+
+- Explained what comes next: the single-agent baseline (one agent, same model, tools and sandbox, budget equal to the multi-agent mean), its dev-fixture check, then the official runs and ablations.

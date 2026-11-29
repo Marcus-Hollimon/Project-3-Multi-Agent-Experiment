@@ -154,6 +154,7 @@ def test_metrics(graded):
     assert m["true_positive_findings"] == 5 and m["duplicates"] == 3
     assert m["precision"] == round(5 / 13, 4)
     assert m["possible_preexisting"] == 1 and m["possible_preexisting_ids"] == ["PREEXIST"]
+    assert m["precision_excl_preexisting"] == round(5 / 12, 4)  # D-031
     assert m["unproven"] == 1
     # skeptic approved 12 graded proofs (4 right) and rejected TP1 (wrong): 4/13 agree
     assert m["skeptic_judged"] == 13 and m["skeptic_agreement"] == round(4 / 13, 4)

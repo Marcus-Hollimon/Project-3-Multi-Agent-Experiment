@@ -30,7 +30,7 @@ What that means in practice:
 | **How It Works** | Interactive pipeline diagram; click an agent to see its role card, prompt (each version), and schema | "What exactly are the agents?" |
 | **Benchmark** | Libraries, bug sources, operator table, seal hash with a link to the commit that proves it came before the runs | "Did you rig the test?" |
 | **Findings Explorer** | Every finding from every run: search and filter by run, state, verdict, bug class, agent. Each shows the claim, the test code, the result on the buggy code, on the original, and on single-bug versions, and the matched bug | "Show me each one." |
-| **Results** | Charts: precision, recall and cost per system version, with ranges over repeated runs; single vs multi | "Does it actually work, and does it beat one agent?" |
+| **Results** | Charts: precision (official, plus the secondary figure excluding possible pre-existing bugs, D-031), recall and cost per system version, with ranges over repeated runs; single vs multi | "Does it actually work, and does it beat one agent?" |
 | **Iterations** | Timeline of weakness → change → before/after metrics | REFINE / ITERATE |
 | **Validation** | Harness self-tests (grader fixtures, leak check) with pass/fail, plus CI run links | "Who checks the checker?" |
 | **Critiques** | Anticipated objections and our responses, with links to evidence | SUMMATIVE EVALUATION |

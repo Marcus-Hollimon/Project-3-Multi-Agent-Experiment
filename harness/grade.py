@@ -351,6 +351,10 @@ def metrics(graded: list[dict], bench: Benchmark) -> dict:
         "possible_preexisting": count(lambda g: g["state"] == "proven" and g.get("possible_preexisting")),
         "possible_preexisting_ids": sorted(g["id"] for g in graded
                                            if g["state"] == "proven" and g.get("possible_preexisting")),
+        # D-031: secondary figure shown beside the official one; same TPs, possible pre-existing left out
+        "precision_excl_preexisting": (
+            round(len(tp) / n, 4)
+            if (n := len(proven) - sum(1 for g in proven if g.get("possible_preexisting"))) else None),
         "unattributed": count(lambda g: g["state"] == "proven" and g["verdict"] == "UNATTRIBUTED"),
         "control_alarms": count(lambda g: g["state"] == "proven" and g["verdict"] == "CONTROL_ALARM"),
         "rejected": count(lambda g: g["state"] == "rejected"),
