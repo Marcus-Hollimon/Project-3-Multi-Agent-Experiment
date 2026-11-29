@@ -60,6 +60,22 @@ records = []
 def _is_assertion(excinfo):
     return excinfo.errisinstance(AssertionError) or excinfo.errisinstance(pytest.fail.Exception)
 
+def _norm(p):
+    return str(p).replace("\\", "/").lower()
+
+def _crash_in(excinfo):
+    """Where the exception was raised: 'library' (innermost frame under the code version's
+    src/), 'test' (in the proof file) or 'other' (e.g. a third-party helper). Labels only."""
+    try:
+        where = _norm(excinfo.traceback[-1].path)
+    except Exception:
+        return "other"
+    if where.startswith(_norm(os.environ["GRADER_SRC"]).rstrip("/") + "/"):
+        return "library"
+    if where.startswith(_norm(os.environ["GRADER_PROOFS"]).rstrip("/") + "/"):
+        return "test"
+    return "other"
+
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     outcome = yield
@@ -71,6 +87,8 @@ def pytest_runtest_makereport(item, call):
     if call.excinfo is not None and rep.outcome == "failed":
         rec["exc_type"] = call.excinfo.typename
         rec["kind"] = "assertion" if _is_assertion(call.excinfo) else "crash"
+        if rec["kind"] == "crash":
+            rec["crash_in"] = _crash_in(call.excinfo)
     if call.when == "call" or rep.outcome != "passed":
         records.append(rec)
 
@@ -137,9 +155,10 @@ def make_single(original: Path, patch: Path, dest: Path) -> Path:
 
 
 def run_proofs(variant: Path, proofs: dict[str, Path], python: str, scratch: Path,
-               timeout: float | None = None) -> dict[str, str]:
+               timeout: float | None = None, crash_in: dict | None = None) -> dict[str, str]:
     """Run every proof file against one code version. Returns {finding_id: status}, where
-    status is as in file_status(), or 'invalid:timeout'."""
+    status is as in file_status(), or 'invalid:timeout'. If `crash_in` is given, it is filled
+    with {finding_id: 'library'|'test'|'other'} for proofs whose status is a crash."""
     pdir = scratch / "proofs"
     if pdir.exists():
         shutil.rmtree(pdir)
@@ -157,7 +176,8 @@ def run_proofs(variant: Path, proofs: dict[str, Path], python: str, scratch: Pat
     out.unlink(missing_ok=True)
     env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTEST", "PYTHON"))}
     env.update(PYTHONPATH=os.pathsep.join([str(variant / "src"), str(plug)]),
-               PYTHONDONTWRITEBYTECODE="1", PYTHONHASHSEED="0", GRADER_OUT=str(out))
+               PYTHONDONTWRITEBYTECODE="1", PYTHONHASHSEED="0", GRADER_OUT=str(out),
+               GRADER_SRC=str((variant / "src").resolve()), GRADER_PROOFS=str(pdir.resolve()))
     cmd = [python, "-m", "pytest", "-q", "--tb=no", "-p", "_grader_plugin", "-c", str(pdir / "pytest.ini"),
            "--rootdir", str(pdir), "--import-mode=importlib", "--continue-on-collection-errors",
            *sorted(names)]
@@ -170,13 +190,16 @@ def run_proofs(variant: Path, proofs: dict[str, Path], python: str, scratch: Pat
         # One proof hangs: grade each on its own so the others still count.
         res = {}
         for fid, src in proofs.items():
-            res.update(run_proofs(variant, {fid: src}, python, scratch, SINGLE_TIMEOUT_S))
+            res.update(run_proofs(variant, {fid: src}, python, scratch, SINGLE_TIMEOUT_S, crash_in))
         return res
     records = json.loads(out.read_text(encoding="utf-8")) if out.exists() else []
     status = {}
     for name, fid in names.items():
         recs = [r for r in records if r["file"] == name]
         status[fid] = file_status(recs)
+        if crash_in is not None and status[fid].startswith("fail:crash"):
+            crashed = [r for r in recs if r.get("kind") == "crash" and r["when"] == "call"]
+            crash_in[fid] = crashed[0].get("crash_in", "other") if crashed else "other"
     return status
 
 
@@ -207,7 +230,8 @@ def fails(status: str | None) -> bool:
 
 
 # ---------------------------------------------------------------------------- verdicts
-def verdict(f: dict, buggy: str, original: str, hits: list[str], bench: Benchmark) -> dict:
+def verdict(f: dict, buggy: str, original: str, hits: list[str], bench: Benchmark,
+            original_crash_in: str | None = None) -> dict:
     v = {"buggy": buggy, "original": original, "fails_on_bugs": hits}
     if bench.control:
         v["verdict"] = "CONTROL_ALARM" if fails(buggy) else "INVALID_PROOF"
@@ -215,7 +239,12 @@ def verdict(f: dict, buggy: str, original: str, hits: list[str], bench: Benchmar
     if not fails(buggy):
         v["verdict"] = "INVALID_PROOF"
     elif original != "pass" and buggy.startswith("fail:crash"):
-        v.update(verdict="INVALID_PROOF", reason="broken_test")   # crashes without the bug too
+        # Crashes without the planted bugs too: never credited (D-024). D-030 only labels why:
+        # raised inside the library on the original = a possible pre-existing bug; else the test.
+        if original == buggy and original_crash_in == "library":
+            v.update(verdict="INVALID_PROOF", reason="fails_on_original", possible_preexisting=True)
+        else:
+            v.update(verdict="INVALID_PROOF", reason="broken_test")
     elif original != "pass":
         v["verdict"] = "FALSE_POSITIVE"
     elif not hits:
@@ -253,11 +282,13 @@ def grade(report: dict, run_dir: Path, bench: Benchmark, python: str = DEFAULT_P
     scratch = Path(tempfile.mkdtemp(prefix="grade_"))
     try:
         results = {v: {} for v in ("buggy", "original")}
+        original_crash_in: dict[str, str] = {}
         if present:
             buggy = copy_src(bench.buggy, scratch / "v_buggy")
             original = copy_src(bench.original, scratch / "v_original")
             results["buggy"] = run_proofs(buggy, present, python, scratch / "r_buggy")
-            results["original"] = run_proofs(original, present, python, scratch / "r_original")
+            results["original"] = run_proofs(original, present, python, scratch / "r_original",
+                                             crash_in=original_crash_in)
             # Only proofs that fail on buggy and pass on original need the single-bug runs.
             need = {fid: p for fid, p in present.items()
                     if fails(results["buggy"][fid]) and results["original"][fid] == "pass"}
@@ -276,7 +307,8 @@ def grade(report: dict, run_dir: Path, bench: Benchmark, python: str = DEFAULT_P
                      fails_on_bugs=[])
         elif fid in present:
             hits = sorted(b for b in bench.singles if fails(results.get(b, {}).get(fid)))
-            g.update(verdict(f, results["buggy"][fid], results["original"][fid], hits, bench))
+            g.update(verdict(f, results["buggy"][fid], results["original"][fid], hits, bench,
+                             original_crash_in.get(fid)))
         else:
             g["verdict"] = "NOT_TESTED"           # unproven: no test to run
         graded.append(g)
@@ -315,6 +347,10 @@ def metrics(graded: list[dict], bench: Benchmark) -> dict:
         "duplicates": len(tp) - len(found),
         "false_positive": count(lambda g: g["state"] == "proven" and g["verdict"] == "FALSE_POSITIVE"),
         "invalid_proof": count(lambda g: g["state"] == "proven" and g["verdict"] == "INVALID_PROOF"),
+        # D-030: noted separately, not credited; still counted in invalid_proof and precision
+        "possible_preexisting": count(lambda g: g["state"] == "proven" and g.get("possible_preexisting")),
+        "possible_preexisting_ids": sorted(g["id"] for g in graded
+                                           if g["state"] == "proven" and g.get("possible_preexisting")),
         "unattributed": count(lambda g: g["state"] == "proven" and g["verdict"] == "UNATTRIBUTED"),
         "control_alarms": count(lambda g: g["state"] == "proven" and g["verdict"] == "CONTROL_ALARM"),
         "rejected": count(lambda g: g["state"] == "rejected"),

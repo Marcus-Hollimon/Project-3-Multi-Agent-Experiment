@@ -53,6 +53,9 @@ PROOFS = {
                   "def test_hi():\n    assert clamp(7, 0, 2) == 2\n"),
     "RAISES": ("import pytest\nfrom toylib import first\ndef test_r():\n"
                "    with pytest.raises(IndexError):\n        first([])\n"),
+    # D-030: the ORIGINAL library also crashes, inside its own code (None < 0 -> TypeError):
+    # a possible pre-existing bug, labelled separately and never credited
+    "PREEXIST": "from toylib import clamp\ndef test_none():\n    assert clamp(None, 0, 1) is None\n",
 }
 
 
@@ -112,6 +115,7 @@ def graded(tmp_path_factory):
     ("IMPORT", "INVALID_PROOF", None),
     ("PASSES", "INVALID_PROOF", None),
     ("TYPO", "INVALID_PROOF", None),
+    ("PREEXIST", "INVALID_PROOF", None),
     ("SKIP", "INVALID_PROOF", None),
     ("GONE", "INVALID_PROOF", None),
     ("MULTI", "TRUE_POSITIVE_MULTI", "BUG-2"),
@@ -128,7 +132,11 @@ def test_invalid_reasons(graded):
     by = graded[1]
     assert by["IMPORT"]["buggy"] == "invalid:collect_error"
     assert by["TYPO"]["buggy"] == "fail:crash:NameError"      # crashes on the original too
-    assert by["TYPO"]["reason"] == "broken_test"
+    assert by["TYPO"]["reason"] == "broken_test"              # raised in the test file
+    assert not by["TYPO"].get("possible_preexisting")
+    assert by["PREEXIST"]["buggy"] == by["PREEXIST"]["original"] == "fail:crash:TypeError"
+    assert by["PREEXIST"]["reason"] == "fails_on_original"     # raised inside the library
+    assert by["PREEXIST"]["possible_preexisting"] is True
     assert by["SKIP"]["buggy"] == "invalid:no_tests"           # only test is skipped
     assert by["TP1"]["buggy"] == "fail:assertion"
     assert by["TP2"]["buggy"] == "fail:crash:IndexError"
@@ -142,12 +150,13 @@ def test_metrics(graded):
     assert m["bugs_planted"] == 2 and m["bugs_found"] == 2 and m["recall"] == 1.0
     assert m["recall_by_source"]["injected"]["found"] == 1
     assert m["recall_by_source"]["historical"]["found"] == 1
-    assert m["proven"] == 12
+    assert m["proven"] == 13
     assert m["true_positive_findings"] == 5 and m["duplicates"] == 3
-    assert m["precision"] == round(5 / 12, 4)
+    assert m["precision"] == round(5 / 13, 4)
+    assert m["possible_preexisting"] == 1 and m["possible_preexisting_ids"] == ["PREEXIST"]
     assert m["unproven"] == 1
-    # skeptic approved 11 graded proofs (4 right) and rejected TP1 (wrong): 4/12 agree
-    assert m["skeptic_judged"] == 12 and m["skeptic_agreement"] == round(4 / 12, 4)
+    # skeptic approved 12 graded proofs (4 right) and rejected TP1 (wrong): 4/13 agree
+    assert m["skeptic_judged"] == 13 and m["skeptic_agreement"] == round(4 / 13, 4)
 
 
 def test_control_run(tmp_path):
