@@ -373,3 +373,32 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Confirmed the push and the commit hash. Phase 3 is next.
+
+---
+
+## Entry 017 — 2026-11-29 — Phase: 3 Harness
+
+### Student prompt (verbatim)
+
+> Yes, start Phase 3
+
+### Student decisions (recorded as student contribution)
+
+- Start Phase 3.
+
+### What Claude did
+
+- Wrote the grader `harness/grade.py` (no AI). It runs every proof test against the buggy code, the original, and each original-plus-one-bug version, one pytest process per version. A plugin records whether each test failed by assertion, crashed, skipped, or failed to import. It then assigns the spec 03 verdicts and computes the metrics: recall overall and per source, precision, duplicates, unproven rate, and skeptic agreement. It refuses to overwrite a grade, since runs are append-only.
+- Wrote the leak check `harness/leakcheck.py`. It flags any workspace file with the same bytes as a sealed file or a hidden test, even if renamed.
+- Wrote 23 fixture tests on a toy library with two known bugs (`harness/tests/test_grade.py`), covering every verdict, timeouts, skips, metrics and the leak check. They found one real grader bug: a timed-out proof was keyed by file path instead of finding id. Fixed.
+- Wrote an end-to-end self-check (`harness/selfcheck_oracle.py`). It uses humanize's own hidden tests as perfect proofs on the real sealed benchmarks, so a correct grader must reach recall 1.0.
+  - The first run gave 0.7 on the official set. This exposed an over-strict first-draft rule: a crash had to come from library code, which rejected real proofs where the bug surfaced inside freezegun. It also showed that humanize skips 146 translation tests here.
+  - Replaced the rule with D-024: a crash counts when the original passes, skips are ignored, and a crash that also happens on the original is a broken test.
+  - The self-check now picks killing tests that pass on the original. **Result: recall 1.0 and precision 1.0 on all 3 benchmarks, all INVALID on the clean control, and every bug has a clean oracle test.**
+- Kept the superseded check runs, marked with `INVALID.json`.
+- Noticed the check folders name the bugs' killing tests, so they are git-ignored until the reveal (D-025).
+- Updated spec 03, DECISIONS (D-024, D-025) and STATUS. Committed.
+
+### Claude's response (summary)
+
+- Reported the grader, its tests, the end-to-end result and the two things the self-check caught. Next: agent schemas, v1 prompts, and the orchestrator.

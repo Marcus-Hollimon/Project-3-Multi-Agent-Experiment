@@ -23,3 +23,5 @@ benchmark/build/
 # Site
 node_modules/
 site/dist/
+# Grader self-checks against the real answer keys hold bug locations: revealed with benchmark/sealed/
+runs/_checks/oracle-*/

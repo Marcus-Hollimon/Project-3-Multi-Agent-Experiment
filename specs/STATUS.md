@@ -1,7 +1,7 @@
 # STATUS — read this first after a compact or a clear
 
 **Last updated:** 2026-11-29
-**Current phase:** 2 — Benchmark **built and sealed**; Phase 3 (harness + grader) is next. Specs approved (D-014). Library humanize 4.17.0 (D-009). Site stack D-013 (React + Vite + Recharts). Models D-015 (Sonnet 5.5, effort medium). Subagent runner `harness/agent_runner.py` compacts at 300k with NOTES.md re-injection (D-019, verified). Three benchmarks are built locally (git-ignored) and sealed in `benchmark/SEAL.txt` (D-023): `humanize-dev` (seed 0, 3 bugs, dev fixture, never reported), `humanize-4.17.0-t1-s20261129` (official tier 1, 20 bugs, seed by date rule D-022; 0 arith_off_by_one bugs, accepted because the pre-set low-type rule doesn't flag it), `humanize-4.17.0-hist` (8 historical bugs, tier 3). `python benchmark/seal.py --verify` checks them. The seal commit is pushed (public timestamp). **Next:** Phase 3: (1) grader `harness/grade.py` (match reported bugs to the manifest by file+function, re-run each proof test on buggy vs original code, no AI) plus fixture tests; (2) orchestrator skeleton using `agent_runner.py`; (3) token logging into `runs/`; (4) first dry run on `humanize-dev`. Any rebuild of a benchmark needs a new seal committed before agent runs (old seal kept).
+**Current phase:** 3 — Harness. **Grader done:** `harness/grade.py` (no AI; D-024 failure rule) with 23 fixture tests in `harness/tests/test_grade.py` and the leak check `harness/leakcheck.py`. The end-to-end self-check `harness/selfcheck_oracle.py` (humanize's own hidden tests used as perfect proofs) gives recall 1.0 and precision 1.0 on all 3 sealed benchmarks, and all INVALID on the control. Its evidence is git-ignored until the reveal (D-025). Phase 2 is sealed (SEAL.txt pushed, commit 9a6aa8a): `humanize-dev` (3 bugs, dev only), `humanize-4.17.0-t1-s20261129` (official, 20), `humanize-4.17.0-hist` (8). Runner `harness/agent_runner.py` (Sonnet 5.5 medium, 300k compaction + NOTES.md hooks) is verified. **Next:** (1) agent output schemas `agents/schemas/*.json` and v1 prompts `agents/<role>.md`; (2) orchestrator `harness/orchestrate.py`: workspace copy of build/<id>/work outside the repo, leak check before each agent, stages map→hunt→triage→prove→skeptic→report, writes `runs/<run_id>/report.json` + proofs + usage; (3) token roll-up per role; (4) dry run on `humanize-dev`, then grade it.
 
 ## Resume brief (context that isn't written down anywhere else)
 - **Student:** Marcus Hollimon (GitHub `Marcus-Hollimon`). Repo: https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment (public, branch `main`, pushes work without a prompt). Commit identity is set per repo to the noreply email.
@@ -16,7 +16,7 @@
 - **Survey clones** were in the session scratchpad (temporary). humanize 4.17.0 is now vendored in `benchmark/vendor/` (D-018). Historical-bug mining needs the full git history: `git clone --filter=blob:none https://github.com/python-humanize/humanize` into a scratch folder, then `benchmark/historical.py --repo <clone>` (rebuild takes ~2 min; the output is deterministic given the tag).
 - **Project venv:** `.venv\Scripts\python.exe` has pytest 9.2 + freezegun only (humanize deliberately NOT installed; tests use `PYTHONPATH=<copy>/src`).
 - **Injector facts:** 253 candidate sites in 25 of humanize's 37 functions, so one-bug-per-function caps a variant near 20–25 bugs. ~4 s per candidate. Spread over seeds 1-5 is in `benchmark/spread.json`. Avoid printing `sealed/` contents into the conversation; use `build/<id>/summary.json` (location-free).
-- **Last exchange:** PROMPT_LOG entry 016. The next entry is 017.
+- **Last exchange:** PROMPT_LOG entry 017. The next entry is 018.
 
 ## Done
 - Project chosen: proof-backed bug hunt (D-005)
@@ -37,7 +37,7 @@
 - [x] 1 Specs drafted
 - [x] 1 Specs approved by student
 - [x] 2 Benchmark built and sealed
-- [ ] 3 Harness and grader, with self-tests passing
+- [ ] 3 Harness and grader, with self-tests passing (grader + self-tests done; orchestrator next)
 - [ ] 4 Agents v1 and the first evaluated run
 - [ ] 5 Iterations
 - [ ] 6 Baseline and ablations
