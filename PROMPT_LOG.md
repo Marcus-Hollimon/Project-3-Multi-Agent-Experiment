@@ -352,3 +352,24 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported Phase 2 done: three sealed benchmarks, the seed rule, and the zero-arith caveat. Asked for an OK to push the seal (it needs a public timestamp before any agent run). Phase 3 (grader, then orchestrator) is next.
+
+---
+
+## Entry 016 — 2026-11-29 — Phase: 2 Benchmark
+
+### Student prompt (verbatim)
+
+> It's alright, no need for a stricter rule. push the seal commit to github.
+
+### Student decisions (recorded as student contribution)
+
+- Keep the low-type rule as it is. The official tier-1 build (0 arith_off_by_one bugs) stands.
+- Push the seal commit.
+
+### What Claude did
+
+- Closed the open question in STATUS, logged this entry, committed, and pushed the seal to GitHub (public timestamp before any agent run).
+
+### Claude's response (summary)
+
+- Confirmed the push and the commit hash. Phase 3 is next.
