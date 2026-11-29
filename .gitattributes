@@ -1,0 +1,4 @@
+# Keep the vendored library byte-exact on every OS: benchmark/inject.py works in byte offsets,
+# so CRLF conversion on checkout would change the answer key hash.
+benchmark/vendor/** -text
+*.py text eol=lf
