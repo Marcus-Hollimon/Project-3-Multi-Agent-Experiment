@@ -36,6 +36,23 @@ Measured from each repo's default branch. "Source lines" excludes tests, docs an
 3. The test added by the fix is the bug's **held-out oracle test**: it must fail with the fix undone and pass with it in place. If not, discard the bug.
 4. Keep only bugs the reverse-patch applies to cleanly. Target: 3–8 bugs.
 
+**Implementation and result (2026-11-29, D-021):** `benchmark/historical.py --repo <humanize clone>`.
+- Candidates: non-merge commits reachable from tag 4.17.0 whose message says "fix" or "bug" and that change both `humanize/*.py` and `tests/*.py`. That gave 31 commits.
+- Only the source part of each fix is reverse-applied (`git apply -R`, exact context first, then `-C2`/`-C1`). Fixes over 40 changed lines are rejected as refactors, not bugs.
+- **Oracle rule:** after the revert, a test **in a test file the fix commit itself touched** must fail. A failure anywhere else doesn't count.
+- Kept bugs are combined newest first, one bug per function, into a **separate variant `humanize-4.17.0-hist`**. Injected and historical bugs aren't mixed, so results can be reported per source and the historical set doubles as difficulty tier 3.
+
+| Outcome | Count |
+|---|---|
+| Kept | **8** (all fixed in 2026: Feb, Jun, Aug, 4 in Sep, Nov) |
+| Fix doesn't apply to 4.17.0 (code has changed since) | 18 (mostly 2013–2023) |
+| Fix too large (> 40 lines) | 5 |
+
+Each kept bug changes 1–19 lines in 1–2 functions and has 1–6 oracle tests. None is caught by a visible docstring example. Combined, 25 hidden tests fail.
+
+**Leak checks:** the visible `docs/` has no changelog or release notes, and the agents' workspace has no git history, so no fix description is visible.
+**Memorization:** every kept fix is from 2026, and several are newer than the agents' model. Results are split by fix date versus the model's training cutoff, so a skeptic can see whether bugs the model could have seen during training are found more often.
+
 ### Source 2: Injected bugs (deterministic mutation script)
 `benchmark/inject.py --seed <N>` applies small changes using Python's AST. **No AI is involved.**
 

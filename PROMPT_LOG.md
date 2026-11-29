@@ -296,3 +296,33 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported that 300k compaction with `NOTES.md` re-injection is built and verified live, and showed the before/after bug-type spread. Noted that off-by-one and wrong-constant bugs are borderline low but not flagged. Next: historical bugs, then the dev fixture, then sealing.
+
+---
+
+## Entry 014 — 2026-11-29 — Phase: 2 Benchmark
+
+### Student prompt (verbatim)
+
+> Lets continue to mining real historical bugs from humanizes's git history, you can leave my username, it's cool. After you complete that task write your own compact text. Actually you have a standing order to write your own compact text, whenever you feel it's suitable.
+
+### Student decisions (recorded as student contribution)
+
+- Go ahead with historical-bug mining.
+- The Windows username can stay in the repo.
+- **Standing order:** Claude writes its own compact text whenever it judges the moment suitable.
+
+### What Claude did
+
+- Saved the standing order in `CLAUDE.md` (compaction protocol), in `STATUS.md`, and in Claude's memory, so it survives compaction.
+- Wrote `benchmark/historical.py` (no AI):
+  - finds fix commits that change both source and tests, and reverse-applies only the source part onto the vendored 4.17.0;
+  - runs the 4.17.0 suite and keeps a bug only if a test in the fix's own test file fails;
+  - maps the change to functions, combines bugs newest first with one per function, and writes the same sealed layout as the injector.
+- Ran it on humanize's history: 31 candidate commits → **8 kept** (all 2026 fixes, 1–19 lines each, 1–6 oracle tests each, none caught by a visible docstring example); 18 no longer apply to 4.17.0 and 5 are too large.
+- Leak check: the visible `docs/` folder has no changelog, and the agents' workspace has no git history.
+- Recorded D-021 (oracle rule, separate historical variant) and the results in `02-benchmark.md`. Updated `STATUS.md`. Committed and pushed.
+- Wrote a ready-to-paste compact text (standing order).
+
+### Claude's response (summary)
+
+- Reported the 8 historical bugs and the rejection breakdown, noted that the recent fix dates help with the memorization critique, and gave the compact text.

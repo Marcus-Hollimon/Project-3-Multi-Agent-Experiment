@@ -25,6 +25,8 @@ Before a compact (when the student says "prepare to compact", or context is gett
 3. Commit.
 After a compact: re-read `CLAUDE.md`, then `specs/STATUS.md`, then continue.
 
+**Standing order (student, 2026-11-29, PROMPT_LOG 014):** Claude writes its own `/compact` text whenever it judges the moment suitable (end of a phase or big task, long context), without being asked. Do steps 1–3 above first, then give a ready-to-paste `/compact <instructions>` line.
+
 Pipeline agents follow the same idea (see `specs/01-agents.md`, "State files"): each long-running agent keeps a small notes file, so it can survive auto-compaction.
 
 ## Environment notes (Windows)
