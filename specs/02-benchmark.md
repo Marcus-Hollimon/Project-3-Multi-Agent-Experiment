@@ -1,0 +1,81 @@
+# 02 — Benchmark: What Gets Bug-Hunted
+
+## Target libraries
+**Primary:** one small, real, well-tested, pure-Python open-source library. Chosen in Phase 2 using these criteria:
+- Pure Python, no compiled parts; installs and tests run on Windows.
+- Roughly 500–5,000 lines of source code: big enough to be real, small enough to read.
+- Strong existing test suite (we need it to validate injected bugs).
+- Clear docstrings or documentation (agents need documented contracts to cite).
+- Git history with identifiable bug-fix commits that include a regression test.
+- A permissive license (MIT, BSD or Apache) so we can redistribute modified copies.
+
+**Secondary (optional, Phase 6):** a second library, to show the results are not specific to one codebase.
+
+Candidates to evaluate: `humanize`, `python-slugify`, `tabulate`, `more-itertools`, `toolz`, `inflect`, `boltons` (one module).
+The choice and its reasons go in `DECISIONS.md`.
+
+## The three bug sources
+
+### Source 1: Real historical bugs
+1. Find commits in the library's history whose message or linked issue says "fix" and that **add or change a test**.
+2. Undo the source part of the fix on top of the pinned version (the "historical bug").
+3. The test added by the fix is the bug's **held-out oracle test**: it must fail with the fix undone and pass with it in place. If not, discard the bug.
+4. Keep only bugs the reverse-patch applies to cleanly. Target: 3–8 bugs.
+
+### Source 2: Injected bugs (deterministic mutation script)
+`benchmark/inject.py --seed <N>` applies small changes using Python's AST. **No AI is involved.**
+
+| Operator | Example |
+|---|---|
+| Comparison boundary | `<` → `<=`, `>=` → `>` |
+| Arithmetic off-by-one | `n` → `n - 1`, `len(x)` → `len(x) + 1` in index/slice positions |
+| Boolean operator swap | `and` → `or` |
+| Condition negation | `if x:` → `if not x:` |
+| Dropped guard | delete an `if x is None: return ...` block |
+| Wrong constant | `0` → `1`, `""` → `" "`, `True` → `False` in return or default positions |
+| Return value swap | `return a` → `return b` (another local variable of the same type) |
+
+**Validity filter, applied automatically:** a mutant is kept only if
+- the library's **own test suite fails** on it (proving it changes real behavior, so it is not an "equivalent mutant"), and
+- that failure is not an import or syntax error.
+
+**Layout:** bugs are spread so that each function has **at most one** planted bug, which makes matching unambiguous.
+Target: 15–25 injected bugs per variant.
+
+### Source 3: Clean controls
+- The **unmodified** pinned library is run through the full pipeline as its own run.
+- Every "proven" bug reported there is either a **false alarm** (most likely) or a **real, previously unknown upstream bug**. The grader can't tell these apart automatically. They are reviewed by hand and the outcome is recorded, never silently dropped.
+
+## What agents see vs what is hidden
+| Visible to agents (`work/`) | Hidden (`benchmark/sealed/`, never mounted into agent workspaces) |
+|---|---|
+| Library source with bugs planted | The original source |
+| README, docstrings, docs | **The library's own test suite** (otherwise hunters would just run it) |
+| A blank `tests/` folder for proofs | Answer key `manifest.json` |
+| | Historical-bug oracle tests |
+| | Single-bug versions (original + exactly one bug) |
+
+## Answer key format (`benchmark/sealed/manifest.json`)
+```json
+{
+  "library": "name", "version": "x.y.z", "seed": 1234,
+  "bugs": [
+    {
+      "bug_id": "INJ-007",
+      "source": "injected",          // injected | historical
+      "operator": "comparison_boundary",
+      "file": "pkg/module.py", "function": "fmt_number", "line": 88,
+      "original": "if n < 1000:", "mutated": "if n <= 1000:",
+      "killed_by": ["tests/test_number.py::test_thousands"]
+    }
+  ]
+}
+```
+
+## Sealing (commit-reveal, so a skeptic can trust we didn't change the key afterwards)
+1. Build the benchmark. Compute the `sha256` of `manifest.json` and of the sealed folder's archive.
+2. **Commit only the hashes** (`benchmark/SEAL.txt`) to the public repo **before any agent run**.
+3. Keep the sealed folder out of the agents' reach during runs.
+4. After the final run, commit the sealed folder. Anyone can recompute the hashes and check them against the earlier commit's timestamp.
+
+Practical note: the agents run locally, so "hidden" means not in their workspace and blocked by tool permissions. The public repo history is a separate concern, handled by commit-reveal.

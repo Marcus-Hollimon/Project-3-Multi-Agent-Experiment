@@ -146,3 +146,29 @@ This file is meant to become the data source for the project-timeline / contribu
 - Looked up the public GitHub account ID through the GitHub API to build the noreply address.
 - Set the git identity **for this repo only**: name "Marcus Hollimon", email `258990119+Marcus-Hollimon@users.noreply.github.com`.
 - Made the first commit (README, .gitignore, PROMPT_LOG) and pushed it to `origin/main`.
+
+---
+
+## Entry 008 — 2026-11-29 — Phase: 1 Specs
+
+### Student prompt (verbatim)
+
+> Write the specs
+
+### What Claude did
+
+- Checked how agents could be run: neither the Claude Code CLI nor an Anthropic API key is present, so the runner is left as open decision D-008.
+- Wrote `CLAUDE.md` (project rules for Claude: verbatim prompt logging, decision log, no AI in grading, append-only runs, token recording, compaction protocol).
+- Wrote the specs in `specs/`:
+  - `00-overview.md`: the problem (noisy AI reviewers, trust); four reasons for multi-agent, each paired with a test; success criteria (precision ≥ 0.9, recall ≥ 0.6 on injected bugs, ≤ 1 control false alarm, beat the single-agent baseline); phases.
+  - `01-agents.md`: code orchestrator; Cartographer → 4 specialist Hunters (parallel) → Triager → Provers (parallel) ↔ Skeptic (maker-checker) → Reporter; script Grader; NOTES.md state files for compaction; the 5-step agent-specification process.
+  - `02-benchmark.md`: library selection criteria and candidates; historical, injected and control bugs; mutation operators; validity filter; visible vs hidden files; answer-key format; commit-reveal sealing.
+  - `03-grading.md`: finding states, oracle checks (buggy / original / single-bug versions), verdicts, metrics, at least 3 runs per configuration, grader self-tests.
+  - `04-experiment.md`: run records, single-agent baseline, three ablations, iteration format, token tracking, budgets.
+  - `05-site.md`: 12 pages for a skeptical reviewer.
+  - `DECISIONS.md` (D-001 to D-012, marking student vs Claude decisions) and `STATUS.md` (the compaction anchor).
+- Committed and pushed.
+
+### Claude's response (summary)
+
+- Summarized the design and highlighted the decisions needing student input: runner backend (D-008) and review of the agent roster and success criteria.
