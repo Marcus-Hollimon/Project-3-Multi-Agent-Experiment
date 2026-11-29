@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"activate docstring says None defaults to no translation, similar to deactivate(); test calls activate(None) and expects no exception; it fails with AttributeError from `locale is None and locale.startswith('en')` at i18n.py:78 (should be `or`).","feedback":""}

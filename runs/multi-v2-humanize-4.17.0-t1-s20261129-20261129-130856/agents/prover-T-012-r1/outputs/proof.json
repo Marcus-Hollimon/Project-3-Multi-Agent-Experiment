@@ -1,0 +1,1 @@
+{"status":"proven","claim":"_rounding_by_fmt returns the formatted string instead of the converted int/float, contradicting its docstring","test_file":"tests/test_proof.py","observed_failure":"assert isinstance('1', int) is False; float case returns '1.50' string","notes":"Private helper, used by time.py line 419 (precisetime/naturaldelta path); docstring is the contract."}

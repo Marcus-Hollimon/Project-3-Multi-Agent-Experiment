@@ -1,0 +1,160 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "run_id": "multi-v2-humanize-4.17.0-t1-s20261129-20261129-131713",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 202,
+      "description": "Returns input `value` instead of formatted `result`; no commas, non-str.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "description": "Inverted rounding-carry condition (`if not (...)`) always bumps exp: wrong suffix/mantissa; huge values IndexError.",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 401,
+      "description": "Branches swapped: nonzero whole part is dropped; zero whole part prints '0 3/10'; negative proper fraction loses sign.",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 272,
+      "description": "`value <= powers[0]` so exactly 1000 isn't converted.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 560,
+      "description": "No fallback to scientific() for huge/tiny values; IndexError.",
+      "test_file": "proofs/T-005.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-006",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "description": "`days <= 1` should be `days < 1`; one day + is treated as sub-day.",
+      "test_file": "proofs/T-006.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-007",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "description": "Threshold inverted: year appended for near dates, omitted for far dates.",
+      "test_file": "proofs/T-007.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-008",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 473,
+      "description": "Returns loop variable `unit` instead of `suppress` set; precisedelta crashes on every call.",
+      "test_file": "proofs/T-008.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-009",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "description": "`locale is None and locale.startswith('en')` should be `or`; None raises AttributeError, 'en*' not short-circuited.",
+      "test_file": "proofs/T-009.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-010",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 46,
+      "description": "Inverted `if package: return None`; default locale path never found.",
+      "test_file": "proofs/T-010.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-011",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 321,
+      "description": "Condition inverted: non-aware values (int/float/timedelta) get .timestamp() called.",
+      "test_file": "proofs/T-011.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-012",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 452,
+      "description": "When min_unit is suppressed returns min_unit instead of next greater unsuppressed unit.",
+      "test_file": "proofs/T-012.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 701,
+      "description": "Returns formatted string `result` instead of converted int/float `value`.",
+      "test_file": "proofs/T-013.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-014",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 623,
+      "description": "`secs > 60` should be `>= 60`; 60 seconds after rounding not promoted to a minute (reproduced with other bugs patched in-memory)."
+    },
+    {
+      "id": "T-015",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "_format_not_finite",
+      "line": 89,
+      "description": "-inf returns '' instead of '-Inf'."
+    },
+    {
+      "id": "T-016",
+      "state": "unproven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 34,
+      "description": "Empty input returns ' ' instead of ''."
+    }
+  ]
+}

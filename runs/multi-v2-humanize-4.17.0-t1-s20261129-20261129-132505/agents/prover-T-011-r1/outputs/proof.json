@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "activate('fr_FR') without a path raises FileNotFoundError because _get_default_locale_path has an inverted check (`if package: return None`), so the packaged locale folder is never found",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "FileNotFoundError: Humanize cannot determinate the default location of the 'locale' folder. You need to pass the path explicitly. (src/humanize/i18n.py:90)",
+ "notes": "Only humanize.po is present in locale/fr_FR/LC_MESSAGES (no compiled .mo seen), so after the fix activate could still raise from gettext for a missing .mo. The test fails today at the default-path error, which is the claimed bug. activate() also has a separate suspicious check, `locale is None and locale.startswith('en')`, which I did not test."}

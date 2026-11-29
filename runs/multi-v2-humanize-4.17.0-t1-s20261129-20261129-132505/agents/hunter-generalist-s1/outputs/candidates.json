@@ -1,0 +1,81 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 202,
+   "bug_class": "generalist",
+   "description": "Returns the input value instead of formatted result string.",
+   "trigger_input": "intcomma(1000)",
+   "expected": "'1,000'",
+   "actual": "1000 (int)",
+   "contract_citation": ">>> intcomma(1000000) -> '1,000,000'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 272,
+   "bug_class": "generalist",
+   "description": "Threshold uses <= so 1000 is not converted.",
+   "trigger_input": "intword(1000)",
+   "expected": "'1.0 thousand'",
+   "actual": "'1000'",
+   "contract_citation": "intword('12400') -> '12.4 thousand'"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 107,
+   "bug_class": "generalist",
+   "description": "Inverted rollover condition always bumps exp, giving wrong unit/value; also IndexError for huge values.",
+   "trigger_input": "naturalsize(3000000)",
+   "expected": "'3.0 MB'",
+   "actual": "'0.0 GB'; naturalsize(10**34*3) raises IndexError; naturalsize(999999) -> '1000.0 kB'",
+   "contract_citation": ">>> naturalsize(3000000) '3.0 MB'; naturalsize(10**34 * 3) '30000.0 QB'"
+  },
+  {
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 34,
+   "bug_class": "generalist",
+   "description": "Empty input returns a single space instead of empty string.",
+   "trigger_input": "natural_list([])",
+   "expected": "''",
+   "actual": "' '",
+   "contract_citation": "Convert an iterable of items into a human-readable string"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 401,
+   "bug_class": "generalist",
+   "description": "Whole part dropped for mixed fractions.",
+   "trigger_input": "fractional(1.3)",
+   "expected": "'1 3/10'",
+   "actual": "'3/10'",
+   "contract_citation": ">>> fractional(1.3) '1 3/10'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "scientific",
+   "line": 412,
+   "bug_class": "generalist",
+   "description": "Default precision is 3 rather than 2.",
+   "trigger_input": "scientific('99')",
+   "expected": "'9.90 x 10^1'",
+   "actual": "'9.900 x 10^1'",
+   "contract_citation": ">>> scientific(\"99\") '9.90 x 10^1'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "metric",
+   "line": 585,
+   "bug_class": "generalist",
+   "description": "No fallback to scientific() for very large/small values; IndexError.",
+   "trigger_input": "metric(1e40)",
+   "expected": "'1.00 x 10^40'",
+   "actual": "IndexError (also metric(1e-40))",
+   "contract_citation": ">>> metric(1e40) '1.00 x 10^40'"
+  }
+ ]
+}

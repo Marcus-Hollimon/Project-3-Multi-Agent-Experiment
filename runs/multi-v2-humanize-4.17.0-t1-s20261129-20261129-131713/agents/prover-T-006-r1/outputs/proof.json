@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturaldelta(timedelta(days=1)) returns 'a moment' and timedelta(days=1,hours=5) returns '5 hours'; 'days <= 1' makes the 'days == 1 -> a day' branch unreachable",
+"test_file":"tests/test_proof.py",
+"observed_failure":"AssertionError: assert '5 hours' == 'a day'; and 'a moment' == 'a day' for days=1",
+"notes":"Docstring contract is loose ('nearest unit that makes sense'); 'a moment' for 24h is clearly wrong, and the code's own days==1 branch is dead. For days=1,hours=5 the expected 'a day' is implied by that branch; at minimum '5 hours' drops a day."}

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Unit.__lt__ returns `other` for non-Unit operands instead of NotImplemented (src/humanize/time.py:46). Python data model requires NotImplemented, so Unit.HOURS < 5 should raise TypeError. The test asserts that and fails with DID NOT RAISE because the call returns 5. The test has no flakiness or import issues.","feedback":""}

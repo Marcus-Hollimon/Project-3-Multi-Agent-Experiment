@@ -1,0 +1,4 @@
+{"status":"proven","claim":"natural_list([]) returns ' ' (a single space) instead of '' ; docstring promises a string with commas and 'and' in the right places, and the 1-item case returns just the item, so empty should yield no content",
+"test_file":"tests/test_proof.py",
+"observed_failure":"assert ' ' == ''  (natural_list([]) returned a single space)",
+"notes":"Docs do not state the empty case explicitly; expectation '' is implied by the pattern (n items -> just those items). Reviewer may judge this as implied rather than explicit."}

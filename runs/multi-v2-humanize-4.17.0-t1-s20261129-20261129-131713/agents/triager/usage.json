@@ -1,0 +1,34 @@
+{
+  "role": "triager",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "compact_at": 300000,
+  "input_tokens": 28,
+  "output_tokens": 13384,
+  "cache_read_input_tokens": 327740,
+  "cache_creation_input_tokens": 33776,
+  "cost_usd": 0.301774,
+  "num_turns": 14,
+  "wall_seconds": 100.9,
+  "compactions": 0,
+  "is_error": false,
+  "exit_code": 0,
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 13384,
+      "cacheReadInputTokens": 327740,
+      "cacheCreationInputTokens": 33776,
+      "webSearchRequests": 0,
+      "costUSD": 0.301774,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1484,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 33776,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The fractional docstring promises fractional(0.3)->3/10 and fractional(1.3)->1 3/10. The tests assert exactly those values. They fail because the code returns 0 3/10 and 3/10, so the whole-part branches are swapped.","feedback":""}

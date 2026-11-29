@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"naturaltime docstring accepts timedelta or number of seconds; _convert_aware_datetime docstring says pass through any other type. Condition is inverted so .timestamp() is called on timedelta/float, raising AttributeError. Positive timedelta/float gives date=now-delta so past tense, so \"30 seconds ago\" is correct and deterministic.","feedback":""}

@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "natural_list([]) returns ' ' (a single space) instead of '' for empty input",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "AssertionError: assert ' ' == ''  (- '' / + ' ')",
+ "notes": "Docstring does not explicitly cover the empty case; expectation is implied (1 item -> just the item, so 0 items -> no text). A whitespace-only string is not a human-readable list."}

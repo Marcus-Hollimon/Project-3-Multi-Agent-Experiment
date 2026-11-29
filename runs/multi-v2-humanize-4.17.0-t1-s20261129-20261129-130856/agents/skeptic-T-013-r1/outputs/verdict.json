@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring says 1_000_000 becomes '1.0 million' (exact power converted) and 12400 -> '12.4 thousand'; thousand is the first unit in powers. The `value <= powers[0]` check leaves exactly 1000 unconverted, inconsistent with 1001 and the million boundary. Test asserts '1.0 thousand'; code returns '1000'. No test mistakes.","feedback":""}

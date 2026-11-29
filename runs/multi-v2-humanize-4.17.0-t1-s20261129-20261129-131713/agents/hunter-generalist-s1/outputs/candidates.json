@@ -1,0 +1,81 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 182,
+   "bug_class": "generalist",
+   "description": "Returns the input value instead of the formatted result string.",
+   "trigger_input": "intcomma(1000)",
+   "expected": "'1,000'",
+   "actual": "1000 (int, not formatted)",
+   "contract_citation": "docstring: '>>> intcomma(1000)' style examples: intcomma(\"1000\") -> '1,000'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 258,
+   "bug_class": "generalist",
+   "description": "Boundary uses <= so exactly 1000 is not converted; also -1000.",
+   "trigger_input": "intword(1000)",
+   "expected": "'1.0 thousand'",
+   "actual": "'1000'",
+   "contract_citation": "docstring: intword(\"12400\") -> '12.4 thousand'; 1_000_000 becomes '1.0 million' (thousand tier begins at 1000)"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 88,
+   "bug_class": "generalist",
+   "description": "Rounding-carry condition is inverted (`if not (...)`), so exp is bumped in the normal case: wrong suffix/mantissa, and IndexError for huge values; carry case (999999) is not stepped up.",
+   "trigger_input": "naturalsize(3000000); naturalsize(999999); naturalsize(10**34*3)",
+   "expected": "'3.0 MB'; '1.0 MB'; '30000.0 QB'",
+   "actual": "'0.0 GB'; '1000.0 kB'; IndexError",
+   "contract_citation": "docstring: '>>> naturalsize(3000000)' -> '3.0 MB'; naturalsize(10**34 * 3) -> '30000.0 QB'; naturalsize(3000, False, True) -> '2.9K'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 340,
+   "bug_class": "generalist",
+   "description": "Branches for whole!=0 and whole==0 are swapped: mixed fraction drops whole part, and negative proper fraction loses sign.",
+   "trigger_input": "fractional(1.3); fractional(-0.3)",
+   "expected": "'1 3/10'; '-3/10'",
+   "actual": "'3/10'; '0 3/10'",
+   "contract_citation": "docstring: fractional(1.3) -> '1 3/10'; fractional(0.3) -> '3/10'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "metric",
+   "line": 599,
+   "bug_class": "generalist",
+   "description": "Missing fallback to scientific() for huge/tiny values; crashes with IndexError.",
+   "trigger_input": "metric(1e40); metric(1e-40)",
+   "expected": "'1.00 x 10⁴⁰'",
+   "actual": "IndexError: string index out of range",
+   "contract_citation": "docstring: 'it falls back to scientific()'  >>> metric(1e40) -> '1.00 x 10⁴⁰'"
+  },
+  {
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 29,
+   "bug_class": "generalist",
+   "description": "Empty iterable returns a single space instead of empty string.",
+   "trigger_input": "natural_list([])",
+   "expected": "''",
+   "actual": "' '",
+   "contract_citation": "docstring: 'Convert an iterable of items into a human-readable string with commas and 'and''; no items -> empty string"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "_format_not_finite",
+   "line": 84,
+   "bug_class": "generalist",
+   "description": "Negative infinity returns empty string instead of '-Inf'.",
+   "trigger_input": "scientific(float('-inf'))",
+   "expected": "'-Inf'",
+   "actual": "''",
+   "contract_citation": "helper handles 'infinite and nan cases'; +Inf returns '+Inf'"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"precisedelta docstring example promises '2 days, 1 hour and 33.12 seconds'; _suppress_lower_units docstring promises a set of suppressed units but line 473 returns loop var `unit`. Tests fail with TypeError for that reason. Correct code gives the documented output; 90s -> '1 minute and 30 seconds' follows the same rules.","feedback":""}

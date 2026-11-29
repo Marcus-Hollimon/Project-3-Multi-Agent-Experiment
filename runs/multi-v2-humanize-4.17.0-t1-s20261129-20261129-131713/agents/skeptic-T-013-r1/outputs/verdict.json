@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring of _rounding_by_fmt says %d/%i returns int and %.2f/%.0f returns float; code converts to value but returns the str result. Tests assert exactly those types/values (1 int, 1.5 float) and fail with str returns.","feedback":""}

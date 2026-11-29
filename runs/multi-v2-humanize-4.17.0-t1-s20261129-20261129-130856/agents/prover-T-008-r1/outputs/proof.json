@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "activate(None) raises AttributeError instead of resetting to no translation like deactivate(), as its docstring promises",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "AttributeError: 'NoneType' object has no attribute 'startswith' at i18n.py:78 (`locale is None and locale.startswith('en')`)",
+ "notes": "Test calls activate(None) only, no locale files needed."}

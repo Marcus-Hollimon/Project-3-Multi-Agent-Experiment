@@ -1,0 +1,34 @@
+{
+  "role": "skeptic",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "compact_at": 300000,
+  "input_tokens": 10,
+  "output_tokens": 588,
+  "cache_read_input_tokens": 49444,
+  "cache_creation_input_tokens": 4376,
+  "cost_usd": 0.028348400000000003,
+  "num_turns": 5,
+  "wall_seconds": 13.7,
+  "compactions": 0,
+  "is_error": false,
+  "exit_code": 0,
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 588,
+      "cacheReadInputTokens": 49444,
+      "cacheCreationInputTokens": 4376,
+      "webSearchRequests": 0,
+      "costUSD": 0.028348400000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 158,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 4376,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

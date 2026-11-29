@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "activate('fr_FR') without path raises FileNotFoundError although the bundled locale folder exists, because _get_default_locale_path has inverted `if package: return None`",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "FileNotFoundError: Humanize cannot determinate the default location of the 'locale' folder.",
+ "notes": "Also, activate has `locale is None and locale.startswith('en')` (likely should be `or`), not tested here."}

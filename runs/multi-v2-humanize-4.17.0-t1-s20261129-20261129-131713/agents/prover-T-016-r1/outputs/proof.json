@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "natural_list([]) returns ' ' (a single space) instead of '' ; docstring says it joins items into a human-readable string, with no padding",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "AssertionError: assert ' ' == ''  (from humanize.natural_list([]))",
+ "notes": "Weak: docs do not state the empty case explicitly; expectation inferred from the examples' pattern (output is just the joined items, no extra whitespace)."}

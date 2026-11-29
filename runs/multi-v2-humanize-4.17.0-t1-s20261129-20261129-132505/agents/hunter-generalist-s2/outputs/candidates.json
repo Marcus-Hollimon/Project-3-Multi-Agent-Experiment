@@ -1,0 +1,103 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 268,
+   "bug_class": "generalist",
+   "description": "Returns last loop variable `unit` instead of the extended set.",
+   "trigger_input": "precisedelta(dt.timedelta(days=2))",
+   "expected": "'2 days'",
+   "actual": "TypeError: argument of type 'Unit' is not iterable",
+   "contract_citation": "docstring: _suppress_lower_units(Unit.SECONDS,[Unit.DAYS]) -> ['MICROSECONDS','MILLISECONDS','DAYS']"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 545,
+   "bug_class": "generalist",
+   "description": "Returns the formatted string `result` instead of the numeric `value`.",
+   "trigger_input": "_rounding_by_fmt('%d', 1.5)",
+   "expected": "int 1 (docstring: returned value will be of type int / float)",
+   "actual": "returns string '1'",
+   "contract_citation": "docstring: 'the returned value will be of type `int`'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 250,
+   "bug_class": "generalist",
+   "description": "Returns min_unit rather than the greater unsuppressed replacement.",
+   "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS]).name",
+   "expected": "'DAYS'",
+   "actual": "'HOURS'",
+   "contract_citation": "docstring example -> 'DAYS'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "precisedelta",
+   "line": 430,
+   "bug_class": "generalist",
+   "description": "Promotion of 60 seconds to a minute uses `secs > 60` instead of `>=`.",
+   "trigger_input": "precisedelta(dt.timedelta(seconds=59.9999), format='%0.0f') or 60 seconds rounding",
+   "expected": "'1 minute'",
+   "actual": "'60 seconds'",
+   "contract_citation": "comment: 'Due to rounding ... 59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 150,
+   "bug_class": "generalist",
+   "description": "Condition `days <= 1` makes 1 day plus hours render as hours only; should be `days < 1`.",
+   "trigger_input": "naturaldelta(dt.timedelta(days=1,hours=5))",
+   "expected": "'a day'",
+   "actual": "'5 hours'",
+   "contract_citation": "docstring: rounded to the nearest unit that makes sense"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 315,
+   "bug_class": "generalist",
+   "description": "Condition inverted: non-datetime values (int/float/timedelta) are given .timestamp(), crashing; aware datetimes are not converted to naive.",
+   "trigger_input": "naturaltime(30)",
+   "expected": "'30 seconds ago'",
+   "actual": "AttributeError: 'int' object has no attribute 'timestamp'",
+   "contract_citation": "docstring: 'Convert aware datetime to naive datetime and pass through any other type.'; naturaltime accepts int or float"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "Unit.__lt__",
+   "line": 46,
+   "bug_class": "generalist",
+   "description": "Returns `other` instead of NotImplemented for foreign types.",
+   "trigger_input": "Unit.DAYS < 3",
+   "expected": "TypeError (NotImplemented)",
+   "actual": "returns 3 (truthy)",
+   "contract_citation": "rich comparison protocol"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 63,
+   "bug_class": "generalist",
+   "description": "`locale is None and locale.startswith` should be `or`; None raises AttributeError and 'en_*' locales aren't short-circuited.",
+   "trigger_input": "activate(None)",
+   "expected": "returns NullTranslations",
+   "actual": "AttributeError: 'NoneType' has no attribute 'startswith'",
+   "contract_citation": "docstring: 'If `None`, defaults to no translation. Similar to calling deactivate().'"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "_get_default_locale_path",
+   "line": 50,
+   "bug_class": "generalist",
+   "description": "`if package:` inverted (should be `if not package`); returns None whenever package exists, so default locale path never found.",
+   "trigger_input": "activate('de_DE') without path",
+   "expected": "loads bundled locale",
+   "actual": "FileNotFoundError 'cannot determinate the default location'",
+   "contract_citation": "docstring: 'Raises FileNotFoundError: If humanize cannot find the locale folder.'"
+  }
+ ]
+}

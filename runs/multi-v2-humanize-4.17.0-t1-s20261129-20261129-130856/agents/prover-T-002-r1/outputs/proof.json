@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "intcomma(\"1000\") returns raw 1000 (int) instead of '1,000' as the docstring promises; function returns `value` instead of `result`",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "AssertionError: assert 1000 == '1,000' where 1000 = intcomma('1000')",
+ "notes": "src/humanize/number.py intcomma ends with 'return value' instead of 'return result'."}

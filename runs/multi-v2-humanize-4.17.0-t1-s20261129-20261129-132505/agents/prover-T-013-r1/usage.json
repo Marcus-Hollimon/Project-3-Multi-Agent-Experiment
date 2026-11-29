@@ -1,0 +1,17 @@
+{
+  "role": "prover",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "compact_at": 300000,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 0,
+  "cost_usd": 0,
+  "num_turns": 1,
+  "wall_seconds": 1.5,
+  "compactions": 0,
+  "is_error": true,
+  "exit_code": 1,
+  "model_usage": {}
+}

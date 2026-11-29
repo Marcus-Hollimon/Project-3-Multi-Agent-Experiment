@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The metric() docstring says too-huge values fall back to scientific() and gives metric(1e40) -> 1.00 x 10⁴⁰. The test asserts exactly that. It fails because the code has no fallback and indexes \"kMGTPEZYRQ\" out of range, raising IndexError.","feedback":""}

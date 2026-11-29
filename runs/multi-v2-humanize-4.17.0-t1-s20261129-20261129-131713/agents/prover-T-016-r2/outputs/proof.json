@@ -1,0 +1,1 @@
+{"status":"cannot_prove","claim":"natural_list([]) returns ' ' but no docstring or docs line specifies the empty-input result; the documented examples cover only 1-3 items, so the docs do not clearly require ''.","test_file":"","observed_failure":"","notes":"Reviewer feedback: no documented contract covers the empty case. Searched docs/README and the docstring; none found."}

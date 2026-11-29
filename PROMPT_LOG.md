@@ -574,3 +574,27 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported that coverage now happens. Asked to push and start the official runs.
+
+---
+
+## Entry 024 — 2026-11-29 — Phase: 3 → 6 Official runs
+
+### Student prompt (verbatim)
+
+> Push and start runs
+
+### Student decisions (recorded as student contribution)
+
+- Push, then start the official runs.
+
+### What Claude did
+
+- Pushed. Ran 3 official team runs (multi-v2) on the sealed tier-1 benchmark `humanize-4.17.0-t1-s20261129` (20 bugs), each graded by script:
+  - recall 0.70, 0.65, 0.40 (mean 0.58); precision 0.93, 1.0, 1.0; 0 false positives; 1 invalid proof; cost $1.87, $2.47, $1.74 (mean $2.03); 40–49 agent calls, 5–8 min each.
+- Meanwhile built the ablations (D-034): `--generalist` (one hunter per shard, same total allowance), `--no-prover` (triaged claims, no proofs), and `harness/grade_claims.py` (script-only location scoring of claims). 87 self-tests.
+- Fixed run provenance: other runs' files in `runs/` no longer mark the code "+dirty" (explains the +dirty on earlier dev runs). An ablation commit swept in a partial snapshot of official run 1 (completed later, nothing overwritten).
+- The usage limit was reached before the single-agent and ablation runs. Updated STATUS. Committed and pushed.
+
+### Claude's response (summary)
+
+- Reported the official team results and that the single-agent runs and ablations are next.

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring examples promise naturalsize(3000000)->3.0 MB and naturalsize(3000,False,True)->2.9K; tests assert exactly these; they fail because the step-up condition is inverted (exp += 1 almost always), returning 0.0 GB / 0.0M.","feedback":""}

@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "precisedelta crashes with TypeError for any input because _suppress_lower_units returns loop variable `unit` instead of the `suppress` set; docstring promises precisedelta(delta, suppress=['days']) -> '49 hours and 33.12 seconds'",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "TypeError: argument of type 'Unit' is not iterable (src/humanize/time.py:421, 'if unit in suppress'); 2 failed",
+ "notes": "Both tests fail with the same TypeError; the second uses the docstring example."}

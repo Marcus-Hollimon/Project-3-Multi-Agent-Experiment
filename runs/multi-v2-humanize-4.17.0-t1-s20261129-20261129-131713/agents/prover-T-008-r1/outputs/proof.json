@@ -1,0 +1,1 @@
+{"status":"proven","claim":"precisedelta(timedelta(seconds=90)) raises TypeError (_suppress_lower_units returns loop variable instead of suppress set) instead of '1 minute and 30 seconds'","test_file":"tests/test_proof.py","observed_failure":"TypeError: argument of type 'Unit' is not iterable at 'if unit in suppress'","notes":"Docstring examples of precisedelta also would fail."}

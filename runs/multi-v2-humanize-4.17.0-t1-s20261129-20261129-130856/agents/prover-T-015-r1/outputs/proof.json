@@ -1,0 +1,1 @@
+{"status":"proven","claim":"Unit.HOURS < 5 returns 5 (truthy) instead of raising TypeError, because Unit.__lt__ returns `other` rather than NotImplemented for non-Unit operands","test_file":"tests/test_proof.py","observed_failure":"Failed: DID NOT RAISE <class 'TypeError'>","notes":"Contract is the Python comparison protocol, not humanize docs."}

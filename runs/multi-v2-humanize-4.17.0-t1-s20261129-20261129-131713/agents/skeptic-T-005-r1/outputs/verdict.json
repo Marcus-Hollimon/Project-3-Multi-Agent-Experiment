@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"metric() docstring says huge/tiny values fall back to scientific() and shows metric(1e40) -> 1.00 x 10⁴⁰; test asserts exactly that and fails with IndexError at the prefix lookup in metric().","feedback":""}

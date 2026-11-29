@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring says year is appended for dates more than ~five months away. Test asserts no year at +10 days and a year at +200 days, with time frozen. Code at time.py:381 negates the condition, so near dates get the year (Dec 09 2026) and far dates do not.","feedback":""}

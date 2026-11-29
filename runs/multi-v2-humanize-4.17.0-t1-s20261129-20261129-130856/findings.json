@@ -1,0 +1,704 @@
+{
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "description": "Inverted step-up condition: exp is incremented wrongly, giving wrong scale/suffix (and IndexError for huge values).",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-001",
+          "H-002",
+          "H-007",
+          "H-011",
+          "H-012",
+          "H-016"
+        ],
+        "file": "src/humanize/filesize.py",
+        "function": "naturalsize",
+        "line": 107,
+        "description": "Inverted step-up condition: exp is incremented wrongly, giving wrong scale/suffix (and IndexError for huge values).",
+        "trigger_input": "naturalsize(3000000)",
+        "expected": "'3.0 MB'",
+        "actual": "'0.0 GB'; naturalsize(3000,False,True) -> '0.0M'; naturalsize(10**28) -> '0.0 QB'; naturalsize(10**34*3) raises IndexError",
+        "contract_citation": "docstring: naturalsize(3000000) -> '3.0 MB'; naturalsize(3000, False, True) -> '2.9K'",
+        "rank": 1,
+        "id": "T-001"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-001-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturalsize(3000000) returns '0.0 GB' but docstring promises '3.0 MB'; naturalsize(3000, False, True) returns '0.0M' instead of '2.9K' (step-up condition in filesize.py is inverted)",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "assert '0.0 GB' == '3.0 MB'; assert '0.0M' == '2.9K'",
+            "notes": "Docstring examples fail."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring examples promise naturalsize(3000000)->3.0 MB and naturalsize(3000,False,True)->2.9K; tests assert exactly these; they fail because the step-up condition is inverted (exp += 1 almost always), returning 0.0 GB / 0.0M.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 202,
+      "description": "Returns the input `value` rather than the formatted `result`, so no commas are added.",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-006",
+          "H-010",
+          "H-014"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "intcomma",
+        "line": 202,
+        "description": "Returns the input `value` rather than the formatted `result`, so no commas are added.",
+        "trigger_input": "intcomma(1000)",
+        "expected": "'1,000'",
+        "actual": "1000 (raw int, not even str)",
+        "contract_citation": "docstring: \">>> intcomma(\\\"1000\\\")\" -> '1,000'",
+        "rank": 2,
+        "id": "T-002"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-002-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "intcomma(\"1000\") returns raw 1000 (int) instead of '1,000' as the docstring promises; function returns `value` instead of `result`",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: assert 1000 == '1,000' where 1000 = intcomma('1000')",
+            "notes": "src/humanize/number.py intcomma ends with 'return value' instead of 'return result'."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring promises intcomma(\"1000\") -> \"1,000\", 1_000_000 -> \"1,000,000\", 1_234_567.25 -> \"1,234,567.25\". Test asserts these; fails because the function ends with `return value` instead of `return result`, returning raw int 1000.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 401,
+      "description": "Branches swapped: nonzero whole part prints only the fraction, and zero whole part prints '0 n/d'.",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-004",
+          "H-008",
+          "H-013",
+          "H-015"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "fractional",
+        "line": 401,
+        "description": "Branches swapped: nonzero whole part prints only the fraction, and zero whole part prints '0 n/d'.",
+        "trigger_input": "fractional(1.3) / fractional(0.3)",
+        "expected": "'1 3/10' / '3/10'",
+        "actual": "'3/10' / '0 3/10'",
+        "contract_citation": "docstring: \">>> fractional(0.3)\" -> '3/10'; \">>> fractional(1.3)\" -> '1 3/10'",
+        "rank": 3,
+        "id": "T-003"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-003-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "fractional(1.3) returns '3/10' and fractional(0.3) returns '0 3/10', but the docstring promises '1 3/10' and '3/10'",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "assert '0 3/10' == '3/10' (test_fractional_proper); assert '3/10' == '1 3/10' (test_fractional_mixed)",
+            "notes": "Both tests encode docstring examples directly."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "The fractional docstring promises fractional(0.3)->3/10 and fractional(1.3)->1 3/10. The tests assert exactly those values. They fail because the code returns 0 3/10 and 3/10, so the whole-part branches are swapped.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "description": "The sub-day branch uses `days <= 1` instead of `days < 1`, so deltas of one day or more are handled as if they were under a day. Only delta.seconds is used, and the whole days are dropped. Exactly 86400s gives 'a moment', 1 day + 1s gives 'a second', and 36h gives '12 hours'. The 'a day' branch below it is unreachable for days == 1.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-019",
+          "H-028",
+          "H-040"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "naturaldelta",
+        "line": 172,
+        "description": "The sub-day branch uses `days <= 1` instead of `days < 1`, so deltas of one day or more are handled as if they were under a day. Only delta.seconds is used, and the whole days are dropped. Exactly 86400s gives 'a moment', 1 day + 1s gives 'a second', and 36h gives '12 hours'. The 'a day' branch below it is unreachable for days == 1.",
+        "trigger_input": "naturaldelta(86400); naturaldelta(timedelta(days=1, seconds=1)); naturaldelta(timedelta(hours=36))",
+        "expected": "'a day' for 86400; 'a day' for 1 day + 1s and for 36h",
+        "actual": "'a moment'; 'a second'; '12 hours'",
+        "contract_citation": "docstring: 'The timedelta will be rounded to the nearest unit that makes sense.'",
+        "rank": 4,
+        "id": "T-004"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-004-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaldelta(86400) returns 'a moment' (and 1 day+1s -> 'a second', 36h -> '12 hours') because the sub-day branch uses days <= 1 and drops whole days; docstring says the timedelta is rounded to the nearest sensible unit",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "assert 'a moment' == 'a day'; 1d+1s gives 'a second'; 36h gives '12 hours' != '12 hours' assertion fails",
+            "notes": "36h test only asserts it is not '12 hours' since the exact expected wording is not documented."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "naturaldelta docstring says the timedelta is rounded to the nearest sensible unit; one day (86400s / timedelta(days=1)) reported as \"a moment\" and 1d+1s as \"a second\" is plainly wrong. Cause is `days <= 1` at time.py:172, which sends 1-day deltas into the sub-day branch and ignores whole days; the `a day` branch below is then unreachable. Tests fail for that reason. Correct code returns \"a day\" for these.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-005",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "description": "Inverted condition: year appended to near dates, omitted for far dates.",
+      "test_file": "proofs/T-005.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-020",
+          "H-023",
+          "H-041"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "naturaldate",
+        "line": 381,
+        "description": "Inverted condition: year appended to near dates, omitted for far dates.",
+        "trigger_input": "naturaldate(today+10 days) and naturaldate(today+200 days)",
+        "expected": "no year for +10 days; year for +200 days",
+        "actual": "'Dec 09 2026' for +10 days; 'Jun 17' for +200 days",
+        "contract_citation": "docstring: 'append a year for dates more than ~five months away'",
+        "rank": 5,
+        "id": "T-005"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-005-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaldate appends the year to near dates (+10 days: 'Dec 09 2026') and omits it for far dates, inverted vs docstring 'append a year for dates more than ~five months away'",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "assert '2026' not in 'Dec 09 2026' (near date has year)",
+            "notes": "Frozen time 2026-11-29; condition `not (delta.days >= 5*365/12)` is inverted."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring says year is appended for dates more than ~five months away. Test asserts no year at +10 days and a year at +200 days, with time frozen. Code at time.py:381 negates the condition, so near dates get the year (Dec 09 2026) and far dates do not.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-006",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 320,
+      "description": "Condition inverted: .timestamp() is called on non-datetime or naive values, so numbers crash and aware datetimes are left unconverted.",
+      "test_file": "proofs/T-006.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-022",
+          "H-031"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "_convert_aware_datetime",
+        "line": 320,
+        "description": "Condition inverted: .timestamp() is called on non-datetime or naive values, so numbers crash and aware datetimes are left unconverted.",
+        "trigger_input": "naturaltime(30)",
+        "expected": "'30 seconds ago' (value: a number of seconds)",
+        "actual": "AttributeError: 'int' object has no attribute 'timestamp'",
+        "contract_citation": "naturaltime docstring: 'value (datetime.datetime, datetime.timedelta, int or float)'; helper docstring: 'Convert aware datetime to naive datetime and pass through any other type.'",
+        "rank": 6,
+        "id": "T-006"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-006-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaltime(30) and naturaltime(timedelta(seconds=30)) crash with AttributeError instead of returning '30 seconds ago'; _convert_aware_datetime has an inverted condition and calls .timestamp() on non-datetime values",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AttributeError: 'int' object has no attribute 'timestamp' / 'datetime.timedelta' object has no attribute 'timestamp' at src/humanize/time.py:321",
+            "notes": "Docstring of naturaltime lists int/float/timedelta as valid inputs; helper docstring says pass through any other type."
+          },
+          "orchestrator_check": "fail:crash:AttributeError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "naturaltime docstring accepts datetime, timedelta, int or float (number of seconds), past tense by default; helper docstring says pass through other types. Line 320 condition is inverted (not (datetime and aware)) so .timestamp() is called on ints/timedeltas, raising AttributeError. Correct code gives 30 seconds ago for both inputs (timedelta tense is derived as now - delta, so past).",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-007",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 473,
+      "description": "Returns loop variable `unit` instead of the suppress set, so precisedelta crashes for any call.",
+      "test_file": "proofs/T-007.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-024",
+          "H-032",
+          "H-036"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "_suppress_lower_units",
+        "line": 473,
+        "description": "Returns loop variable `unit` instead of the suppress set, so precisedelta crashes for any call.",
+        "trigger_input": "precisedelta(90)",
+        "expected": "'1 minute and 30 seconds'",
+        "actual": "TypeError: argument of type 'Unit' is not iterable",
+        "contract_citation": "precisedelta docstring: precisedelta(delta, suppress=['days']) -> '49 hours and 33.12 seconds'",
+        "rank": 7,
+        "id": "T-007"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-007-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "precisedelta crashes with TypeError for any input because _suppress_lower_units returns loop variable `unit` instead of the `suppress` set; docstring promises precisedelta(delta, suppress=['days']) -> '49 hours and 33.12 seconds'",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "TypeError: argument of type 'Unit' is not iterable (src/humanize/time.py:421, 'if unit in suppress'); 2 failed",
+            "notes": "Both tests fail with the same TypeError; the second uses the docstring example."
+          },
+          "orchestrator_check": "fail:crash:TypeError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "The precisedelta docstring promises precisedelta(delta, suppress=[\"days\"]) -> \"49 hours and 33.12 seconds\", and the second test asserts exactly that. _suppress_lower_units returns the loop variable `unit` instead of the `suppress` set, which contradicts its own doctest and its return annotation set[Unit]. Both tests fail with the TypeError from that bug. The first test (90 s -> \"1 minute and 30 seconds\") is not a literal docstring example, but it follows the documented rules. Its comment is muddled but harmless.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-008",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "description": "Condition `locale is None and locale.startswith('en')` dereferences None; activate(None) raises instead of deactivating.",
+      "test_file": "proofs/T-008.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-029",
+          "H-042"
+        ],
+        "file": "src/humanize/i18n.py",
+        "function": "activate",
+        "line": 78,
+        "description": "Condition `locale is None and locale.startswith('en')` dereferences None; activate(None) raises instead of deactivating.",
+        "trigger_input": "activate(None)",
+        "expected": "resets to no translation, like deactivate()",
+        "actual": "AttributeError: 'NoneType' object has no attribute 'startswith'",
+        "contract_citation": "docstring: 'If `None`, defaults to no translation. Similar to calling ``deactivate()``.'",
+        "rank": 8,
+        "id": "T-008"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-008-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "activate(None) raises AttributeError instead of resetting to no translation like deactivate(), as its docstring promises",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AttributeError: 'NoneType' object has no attribute 'startswith' at i18n.py:78 (`locale is None and locale.startswith('en')`)",
+            "notes": "Test calls activate(None) only, no locale files needed."
+          },
+          "orchestrator_check": "fail:crash:AttributeError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "activate docstring says None defaults to no translation, similar to deactivate(); test calls activate(None) and expects no exception; it fails with AttributeError from `locale is None and locale.startswith('en')` at i18n.py:78 (should be `or`).",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-009",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 47,
+      "description": "Inverted check: returns None when a package exists, so default locale path never found; activate('fr_FR') without path raises.",
+      "test_file": "proofs/T-009.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-030",
+          "H-043"
+        ],
+        "file": "src/humanize/i18n.py",
+        "function": "_get_default_locale_path",
+        "line": 47,
+        "description": "Inverted check: returns None when a package exists, so default locale path never found; activate('fr_FR') without path raises.",
+        "trigger_input": "activate('fr_FR')",
+        "expected": "loads bundled locale",
+        "actual": "FileNotFoundError: Humanize cannot determinate the default location...",
+        "contract_citation": "activate docstring: Raises FileNotFoundError only 'If humanize cannot find the locale folder' (bundled folder exists)",
+        "rank": 9,
+        "id": "T-009"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-009-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "activate('fr_FR') without path raises FileNotFoundError although the bundled locale folder exists; _get_default_locale_path returns None when the package is found (inverted check)",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "FileNotFoundError: Humanize cannot determinate the default location of the 'locale' folder. You need to pass the path explicitly. (src/humanize/i18n.py:90)",
+            "notes": "Test only asserts that activate does not raise; the filler assertions are trivial."
+          },
+          "orchestrator_check": "fail:crash:FileNotFoundError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "activate docstring: FileNotFoundError only if humanize cannot find the locale folder; bundled locale/fr_FR exists, yet _get_default_locale_path returns None when package is set (inverted check), so activate(fr_FR) raises. Test fails at the activate call for that reason.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-010",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 592,
+      "description": "Too-large values are not routed to scientific(); IndexError instead.",
+      "test_file": "proofs/T-010.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-018"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "metric",
+        "line": 592,
+        "description": "Too-large values are not routed to scientific(); IndexError instead.",
+        "trigger_input": "metric(1e40)",
+        "expected": "'1.00 x 10\u2074\u2070'",
+        "actual": "IndexError: string index out of range",
+        "contract_citation": "docstring: metric(1e40) -> '1.00 x 10\u2074\u2070'",
+        "rank": 10,
+        "id": "T-010"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-010-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "metric(1e40) raises IndexError instead of falling back to scientific() returning '1.00 x 10\u2074\u2070' as the docstring promises",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "IndexError: string index out of range at number.py:599 ordinal_ = \"kMGTPEZYRQ\"[exponent // 3 - 1]",
+            "notes": "Docstring example for metric(1e40)."
+          },
+          "orchestrator_check": "fail:crash:IndexError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "The metric() docstring says too-huge values fall back to scientific() and gives metric(1e40) -> 1.00 x 10\u2074\u2070. The test asserts exactly that. It fails because the code has no fallback and indexes \"kMGTPEZYRQ\" out of range, raising IndexError.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-011",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 457,
+      "description": "Returns min_unit (the suppressed one) instead of the found greater unit.",
+      "test_file": "proofs/T-011.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-025",
+          "H-033",
+          "H-037"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "_suitable_minimum_unit",
+        "line": 457,
+        "description": "Returns min_unit (the suppressed one) instead of the found greater unit.",
+        "trigger_input": "_suitable_minimum_unit(Unit.HOURS, [Unit.HOURS])",
+        "expected": "'DAYS'",
+        "actual": "Unit.HOURS",
+        "contract_citation": "docstring: '>>> _suitable_minimum_unit(Unit.HOURS, [Unit.HOURS]).name' -> 'DAYS'",
+        "rank": 11,
+        "id": "T-011"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-011-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS]) returns HOURS (the suppressed unit) but the docstring promises 'DAYS'",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: assert 'HOURS' == 'DAYS' (- DAYS + HOURS) at tests/test_proof.py:6",
+            "notes": "Loop returns min_unit instead of the found greater unit."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "The docstring of _suitable_minimum_unit promises HOURS suppressed -> DAYS and [HOURS, DAYS] suppressed -> MONTHS. The test asserts exactly those two. It fails because line 452 returns min_unit instead of unit.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-012",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 701,
+      "description": "Returns the formatted string `result` instead of the converted numeric `value`.",
+      "test_file": "proofs/T-012.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-026",
+          "H-034",
+          "H-038"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "_rounding_by_fmt",
+        "line": 701,
+        "description": "Returns the formatted string `result` instead of the converted numeric `value`.",
+        "trigger_input": "_rounding_by_fmt('%0.2f', 1.5)",
+        "expected": "float 1.5 (int for %d)",
+        "actual": "'1.50' string",
+        "contract_citation": "docstring: 'the returned value will be of type `int`... we will return a float.'",
+        "rank": 12,
+        "id": "T-012"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-012-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "_rounding_by_fmt returns the formatted string instead of the converted int/float, contradicting its docstring",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "assert isinstance('1', int) is False; float case returns '1.50' string",
+            "notes": "Private helper, used by time.py line 419 (precisetime/naturaldelta path); docstring is the contract."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "The docstring says %d/%i formats return int and %.2f-style formats return float. The code computes the converted value but returns the string result. The tests assert int 1 for %d with 1.7 and float 1.5 for %0.2f with 1.5, and both fail because the code returns the strings 1 and 1.50.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-013",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 272,
+      "description": "Boundary uses <= so exactly 1000 is returned unconverted; thousand is documented as a unit.",
+      "test_file": "proofs/T-013.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-003",
+          "H-009",
+          "H-017"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "intword",
+        "line": 272,
+        "description": "Boundary uses <= so exactly 1000 is returned unconverted; thousand is documented as a unit.",
+        "trigger_input": "intword(1000)",
+        "expected": "'1.0 thousand'",
+        "actual": "'1000'",
+        "contract_citation": "docstring: \"intword('12400') -> '12.4 thousand'\"; powers start at thousand",
+        "rank": 13,
+        "id": "T-013"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-013-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "intword(1000) returns '1000' but 1000 is exactly the thousand unit; intword(1001) gives '1.0 thousand' and intword(1000000) gives '1.0 million', so 1000 should be '1.0 thousand'",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: assert '1000' == '1.0 thousand'",
+            "notes": "Docstring says 'Works best for numbers over 1 million', and only shows intword('100') -> '100' and '12400' -> '12.4 thousand'. The expectation is implied by the unit rule (1_000_000 -> '1.0 million') and by the 1000/1001 inconsistency. The cause is the `value <= powers[0]` check."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring says 1_000_000 becomes '1.0 million' (exact power converted) and 12400 -> '12.4 thousand'; thousand is the first unit in powers. The `value <= powers[0]` check leaves exactly 1000 unconverted, inconsistent with 1001 and the million boundary. Test asserts '1.0 thousand'; code returns '1000'. No test mistakes.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-014",
+      "state": "proven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 28,
+      "description": "Empty input returns a single space instead of an empty string.",
+      "test_file": "proofs/T-014.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-005"
+        ],
+        "file": "src/humanize/lists.py",
+        "function": "natural_list",
+        "line": 28,
+        "description": "Empty input returns a single space instead of an empty string.",
+        "trigger_input": "natural_list([])",
+        "expected": "''",
+        "actual": "' '",
+        "contract_citation": "docstring: 'Convert an iterable of items into a human-readable string' (no items -> no text)",
+        "rank": 14,
+        "id": "T-014"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-014-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "natural_list([]) returns ' ' (a single space) instead of '' for empty input",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: assert ' ' == ''  (- '' / + ' ')",
+            "notes": "Docstring does not explicitly cover the empty case; expectation is implied (1 item -> just the item, so 0 items -> no text). A whitespace-only string is not a human-readable list."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "natural_list docstring: human-readable string from items (1 item -> the item, 2 -> a and b). The empty case is not stated explicitly, but the only sensible rendering of no items is empty string; the code special-cases it to return a lone space, which is not human-readable text. Test is correct (right import and args, no environment dependence) and fails because the code returns a single space.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-015",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "Unit.__lt__",
+      "line": 46,
+      "description": "Returns `other` instead of NotImplemented for mismatched types, so comparison with non-Unit yields a truthy object rather than TypeError.",
+      "test_file": "proofs/T-015.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-035"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "Unit.__lt__",
+        "line": 46,
+        "description": "Returns `other` instead of NotImplemented for mismatched types, so comparison with non-Unit yields a truthy object rather than TypeError.",
+        "trigger_input": "Unit.HOURS < 5",
+        "expected": "TypeError",
+        "actual": "returns 5 (truthy)",
+        "contract_citation": "Python comparison protocol; total_ordering relies on NotImplemented",
+        "rank": 15,
+        "id": "T-015"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-015-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "Unit.HOURS < 5 returns 5 (truthy) instead of raising TypeError, because Unit.__lt__ returns `other` rather than NotImplemented for non-Unit operands",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "Failed: DID NOT RAISE <class 'TypeError'>",
+            "notes": "Contract is the Python comparison protocol, not humanize docs."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Unit.__lt__ returns `other` for non-Unit operands instead of NotImplemented (src/humanize/time.py:46). Python data model requires NotImplemented, so Unit.HOURS < 5 should raise TypeError. The test asserts that and fails with DID NOT RAISE because the call returns 5. The test has no flakiness or import issues.",
+            "feedback": ""
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring promises naturalsize(3000000)=='3.0 MB' and naturalsize(3000, False, True)=='2.9K'; code comment promises 999999 steps up to '1.0 MB'. The step-up condition is inverted (`if not (...)`), so exp is incremented wrongly: returns '0.0 GB', '0.0M', '1000.0 kB'. Test imports and arguments are correct and deterministic.","feedback":""}

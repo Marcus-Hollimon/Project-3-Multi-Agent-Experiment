@@ -1,0 +1,61 @@
+{
+  "benchmark": "humanize-4.17.0-t1-s20261129",
+  "system": "multi-v2",
+  "prompt_version": "v2",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "shards": [
+    [
+      "number.py",
+      "filesize.py",
+      "lists.py"
+    ],
+    [
+      "time.py",
+      "i18n.py"
+    ]
+  ],
+  "specialists": [
+    "boundary",
+    "logic",
+    "errors",
+    "state",
+    "generalist"
+  ],
+  "max_candidates_per_hunter": 8,
+  "max_triaged": 20,
+  "skeptic_rounds": 2,
+  "no_skeptic": false,
+  "no_prover": false,
+  "workers": 4,
+  "agent_budget_usd": 3.0,
+  "run_budget_usd": 40.0,
+  "agent_timeout_s": 3600,
+  "package_dir": "src/humanize",
+  "work_dir": null,
+  "note": "official multi run 2 of 3",
+  "run_id": "multi-v2-humanize-4.17.0-t1-s20261129-20261129-131713",
+  "started": "2026-11-29T13:17:13",
+  "git_commit": "198fbff11269d523a5bdf3afccbf09224921060a",
+  "seal": {
+    "manifest_sha256": "511d5a406bf51ea596979469b991e21cd231f65eb3083c848ba8f88c809aa483",
+    "sealed_tree_sha256": "d847903d4b21062d17879d76bad704f61ef73c775f6347319c9f415007272033",
+    "work_tree_sha256": "f6912551c95b12bc867149e11c707b8406157b9fc4a9bbffdc06f29ac427a912"
+  },
+  "work_tree_sha256": "f6912551c95b12bc867149e11c707b8406157b9fc4a9bbffdc06f29ac427a912",
+  "prompts": {
+    "cartographer.v2.md": "98877dcc46a0ddbd307ec2f5fab15c42932c7d31d5ee63392165f8d01b896a41",
+    "hunter.v2.md": "1a26f9f5e7713b2b93d4f9ec65e3aa138ffebdd76c7857382756c28a48d8bf7b",
+    "prover.v2.md": "77419441f72ef6659984dc4674dad6459be3f40e5a02b5ac852bc01b967c4a5d",
+    "skeptic.v2.md": "95915936941e43c0d04767f57ef19e1a60a38b881271532ef34a8707b9201a80",
+    "triager.v2.md": "6ff99240f17dbbf14835d4df830fba63bcc4c24a1d8726ffaa08624098d9abfb"
+  },
+  "schemas": {
+    "bugs.json": "779c1779f34a2282a0efda7f9cdd6370ea184a9c5651865a562441b632bc42c0",
+    "candidates.json": "985d17e3a4bb2e0322e003a718a3e49a1818d462b8e6690438327ae40d06cd63",
+    "map.json": "8ec59c93ca8ea836203104da8eb5fab790d53be8b3e22a6681854a525306561e",
+    "proof.json": "125e1f942f77121c2d83ed552ce0c7cfe35f40452799fab20b606a2ad677a9bd",
+    "triaged.json": "50bfa8ba95939375f892c81f72c1d9a96c6b9aece17c8872b079af0e586ff50d",
+    "verdict.json": "9be30a29dac3dffb5866fea1938e8e4232d7f6d2f3dad3ac05f936f2c032d44a"
+  }
+}

@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "activate(None) raises AttributeError instead of returning NullTranslations like deactivate(), because the condition uses `and` instead of `or`",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "AttributeError: 'NoneType' object has no attribute 'startswith' at i18n.py:78",
+ "notes": "docstring: If None, defaults to no translation. Similar to calling deactivate()."}

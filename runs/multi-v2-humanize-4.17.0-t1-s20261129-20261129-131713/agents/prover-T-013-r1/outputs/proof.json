@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "_rounding_by_fmt returns the formatted string ('1' / '1.50') instead of an int/float as its docstring promises",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "AssertionError: assert ('1.50' == 1.5); the '%d' case also returns a str rather than int 1",
+ "notes": "Function computes converted `value` but returns `result`. Private helper, but its docstring states the return types; it is used at time.py:419."}

@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturaldate has an inverted threshold: dates near today get a year appended and dates >5 months away do not, contrary to the docstring 'append a year for dates more than ~five months away'",
+"test_file":"tests/test_proof.py",
+"observed_failure":"AssertionError: assert 'Dec 04 2026' == 'Dec 04'; AssertionError: assert 'Jun 17' == 'Jun 17 2027'",
+"notes":"Uses freezegun at 2026-11-29. Both tests fail."}

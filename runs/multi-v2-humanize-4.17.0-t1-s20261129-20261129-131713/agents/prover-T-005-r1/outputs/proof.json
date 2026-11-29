@@ -1,0 +1,1 @@
+{"status":"proven","claim":"metric(1e40) raises IndexError but docstring promises fallback to scientific(): '1.00 x 10⁴⁰'","test_file":"tests/test_proof.py","observed_failure":"IndexError: string index out of range at number.py ordinal_ = \"kMGTPEZYRQ\"[exponent // 3 - 1]","notes":"Only the huge case tested; tiny (1e-40) likely same."}

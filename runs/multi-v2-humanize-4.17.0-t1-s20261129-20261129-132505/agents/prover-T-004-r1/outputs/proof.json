@@ -1,0 +1,1 @@
+{"status":"proven","claim":"fractional(1.3) returns '3/10' but the docstring promises '1 3/10'","test_file":"tests/test_proof.py","observed_failure":"AssertionError: assert '3/10' == '1 3/10'","notes":"whole part dropped for mixed fractions; fractional(2.5) gives '1/2'"}

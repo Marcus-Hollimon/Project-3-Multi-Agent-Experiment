@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"activate docstring: FileNotFoundError only if humanize cannot find the locale folder; bundled locale/fr_FR exists, yet _get_default_locale_path returns None when package is set (inverted check), so activate(fr_FR) raises. Test fails at the activate call for that reason.","feedback":""}

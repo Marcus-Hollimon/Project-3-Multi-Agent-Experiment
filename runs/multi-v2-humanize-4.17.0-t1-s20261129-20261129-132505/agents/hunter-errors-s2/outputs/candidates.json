@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 78,
+   "bug_class": "errors",
+   "description": "Condition `locale is None and locale.startswith('en')` dereferences None; should be `or`.",
+   "trigger_input": "activate(None)",
+   "expected": "deactivates translation, returns NullTranslations",
+   "actual": "AttributeError: 'NoneType' object has no attribute 'startswith'",
+   "contract_citation": "docstring: 'If `None`, defaults to no translation. Similar to calling deactivate().'"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "_get_default_locale_path",
+   "line": 46,
+   "bug_class": "errors",
+   "description": "Inverted check: `if package: return None` means default path is never found when a package exists.",
+   "trigger_input": "activate('fr_FR') without path",
+   "expected": "loads bundled locale",
+   "actual": "FileNotFoundError: Humanize cannot determinate the default location",
+   "contract_citation": "docstring: Raises FileNotFoundError only 'If humanize cannot find the locale folder'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 321,
+   "bug_class": "errors",
+   "description": "Condition inverted: calls .timestamp() on non-aware values like ints/naive datetimes/timedeltas; crashes naturaltime on numbers.",
+   "trigger_input": "naturaltime(30)",
+   "expected": "'30 seconds ago'",
+   "actual": "AttributeError: 'int' object has no attribute 'timestamp'",
+   "contract_citation": "docstring: 'value (datetime.datetime, datetime.timedelta, int or float)'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 473,
+   "bug_class": "errors",
+   "description": "Returns loop variable `unit` instead of the `suppress` set, so precisedelta crashes.",
+   "trigger_input": "precisedelta(90)",
+   "expected": "'1 minute and 30 seconds'",
+   "actual": "TypeError: argument of type 'Unit' is not iterable",
+   "contract_citation": "docstring of _suppress_lower_units returns a set of units; precisedelta docstring examples"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 452,
+   "bug_class": "errors",
+   "description": "When min unit suppressed, returns min_unit instead of the replacement `unit`, so the replacement is never used.",
+   "trigger_input": "precisedelta(3600, minimum_unit='hours', suppress=['hours'])",
+   "expected": "minimum unit becomes 'days' per doctest",
+   "actual": "returns HOURS (also hits the TypeError)",
+   "contract_citation": "docstring: '_suitable_minimum_unit(Unit.HOURS, [Unit.HOURS]).name' -> 'DAYS'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "precisedelta",
+   "line": 623,
+   "bug_class": "errors",
+   "description": "Promotion check uses `secs > 60` rather than `>= 60`, so 60 seconds isn't carried into a minute.",
+   "trigger_input": "precisedelta(59.9999, minimum_unit='seconds', format='%0.0f') style rounding to 60",
+   "expected": "'1 minute'",
+   "actual": "'60 seconds' (unverified, since precisedelta crashes first)",
+   "contract_citation": "comment: 'Due to rounding... 59.9 minutes was rounded to 60 minutes' promoted"
+  }
+ ]
+}
