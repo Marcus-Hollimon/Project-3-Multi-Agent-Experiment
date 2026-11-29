@@ -10,12 +10,11 @@
 
 ## Next
 1. Student reviews the specs (especially the agent roster and success criteria)
-2. Decide **D-008, the runner** (Claude Code headless vs API). If A: install the Claude Code CLI and test one `claude -p` call with JSON output
+2. Runner decided (D-008: Claude Code headless). CLI 2.1.332 is installed via winget at `%LOCALAPPDATA%\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe\claude.exe` (alias `claude` in new shells). **The student must sign in once** (run `claude` in a terminal, then `/login`). After that, re-test: `claude -p "Reply with exactly: ok" --output-format json --model haiku` should return `is_error: false` with non-zero usage
 3. Phase 2: survey candidate libraries → pick one (D-009) → write `benchmark/inject.py` → build and seal the benchmark
 4. Phase 3: harness (orchestrator skeleton, grader and its fixture tests, token logging)
 
 ## Open questions
-- D-008 runner backend
 - D-009 target library
 - Which model for each agent role (cost vs quality)
 - How the runner supports earlier auto-compaction (verify in Phase 3)

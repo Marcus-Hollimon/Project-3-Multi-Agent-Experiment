@@ -172,3 +172,22 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Summarized the design and highlighted the decisions needing student input: runner backend (D-008) and review of the agent roster and success criteria.
+
+---
+
+## Entry 009 — 2026-11-29 — Phase: 1 Specs
+
+### Student prompt (verbatim)
+
+> Claude Code headless. I will read through all these on my own time, my next prompt will take a while.
+
+### Student decisions (recorded as student contribution)
+
+- D-008: agents run through Claude Code headless on the student's subscription.
+- The student will review all specs offline before the next step.
+
+### What Claude did
+
+- Installed the Claude Code CLI 2.1.332 with `winget install --id Anthropic.ClaudeCode` (official download, hash verified).
+- Test call `claude -p ... --output-format json` ran, and the JSON includes the `usage` and `total_cost_usd` fields the token tracking needs. It returned "Not logged in", so the student has to sign in once.
+- Updated `DECISIONS.md` (D-008 closed) and `STATUS.md`. Committed and pushed.
