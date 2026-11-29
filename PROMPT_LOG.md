@@ -1,0 +1,148 @@
+# Project 3 — Prompt Log
+
+A record of every exchange between the student and Claude (Claude Code, model Opus 5.5).
+Each entry has a timestamp, the student's prompt (verbatim), and a summary of what Claude did and answered.
+This file is meant to become the data source for the project-timeline / contributions web page later.
+
+---
+
+## Entry 001 — 2026-11-29 — Phase: Brainstorming
+
+### Student prompt (verbatim)
+
+> @"C:\Users\junni\Downloads\multi-agent systems.pptx"
+> I have this assignment for this task, that will of course need a github. Use the screenshot to connect to it. We first need to come up with a good idea that makes a multi-agent workflow worth using. Keep track of each back and forth prompt AND token usage. Project 3 (the one I am working on right now):
+>
+> [Pasted: Project 3 brief, option 2 — multi-agent pipeline. Sections: DESIGN, IMPLEMENT, TEST AND EVALUATE, REFINE, ITERATE, SUMMATIVE EVALUATION.]
+>
+> END OF PROJECT 3 TEXT. Now this is text from the past project, project 2 that I think is still relevant here and must be done, despite not being explicitly stated. Definitely referring to the validation, and proving to someone else it works. Definitely keep track of prompts as well, just as back up in case she might want it this time around as well. DO NOT track tokens. I think with multi-agent that's just a hassle, if you think it's easy then we can do it, there is nothing here in project 3 saying we have to, but if you think it's easy the sure. We will spend the beginning of this brainstorming something good for multi-agent layout a variety of options. She said multi-agent is quite token expensive, and that it works best on like tasks that can be done in parallel? Regardless give me some ideas for something worth making a multi-agent workflow for.
+>
+> [Pasted: Project 2 excerpts — (1) agentic, spec-driven development with Claude Code; (2) validation web interface for tests; (3) contribution/timeline web interface with timestamps and stored Q&A; (4) token-usage web interface.]
+>
+> END OF PROJECT 2 TEXT. Also one more thing I want to note. I prefer compacting to clearing, I heard in some workflows you can make the subagents autocompact at certain points and continue, I would like to do that if possible, I heard it was from some top performer at a hackathon. Alright. That's the end of this ridiculously long prompt.
+
+### What Claude did
+
+- Read all 62 slides of `multi-agent systems.pptx` (lecture: orchestrator-worker, sequential, concurrent, group chat / maker-checker, handoff, magentic patterns; when to use and avoid multi-agent; "3-10x more tokens than single agent").
+- Checked the deck's only image-only slide (61): it is the pattern comparison table, not a GitHub screenshot. No screenshot was attached, so the GitHub repo is not connected yet.
+- Checked the machine: `git`, `gh` (GitHub CLI), Python and Node are **not installed**. These are needed before we can clone the repo or run code.
+- Created this prompt log.
+
+### Claude's response (summary)
+
+- Recommended tracking tokens after all: it is nearly free (Claude Code transcripts and the Claude API both report token counts per call), and "multi-agent cost vs single-agent cost" is one of the strongest pieces of evidence for the DESIGN and EVALUATE sections.
+- Proposed 6 project ideas, ranked by: real parallelism, measurable ground truth (so results can be proven to a skeptical reviewer), and room for weakness → refine iterations.
+- Recommended the top pick: a code-review "bug hunt" swarm tested on code with deliberately planted bugs.
+- Explained subagent auto-compaction and the "state file" pattern that makes it safe.
+- Asked for: the GitHub screenshot / repo URL, and the student's pick of idea.
+
+---
+
+## Entry 002 — 2026-11-29 — Phase: Brainstorming
+
+### Student prompt (verbatim)
+
+> [Screenshot: empty GitHub repo `Marcus-Hollimon/Project-3-Multi-Agent-Experiment`, public, HTTPS URL https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment.git]
+> Use this folder i suppose. Give me some more ideas. Think expansively.
+
+### What Claude did
+
+- Recorded the repo URL. The repo is empty, so it will be created locally with `git init` and pushed once git is installed (git is still missing on this machine).
+- Generated a wider set of ideas (games and simulations, creative work, personal and student life, science and data, adversarial and red-team), each tagged with its orchestration pattern and how it could be evaluated.
+
+### Claude's response (summary)
+
+- 15 more ideas grouped by theme, with a shortlist of the 4 strongest across both rounds.
+- Next steps: pick an idea, install git, push the first commit.
+
+---
+
+## Entry 003 — 2026-11-29 — Phase: Setup + Brainstorming
+
+### Student prompt (verbatim)
+
+> Download git for me. also for the social deduction game how exactly does it fulfill the criteria of project 3. I would love to do it only if it can actually fulfill the project.
+
+### What Claude did
+
+- Installed Git for Windows 2.56.1 with `winget install --id Git.Git` (the installer was downloaded from the official git-for-windows GitHub release and its hash was verified). Verified with `git --version`.
+- The first attempt failed with a winget source cache error; the retry also accepted the Microsoft Store source's terms through a command-line flag.
+- Mapped the social deduction game onto every section of the Project 3 brief, plus the Project 2 carry-overs (validation, timeline, tokens).
+
+### Claude's response (summary)
+
+- The game fulfills every section. The key point: hidden roles *require* separate agent contexts, which gives the strongest possible answer to "why multi-agent instead of single-agent".
+- Proposed measurable metrics (secret leaks, rule violations, deduction accuracy, win-rate balance, tokens per game) and a likely weakness → refinement sequence.
+- Named the honest risks (randomness needs many games, so cost; "it's just a game" critique) and how to handle them.
+
+---
+
+## Entry 004 — 2026-11-29 — Phase: Brainstorming
+
+### Student prompt (verbatim)
+
+> I think bug-hunt makes more sense unfortunately. Project 3 the critical reviewer was always in the context of someone who is skeptical of A.I. code and methods and it's testing and how a person knows it works. This is a fun idea, but I think bug-hunt is probably might be the best here... give me just a few more ideas before we just do the bug hunt. It says "problem" making me think it has to be an actual issue that needs to be solved or something, or what is made has to be a solution to something that exists?? Give me some more ideas based on my thoughts so far.
+
+### Student decision / reasoning (recorded as student contribution)
+
+- Rejected the social deduction game: the course's "critical reviewer" is someone skeptical of AI code, its testing, and how a person knows it works. The project should speak to that.
+- Read "problem" in the brief as a real-world problem that needs solving.
+
+### Claude's response (summary)
+
+- Agreed that "problem" should be read as a real, existing pain point. Gave 5 ideas in the AI-code-trust space, each graded by a machine-computed answer key (tests, mutation score, package registries) instead of AI judgment.
+- Recommended combining the bug hunt with the "evidence, not opinion" principle: an agent's finding only counts when an executable test proves it.
+
+---
+
+## Entry 005 — 2026-11-29 — Phase: Design
+
+### Student prompt (verbatim)
+
+> Proof-backed bug hunt looks good. Let's do that. We want a site maybe on github pages that can visual display this, our findings, my prompts(and your responses), etc. (everything). With an intutive design used to appeal to a skeptical person and fully justifies the multi-agent approach. Now.. what exactly will be being bug hunted?
+
+### Student decisions (recorded as student contribution)
+
+- **Project chosen: Proof-backed bug hunt.**
+- Deliverable: a GitHub Pages site showing everything (findings, prompts and responses, and so on), designed for a skeptical reviewer and justifying the multi-agent approach.
+
+### Claude's response (summary)
+
+- Proposed the hunt target: small, real, well-tested open-source Python libraries, with bugs from three sources: (1) real historical bugs, made by reverting real fixes; (2) bugs injected by a deterministic mutation script, with no AI involved; (3) clean "control" code that has no bugs, to measure false alarms. The answer key stays hidden from the agents.
+- Defined what counts as proof: a test that fails on the buggy code and passes on the original code, run by a script rather than judged by an AI.
+- Flagged the "the model memorized this library" critique and how the design handles it.
+- Python needs to be installed next.
+
+---
+
+## Entry 006 — 2026-11-29 — Phase: Setup
+
+### Student prompt (verbatim)
+
+> Yes, use this
+
+### Student decisions (recorded as student contribution)
+
+- Approved the target design: real Python libraries; historical, injected and control bugs; a hidden answer key; proof = a test that fails on the buggy code and passes on the original.
+- Picked `C:\Users\junni\Claude Folder` as the permanent location.
+
+### What Claude did
+
+- Installed Python 3.13.17 with `winget install --id Python.Python.3.13` (official python.org installer, hash verified).
+- Created the project folder `Project-3-Multi-Agent-Experiment` inside the chosen folder, ran `git init -b main`, and added the GitHub remote `origin`.
+- Moved this prompt log into the project and added `README.md` and `.gitignore`.
+- Found that git has no author name or email configured. Commits are needed, so Claude asked the student which identity to use: a public repo shows the commit email.
+
+---
+
+## Entry 007 — 2026-11-29 — Phase: Setup
+
+### Student prompt (verbatim)
+
+> GitHub private email
+
+### What Claude did
+
+- Looked up the public GitHub account ID through the GitHub API to build the noreply address.
+- Set the git identity **for this repo only**: name "Marcus Hollimon", email `258990119+Marcus-Hollimon@users.noreply.github.com`.
+- Made the first commit (README, .gitignore, PROMPT_LOG) and pushed it to `origin/main`.
