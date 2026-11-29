@@ -191,3 +191,17 @@ This file is meant to become the data source for the project-timeline / contribu
 - Installed the Claude Code CLI 2.1.332 with `winget install --id Anthropic.ClaudeCode` (official download, hash verified).
 - Test call `claude -p ... --output-format json` ran, and the JSON includes the `usage` and `total_cost_usd` fields the token tracking needs. It returned "Not logged in", so the student has to sign in once.
 - Updated `DECISIONS.md` (D-008 closed) and `STATUS.md`. Committed and pushed.
+
+---
+
+## Entry 010 — 2026-11-29 — Phase: 1 Specs (pre-compact)
+
+### Student prompt (verbatim)
+
+> Write your own compact text, so when I'm back after reading those files i don't have to deal with a cold cache.
+
+### What Claude did
+
+- Added a "Resume brief" to `specs/STATUS.md` with the conversation context that isn't in any other file: the student's preferences, the instructor's reviewer framing, lecture concepts, rejected ideas, machine setup, and the next log entry number.
+- Wrote a ready-to-paste `/compact` instruction for the student, and explained what compacting can and can't do about a cold cache.
+- Committed and pushed.
