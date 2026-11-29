@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring says ordinal works for any integer or anything int() converts to an integer. 10**400 and int(\"1\"*400) are valid integers. The code calls float(value) first, which raises OverflowError for the huge int and returns +Inf for the digit string. Expected values (…00 -> th, …11 -> th) are correct.","feedback":""}

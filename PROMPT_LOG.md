@@ -467,3 +467,37 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported the run, the laundering diagnosis and the v2 fix. Asked to push and run v2 three times on the dev fixture (about $5), and asked how to treat pre-existing upstream bugs.
+
+---
+
+## Entry 020 — 2026-11-29 — Phase: 3 Harness
+
+### Student prompt (verbatim)
+
+> relabel it, if it found a different type of bug that should be noted separately. Push and continue!
+
+(followed by a stray message: "w")
+
+### Student decisions (recorded as student contribution)
+
+- **D-030:** a proof that crashes on the original humanize too is relabelled from `broken_test` to "fails on original" and noted separately as a possible pre-existing bug, a different type of bug from the planted ones.
+- Push and continue with the v2 runs.
+
+### What Claude did
+
+- Pushed 069dac8.
+- **D-030 in the grader.** The pytest plugin records where each crash was raised.
+  - Raised inside the library's `src/` on the original, with the same exception as on the buggy code → `fails_on_original` + `possible_preexisting`. Otherwise → `broken_test`.
+  - The labels are script-only; credit and precision are unchanged, as pre-registered.
+  - Metrics gained `possible_preexisting` and `possible_preexisting_ids`. A new fixture (PREEXIST) covers it, alongside the existing TYPO fixture; 80 self-tests pass.
+  - The v1 run was re-labelled into a new file, `grade.relabel-D030.json`, with `grade.json` unchanged (append-only). The verdicts are identical, and T-004 is now `fails_on_original`.
+- **Ran v2 ×3 on `humanize-dev`** (iteration 1 result):
+  - Recall 1.0 in all 3 runs (v1: 0.667).
+  - Precision mean 0.69 (0.33–1.0). One run proved 5 real pre-existing `inf` crashes, plus one assertion-type false positive that is also plausibly pre-existing.
+  - About $1.48 per run, 0 schema errors.
+  - Verdict: v2 kept.
+- Updated spec 03, DECISIONS (D-030), ITERATIONS, STATUS. Committed and pushed.
+
+### Claude's response (summary)
+
+- Reported the v2 results, and asked whether the site should also show a second precision figure that excludes possible pre-existing bugs. Next up: the single-agent baseline.

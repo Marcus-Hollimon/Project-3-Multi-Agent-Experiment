@@ -1,0 +1,7 @@
+{"candidates": [{"file": "src/humanize/number.py", "function": "intword", "line": 274,
+ "bug_class": "logic",
+ "description": "Boundary check `value <= powers[0]` treats exactly 1000 as below the thousand threshold, so it is returned unscaled while 1001 gives '1.0 thousand'. It should be `<`.",
+ "trigger_input": "intword(1000)",
+ "expected": "'1.0 thousand' (consistent with intword('12400') -> '12.4 thousand' and intword(1001) -> '1.0 thousand')",
+ "actual": "'1000'",
+ "contract_citation": "docstring: '>>> intword(\"12400\")' -> '12.4 thousand'; thousand is a supported scale"}]}

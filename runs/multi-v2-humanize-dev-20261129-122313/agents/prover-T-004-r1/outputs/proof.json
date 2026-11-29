@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturaltime(float('inf')) and precisedelta(float('inf')) raise OverflowError instead of returning the value unchanged (as str, like naturaldelta(inf) == 'inf'), because _date_and_delta only catches ValueError/TypeError.",
+"test_file":"tests/test_proof.py",
+"observed_failure":"OverflowError: cannot convert float infinity to integer at src/humanize/time.py:87 (dt.timedelta(seconds=value)) for naturaltime and precisedelta tests; naturaldelta baseline passes",
+"notes":"Contract is implied: _date_and_delta docstring says 'If that's not possible, return (None, value)' and naturaltime/precisedelta return str(value) when date is None; naturaldelta docs say inf is returned unchanged. The naturaltime/precisedelta docstrings don't state this explicitly, so it is weaker. For precisedelta the crash is in timedelta() (precise=True skips round)."}

@@ -1,0 +1,3 @@
+{"candidates": [
+{"file":"src/humanize/filesize.py","function":"naturalsize","line":79,"bug_class":"errors","description":"NaN input crashes with an unhelpful ValueError from int(); inf yields 'inf QB'. Sibling number functions return 'NaN'/'+Inf' via _format_not_finite. Weak: the docstring does not state non-finite handling.","trigger_input":"naturalsize(float('nan'))","expected":"graceful string such as 'NaN' (consistent with other number functions)","actual":"ValueError: cannot convert float NaN to integer; naturalsize(float('inf')) -> 'inf QB'","contract_citation":"docstring: 'Format a number of bytes like a human-readable filesize'; value (int, float, str). Weak citation."}
+]}

@@ -1,0 +1,46 @@
+{
+  "benchmark_id": "humanize-dev",
+  "run_id": "multi-v2-humanize-dev-20261129-122313",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "Hour branch uses `3600 < delta.seconds`, so exactly 3600 seconds matches no branch and falls through to the years fallback (3599 and 3601 both give 'an hour').",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "description": "Rounding carry uses `minutes > 60` instead of `>= 60`, so minutes that round up to exactly 60 are not promoted to an hour (seconds>=60 and hours>=24 use >=).",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "description": "Check `value <= powers[0]` returns exactly 1000 (and -1000) unconverted, while 1001 gives '1.0 thousand'. Should be `<`.",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 90,
+      "description": "round(inf) raises OverflowError, which is not caught (only ValueError, TypeError), so naturaltime and precisedelta crash on infinite floats. naturaldelta(inf) returns 'inf'.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve"
+    }
+  ]
+}

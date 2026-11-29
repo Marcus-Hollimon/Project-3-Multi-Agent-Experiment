@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "naturaltime(float('inf')) and precisedelta(float('inf')) raise OverflowError, while naturaldelta(inf) returns 'inf' and nan is returned unchanged; the documented rule is that non-convertible values ('inf' or 'nan') are returned unchanged",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "OverflowError: cannot convert float infinity to integer at src/humanize/time.py:87 (_date_and_delta) in both tests",
+ "notes": "The naturaltime and precisedelta docstrings do not mention inf. The contract comes from the naturaldelta docstring (inf/nan returned unchanged) and the shared _date_and_delta 'return (None, value)' path, which already handles nan (ValueError) but not inf (OverflowError). This is an implied expectation, so the reviewer may judge it borderline."}

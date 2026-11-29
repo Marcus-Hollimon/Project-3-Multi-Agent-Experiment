@@ -1,0 +1,34 @@
+{
+  "role": "hunter",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "compact_at": 300000,
+  "input_tokens": 14,
+  "output_tokens": 1774,
+  "cache_read_input_tokens": 113293,
+  "cache_creation_input_tokens": 16701,
+  "cost_usd": 0.0959013,
+  "num_turns": 7,
+  "wall_seconds": 23.4,
+  "compactions": 0,
+  "is_error": false,
+  "exit_code": 0,
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 1774,
+      "cacheReadInputTokens": 113293,
+      "cacheCreationInputTokens": 16701,
+      "webSearchRequests": 0,
+      "costUSD": 0.0959013,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 520,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16701,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

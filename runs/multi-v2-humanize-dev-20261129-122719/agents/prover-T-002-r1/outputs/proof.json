@@ -1,0 +1,1 @@
+{"status":"proven","claim":"precisedelta(3599.6, format='%0.0f') returns '60 minutes' but the code comment/rounding-promotion rule requires '1 hour' (minutes > 60 should be >= 60)","test_file":"tests/test_proof.py","observed_failure":"AssertionError: assert '60 minutes' == '1 hour'","notes":"precisedelta(3600) gives '1 hour', confirming inconsistency."}

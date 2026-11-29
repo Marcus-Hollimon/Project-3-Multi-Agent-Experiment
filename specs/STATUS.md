@@ -1,7 +1,7 @@
 # STATUS — read this first after a compact or a clear
 
 **Last updated:** 2026-11-29
-**Current phase:** 3 — Harness. **First live dry run done** (`runs/multi-v1-humanize-dev-20261129-120558`: 23 agents, $1.60, 4.4 min, recall 2/3, precision 2/3, 0 schema errors). It showed "contract laundering": the Cartographer wrote the code's own behavior into map.json as if it were documented. Fix = prompts v2 (`agents/*.v2.md`, now the default), recorded as iteration 1 in `specs/ITERATIONS.md`. Guard false positives fixed (D-029). There are 79 self-tests. **Next:** (1) the student approves v2 runs; (2) run v2 ×3 on `humanize-dev` and fill in iteration 1's result and verdict; (3) the single-agent baseline prompt; (4) the official runs (×3).
+**Current phase:** 3 — Harness, iterating on the dev fixture. Iteration 1 (prompts v2) is **kept**: recall 0.667 → 1.0 in 3 of 3 runs; precision mean 0.69 (0.33–1.0), with the drop driven by real pre-existing `inf` crashes in humanize, now labelled separately (D-030); about $1.48 per run. See `specs/ITERATIONS.md`. There are 80 self-tests. **Next:** (1) the single-agent baseline prompt (same tools, budget = the multi-agent mean); (2) the official runs (×3 multi, ×3 single, plus ablations); (3) the React site.
 
 ## Resume brief (context that isn't written down anywhere else)
 - **Student:** Marcus Hollimon (GitHub `Marcus-Hollimon`). Repo: https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment (public, branch `main`, pushes work without a prompt). Commit identity is set per repo to the noreply email.
@@ -16,7 +16,7 @@
 - **Survey clones** were in the session scratchpad (temporary). humanize 4.17.0 is now vendored in `benchmark/vendor/` (D-018). Historical-bug mining needs the full git history: `git clone --filter=blob:none https://github.com/python-humanize/humanize` into a scratch folder, then `benchmark/historical.py --repo <clone>` (rebuild takes ~2 min; the output is deterministic given the tag).
 - **Project venv:** `.venv\Scripts\python.exe` has pytest 9.2 + freezegun only (humanize deliberately NOT installed; tests use `PYTHONPATH=<copy>/src`).
 - **Injector facts:** 253 candidate sites in 25 of humanize's 37 functions, so one-bug-per-function caps a variant near 20–25 bugs. ~4 s per candidate. Spread over seeds 1-5 is in `benchmark/spread.json`. Avoid printing `sealed/` contents into the conversation; use `build/<id>/summary.json` (location-free).
-- **Last exchange:** PROMPT_LOG entry 019. The next entry is 020.
+- **Last exchange:** PROMPT_LOG entry 020. The next entry is 021.
 
 ## Done
 - Project chosen: proof-backed bug hunt (D-005)
@@ -32,7 +32,7 @@
 ## Open questions
 - arith_off_by_one (under 2 in 3 of 6 seeds, 0 in the official build) and wrong_constant (2 of 6) are borderline low; not flagged under the pre-set "<2 in more than half the seeds" rule. **Closed (PROMPT_LOG 016): the student keeps the rule; the official build stands.**
 - How the runner supports earlier auto-compaction (verify in Phase 3)
-- **Pre-existing upstream bugs (student decision).** T-004 in the first live run proved `naturaltime(inf)` raises OverflowError, but the original humanize does that too. The grader correctly gives no credit (D-024), but labels it `broken_test`. Options: keep as is; or relabel as `fails_on_original` and list such findings on the site as "possible pre-existing bugs" without counting them as recall (they still count against precision).
+- ~~Pre-existing upstream bugs~~ **Closed (PROMPT_LOG 020, D-030):** the student chose to relabel them `fails_on_original` and list them separately; credit unchanged.
 
 ## Phase checklist
 - [x] 1 Specs drafted

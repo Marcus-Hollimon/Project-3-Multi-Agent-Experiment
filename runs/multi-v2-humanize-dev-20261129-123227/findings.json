@@ -1,0 +1,238 @@
+{
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "Hours branch uses `3600 < delta.seconds`, so exactly 3600s matches neither the minutes branch (<3600) nor hours branch and falls through to the years fallback. Should be `<=`.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-005",
+          "H-007",
+          "H-009",
+          "H-012"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "naturaldelta",
+        "line": 206,
+        "description": "Hours branch uses `3600 < delta.seconds`, so exactly 3600s matches neither the minutes branch (<3600) nor hours branch and falls through to the years fallback. Should be `<=`.",
+        "trigger_input": "naturaldelta(3600); naturaltime(3600)",
+        "expected": "'an hour'",
+        "actual": "'0 years' (naturaltime -> '0 years ago'); 3599 and 3601 both give 'an hour'",
+        "contract_citation": "naturaldelta docstring: 'The timedelta will be rounded to the nearest unit that makes sense.'",
+        "rank": 1,
+        "id": "T-001"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-001-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaldelta(timedelta(seconds=3600)) returns '0 years' instead of 'an hour' (condition `3600 < delta.seconds` should be <=); naturaltime gives '0 years ago'",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: assert '0 years' == 'an hour'; '0 years ago' == 'an hour ago'",
+            "notes": "Run with PYTHONPATH=src if the package is not installed. 3599s and 3601s both give 'an hour'."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "naturaldelta docstring says the delta is rounded to the nearest sensible unit; the code's own minutes branch maps 60 minutes to 'an hour', and 3599s/3601s give 'an hour'. Exactly 3600s hits the `3600 < delta.seconds` gap and falls through to the years fallback, returning '0 years' (naturaltime '0 years ago'). The test asserts 'an hour' / 'an hour ago' and fails for that reason.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "description": "Rounding carry uses `minutes > 60` instead of `>= 60`, so a value rounded to exactly 60 minutes is not promoted to an hour (secs/hours use >=).",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-006",
+          "H-008",
+          "H-011",
+          "H-014"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "precisedelta",
+        "line": 626,
+        "description": "Rounding carry uses `minutes > 60` instead of `>= 60`, so a value rounded to exactly 60 minutes is not promoted to an hour (secs/hours use >=).",
+        "trigger_input": "precisedelta(3599.9, minimum_unit='minutes', format='%0.0f')",
+        "expected": "'1 hour'",
+        "actual": "'60 minutes'",
+        "contract_citation": "Code comment: '59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more.'",
+        "rank": 2,
+        "id": "T-002"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-002-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "precisedelta(3599.9, minimum_unit='minutes', format='%0.0f') returns '60 minutes' but the documented carry rule says 59.9 minutes rounded to 60 should become one hour; code uses `minutes > 60` instead of `>= 60`",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: assert '60 minutes' == '1 hour'",
+            "notes": "Contract is the code comment at src/humanize/time.py ~line 616; seconds/hours carries use >=."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "The code comment in precisedelta says 59.9 minutes rounded to 60 should become one hour more. The test uses 3599.9s with minimum_unit=minutes and format %0.0f, so minutes rounds to 60 and hours is 0. The check `minutes > 60` misses exactly 60, while the neighbouring carries use >=. The result is `60 minutes` instead of `1 hour`. The test is deterministic and has no test mistakes.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "description": "`value <= powers[0]` returns exactly 1000 unscaled while 1001 gives '1.0 thousand'; should be `<`.",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-001",
+          "H-002",
+          "H-004"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "intword",
+        "line": 274,
+        "description": "`value <= powers[0]` returns exactly 1000 unscaled while 1001 gives '1.0 thousand'; should be `<`.",
+        "trigger_input": "intword(1000)",
+        "expected": "'1.0 thousand'",
+        "actual": "'1000' (intword(1001) -> '1.0 thousand')",
+        "contract_citation": "intword docstring: intword('12400') -> '12.4 thousand' (thousand is a supported unit); 1_000_000 -> '1.0 million'",
+        "rank": 3,
+        "id": "T-003"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-003-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "intword(1000) returns '1000' but intword(1001) returns '1.0 thousand' and exact power 1_000_000 gives '1.0 million'; 1000 should be '1.0 thousand'",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "assert '1000' == '1.0 thousand' (- 1.0 thousand / + 1000) at tests/test_proof.py:9",
+            "notes": "Docstring does not list 1000 explicitly; expectation is implied by the thousand unit and the exact-power pattern of 1_000_000 -> '1.0 million'. Cause: `value <= powers[0]` in intword."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring says 1_000_000 -> '1.0 million' (exact powers convert) and 12400 -> '12.4 thousand', with only values below 1000 (e.g. '100') left plain. Thousand is a unit, so 1000 -> '1.0 thousand' follows, and the code is inconsistent since 1001 converts. The test fails because `value <= powers[0]` returns '1000'. No test mistakes; the expected value is unambiguous.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-004",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 256,
+      "description": "Final years fallback uses round(delta.days/365) instead of floor, so 2 years 300 days becomes '3 years' while the 1-year branch floors and shows months/days. Contract is only indirect.",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "merged_from": [
+          "H-013"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "naturaldelta",
+        "line": 256,
+        "description": "Final years fallback uses round(delta.days/365) instead of floor, so 2 years 300 days becomes '3 years' while the 1-year branch floors and shows months/days. Contract is only indirect.",
+        "trigger_input": "naturaldelta(datetime.timedelta(days=365*2+300))",
+        "expected": "'2 years'",
+        "actual": "'3 years'",
+        "contract_citation": "naturaldelta docstring: 'rounded to the nearest unit that makes sense' (weak; months used for fuzziness between years)",
+        "rank": 4,
+        "id": "T-004"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-004-r1",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "naturaldelta docs only say 'rounded to the nearest unit that makes sense'; rounding 2y300d to '3 years' is consistent with nearest-unit rounding, and no documented text requires flooring. No doc example covers multi-year values.",
+            "test_file": "",
+            "observed_failure": "",
+            "notes": "Behavior reproduced (930 days -> '3 years') but contract is ambiguous; the 1-year branch's months/days detail is not documented for >=2 years."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-005",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 86,
+      "description": "round(inf) raises uncaught OverflowError so naturaltime(inf) crashes, while naturaldelta(inf) returns inf unchanged.",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "merged_from": [
+          "H-010"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "_date_and_delta",
+        "line": 86,
+        "description": "round(inf) raises uncaught OverflowError so naturaltime(inf) crashes, while naturaldelta(inf) returns inf unchanged.",
+        "trigger_input": "naturaltime(float('inf'))",
+        "expected": "'inf' returned unchanged",
+        "actual": "OverflowError: cannot convert float infinity to integer",
+        "contract_citation": "naturaldelta docstring: 'cannot be converted to int (cannot be float due to inf or nan). In that case, a value is returned unchanged.' (naturaldelta also documents OverflowError, so weak)",
+        "rank": 5,
+        "id": "T-005"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-005-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaltime(float('inf')) raises OverflowError while naturaldelta(inf) and naturaltime(nan) return the value as a string; docs say non-convertible values (inf/nan) are returned unchanged",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "src/humanize/time.py:86: OverflowError: cannot convert float infinity to integer (in _date_and_delta round(value))",
+            "notes": "Weak contract: the 'returned unchanged' text is in naturaldelta's docstring, which also documents OverflowError for too-large values. naturaltime has no such text of its own. The test relies on consistency: naturaldelta(inf) returns 'inf' and naturaltime(nan) returns 'nan' via the same helper."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "reject",
+            "reason": "The 'returned unchanged' text is only in naturaldelta's docstring. naturaltime's docstring has no such promise for inf/nan. The test asserts naturaltime(inf) == 'inf' by analogy, so the documentation leaves it open. The same docstring documents OverflowError for values too large to convert.",
+            "feedback": "Find a documented promise that covers naturaltime (or _date_and_delta) with non-finite input, such as a docs page or README line. Otherwise drop this candidate. As written the test would need an invented expectation. It also leans on naturaltime(nan) behaviour that nothing documents."
+          }
+        },
+        {
+          "round": 2,
+          "prover": "prover-T-005-r2",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "naturaltime(inf) raises OverflowError, but no doc or docstring promises how naturaltime handles non-finite input. Only naturaldelta's docstring mentions inf/nan, and it also documents OverflowError for values too large. The docs allow both behaviors.",
+            "test_file": "",
+            "observed_failure": "OverflowError: cannot convert float infinity to integer",
+            "notes": "Reproduced the crash. The README and docs have no inf/nan statement for naturaltime. The reviewer asked for a documented promise or for the candidate to be dropped."
+          }
+        }
+      ]
+    }
+  ]
+}

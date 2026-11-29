@@ -1,0 +1,93 @@
+{
+  "candidates": [
+    {
+      "merged_from": [
+        "H-005",
+        "H-007",
+        "H-009",
+        "H-012"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "Hours branch uses `3600 < delta.seconds`, so exactly 3600s matches neither the minutes branch (<3600) nor hours branch and falls through to the years fallback. Should be `<=`.",
+      "trigger_input": "naturaldelta(3600); naturaltime(3600)",
+      "expected": "'an hour'",
+      "actual": "'0 years' (naturaltime -> '0 years ago'); 3599 and 3601 both give 'an hour'",
+      "contract_citation": "naturaldelta docstring: 'The timedelta will be rounded to the nearest unit that makes sense.'",
+      "rank": 1,
+      "id": "T-001"
+    },
+    {
+      "merged_from": [
+        "H-006",
+        "H-008",
+        "H-011",
+        "H-014"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "description": "Rounding carry uses `minutes > 60` instead of `>= 60`, so a value rounded to exactly 60 minutes is not promoted to an hour (secs/hours use >=).",
+      "trigger_input": "precisedelta(3599.9, minimum_unit='minutes', format='%0.0f')",
+      "expected": "'1 hour'",
+      "actual": "'60 minutes'",
+      "contract_citation": "Code comment: '59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more.'",
+      "rank": 2,
+      "id": "T-002"
+    },
+    {
+      "merged_from": [
+        "H-001",
+        "H-002",
+        "H-004"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "description": "`value <= powers[0]` returns exactly 1000 unscaled while 1001 gives '1.0 thousand'; should be `<`.",
+      "trigger_input": "intword(1000)",
+      "expected": "'1.0 thousand'",
+      "actual": "'1000' (intword(1001) -> '1.0 thousand')",
+      "contract_citation": "intword docstring: intword('12400') -> '12.4 thousand' (thousand is a supported unit); 1_000_000 -> '1.0 million'",
+      "rank": 3,
+      "id": "T-003"
+    },
+    {
+      "merged_from": [
+        "H-013"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 256,
+      "description": "Final years fallback uses round(delta.days/365) instead of floor, so 2 years 300 days becomes '3 years' while the 1-year branch floors and shows months/days. Contract is only indirect.",
+      "trigger_input": "naturaldelta(datetime.timedelta(days=365*2+300))",
+      "expected": "'2 years'",
+      "actual": "'3 years'",
+      "contract_citation": "naturaldelta docstring: 'rounded to the nearest unit that makes sense' (weak; months used for fuzziness between years)",
+      "rank": 4,
+      "id": "T-004"
+    },
+    {
+      "merged_from": [
+        "H-010"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 86,
+      "description": "round(inf) raises uncaught OverflowError so naturaltime(inf) crashes, while naturaldelta(inf) returns inf unchanged.",
+      "trigger_input": "naturaltime(float('inf'))",
+      "expected": "'inf' returned unchanged",
+      "actual": "OverflowError: cannot convert float infinity to integer",
+      "contract_citation": "naturaldelta docstring: 'cannot be converted to int (cannot be float due to inf or nan). In that case, a value is returned unchanged.' (naturaldelta also documents OverflowError, so weak)",
+      "rank": 5,
+      "id": "T-005"
+    }
+  ],
+  "dropped": [
+    {
+      "id": "H-003",
+      "reason": "no documented non-finite handling for naturalsize; only inconsistency with sibling functions (weak citation)"
+    }
+  ]
+}

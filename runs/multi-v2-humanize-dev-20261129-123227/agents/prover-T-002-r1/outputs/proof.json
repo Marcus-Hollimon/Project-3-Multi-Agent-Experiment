@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "precisedelta(3599.9, minimum_unit='minutes', format='%0.0f') returns '60 minutes' but the documented carry rule says 59.9 minutes rounded to 60 should become one hour; code uses `minutes > 60` instead of `>= 60`",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "AssertionError: assert '60 minutes' == '1 hour'",
+ "notes": "Contract is the code comment at src/humanize/time.py ~line 616; seconds/hours carries use >=."}

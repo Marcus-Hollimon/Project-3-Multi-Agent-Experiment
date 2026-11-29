@@ -1,0 +1,435 @@
+{
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "`3600 < delta.seconds` skips exactly 3600s; falls through to years code.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-009",
+          "H-011",
+          "H-013",
+          "H-017"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "naturaldelta",
+        "line": 206,
+        "description": "`3600 < delta.seconds` skips exactly 3600s; falls through to years code.",
+        "trigger_input": "naturaldelta(3600)",
+        "expected": "'an hour'",
+        "actual": "'0 years'",
+        "contract_citation": "docstring: rounded to the nearest unit that makes sense; 3601 gives 'an hour'",
+        "rank": 1,
+        "id": "T-001"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-001-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaldelta(timedelta(seconds=3600)) returns '0 years' instead of 'an hour' because the branch uses `3600 < delta.seconds`, skipping exactly 3600s",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: - an hour / + 0 years",
+            "notes": "Run with PYTHONPATH=src if humanize is not installed. 3601s gives 'an hour' and 7200s gives '2 hours', so 3600 is an inconsistent gap."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "README documents naturaltime(now - 3600s) == 'an hour ago', which is built on naturaldelta; the 60..3599s branch and >3600 branch imply 3600 is 'an hour'. Code uses `3600 < delta.seconds`, so exactly 3600 falls through to '0 years'. Test is a clean, deterministic call and correct code passes.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "description": "`minutes > 60` should be `>= 60`; rounded 60 minutes not promoted to an hour.",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-010",
+          "H-012",
+          "H-014",
+          "H-018"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "precisedelta",
+        "line": 626,
+        "description": "`minutes > 60` should be `>= 60`; rounded 60 minutes not promoted to an hour.",
+        "trigger_input": "precisedelta(3599.6, format='%0.0f')",
+        "expected": "'1 hour'",
+        "actual": "'60 minutes'",
+        "contract_citation": "code comment: 59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more",
+        "rank": 2,
+        "id": "T-002"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-002-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "precisedelta(3599.6, format='%0.0f') returns '60 minutes' but the code comment/rounding-promotion rule requires '1 hour' (minutes > 60 should be >= 60)",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: assert '60 minutes' == '1 hour'",
+            "notes": "precisedelta(3600) gives '1 hour', confirming inconsistency."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "The comment in precisedelta's rounding-promotion block says 59.9 minutes rounded to 60 should become 0 minutes and one more hour. The code uses `minutes > 60`, so 3599.6s gives 59 min plus 59.6s, which rounds to 60 seconds and then 60 minutes, and the minutes are never promoted. The test asserts '1 hour' and fails with '60 minutes'. The other cases are consistent with the bug: 3600 gives '1 hour', and 7199.6 gives '1 hour and 60 minutes'.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "description": "`value <= powers[0]` leaves exactly 1000 unconverted while 1001 becomes '1.0 thousand'.",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-001",
+          "H-002",
+          "H-008"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "intword",
+        "line": 274,
+        "description": "`value <= powers[0]` leaves exactly 1000 unconverted while 1001 becomes '1.0 thousand'.",
+        "trigger_input": "intword(1000)",
+        "expected": "'1.0 thousand'",
+        "actual": "'1000'",
+        "contract_citation": "docstring: intword('12400') -> '12.4 thousand'; converts large integers to friendly text",
+        "rank": 3,
+        "id": "T-003"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-003-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "intword(1000) returns '1000' but 1000 is exactly one thousand; by the docstring pattern (1000000 -> '1.0 million', 12400 -> '12.4 thousand') it should be '1.0 thousand'; 1001 already gives '1.0 thousand'",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "assert '1000' == '1.0 thousand' in test_intword_1000_is_thousand",
+            "notes": "Docs do not state 1000 explicitly; expectation implied by boundary-inclusive million example and inconsistency with 1001. Cause: `value <= powers[0]` should be `<`."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring says exact power boundaries convert (1000000 -> 1.0 million, 12400 -> 12.4 thousand, only 100 stays plain). intword(1000) returns 1000 while 1001 gives 1.0 thousand, due to value <= powers[0] (powers[0]=1000). The test is well-formed and correct code would pass it.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta/naturaltime",
+      "line": 548,
+      "description": "inf float raises OverflowError instead of being returned unchanged (naturaldelta(inf) returns 'inf').",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-015",
+          "H-016"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "precisedelta/naturaltime",
+        "line": 548,
+        "description": "inf float raises OverflowError instead of being returned unchanged (naturaldelta(inf) returns 'inf').",
+        "trigger_input": "precisedelta(float('inf')); naturaltime(float('inf'))",
+        "expected": "'inf'",
+        "actual": "OverflowError",
+        "contract_citation": "naturaldelta docstring: values that cannot be converted ('inf' or 'nan') are returned unchanged",
+        "rank": 4,
+        "id": "T-004"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-004-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaltime(float('inf')) and precisedelta(float('inf')) raise OverflowError, while naturaldelta(inf) returns 'inf' and nan is returned unchanged; the documented rule is that non-convertible values ('inf' or 'nan') are returned unchanged",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: cannot convert float infinity to integer at src/humanize/time.py:87 (_date_and_delta) in both tests",
+            "notes": "The naturaltime and precisedelta docstrings do not mention inf. The contract comes from the naturaldelta docstring (inf/nan returned unchanged) and the shared _date_and_delta 'return (None, value)' path, which already handles nan (ValueError) but not inf (OverflowError). This is an implied expectation, so the reviewer may judge it borderline."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "naturaldelta's docstring says values that cannot be converted ('inf' or 'nan') are returned unchanged, and the shared helper _date_and_delta documents 'If that's not possible, return (None, value)'. naturaltime and precisedelta go through that helper and already return nan unchanged, but inf raises OverflowError (round(inf) / timedelta(seconds=inf)) because only ValueError and TypeError are caught. naturaldelta(inf) returns 'inf'. The test asserts 'inf' and fails with that OverflowError, not because of a test mistake. Caveat: the naturaltime and precisedelta docstrings don't mention inf, so the expectation is implied by the helper's contract, nan behavior and naturaldelta.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "ordinal",
+      "line": 133,
+      "description": "float() on huge int overflows; long digit string gives '+Inf'.",
+      "test_file": "proofs/T-005.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-003"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "ordinal",
+        "line": 133,
+        "description": "float() on huge int overflows; long digit string gives '+Inf'.",
+        "trigger_input": "ordinal(10**400); ordinal('1'*400)",
+        "expected": "ordinal string of the integer",
+        "actual": "OverflowError; '+Inf'",
+        "contract_citation": "docstring: Works for any integer or anything int() will turn into an integer",
+        "rank": 5,
+        "id": "T-005"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-005-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "ordinal(10**400) raises OverflowError and ordinal('1'*400) returns '+Inf', though the docstring says it works for any integer or anything int() converts to an integer",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "test_ordinal_huge_int: OverflowError: int too large to convert to float; test_ordinal_huge_digit_string: AssertionError: '+Inf' == '111...1th'",
+            "notes": "Cause: float(value) is called before int(value) in ordinal."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring says ordinal works for any integer or anything int() converts to an integer. 10**400 and int(\"1\"*400) are valid integers. The code calls float(value) first, which raises OverflowError for the huge int and returns +Inf for the digit string. Expected values (\u202600 -> th, \u202611 -> th) are correct.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-006",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 262,
+      "description": "isfinite(float(value)) raises OverflowError for huge ints.",
+      "test_file": "proofs/T-006.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-004"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "intword",
+        "line": 262,
+        "description": "isfinite(float(value)) raises OverflowError for huge ints.",
+        "trigger_input": "intword(10**400)",
+        "expected": "a string",
+        "actual": "OverflowError",
+        "contract_citation": "docstring: supports googol; returns str unless value could not be coaxed into int",
+        "rank": 6,
+        "id": "T-006"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-006-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "intword(10**400) raises OverflowError (float(value) in isfinite check) instead of returning a string as the docstring promises",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: int too large to convert to float at number.py math.isfinite(float(value))",
+            "notes": "Docstring promises a str unless value can't be coaxed into int; OverflowError is not caught (only TypeError, ValueError). Exact expected string not asserted, only type str."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring Returns says intword gives a str unless the value could not be coaxed into an int. 10**400 is already an int, so it should return a str. The test asserts only isinstance str. It fails because float(value) at number.py:262 raises OverflowError, which the except (TypeError, ValueError) does not catch. Correct code would pass: int/int true division of 10**400 by 10**100 gives 1e300, which formats fine.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-007",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "apnumber",
+      "line": 333,
+      "description": "float() overflow on huge int, uncaught.",
+      "test_file": "proofs/T-007.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-005"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "apnumber",
+        "line": 333,
+        "description": "float() overflow on huge int, uncaught.",
+        "trigger_input": "apnumber(10**400)",
+        "expected": "str of value",
+        "actual": "OverflowError",
+        "contract_citation": "docstring: always returns a string unless the value was not int-able",
+        "rank": 7,
+        "id": "T-007"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-007-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "apnumber(10**400) raises OverflowError (float(value) overflow) instead of returning str(value); docstring: 'Otherwise, the number. This always returns a string'",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: int too large to convert to float at src/humanize/number.py:333 (math.isfinite(float(value)))",
+            "notes": "Only TypeError/ValueError are caught."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "apnumber docstring says it always returns a string (the number otherwise); 10**400 is a valid int, test asserts str(n); fails because float(value) raises uncaught OverflowError at number.py:333",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-008",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 385,
+      "description": "float() overflow on huge int, uncaught.",
+      "test_file": "proofs/T-008.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-007"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "fractional",
+        "line": 385,
+        "description": "float() overflow on huge int, uncaught.",
+        "trigger_input": "fractional(10**400)",
+        "expected": "str(value)",
+        "actual": "OverflowError",
+        "contract_citation": "docstring: or the str output of the value, if it could not be converted",
+        "rank": 8,
+        "id": "T-008"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-008-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "fractional(10**400) raises OverflowError instead of returning str(value) as the docstring promises for unconvertible values",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: int too large to convert to float at number.py:385 float(value)",
+            "notes": "Only TypeError/ValueError are caught."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring of fractional() promises 'the str output of the value, if it could not be converted'. 10**400 cannot be converted to float; the code only catches TypeError/ValueError so OverflowError escapes. Test asserts str(v), which is also the natural whole-number output, so it is unambiguous. It fails with OverflowError at float(value).",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-009",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 84,
+      "description": "Huge int raises OverflowError; nan raises ValueError; inf gives 'inf QB'.",
+      "test_file": "proofs/T-009.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-006"
+        ],
+        "file": "src/humanize/filesize.py",
+        "function": "naturalsize",
+        "line": 84,
+        "description": "Huge int raises OverflowError; nan raises ValueError; inf gives 'inf QB'.",
+        "trigger_input": "naturalsize(10**400); naturalsize(float('nan'))",
+        "expected": "a string",
+        "actual": "OverflowError; ValueError",
+        "contract_citation": "docstring: Returns str: Human readable representation of a filesize",
+        "rank": 9,
+        "id": "T-009"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-009-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturalsize(10**400) raises OverflowError and naturalsize(float('nan')) raises ValueError, though the docstring says it returns a str (value: int, float, str)",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: int too large to convert to float; ValueError: cannot convert float NaN to integer",
+            "notes": "Docs don't state exact output for these edge cases; test only asserts a str is returned. inf gives 'inf QB' (not tested)."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "reject",
+            "reason": "The only cited contract is the generic 'Returns str' line. The docs never say what happens for NaN (not a filesize) or for ints too large for float (10**400); those edge cases are left open. The same behavior exists in upstream humanize. The test is a generic type assertion on degenerate inputs, not a documented rule.",
+            "feedback": "Cite a docstring line or example that promises a value for these inputs, for example a documented clamping rule for huge values at the largest suffix, and assert that exact output. A moderately large input that the docs do cover, such as the 10**34*3 -> '30000.0 QB' example, would be better evidence. If no such doc exists, this cannot be fixed."
+          }
+        },
+        {
+          "round": 2,
+          "prover": "prover-T-009-r2",
+          "proof": {
+            "status": "proven",
+            "claim": "naturalsize(10**400) raises OverflowError although the docstring example naturalsize(10**34*3)=='30000.0 QB' shows values beyond the top suffix are clamped to QB and a str is returned",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: int too large to convert to float (in float(value)) for 10**400 and 10**310",
+            "notes": "Only the huge-int case is asserted (nan not asserted, as docs don't cover it). Asserts only the ' QB' suffix, not exact mantissa."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring says value may be an int and returns str; example naturalsize(10**34*3)==\"30000.0 QB\" shows values beyond QB are clamped to QB. Test asserts only str type and QB suffix for 10**400 and 10**310; code fails with OverflowError at float(value) (filesize.py:91). Correct code (e.g. int/Decimal arithmetic) can pass; 10**310 case is especially clear.",
+            "feedback": ""
+          }
+        }
+      ]
+    }
+  ]
+}

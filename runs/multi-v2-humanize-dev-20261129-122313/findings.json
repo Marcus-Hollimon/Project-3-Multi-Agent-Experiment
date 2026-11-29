@@ -1,0 +1,192 @@
+{
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "Hour branch uses `3600 < delta.seconds`, so exactly 3600 seconds matches no branch and falls through to the years fallback (3599 and 3601 both give 'an hour').",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-006",
+          "H-008",
+          "H-010",
+          "H-012"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "naturaldelta",
+        "line": 206,
+        "description": "Hour branch uses `3600 < delta.seconds`, so exactly 3600 seconds matches no branch and falls through to the years fallback (3599 and 3601 both give 'an hour').",
+        "trigger_input": "naturaldelta(3600)",
+        "expected": "'an hour'",
+        "actual": "'0 years'",
+        "contract_citation": "docstring: 'Return a natural representation of a timedelta or number of seconds.' The minutes branch already maps 60 minutes to 'an hour'.",
+        "rank": 1,
+        "id": "T-001"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-001-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaldelta(3600) returns '0 years' instead of 'an hour' (3599 and 3601 both give 'an hour')",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: assert '0 years' == 'an hour' at naturaldelta(3600)",
+            "notes": "Contract is implied by the docstring's natural-representation promise and the neighbouring values; '0 years' for one hour is clearly wrong."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "naturaldelta is documented to return a natural representation of a delta. 3599 and 3601 give 'an hour', and the minutes branch maps 60 minutes to 'an hour'. In src/humanize/time.py the hour branch uses `3600 < delta.seconds`, so exactly 3600 matches no branch and falls through to '0 years'. The test asserts 'an hour' for 3600 and fails for that reason. Correct code would pass.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "description": "Rounding carry uses `minutes > 60` instead of `>= 60`, so minutes that round up to exactly 60 are not promoted to an hour (seconds>=60 and hours>=24 use >=).",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-007",
+          "H-009",
+          "H-013"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "precisedelta",
+        "line": 626,
+        "description": "Rounding carry uses `minutes > 60` instead of `>= 60`, so minutes that round up to exactly 60 are not promoted to an hour (seconds>=60 and hours>=24 use >=).",
+        "trigger_input": "precisedelta(3599.9, minimum_unit='minutes', format='%0.0f')",
+        "expected": "'1 hour'",
+        "actual": "'60 minutes'",
+        "contract_citation": "code comment: 'Example: 59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more.'",
+        "rank": 2,
+        "id": "T-002"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-002-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "precisedelta(3599.9, minimum_unit='minutes', format='%0.0f') returns '60 minutes' but the code comment says minutes rounded to 60 must carry to one hour ('1 hour'); check uses > 60 instead of >= 60",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: assert '60 minutes' == '1 hour'",
+            "notes": "Contract is from a code comment at time.py ~line 618."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "The comment in precisedelta states that minutes rounded up to 60 must carry to one hour. 3599.9s with minimum_unit=minutes is 59.998 minutes, which %0.0f renders as 60. The code checks `minutes > 60` where the neighbouring checks use >=, so it returns 60 minutes instead of 1 hour. The test is deterministic and asserts the expected 1 hour.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "description": "Check `value <= powers[0]` returns exactly 1000 (and -1000) unconverted, while 1001 gives '1.0 thousand'. Should be `<`.",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-001",
+          "H-002",
+          "H-003",
+          "H-005"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "intword",
+        "line": 274,
+        "description": "Check `value <= powers[0]` returns exactly 1000 (and -1000) unconverted, while 1001 gives '1.0 thousand'. Should be `<`.",
+        "trigger_input": "intword(1000)",
+        "expected": "'1.0 thousand'",
+        "actual": "'1000' (intword(1001) -> '1.0 thousand'; intword(-1000) -> '-1000')",
+        "contract_citation": "docstring: intword('12400') -> '12.4 thousand'; intword('100') -> '100'. Thousand is the first power, so only values below 1000 should stay plain.",
+        "rank": 3,
+        "id": "T-003"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-003-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "intword(1000) returns '1000' but 1001 gives '1.0 thousand' and 1000000 gives '1.0 million'; the `value <= powers[0]` check should be `<`",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: assert '1000' == '1.0 thousand' (intword(1001) passes)",
+            "notes": "Docstring has no explicit 1000 example; expectation is implied by the thousand/million pattern and the 1001 behavior."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring says 1_000_000 becomes '1.0 million' (exact power converts) and '12400' -> '12.4 thousand'; 'thousand' is a supported unit (powers[0]=10**3). Code's `value <= powers[0]` leaves exactly 1000 as '1000' while 1001 gives '1.0 thousand', an inconsistent boundary; every other exact power converts. Test asserts 1.0 thousand / -1.0 thousand, fails with '1000' on current code.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 90,
+      "description": "round(inf) raises OverflowError, which is not caught (only ValueError, TypeError), so naturaltime and precisedelta crash on infinite floats. naturaldelta(inf) returns 'inf'.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-011"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "_date_and_delta",
+        "line": 90,
+        "description": "round(inf) raises OverflowError, which is not caught (only ValueError, TypeError), so naturaltime and precisedelta crash on infinite floats. naturaldelta(inf) returns 'inf'.",
+        "trigger_input": "naturaltime(float('inf')); precisedelta(float('inf'))",
+        "expected": "value returned unchanged, as for naturaldelta",
+        "actual": "OverflowError: cannot convert float infinity to integer",
+        "contract_citation": "naturaldelta docstring: 'unless value is not datetime.timedelta or cannot be converted to int (cannot be float due to inf or nan). In that case, a value is returned unchanged.' The citation covers naturaldelta, not naturaltime or precisedelta, so it is weaker.",
+        "rank": 4,
+        "id": "T-004"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-004-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaltime(float('inf')) and precisedelta(float('inf')) raise OverflowError instead of returning the value unchanged (as str, like naturaldelta(inf) == 'inf'), because _date_and_delta only catches ValueError/TypeError.",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: cannot convert float infinity to integer at src/humanize/time.py:87 (dt.timedelta(seconds=value)) for naturaltime and precisedelta tests; naturaldelta baseline passes",
+            "notes": "Contract is implied: _date_and_delta docstring says 'If that's not possible, return (None, value)' and naturaltime/precisedelta return str(value) when date is None; naturaldelta docs say inf is returned unchanged. The naturaltime/precisedelta docstrings don't state this explicitly, so it is weaker. For precisedelta the crash is in timedelta() (precise=True skips round)."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "_date_and_delta's docstring says 'If that's not possible, return (None, value)', and naturaltime and precisedelta both return str(value) when date is None. naturaldelta documents that non-convertible values (inf/nan) are returned unchanged, and it returns 'inf' for inf. naturaltime(nan) already returns 'nan' this way. For inf, round(inf) in naturaltime and timedelta(seconds=inf) in precisedelta raise OverflowError, which the except clause (ValueError, TypeError) does not catch, so both crash. The test asserts 'inf' and fails with OverflowError at those lines, not because of a test mistake. Correct code would pass. The contract for naturaltime and precisedelta is implied rather than stated, so this is a weaker finding.",
+            "feedback": ""
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring says exact power boundaries convert (1000000 -> 1.0 million, 12400 -> 12.4 thousand, only 100 stays plain). intword(1000) returns 1000 while 1001 gives 1.0 thousand, due to value <= powers[0] (powers[0]=1000). The test is well-formed and correct code would pass it.","feedback":""}

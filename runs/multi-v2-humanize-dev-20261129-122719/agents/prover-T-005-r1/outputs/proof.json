@@ -1,0 +1,4 @@
+{"status":"proven","claim":"ordinal(10**400) raises OverflowError and ordinal('1'*400) returns '+Inf', though the docstring says it works for any integer or anything int() converts to an integer",
+"test_file":"tests/test_proof.py",
+"observed_failure":"test_ordinal_huge_int: OverflowError: int too large to convert to float; test_ordinal_huge_digit_string: AssertionError: '+Inf' == '111...1th'",
+"notes":"Cause: float(value) is called before int(value) in ordinal."}

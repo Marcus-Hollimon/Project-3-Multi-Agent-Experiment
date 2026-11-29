@@ -1,0 +1,212 @@
+[
+  {
+    "time": "12:28:44",
+    "stage": "map",
+    "agent": "cartographer",
+    "ok": true,
+    "cost": 0.29239040000000005
+  },
+  {
+    "time": "12:29:09",
+    "stage": "hunt",
+    "agent": "hunter-boundary-s1",
+    "ok": true,
+    "cost": 0.07330229999999999
+  },
+  {
+    "time": "12:29:09",
+    "stage": "hunt",
+    "agent": "hunter-logic-s1",
+    "ok": true,
+    "cost": 0.0666979
+  },
+  {
+    "time": "12:29:15",
+    "stage": "hunt",
+    "agent": "hunter-state-s1",
+    "ok": true,
+    "cost": 0.0786075
+  },
+  {
+    "time": "12:29:19",
+    "stage": "hunt",
+    "agent": "hunter-errors-s1",
+    "ok": true,
+    "cost": 0.1020656
+  },
+  {
+    "time": "12:29:26",
+    "stage": "hunt",
+    "agent": "hunter-boundary-s2",
+    "ok": true,
+    "cost": 0.0755854
+  },
+  {
+    "time": "12:29:33",
+    "stage": "hunt",
+    "agent": "hunter-logic-s2",
+    "ok": true,
+    "cost": 0.0959013
+  },
+  {
+    "time": "12:29:38",
+    "stage": "hunt",
+    "agent": "hunter-state-s2",
+    "ok": true,
+    "cost": 0.0856268
+  },
+  {
+    "time": "12:29:42",
+    "stage": "hunt",
+    "agent": "hunter-errors-s2",
+    "ok": true,
+    "cost": 0.1027999
+  },
+  {
+    "time": "12:30:13",
+    "stage": "triage",
+    "agent": "triager",
+    "ok": true,
+    "cost": 0.084486
+  },
+  {
+    "time": "12:30:28",
+    "stage": "prove",
+    "agent": "prover-T-002-r1",
+    "ok": true,
+    "cost": 0.0226007
+  },
+  {
+    "time": "12:30:30",
+    "stage": "prove",
+    "agent": "prover-T-003-r1",
+    "ok": true,
+    "cost": 0.0243142
+  },
+  {
+    "time": "12:30:32",
+    "stage": "prove",
+    "agent": "prover-T-001-r1",
+    "ok": true,
+    "cost": 0.0286776
+  },
+  {
+    "time": "12:30:41",
+    "stage": "prove",
+    "agent": "prover-T-004-r1",
+    "ok": true,
+    "cost": 0.0631275
+  },
+  {
+    "time": "12:30:43",
+    "stage": "check",
+    "agent": "skeptic-T-003-r1",
+    "ok": true,
+    "cost": 0.022316
+  },
+  {
+    "time": "12:30:45",
+    "stage": "check",
+    "agent": "skeptic-T-002-r1",
+    "ok": true,
+    "cost": 0.0328866
+  },
+  {
+    "time": "12:30:48",
+    "stage": "check",
+    "agent": "skeptic-T-001-r1",
+    "ok": true,
+    "cost": 0.025931600000000003
+  },
+  {
+    "time": "12:30:58",
+    "stage": "prove",
+    "agent": "prover-T-005-r1",
+    "ok": true,
+    "cost": 0.0251777
+  },
+  {
+    "time": "12:30:59",
+    "stage": "prove",
+    "agent": "prover-T-006-r1",
+    "ok": true,
+    "cost": 0.023948200000000003
+  },
+  {
+    "time": "12:31:01",
+    "stage": "prove",
+    "agent": "prover-T-007-r1",
+    "ok": true,
+    "cost": 0.0202262
+  },
+  {
+    "time": "12:31:08",
+    "stage": "check",
+    "agent": "skeptic-T-004-r1",
+    "ok": true,
+    "cost": 0.05675449999999999
+  },
+  {
+    "time": "12:31:13",
+    "stage": "check",
+    "agent": "skeptic-T-005-r1",
+    "ok": true,
+    "cost": 0.025012200000000002
+  },
+  {
+    "time": "12:31:14",
+    "stage": "check",
+    "agent": "skeptic-T-007-r1",
+    "ok": true,
+    "cost": 0.016821600000000003
+  },
+  {
+    "time": "12:31:14",
+    "stage": "check",
+    "agent": "skeptic-T-006-r1",
+    "ok": true,
+    "cost": 0.024139599999999997
+  },
+  {
+    "time": "12:31:20",
+    "stage": "prove",
+    "agent": "prover-T-008-r1",
+    "ok": true,
+    "cost": 0.019329799999999998
+  },
+  {
+    "time": "12:31:27",
+    "stage": "prove",
+    "agent": "prover-T-009-r1",
+    "ok": true,
+    "cost": 0.024611799999999996
+  },
+  {
+    "time": "12:31:35",
+    "stage": "check",
+    "agent": "skeptic-T-008-r1",
+    "ok": true,
+    "cost": 0.022011299999999998
+  },
+  {
+    "time": "12:31:45",
+    "stage": "check",
+    "agent": "skeptic-T-009-r1",
+    "ok": true,
+    "cost": 0.025641
+  },
+  {
+    "time": "12:32:02",
+    "stage": "prove",
+    "agent": "prover-T-009-r2",
+    "ok": true,
+    "cost": 0.036939700000000006
+  },
+  {
+    "time": "12:32:18",
+    "stage": "check",
+    "agent": "skeptic-T-009-r2",
+    "ok": true,
+    "cost": 0.028234699999999998
+  }
+]

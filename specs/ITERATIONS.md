@@ -43,9 +43,27 @@ Tuning uses only the **dev fixture** (`humanize-dev`, 3 bugs). The official benc
   - An expectation the docs leave genuinely open is still `cannot_prove` or a rejection.
 - **Overfitting check:** none of the new text mentions `intword`, 1000 or any dev-fixture bug. The rule ("contracts come from text, not code") is general.
 
-**Result:** pending. Needs at least 3 v2 runs on `humanize-dev`, compared with iteration 0.
+**Result** (3 v2 runs: `multi-v2-humanize-dev-20261129-122313`, `-122719`, `-123227`):
 
-**Verdict:** pending.
+| Metric | v1 (1 run) | v2 mean | v2 range |
+|---|---|---|---|
+| Recall | 0.667 | **1.0** | 1.0–1.0 |
+| Precision (pre-registered) | 0.667 | 0.69 | 0.33–1.0 |
+| False positives | 0 | 0.33 | 0–1 |
+| Possible pre-existing (D-030) | 1 | 2.0 | 0–5 |
+| Unproven findings | 3 | 0.67 | 0–2 |
+| Cost per run | $1.60 | $1.48 | $1.36–$1.63 |
+| Agent calls | 23 | 22.7 | 18–30 |
+| Guard denials | 11 | 5.7 | 5–6 |
+
+- The planted bug that v1 missed (the one the map had laundered) was found and proven in all 3 v2 runs.
+- The cartographer now writes "docs silent on …" where the docs don't cover an edge case.
+- The precision drop comes almost entirely from run `-122719`. There, 5 hunters' findings proved that `inf` crashes `intword`, `apnumber`, `fractional`, `naturalsize` and `naturaltime` with OverflowError. All 5 crash the same way in the original humanize 4.17.0, so they are real pre-existing bugs, labelled by D-030 and not credited.
+  - The one false positive (`ordinal(10**400)`, "works for any integer") also fails on the original. It is plausibly a pre-existing bug too, but it fails by assertion, so no script can tell it apart from an invented expectation.
+  - Excluding the possible pre-existing ones, the planted-bug precision is 3/3, 3/4 and 3/3.
+- All remaining guard denials are real `..` paths used after `cd src`. They are harmless and cost the agent a turn.
+
+**Verdict:** **kept.** v2 is the default.
 
 ### Also observed in iteration 0 (not prompt changes)
 
@@ -57,4 +75,4 @@ Tuning uses only the **dev fixture** (`humanize-dev`, 3 bugs). The official benc
 - **T-004 is INVALID_PROOF, but the bug is real upstream behavior.** `naturaltime(float('inf'))` raises OverflowError on the **original** humanize 4.17.0 too, while `naturaldelta(inf)` returns the value unchanged.
   - The grader is right not to credit it, because a proof must pass on the original (D-024).
   - But its reason label `broken_test` is misleading here: the test isn't broken, the bug is pre-existing.
-  - The skeptic can't tell planted from pre-existing bugs by design. Open question for the student (STATUS).
+  - The skeptic can't tell planted from pre-existing bugs by design. **Resolved by D-030 (student):** such findings are now labelled `fails_on_original` / `possible_preexisting` and listed separately. The v1 run was re-labelled into `grade.relabel-D030.json`.

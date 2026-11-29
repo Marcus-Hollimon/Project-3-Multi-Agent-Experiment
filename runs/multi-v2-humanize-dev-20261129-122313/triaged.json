@@ -1,0 +1,78 @@
+{
+  "candidates": [
+    {
+      "merged_from": [
+        "H-006",
+        "H-008",
+        "H-010",
+        "H-012"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "Hour branch uses `3600 < delta.seconds`, so exactly 3600 seconds matches no branch and falls through to the years fallback (3599 and 3601 both give 'an hour').",
+      "trigger_input": "naturaldelta(3600)",
+      "expected": "'an hour'",
+      "actual": "'0 years'",
+      "contract_citation": "docstring: 'Return a natural representation of a timedelta or number of seconds.' The minutes branch already maps 60 minutes to 'an hour'.",
+      "rank": 1,
+      "id": "T-001"
+    },
+    {
+      "merged_from": [
+        "H-007",
+        "H-009",
+        "H-013"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "description": "Rounding carry uses `minutes > 60` instead of `>= 60`, so minutes that round up to exactly 60 are not promoted to an hour (seconds>=60 and hours>=24 use >=).",
+      "trigger_input": "precisedelta(3599.9, minimum_unit='minutes', format='%0.0f')",
+      "expected": "'1 hour'",
+      "actual": "'60 minutes'",
+      "contract_citation": "code comment: 'Example: 59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more.'",
+      "rank": 2,
+      "id": "T-002"
+    },
+    {
+      "merged_from": [
+        "H-001",
+        "H-002",
+        "H-003",
+        "H-005"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "description": "Check `value <= powers[0]` returns exactly 1000 (and -1000) unconverted, while 1001 gives '1.0 thousand'. Should be `<`.",
+      "trigger_input": "intword(1000)",
+      "expected": "'1.0 thousand'",
+      "actual": "'1000' (intword(1001) -> '1.0 thousand'; intword(-1000) -> '-1000')",
+      "contract_citation": "docstring: intword('12400') -> '12.4 thousand'; intword('100') -> '100'. Thousand is the first power, so only values below 1000 should stay plain.",
+      "rank": 3,
+      "id": "T-003"
+    },
+    {
+      "merged_from": [
+        "H-011"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 90,
+      "description": "round(inf) raises OverflowError, which is not caught (only ValueError, TypeError), so naturaltime and precisedelta crash on infinite floats. naturaldelta(inf) returns 'inf'.",
+      "trigger_input": "naturaltime(float('inf')); precisedelta(float('inf'))",
+      "expected": "value returned unchanged, as for naturaldelta",
+      "actual": "OverflowError: cannot convert float infinity to integer",
+      "contract_citation": "naturaldelta docstring: 'unless value is not datetime.timedelta or cannot be converted to int (cannot be float due to inf or nan). In that case, a value is returned unchanged.' The citation covers naturaldelta, not naturaltime or precisedelta, so it is weaker.",
+      "rank": 4,
+      "id": "T-004"
+    }
+  ],
+  "dropped": [
+    {
+      "id": "H-004",
+      "reason": "reproduced ('inf QB'), but no documented contract for non-finite input in naturalsize; only an analogy to sibling functions"
+    }
+  ]
+}

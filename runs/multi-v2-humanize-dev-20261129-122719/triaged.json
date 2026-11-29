@@ -1,0 +1,149 @@
+{
+  "candidates": [
+    {
+      "merged_from": [
+        "H-009",
+        "H-011",
+        "H-013",
+        "H-017"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "`3600 < delta.seconds` skips exactly 3600s; falls through to years code.",
+      "trigger_input": "naturaldelta(3600)",
+      "expected": "'an hour'",
+      "actual": "'0 years'",
+      "contract_citation": "docstring: rounded to the nearest unit that makes sense; 3601 gives 'an hour'",
+      "rank": 1,
+      "id": "T-001"
+    },
+    {
+      "merged_from": [
+        "H-010",
+        "H-012",
+        "H-014",
+        "H-018"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "description": "`minutes > 60` should be `>= 60`; rounded 60 minutes not promoted to an hour.",
+      "trigger_input": "precisedelta(3599.6, format='%0.0f')",
+      "expected": "'1 hour'",
+      "actual": "'60 minutes'",
+      "contract_citation": "code comment: 59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more",
+      "rank": 2,
+      "id": "T-002"
+    },
+    {
+      "merged_from": [
+        "H-001",
+        "H-002",
+        "H-008"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "description": "`value <= powers[0]` leaves exactly 1000 unconverted while 1001 becomes '1.0 thousand'.",
+      "trigger_input": "intword(1000)",
+      "expected": "'1.0 thousand'",
+      "actual": "'1000'",
+      "contract_citation": "docstring: intword('12400') -> '12.4 thousand'; converts large integers to friendly text",
+      "rank": 3,
+      "id": "T-003"
+    },
+    {
+      "merged_from": [
+        "H-015",
+        "H-016"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "precisedelta/naturaltime",
+      "line": 548,
+      "description": "inf float raises OverflowError instead of being returned unchanged (naturaldelta(inf) returns 'inf').",
+      "trigger_input": "precisedelta(float('inf')); naturaltime(float('inf'))",
+      "expected": "'inf'",
+      "actual": "OverflowError",
+      "contract_citation": "naturaldelta docstring: values that cannot be converted ('inf' or 'nan') are returned unchanged",
+      "rank": 4,
+      "id": "T-004"
+    },
+    {
+      "merged_from": [
+        "H-003"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "ordinal",
+      "line": 133,
+      "description": "float() on huge int overflows; long digit string gives '+Inf'.",
+      "trigger_input": "ordinal(10**400); ordinal('1'*400)",
+      "expected": "ordinal string of the integer",
+      "actual": "OverflowError; '+Inf'",
+      "contract_citation": "docstring: Works for any integer or anything int() will turn into an integer",
+      "rank": 5,
+      "id": "T-005"
+    },
+    {
+      "merged_from": [
+        "H-004"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 262,
+      "description": "isfinite(float(value)) raises OverflowError for huge ints.",
+      "trigger_input": "intword(10**400)",
+      "expected": "a string",
+      "actual": "OverflowError",
+      "contract_citation": "docstring: supports googol; returns str unless value could not be coaxed into int",
+      "rank": 6,
+      "id": "T-006"
+    },
+    {
+      "merged_from": [
+        "H-005"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "apnumber",
+      "line": 333,
+      "description": "float() overflow on huge int, uncaught.",
+      "trigger_input": "apnumber(10**400)",
+      "expected": "str of value",
+      "actual": "OverflowError",
+      "contract_citation": "docstring: always returns a string unless the value was not int-able",
+      "rank": 7,
+      "id": "T-007"
+    },
+    {
+      "merged_from": [
+        "H-007"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 385,
+      "description": "float() overflow on huge int, uncaught.",
+      "trigger_input": "fractional(10**400)",
+      "expected": "str(value)",
+      "actual": "OverflowError",
+      "contract_citation": "docstring: or the str output of the value, if it could not be converted",
+      "rank": 8,
+      "id": "T-008"
+    },
+    {
+      "merged_from": [
+        "H-006"
+      ],
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 84,
+      "description": "Huge int raises OverflowError; nan raises ValueError; inf gives 'inf QB'.",
+      "trigger_input": "naturalsize(10**400); naturalsize(float('nan'))",
+      "expected": "a string",
+      "actual": "OverflowError; ValueError",
+      "contract_citation": "docstring: Returns str: Human readable representation of a filesize",
+      "rank": 9,
+      "id": "T-009"
+    }
+  ],
+  "dropped": []
+}

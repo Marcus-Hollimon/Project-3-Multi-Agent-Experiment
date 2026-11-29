@@ -1,0 +1,115 @@
+{
+  "benchmark_id": "humanize-dev",
+  "control": false,
+  "grader_seconds": 5.1,
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-002"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-002"
+    },
+    {
+      "id": "T-002",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-003"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-003"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "line": 86,
+      "skeptic": "approve",
+      "buggy": "fail:crash:OverflowError",
+      "original": "fail:crash:OverflowError",
+      "fails_on_bugs": [],
+      "verdict": "INVALID_PROOF",
+      "reason": "fails_on_original",
+      "possible_preexisting": true
+    },
+    {
+      "id": "T-005",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 548,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-006",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 139,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    }
+  ],
+  "metrics": {
+    "bugs_planted": 3,
+    "bugs_found": 2,
+    "found_bug_ids": [
+      "INJ-002",
+      "INJ-003"
+    ],
+    "missed_bug_ids": [
+      "INJ-001"
+    ],
+    "recall": 0.6667,
+    "recall_by_source": {
+      "injected": {
+        "planted": 3,
+        "found": 2,
+        "recall": 0.6667
+      }
+    },
+    "proven": 3,
+    "precision": 0.6667,
+    "true_positive_findings": 2,
+    "duplicates": 0,
+    "false_positive": 0,
+    "invalid_proof": 1,
+    "possible_preexisting": 1,
+    "possible_preexisting_ids": [
+      "T-004"
+    ],
+    "unattributed": 0,
+    "control_alarms": 0,
+    "rejected": 0,
+    "unproven": 3,
+    "unproven_rate": 0.5,
+    "skeptic_judged": 3,
+    "skeptic_agreement": 0.6667
+  },
+  "note": "Re-grade with the D-030 labels (2026-11-29). grade.json is the original record and is unchanged; verdicts and credit are identical, only INVALID_PROOF reasons gain 'fails_on_original'."
+}

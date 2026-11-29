@@ -1,0 +1,101 @@
+{
+  "benchmark_id": "humanize-dev",
+  "control": false,
+  "grader_seconds": 4.5,
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-002"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-002"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-003"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-003"
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-001"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-001"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 90,
+      "skeptic": "approve",
+      "buggy": "fail:crash:OverflowError",
+      "original": "fail:crash:OverflowError",
+      "fails_on_bugs": [],
+      "verdict": "INVALID_PROOF",
+      "reason": "fails_on_original",
+      "possible_preexisting": true
+    }
+  ],
+  "metrics": {
+    "bugs_planted": 3,
+    "bugs_found": 3,
+    "found_bug_ids": [
+      "INJ-001",
+      "INJ-002",
+      "INJ-003"
+    ],
+    "missed_bug_ids": [],
+    "recall": 1.0,
+    "recall_by_source": {
+      "injected": {
+        "planted": 3,
+        "found": 3,
+        "recall": 1.0
+      }
+    },
+    "proven": 4,
+    "precision": 0.75,
+    "true_positive_findings": 3,
+    "duplicates": 0,
+    "false_positive": 0,
+    "invalid_proof": 1,
+    "possible_preexisting": 1,
+    "possible_preexisting_ids": [
+      "T-004"
+    ],
+    "unattributed": 0,
+    "control_alarms": 0,
+    "rejected": 0,
+    "unproven": 0,
+    "unproven_rate": 0.0,
+    "skeptic_judged": 4,
+    "skeptic_agreement": 0.75
+  }
+}

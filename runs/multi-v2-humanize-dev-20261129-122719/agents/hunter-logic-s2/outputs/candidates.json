@@ -1,0 +1,10 @@
+{"candidates": [
+{"file":"src/humanize/time.py","function":"naturaldelta","line":206,"bug_class":"logic",
+"description":"Hours branch uses `3600 < delta.seconds` instead of `<=`; exactly 3600 seconds matches no branch, falls through to the final years code and returns '0 years'.",
+"trigger_input":"naturaldelta(3600)","expected":"'an hour' (60 <= seconds < 3600 is minutes; 3600 should be one hour; naturaldelta(3601) gives 'an hour')","actual":"'0 years'",
+"contract_citation":"docstring: 'Return a natural representation of a timedelta or number of seconds.' / 'The timedelta will be rounded to the nearest unit that makes sense.'"},
+{"file":"src/humanize/time.py","function":"precisedelta","line":626,"bug_class":"logic",
+"description":"Promotion of minutes to hours uses `minutes > 60` instead of `>= 60`, so a rounded 60 minutes is not promoted to an hour.",
+"trigger_input":"precisedelta(datetime.timedelta(seconds=3599,milliseconds=999,microseconds=600), minimum_unit='seconds')  (also precisedelta(3599.9, minimum_unit='minutes') path)","expected":"'1 hour' (comment: '59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more')","actual":"'60 minutes'",
+"contract_citation":"code comment: 'Due to rounding, it could be that a unit is high enough to be promoted to a higher unit. Example: 59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more.'"}
+]}
