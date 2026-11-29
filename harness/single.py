@@ -29,7 +29,7 @@ import orchestrate  # noqa: E402
 import schema  # noqa: E402
 from agent_runner import DEFAULT_EFFORT, DEFAULT_MODEL, ROOT, run_agent  # noqa: E402
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"   # v1 -> v2: coverage rule (D-033)
 MIN_CALL_BUDGET = 0.05
 
 

@@ -118,4 +118,5 @@ def test_reference_cost_uses_complete_untruncated_runs_only(tmp_path):
 
 
 def test_single_prompt_fills():
-    assert "{{" not in orchestrate.prompt_text("single", "v1", modules="m", max_findings="20")
+    for v in ("v1", "v2"):
+        assert "{{" not in orchestrate.prompt_text("single", v, modules="m", max_findings="20")
