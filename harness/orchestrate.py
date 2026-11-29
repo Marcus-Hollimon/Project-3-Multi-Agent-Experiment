@@ -105,7 +105,9 @@ def prompt_text(role: str, version: str, **fill: str) -> str:
 
 def git_commit() -> str:
     r = subprocess.run([GIT, "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
-    dirty = subprocess.run([GIT, "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
+    # Run output under runs/ is data, not code: other runs' files there must not mark the code dirty.
+    dirty = subprocess.run([GIT, "status", "--porcelain", "--", ".", ":(exclude)runs"], cwd=ROOT,
+                           capture_output=True, text=True).stdout
     return r.stdout.strip() + ("+dirty" if dirty.strip() else "")
 
 
