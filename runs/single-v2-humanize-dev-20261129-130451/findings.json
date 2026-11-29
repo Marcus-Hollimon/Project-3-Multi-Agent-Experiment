@@ -1,0 +1,88 @@
+{
+  "findings": [
+    {
+      "id": "S-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "Condition `3600 < delta.seconds` skips exactly 3600 seconds, which falls through to the years branch.",
+      "test_file": "proofs/S-001.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/time.py",
+        "function": "naturaldelta",
+        "line": 206,
+        "description": "Condition `3600 < delta.seconds` skips exactly 3600 seconds, which falls through to the years branch.",
+        "trigger_input": "naturaldelta(3600)",
+        "expected": "'an hour'",
+        "actual": "'0 years'",
+        "contract_citation": "docstring: rounded to the nearest unit that makes sense (3601s gives 'an hour')",
+        "status": "proven",
+        "test_file": "tests/proof_1.py",
+        "id": "S-001"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    },
+    {
+      "id": "S-002",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "description": "Carry check uses `minutes > 60` instead of `>= 60`, so 60 minutes is not promoted to an hour.",
+      "test_file": "proofs/S-002.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/time.py",
+        "function": "precisedelta",
+        "line": 626,
+        "description": "Carry check uses `minutes > 60` instead of `>= 60`, so 60 minutes is not promoted to an hour.",
+        "trigger_input": "precisedelta(timedelta(minutes=59,seconds=59,milliseconds=900), format='%.0f')",
+        "expected": "'1 hour'",
+        "actual": "'60 minutes'",
+        "contract_citation": "code comment/docs: rounding 59.9 minutes to 60 should become 0 minutes and one more hour",
+        "status": "proven",
+        "test_file": "tests/proof_2.py",
+        "id": "S-002"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    },
+    {
+      "id": "S-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "description": "`value <= powers[0]` returns 1000 unchanged instead of using 'thousand'.",
+      "test_file": "proofs/S-003.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/number.py",
+        "function": "intword",
+        "line": 274,
+        "description": "`value <= powers[0]` returns 1000 unchanged instead of using 'thousand'.",
+        "trigger_input": "intword(1000)",
+        "expected": "'1.0 thousand'",
+        "actual": "'1000'",
+        "contract_citation": "docstring: intword('12400') -> '12.4 thousand'; thousand is a supported unit",
+        "status": "proven",
+        "test_file": "tests/proof_3.py",
+        "id": "S-003"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    }
+  ]
+}

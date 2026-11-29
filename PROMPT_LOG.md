@@ -551,3 +551,26 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported that the baseline matches the team on the dev fixture at about a seventh of the cost, so the 3-bug fixture can't separate the systems; the official benchmark will. Asked whether the baseline prompt should require it to examine every listed module before stopping (the team covers every module by construction).
+
+---
+
+## Entry 023 — 2026-11-29 — Phase: 3 Harness
+
+### Student prompt (verbatim)
+
+> Yes, require coverage
+
+### Student decisions (recorded as student contribution)
+
+- **D-033:** the single-agent baseline prompt must require examining every listed module before stopping.
+
+### What Claude did
+
+- Wrote `agents/single.v2.md`: v1 plus a Coverage section (examine every listed module and public function, keep a module checklist in NOTES.md, finding bugs early is not a reason to stop); the final line now reports modules examined / listed. Nothing about how many bugs exist. `single.py` defaults to v2; the prompt test covers v1 and v2; 85 self-tests pass.
+- Recorded D-033. Committed (5c58f9c).
+- **Dev check** `runs/single-v2-humanize-dev-20261129-130451`: the tool log shows it read all 5 modules (v1 skipped `i18n.py`). Found and proved all 3 dev bugs, precision 1.0, $0.22, 79 s, 12 tool calls (1 harmless `/tmp` denial). Final line `DONE 3 5/5`. It wrote the checklist but did not tick modules off.
+- Updated STATUS. Committed.
+
+### Claude's response (summary)
+
+- Reported that coverage now happens. Asked to push and start the official runs.

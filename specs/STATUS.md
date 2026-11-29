@@ -1,7 +1,7 @@
 # STATUS — read this first after a compact or a clear
 
 **Last updated:** 2026-11-29
-**Current phase:** 3 — Harness, iterating on the dev fixture. Iteration 1 (prompts v2) is **kept**: recall 0.667 → 1.0 in 3 of 3 runs; precision mean 0.69 (0.33–1.0), with the drop driven by real pre-existing `inf` crashes in humanize, now labelled separately (D-030); about $1.48 per run. See `specs/ITERATIONS.md`. There are 80 self-tests. D-031 (student): the site shows precision both officially and excluding possible pre-existing bugs. **Single-agent baseline built (D-032)**, 85 self-tests. Its dev check (`runs/single-v1-humanize-dev-20261129-130012`) found all 3 dev bugs, precision 1.0, for $0.22 of its $1.46 cap, in 66 s, then stopped; it never opened `i18n.py`. So the dev fixture cannot tell the two systems apart. Open question: should the baseline prompt require it to examine every listed module? **Next:** (1) settle that question; (2) the official runs (×3 multi, ×3 single, plus ablations); (3) the React site.
+**Current phase:** 3 — Harness, iterating on the dev fixture. Iteration 1 (prompts v2) is **kept**: recall 0.667 → 1.0 in 3 of 3 runs; precision mean 0.69 (0.33–1.0), with the drop driven by real pre-existing `inf` crashes in humanize, now labelled separately (D-030); about $1.48 per run. See `specs/ITERATIONS.md`. There are 80 self-tests. D-031 (student): the site shows precision both officially and excluding possible pre-existing bugs. **Single-agent baseline built (D-032); prompt v2 requires coverage (D-033, student).** 85 self-tests. Dev checks: `single-v1` found 3/3 for $0.22 but never opened `i18n.py`; `single-v2` (`runs/single-v2-humanize-dev-20261129-130451`) read all 5 modules, found 3/3, precision 1.0, $0.22, 79 s. The dev fixture cannot separate the systems. **Next:** (1) the official runs (×3 multi, ×3 single, plus ablations); (3) the React site.
 
 ## Resume brief (context that isn't written down anywhere else)
 - **Student:** Marcus Hollimon (GitHub `Marcus-Hollimon`). Repo: https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment (public, branch `main`, pushes work without a prompt). Commit identity is set per repo to the noreply email.
@@ -16,7 +16,7 @@
 - **Survey clones** were in the session scratchpad (temporary). humanize 4.17.0 is now vendored in `benchmark/vendor/` (D-018). Historical-bug mining needs the full git history: `git clone --filter=blob:none https://github.com/python-humanize/humanize` into a scratch folder, then `benchmark/historical.py --repo <clone>` (rebuild takes ~2 min; the output is deterministic given the tag).
 - **Project venv:** `.venv\Scripts\python.exe` has pytest 9.2 + freezegun only (humanize deliberately NOT installed; tests use `PYTHONPATH=<copy>/src`).
 - **Injector facts:** 253 candidate sites in 25 of humanize's 37 functions, so one-bug-per-function caps a variant near 20–25 bugs. ~4 s per candidate. Spread over seeds 1-5 is in `benchmark/spread.json`. Avoid printing `sealed/` contents into the conversation; use `build/<id>/summary.json` (location-free).
-- **Last exchange:** PROMPT_LOG entry 022. The next entry is 023.
+- **Last exchange:** PROMPT_LOG entry 023. The next entry is 024.
 
 ## Done
 - Project chosen: proof-backed bug hunt (D-005)
