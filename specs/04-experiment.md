@@ -41,5 +41,5 @@ Likely early weaknesses (predictions to check, not assumptions): duplicate candi
 
 ## Budgets (protect the student's usage limits)
 - Each run has a hard token cap enforced by the orchestrator. Hitting it ends the run and marks it `status: complete, truncated: true`.
-- Cheaper models for high-volume roles (Hunters, Provers) are allowed. The choice is recorded in `config.json`, and model choice is itself a decision in `DECISIONS.md`.
+- **Model (D-015): every agent, and the single-agent baseline, runs `claude-sonnet-5-5` at `--effort medium`.** Same model and effort on both sides keeps the multi vs single comparison fair: any difference comes from the architecture, not the model. Changing a role's model later is an iteration with its own before/after numbers, recorded in `config.json` and `DECISIONS.md`.
 - A **small development benchmark** (a fixture with about 3 bugs) is used for debugging prompts. The full benchmark is used only for recorded runs.

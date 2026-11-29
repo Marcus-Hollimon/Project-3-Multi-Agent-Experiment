@@ -51,7 +51,12 @@ Measured from each repo's default branch. "Source lines" excludes tests, docs an
 
 **Validity filter, applied automatically:** a mutant is kept only if
 - the library's **own test suite fails** on it (proving it changes real behavior, so it is not an "equivalent mutant"), and
-- that failure is not an import or syntax error.
+- that failure is not an import or syntax error, and
+- **at least one test in the hidden `tests/` folder fails** (D-017). humanize's docstring examples also run as tests (`--doctest-modules`), and docstrings are visible to agents, so a bug caught *only* by a docstring example would be found just by running the examples. Whether a docstring example also catches it is recorded per bug (`doctest_also_fails`) so results can be split by it.
+
+Implementation: `benchmark/inject.py` (self-tests in `benchmark/test_inject.py`). Every candidate tried and the reason it was kept or rejected is written to `sealed/<id>/candidate_log.json`. A location-free `build/<id>/summary.json` (counts per operator, rejection reasons, manifest hash) is safe to print.
+
+Size limit found while building: humanize has only 37 functions, 25 with mutation sites, so one-bug-per-function caps a humanize variant near 20–25 bugs.
 
 **Layout:** bugs are spread so that each function has **at most one** planted bug, which makes matching unambiguous.
 Target: 15–25 injected bugs per variant.
@@ -59,6 +64,15 @@ Target: 15–25 injected bugs per variant.
 ### Source 3: Clean controls
 - The **unmodified** pinned library is run through the full pipeline as its own run.
 - Every "proven" bug reported there is either a **false alarm** (most likely) or a **real, previously unknown upstream bug**. The grader can't tell these apart automatically. They are reviewed by hand and the outcome is recorded, never silently dropped.
+
+## Difficulty ladder (if the benchmark turns out too easy)
+Student note (PROMPT_LOG 012): "if it's too easy for these powerful models, we can up the difficulty."
+"Too easy" is defined in advance: **v1 recall on injected bugs ≥ 0.9 with the single-agent baseline also ≥ 0.8**, because then the benchmark can't separate the systems. If that happens, move up one rung and rebuild (a new seed and a new seal, old results kept):
+1. **Tier 1 (default):** the single-token operators above.
+2. **Tier 2, subtler:** mutate only functions whose docstring doesn't spell out the exact boundary; remove the comment line next to the mutated line; prefer operators that change rare inputs (e.g. boundaries above 1e6, negative numbers, plural edge cases).
+3. **Tier 3, semantic:** historical bugs only, plus two-site mutants (two coordinated edits in one function that only fail together), plus a larger library (tabulate).
+4. **Tier 4, scale:** both libraries at once, so hunters must find bugs in ~5k lines without a hint of where.
+Each tier is a separate benchmark id; the site shows recall per tier, so "how hard does it have to get before the agents fail" becomes a result rather than a weakness.
 
 ## What agents see vs what is hidden
 | Visible to agents (`work/`) | Hidden (`benchmark/sealed/`, never mounted into agent workspaces) |

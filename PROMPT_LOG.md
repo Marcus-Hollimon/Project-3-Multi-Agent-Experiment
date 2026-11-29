@@ -231,3 +231,33 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Explained the library pick and the site plan, and asked whether to go ahead with the mutation script (`benchmark/inject.py`) next.
+
+---
+
+## Entry 012 — 2026-11-29 — Phase: 2 Benchmark
+
+### Student prompt (verbatim)
+
+> This seems good, if it's too easy for these powerful models, we can up the difficulty. Also let's make the subagents, sonnet 5.5 on medium. What do you think about that. Otherwise continue!
+
+### Student decisions (recorded as student contribution)
+
+- Accepted humanize as the library (D-009 stands).
+- All subagents run Sonnet 5.5 at medium effort (D-015).
+- If the benchmark is too easy, raise the difficulty (D-016).
+
+### What Claude did
+
+- Checked the headless CLI: `--model` and `--effort` flags both exist, so `claude -p --model claude-sonnet-5-5 --effort medium` works.
+- Agreed with Sonnet 5.5 medium and added one rule: the single-agent baseline must use the same model and effort, so the comparison measures the architecture, not the model (`04-experiment.md`, D-015).
+- Wrote a difficulty ladder into `02-benchmark.md` (D-016) with the "too easy" trigger fixed in advance: v1 recall ≥ 0.9 and baseline recall ≥ 0.8. Tiers: simple operators → subtler mutations → semantic/historical bugs → both libraries at once.
+- Vendored humanize 4.17.0 (commit a950045) into `benchmark/vendor/` with a `VENDOR.md` note (D-018). Created `.venv` with pytest and freezegun. Git-ignored `benchmark/sealed/` and `benchmark/build/` so the answer key can't reach the public repo before the reveal.
+- Wrote `benchmark/inject.py`: AST-based, seeded, no AI. Seven operators; validity filter runs humanize's 700+ tests per candidate; one bug per function; operator caps; writes the visible workspace (no tests), the sealed manifest, per-bug patches, a log of every rejected candidate, and a location-free summary.
+- Found that humanize's docstring examples run as tests and are visible to agents, so a bug now counts only if a hidden test catches it (D-017).
+- Wrote `benchmark/test_inject.py`: 11 self-tests (each operator on a known snippet, docstrings never mutated, every candidate compiles, determinism, stale edits refused). All pass.
+- Built seed 1: 20 valid bugs (5 bool swaps, 5 negations, 5 dropped guards, 2 off-by-one, 2 wrong constants, 1 return swap; 10 in time.py, 7 in number.py). Only 1 candidate was rejected as equivalent. Rebuilt the same seed to check it reproduces exactly.
+- Updated `STATUS.md`, `DECISIONS.md` (D-015 to D-018). Committed and pushed.
+
+### Claude's response (summary)
+
+- Agreed with Sonnet 5.5 medium (with the same-model baseline rule), explained the difficulty ladder, and reported the first benchmark build. Noted that humanize's small size caps a variant near 20–25 bugs and that seed 1 has no comparison-boundary bugs.
