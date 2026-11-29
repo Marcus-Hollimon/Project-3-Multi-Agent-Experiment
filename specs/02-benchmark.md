@@ -125,4 +125,8 @@ Each tier is a separate benchmark id; the site shows recall per tier, so "how ha
 3. Keep the sealed folder out of the agents' reach during runs.
 4. After the final run, commit the sealed folder. Anyone can recompute the hashes and check them against the earlier commit's timestamp.
 
+**Implementation (D-023):** `benchmark/seal.py` writes `benchmark/SEAL.txt` with three hashes per benchmark id: the manifest, the sealed folder's tree hash, and the agents' `work/` folder's tree hash. A tree hash is the sha256 of one `<file sha256>  <relative path>` line per file, sorted by path, so it doesn't depend on OS, timestamps or archive format. `seal.py --verify` recomputes everything. Self-tests are in `benchmark/test_seal.py`. At the reveal, both `sealed/` and `build/` are committed. Both are also reproducible: rerun `inject.py` with the same seed, or `historical.py` against tag 4.17.0.
+
+**Benchmarks sealed:** `humanize-dev` (seed 0, 3 bugs, dev fixture for building prompts and the harness; its results are never reported), `humanize-4.17.0-t1-s20261129` (official tier 1, seed fixed by date rule, D-022), and `humanize-4.17.0-hist` (8 historical bugs, tier 3).
+
 Practical note: the agents run locally, so "hidden" means not in their workspace and blocked by tool permissions. The public repo history is a separate concern, handled by commit-reveal.

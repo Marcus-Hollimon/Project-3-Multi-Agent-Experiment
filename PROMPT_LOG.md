@@ -326,3 +326,29 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported the 8 historical bugs and the rejection breakdown, noted that the recent fix dates help with the memorization critique, and gave the compact text.
+
+---
+
+## Entry 015 — 2026-11-29 — Phase: 2 Benchmark
+
+### Student prompt (verbatim)
+
+> continue
+
+(Sent after a `/compact` using Claude's compact text.)
+
+### Student decisions (recorded as student contribution)
+
+- None new. Continue with the plan in STATUS.
+
+### What Claude did
+
+- Built the dev fixture `humanize-dev` (seed 0, 3 bugs, all comparison_boundary; for developing prompts and the harness, never reported).
+- Fixed the official seed by rule before building: **20261129**, the build date (D-022). Seeds 0–5 were excluded because they had already been looked at. Built `humanize-4.17.0-t1-s20261129`: 20 bugs, 5 rejected as equivalent mutants.
+- The official build has 0 arith_off_by_one bugs. Checked it against the pre-set low-type rule (under 2 in more than half the seeds): arith is under 2 in 3 of 6 seeds and wrong_constant in 2 of 6, so neither is flagged. Kept the build to avoid seed shopping, and listed it as an open question.
+- Wrote `benchmark/seal.py`. It records the manifest hash plus tree hashes of each sealed folder and of each agent `work/` folder in `benchmark/SEAL.txt`. `--verify` re-checks them. Added 6 self-tests (`benchmark/test_seal.py`); all 17 benchmark self-tests pass. Pinned `sealed/` and `build/` as `-text` in `.gitattributes` (D-023).
+- Sealed all 3 benchmarks, verified, updated `02-benchmark.md` and STATUS, and committed locally. The push was blocked by the permission check, so it waits for the student's OK.
+
+### Claude's response (summary)
+
+- Reported Phase 2 done: three sealed benchmarks, the seed rule, and the zero-arith caveat. Asked for an OK to push the seal (it needs a public timestamp before any agent run). Phase 3 (grader, then orchestrator) is next.

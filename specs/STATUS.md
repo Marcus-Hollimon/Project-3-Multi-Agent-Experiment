@@ -1,7 +1,7 @@
 # STATUS — read this first after a compact or a clear
 
 **Last updated:** 2026-11-29
-**Current phase:** 2 — Benchmark. Specs approved (D-014). Claude CLI is signed in and works headless. Library picked (D-009: humanize, tabulate secondary). Site stack decided (D-013: React + Vite + Recharts, visual-first). Models fixed (D-015: Sonnet 5.5, effort medium, for every agent and the baseline). `benchmark/inject.py` works with operator balancing (D-020); 5 seeds each give 20 valid bugs. Subagent runner `harness/agent_runner.py` compacts at 300k with NOTES.md re-injection (D-019), verified live. Historical bugs mined (D-021): 8 real 2026 fixes reverted into the separate variant `humanize-4.17.0-hist` (built locally, git-ignored, not sealed). No injected benchmark is built yet (seed-1 build was deleted after the sampling change). **Next:** (1) dev fixture `inject.py --seed 0 --count 3 --id humanize-dev`; (2) pick the official injected seed and build it; (3) write `benchmark/seal.py`: sha256 of each manifest and of a deterministic archive of each sealed folder → commit `benchmark/SEAL.txt` before any agent run; (4) Phase 3 grader.
+**Current phase:** 2 — Benchmark **built and sealed**; Phase 3 (harness + grader) is next. Specs approved (D-014). Library humanize 4.17.0 (D-009). Site stack D-013 (React + Vite + Recharts). Models D-015 (Sonnet 5.5, effort medium). Subagent runner `harness/agent_runner.py` compacts at 300k with NOTES.md re-injection (D-019, verified). Three benchmarks are built locally (git-ignored) and sealed in `benchmark/SEAL.txt` (D-023): `humanize-dev` (seed 0, 3 bugs, dev fixture, never reported), `humanize-4.17.0-t1-s20261129` (official tier 1, 20 bugs, seed by date rule D-022; 0 arith_off_by_one bugs, accepted because the pre-set low-type rule doesn't flag it), `humanize-4.17.0-hist` (8 historical bugs, tier 3). `python benchmark/seal.py --verify` checks them. **The seal commit must be pushed before any agent run** (gives it a public timestamp). **Next:** Phase 3: (1) grader `harness/grade.py` (match reported bugs to the manifest by file+function, re-run each proof test on buggy vs original code, no AI) plus fixture tests; (2) orchestrator skeleton using `agent_runner.py`; (3) token logging into `runs/`; (4) first dry run on `humanize-dev`. Any rebuild of a benchmark needs a new seal committed before agent runs (old seal kept).
 
 ## Resume brief (context that isn't written down anywhere else)
 - **Student:** Marcus Hollimon (GitHub `Marcus-Hollimon`). Repo: https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment (public, branch `main`, pushes work without a prompt). Commit identity is set per repo to the noreply email.
@@ -16,7 +16,7 @@
 - **Survey clones** were in the session scratchpad (temporary). humanize 4.17.0 is now vendored in `benchmark/vendor/` (D-018). Historical-bug mining needs the full git history: `git clone --filter=blob:none https://github.com/python-humanize/humanize` into a scratch folder, then `benchmark/historical.py --repo <clone>` (rebuild takes ~2 min; the output is deterministic given the tag).
 - **Project venv:** `.venv\Scripts\python.exe` has pytest 9.2 + freezegun only (humanize deliberately NOT installed; tests use `PYTHONPATH=<copy>/src`).
 - **Injector facts:** 253 candidate sites in 25 of humanize's 37 functions, so one-bug-per-function caps a variant near 20–25 bugs. ~4 s per candidate. Spread over seeds 1-5 is in `benchmark/spread.json`. Avoid printing `sealed/` contents into the conversation; use `build/<id>/summary.json` (location-free).
-- **Last exchange:** PROMPT_LOG entry 014. The next entry is 015.
+- **Last exchange:** PROMPT_LOG entry 015. The next entry is 016.
 
 ## Done
 - Project chosen: proof-backed bug hunt (D-005)
@@ -26,17 +26,17 @@
 ## Next
 1. ~~Student reviews the specs~~ done (D-014)
 2. ~~Runner sign-in~~ done: `claude.exe` at `%LOCALAPPDATA%\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe\claude.exe` returns `is_error: false` with usage
-3. Phase 2: ~~survey and pick library (D-009)~~ → ~~vendor humanize 4.17.0~~ → ~~write `benchmark/inject.py` + self-tests (11 passing)~~ → find historical bugs → build and seal the benchmark
+3. Phase 2: ~~survey and pick library (D-009)~~ → ~~vendor humanize 4.17.0~~ → ~~write `benchmark/inject.py` + self-tests (11 passing)~~ → ~~find historical bugs~~ → ~~build and seal the benchmark~~ done (SEAL.txt)
 4. Phase 3: harness (orchestrator skeleton, grader and its fixture tests, token logging). Already done early: `harness/agent_runner.py` (headless call, 300k compaction, NOTES.md hooks, usage.json) and its live check `harness/demo_compaction.py` (evidence in `runs/_checks/`)
 
 ## Open questions
-- arith_off_by_one (mean 1.4) and wrong_constant (1.6) are borderline low; not flagged under the "<2 in most seeds" rule. Revisit if a later spread flags them.
+- arith_off_by_one (under 2 in 3 of 6 seeds, 0 in the official build) and wrong_constant (2 of 6) are borderline low; not flagged under the pre-set "<2 in more than half the seeds" rule. The student may tighten the rule and rebuild before any agent run (needs a new seal).
 - How the runner supports earlier auto-compaction (verify in Phase 3)
 
 ## Phase checklist
 - [x] 1 Specs drafted
 - [x] 1 Specs approved by student
-- [ ] 2 Benchmark built and sealed
+- [x] 2 Benchmark built and sealed
 - [ ] 3 Harness and grader, with self-tests passing
 - [ ] 4 Agents v1 and the first evaluated run
 - [ ] 5 Iterations

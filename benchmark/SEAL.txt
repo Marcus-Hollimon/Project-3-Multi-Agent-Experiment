@@ -1,0 +1,19 @@
+# Benchmark seal (commit-reveal). Written by benchmark/seal.py. Do not edit by hand.
+# Committed before any agent run; the sealed folders are revealed after the final run.
+# Verify after the reveal:  python benchmark/seal.py --verify
+# Tree hash = sha256 of the lines '<sha256 of file bytes>  <relative/path>' sorted by path.
+
+[humanize-4.17.0-hist]
+manifest_sha256 = 212ba7c25967b6135e329bbc4a852f37e2833da76ed8ca0c4f9db858b2ff11d5
+sealed_tree_sha256 = c6c3ae0754507f77d714ee7fe117bdecc3d96924ce6b816016bc2a88bd1e0cac
+work_tree_sha256 = 7490e173dcc63145a5e14676bc3c0088444fa41a5eea30e471b099a8af95603d
+
+[humanize-4.17.0-t1-s20261129]
+manifest_sha256 = 511d5a406bf51ea596979469b991e21cd231f65eb3083c848ba8f88c809aa483
+sealed_tree_sha256 = d847903d4b21062d17879d76bad704f61ef73c775f6347319c9f415007272033
+work_tree_sha256 = f6912551c95b12bc867149e11c707b8406157b9fc4a9bbffdc06f29ac427a912
+
+[humanize-dev]
+manifest_sha256 = dfbca406f39ef1ee7c8c28a648f0ec19492c78738daf862f092412e3e97ddf31
+sealed_tree_sha256 = d3548c379b452041caffbb3e5f93823c0939af1960c15b7764561fd56534f30c
+work_tree_sha256 = fc01c17641d9be080bbcdee70bf7f34c2520ee8d9b982b5ca73d2c6db284d093

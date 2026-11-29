@@ -2,3 +2,5 @@
 # so CRLF conversion on checkout would change the answer key hash.
 benchmark/vendor/** -text
 *.py text eol=lf
+benchmark/sealed/** -text
+benchmark/build/** -text
