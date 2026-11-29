@@ -1,7 +1,7 @@
 # STATUS — read this first after a compact or a clear
 
 **Last updated:** 2026-11-29
-**Current phase:** 3 — Harness. **Grader done:** `harness/grade.py` (no AI; D-024 failure rule) with 23 fixture tests in `harness/tests/test_grade.py` and the leak check `harness/leakcheck.py`. The end-to-end self-check `harness/selfcheck_oracle.py` (humanize's own hidden tests used as perfect proofs) gives recall 1.0 and precision 1.0 on all 3 sealed benchmarks, and all INVALID on the control. Its evidence is git-ignored until the reveal (D-025). Phase 2 is sealed (SEAL.txt pushed, commit 9a6aa8a): `humanize-dev` (3 bugs, dev only), `humanize-4.17.0-t1-s20261129` (official, 20), `humanize-4.17.0-hist` (8). Runner `harness/agent_runner.py` (Sonnet 5.5 medium, 300k compaction + NOTES.md hooks) is verified. **Next:** (1) agent output schemas `agents/schemas/*.json` and v1 prompts `agents/<role>.md`; (2) orchestrator `harness/orchestrate.py`: workspace copy of build/<id>/work outside the repo, leak check before each agent, stages map→hunt→triage→prove→skeptic→report, writes `runs/<run_id>/report.json` + proofs + usage; (3) token roll-up per role; (4) dry run on `humanize-dev`, then grade it.
+**Current phase:** 3 — Harness, **code complete, no live agent run yet**. Grader `harness/grade.py` (D-024) is self-checked end to end on all 3 sealed benchmarks. Orchestrator `harness/orchestrate.py` (D-026 code reporter, D-028 proof pre-check, budgets, ablation `--no-skeptic`) has offline tests with fake agents (`harness/tests/test_orchestrate.py`). Prompts are `agents/*.v1.md` and schemas `agents/schemas/*.json`. Agent sandbox (D-027): `--restricted` + `harness/hooks/guard.py`, verified live by `harness/demo_guard.py`. There are 71 self-tests. Benchmarks are sealed (SEAL.txt pushed). **Next:** (1) the student approves the first live Sonnet run; (2) dry run `python harness/orchestrate.py --benchmark humanize-dev --grade` (about 25–30 agent calls; check cost, schema failures, guard denials, NOTES.md use); (3) fix whatever breaks (prompt v1 → v2 goes through specs/ITERATIONS.md); (4) the single-agent baseline prompt; (5) the official runs (×3).
 
 ## Resume brief (context that isn't written down anywhere else)
 - **Student:** Marcus Hollimon (GitHub `Marcus-Hollimon`). Repo: https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment (public, branch `main`, pushes work without a prompt). Commit identity is set per repo to the noreply email.
@@ -16,7 +16,7 @@
 - **Survey clones** were in the session scratchpad (temporary). humanize 4.17.0 is now vendored in `benchmark/vendor/` (D-018). Historical-bug mining needs the full git history: `git clone --filter=blob:none https://github.com/python-humanize/humanize` into a scratch folder, then `benchmark/historical.py --repo <clone>` (rebuild takes ~2 min; the output is deterministic given the tag).
 - **Project venv:** `.venv\Scripts\python.exe` has pytest 9.2 + freezegun only (humanize deliberately NOT installed; tests use `PYTHONPATH=<copy>/src`).
 - **Injector facts:** 253 candidate sites in 25 of humanize's 37 functions, so one-bug-per-function caps a variant near 20–25 bugs. ~4 s per candidate. Spread over seeds 1-5 is in `benchmark/spread.json`. Avoid printing `sealed/` contents into the conversation; use `build/<id>/summary.json` (location-free).
-- **Last exchange:** PROMPT_LOG entry 017. The next entry is 018.
+- **Last exchange:** PROMPT_LOG entry 018. The next entry is 019.
 
 ## Done
 - Project chosen: proof-backed bug hunt (D-005)
@@ -37,7 +37,7 @@
 - [x] 1 Specs drafted
 - [x] 1 Specs approved by student
 - [x] 2 Benchmark built and sealed
-- [ ] 3 Harness and grader, with self-tests passing (grader + self-tests done; orchestrator next)
+- [ ] 3 Harness and grader, with self-tests passing (grader, orchestrator, sandbox and self-tests done; live dry run pending)
 - [ ] 4 Agents v1 and the first evaluated run
 - [ ] 5 Iterations
 - [ ] 6 Baseline and ablations

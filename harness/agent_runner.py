@@ -5,6 +5,8 @@
 - a state file, NOTES.md, in the agent's working directory. The agent is told to keep it
   current; after every compaction a SessionStart hook puts NOTES.md back into its context,
 - a PreCompact hook that logs every compaction to <agent_dir>/compactions.jsonl,
+- a PreToolUse guard (hooks/guard.py) that keeps every tool inside the workspace, blocks
+  installs and network use, and logs every tool call to <agent_dir>/tool_log.jsonl,
 - isolation: the workspace lives OUTSIDE this repo (so this project's CLAUDE.md, specs and
   the sealed answer key are never in its context), user/project settings are not loaded,
   and only the listed tools are allowed,
@@ -64,6 +66,8 @@ def _hook_cmd(script: str) -> str:
 def hook_settings() -> dict:
     return {
         "hooks": {
+            "PreToolUse": [{"matcher": "*",
+                            "hooks": [{"type": "command", "command": _hook_cmd("guard.py")}]}],
             "PreCompact": [{"hooks": [{"type": "command", "command": _hook_cmd("pre_compact.py")}]}],
             "SessionStart": [{"matcher": "compact",
                               "hooks": [{"type": "command", "command": _hook_cmd("after_compact.py")}]}],
@@ -89,7 +93,10 @@ def run_agent(
     max_budget_usd: float | None = None,
     timeout_s: int = 3600,
     system_append: str = "",
+    python_src: bool = True,
 ) -> dict:
+    """python_src: put the venv's python first on PATH and the workspace's src/ on PYTHONPATH,
+    so `python -c "import humanize"` and `python -m pytest` work on the agent's copy."""
     workdir, agent_dir = Path(workdir), Path(agent_dir)
     _assert_outside_repo(workdir)
     workdir.mkdir(parents=True, exist_ok=True)
@@ -113,6 +120,7 @@ def run_agent(
         "--effort", effort,
         "--autocompact", str(compact_at),
         "--settings", str(settings_path),
+        "--restricted",                   # file tools confined to the workspace
         "--setting-sources", "",          # ignore user/project/local settings files
         "--strict-mcp-config",            # no MCP servers
         "--no-session-persistence",
@@ -127,6 +135,11 @@ def run_agent(
     env = dict(os.environ)
     env["BUGHUNT_AGENT_DIR"] = str(agent_dir)
     env["BUGHUNT_ROLE"] = role
+    env["BUGHUNT_WORKSPACE"] = str(workdir.resolve())
+    if python_src:
+        env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env.get("PATH", "")
+        env["PYTHONPATH"] = str(workdir.resolve() / "src")
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
 
     t0 = time.time()
     p = subprocess.run(cmd, cwd=workdir, env=env, capture_output=True, text=True,

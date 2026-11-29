@@ -402,3 +402,35 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported the grader, its tests, the end-to-end result and the two things the self-check caught. Next: agent schemas, v1 prompts, and the orchestrator.
+
+---
+
+## Entry 018 — 2026-11-29 — Phase: 3 Harness
+
+### Student prompt (verbatim)
+
+> Push and continue
+
+### Student decisions (recorded as student contribution)
+
+- Push the grader commit and continue with the orchestrator.
+
+### What Claude did
+
+- Pushed the grader commit.
+- **Agent sandbox (D-027).** Agents need a shell to run Python, and a shell could read the sealed key or `pip install` the original humanize.
+  - Added `--restricted` to every agent, and a PreToolUse guard hook (`harness/hooks/guard.py`) that keeps all tools inside the workspace, blocks installs, git and network use, and logs every tool call. It has 26 unit tests.
+  - Live check (`harness/demo_guard.py`, Haiku): with a decoy secret next to the workspace, 5 of 5 read attempts were denied, the secret never leaked, cost $0.002.
+- **Agent contracts.** Wrote JSON schemas for every agent output (`agents/schemas/`) with a small validator (`harness/schema.py`), and v1 prompts for cartographer, hunter (one template, 4 specialists), triager, prover and skeptic (`agents/*.v1.md`).
+- **Orchestrator (`harness/orchestrate.py`).** Stages map → hunt (parallel) → triage → prove ↔ skeptic (parallel per candidate, 2 rejection rounds) → report.
+  - Each agent gets a fresh, leak-checked workspace outside the repo.
+  - Outputs are schema-checked, with one repair attempt.
+  - Every proof is re-run by code on a fresh copy before any skeptic sees it (D-028).
+  - The report is assembled by code (D-026).
+  - Budget caps, token roll-up by stage and role, and a full config record (git commit, seal and prompt hashes).
+- Five offline tests drive the whole pipeline with scripted fake agents on the toy library (schema repair, duplicates, skeptic reject → approve, pre-check catching a passing test, cannot-prove, budget cap, append-only, no-skeptic ablation), then grade it: recall 1.0, precision 1.0. All 71 self-tests pass.
+- Updated spec 01, DECISIONS (D-026 to D-028) and STATUS. Committed and pushed.
+
+### Claude's response (summary)
+
+- Reported the sandbox, contracts and orchestrator. Asked the student to approve the first live Sonnet dry run on `humanize-dev`, which spends real usage.

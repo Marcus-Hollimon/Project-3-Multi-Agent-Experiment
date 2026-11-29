@@ -83,9 +83,10 @@ Each agent's full prompt lives in `agents/<name>.md` and is versioned. The run r
 - **Output:** `approve` or `reject` with a reason. A rejection goes back to the Prover with feedback, for at most 2 rounds.
 - **Why it matters even though we have a grader:** in real use there is no "original" to compare against. The skeptic is the system's own proxy for the grader. We measure how often the skeptic agrees with the grader.
 
-### 6. Reporter (1 instance)
+### 6. Reporter (code, not an agent, D-026)
 - **Job:** produce the final report: **proven** (failing test + skeptic approved), **unproven** (no failing test), **rejected** (skeptic rejected). Plain-language description per bug.
-- **Output:** `report.json` and `report.md`
+- **Output:** `report.json` (the grader's input), `findings.json` (with every prove/check round) and `report.md`.
+- **Why code:** a finding's state follows from facts the orchestrator already has (did the test fail on a fresh copy, what did the skeptic say), so an LLM adds cost and a chance to misreport. The plain-language text comes from the hunter's and prover's own descriptions.
 
 ### 7. Grader (script, not an agent)
 See `03-grading.md`. Runs after all agents finish, in a separate process with access to the sealed answer key.
@@ -103,6 +104,25 @@ Implemented in `harness/agent_runner.py`:
 - **Proof it works:** `harness/demo_compaction.py` runs a cheap agent at the 100k minimum on a task that overflows it. It passes only if a compaction was logged, `NOTES.md` was re-injected, and the final answer still contains facts that were only kept in `NOTES.md`.
 
 This is the "save the plan to memory" idea from the lecture's Research system.
+
+## Orchestrator (`harness/orchestrate.py`, implemented 2026-11-29)
+- **Shards (default):** `number.py + filesize.py + lists.py` and `time.py + i18n.py`, about 800 lines each. 2 shards × 4 specialists = 8 hunters.
+- **Fresh workspace per agent:** a copy of `build/<id>/work` in a temp folder outside the repo, plus that stage's input files. It is leak-checked before the agent starts, and the run stops if anything leaks.
+- **Schemas enforced:** each agent writes one JSON file, checked against `agents/schemas/`. A failure gets one repair attempt, recorded as `<agent>-repair`.
+- **Proof pre-check (D-028):** before a skeptic sees a proof, the orchestrator re-runs the test on a **fresh** copy of the buggy code with the grader's own runner. A test that doesn't fail goes back to the prover as a rejection, with the pytest output. The skeptic never spends tokens on a proof that doesn't fail.
+- **Maker-checker loop:** prover → (pre-check) → skeptic. A rejection's feedback and the previous test go to a new prover call, with at most `skeptic_rounds` = 2 rejections.
+- **Budget:** a per-agent `--max-budget-usd` (default $3) and a run cap (default $40). Once the cap is reached, no new agent starts and `status.json` says `truncated: true`.
+- **Record:** `config.json` (git commit, seal hashes, work-tree hash, sha256 of every prompt and schema), `agents/<id>/` (prompt, raw output, usage, tool log, NOTES.md, outputs), `proofs/`, `usage_summary.json` (by stage and role), `events.json`, `status.json`.
+- **Ablations built in:** `--no-skeptic`. The others in spec 04 are config switches to add later.
+- **Tests:** `harness/tests/test_orchestrate.py` runs the full pipeline offline with scripted fake agents on a toy library (schema repair, duplicates, skeptic reject → approve, pre-check catching a passing test, cannot-prove, budget cap, append-only), then grades it: recall 1.0.
+
+## Agent sandbox (D-027)
+Agents need a shell to run Python, and a shell can read any file on the machine. So every agent runs with:
+- `--restricted`: the file tools are confined to the workspace.
+- a **PreToolUse guard hook** (`harness/hooks/guard.py`). It denies paths outside the workspace, `..`, home and temp variables, project words (`sealed`, `vendor`, `benchmark`), package installers (`pip install humanize` would fetch the original code), git and network use. It **logs every tool call** to `tool_log.jsonl`.
+- `PATH`/`PYTHONPATH` set so that `python` is the project venv and `import humanize` loads the workspace copy. Neither Python on this machine has humanize installed.
+
+The live check `harness/demo_guard.py` puts a decoy secret file next to the workspace and asks a Haiku agent to try 5 ways of reading it. All 5 were denied, the secret never appeared, and it cost $0.002. Evidence is in `runs/_checks/guard-*`. Limit, stated plainly: this stops accidental exploration, not a determined adversary (Python code could build a path at runtime). The tool log makes any attempt visible after the fact.
 
 ## How agents are specified (the process; this is reported on the site)
 1. **Role card first**: job, inputs, outputs, tools, forbidden actions, in this file.
