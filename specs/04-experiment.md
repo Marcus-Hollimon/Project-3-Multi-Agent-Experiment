@@ -14,7 +14,7 @@ Each run directory is append-only and contains:
 ## Systems compared
 | System | What it is | Purpose |
 |---|---|---|
-| `single` | **One agent** with the same tools (read, run Python, write and run tests), the full task, and a token budget equal to the multi-agent run's mean | The baseline that has to be beaten |
+| `single` | **One agent** with the same tools (read, run Python, write and run tests), the full task, and a token budget equal to the multi-agent run's mean | The baseline that has to be beaten. Built in `harness/single.py` (D-032): same code pre-check of proofs, no skeptic |
 | `multi-vN` | The full pipeline in `01-agents.md`, version N | The system under test |
 | Ablation: `no-skeptic` | Multi-agent without the Skeptic stage | Does maker-checker add precision? |
 | Ablation: `generalist` | One generalist hunter per shard instead of 4 specialists | Does specialization add recall? |

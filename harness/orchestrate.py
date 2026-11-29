@@ -371,6 +371,10 @@ class Run:
                 "agents": self.usage}
 
     # ---- main
+    def prompt_files(self) -> list[Path]:
+        roles = ("cartographer", "hunter", "triager", "prover", "skeptic")
+        return sorted(p for r in roles for p in AGENTS.glob(f"{r}.{self.cfg.prompt_version}.md"))
+
     def execute(self) -> dict:
         self.dir.mkdir(parents=True)
         cfg = asdict(self.cfg)
@@ -378,7 +382,7 @@ class Run:
             **cfg, "run_id": self.run_id, "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
             "git_commit": git_commit(), "seal": seal_for(self.cfg.benchmark),
             "work_tree_sha256": seal.tree_hash(self.work),
-            "prompts": {p.name: sha256(p) for p in sorted(AGENTS.glob(f"*.{self.cfg.prompt_version}.md"))},
+            "prompts": {p.name: sha256(p) for p in self.prompt_files()},
             "schemas": {p.name: sha256(p) for p in sorted((AGENTS / "schemas").glob("*.json"))},
         })
         status = {"status": "complete", "truncated": False}
