@@ -1,0 +1,9 @@
+{
+  "benchmark_id": "humanize-4.17.0-control",
+  "control": true,
+  "bugs": 0,
+  "by_file": {},
+  "source": "benchmark/vendor/humanize-4.17.0, unmodified",
+  "work_tree_sha256": "7a42ed0cd62813d1f55eff83c3b3125b24d31eda8efd053067e9e482cbb1f562",
+  "vendor_src_tree_sha256": "15a8f0b9da25b6f179b894f0424ce896e63ded864145c018c6b22f23e040acbe"
+}
