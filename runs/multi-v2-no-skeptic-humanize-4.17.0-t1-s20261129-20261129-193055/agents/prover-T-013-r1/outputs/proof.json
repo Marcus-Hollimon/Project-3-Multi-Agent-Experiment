@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturaldate appends the year for near dates and omits it for dates >~5 months away, the inverse of the docstring 'append a year for dates more than ~five months away'",
+"test_file":"tests/test_proof.py",
+"observed_failure":"assert 'Jan 03' == 'Jan 03 2028'; assert 'Dec 02 2026' == 'Dec 02'",
+"notes":"Time frozen at 2026-11-29. Near-date test relies on the docstring implying no year otherwise (naturalday default format %b %d)."}

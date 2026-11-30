@@ -1,0 +1,114 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 172,
+   "bug_class": "generalist",
+   "description": "Branch `days <= 1` should be `days < 1`; deltas of 1 day plus seconds are treated as sub-day, so 25 hours gives 'an hour' and exactly 1 day gives 'a moment' (the `days == 1` -> 'a day' branch is unreachable).",
+   "trigger_input": "naturaldelta(dt.timedelta(hours=25)); naturaldelta(dt.timedelta(days=1))",
+   "expected": "'a day'",
+   "actual": "'an hour' / 'a moment'",
+   "contract_citation": "docstring: 'The timedelta will be rounded to the nearest unit that makes sense.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldate",
+   "line": 381,
+   "bug_class": "generalist",
+   "description": "Condition is inverted: year is appended for dates near today and omitted for dates far away.",
+   "trigger_input": "naturaldate(date.today()+timedelta(days=2)) and +200 days",
+   "expected": "near date without year, far date ('more than ~five months away') with year",
+   "actual": "'Dec 01 2026' for +2 days; 'Jun 17' for +200 days",
+   "contract_citation": "docstring: 'append a year for dates more than ~five months away.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 452,
+   "bug_class": "generalist",
+   "description": "Returns min_unit (the suppressed unit) instead of the found replacement unit.",
+   "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS])",
+   "expected": "'DAYS'",
+   "actual": "HOURS",
+   "contract_citation": "docstring: \">>> _suitable_minimum_unit(Unit.HOURS, [Unit.HOURS]).name 'DAYS'\""
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 473,
+   "bug_class": "generalist",
+   "description": "Returns `unit` (loop variable, a Unit) instead of the `suppress` set; precisedelta then crashes with TypeError 'argument of type Unit is not iterable' for every call.",
+   "trigger_input": "precisedelta(61)",
+   "expected": "'1 minute and 1 second'",
+   "actual": "TypeError: argument of type 'Unit' is not iterable",
+   "contract_citation": "docstring: \"[x.name for x in sorted(_suppress_lower_units(Unit.SECONDS,[Unit.DAYS]))] -> ['MICROSECONDS','MILLISECONDS','DAYS']\""
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "precisedelta",
+   "line": 615,
+   "bug_class": "generalist",
+   "description": "`secs > 60` should be `>= 60`; 60 seconds is not promoted to a minute.",
+   "trigger_input": "precisedelta(minimum_unit with rounding giving 60 seconds, e.g. 59.999s with format '%d')",
+   "expected": "'1 minute'",
+   "actual": "'60 seconds'",
+   "contract_citation": "comment: 'Due to rounding ... 59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 697,
+   "bug_class": "generalist",
+   "description": "Returns the string `result` instead of the converted int/float `value`.",
+   "trigger_input": "_rounding_by_fmt('%d', 3.7)",
+   "expected": "3 (int)",
+   "actual": "'3' (str)",
+   "contract_citation": "docstring: 'the returned value will be of type `int`... we will return a float.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 320,
+   "bug_class": "generalist",
+   "description": "Condition inverted: naive datetimes and non-datetimes (ints, timedeltas) are converted via .timestamp(), crashing with AttributeError; aware datetimes pass through unconverted.",
+   "trigger_input": "naturaltime(30); naturaltime(dt.timedelta(hours=3))",
+   "expected": "'30 seconds ago' / '3 hours from now'",
+   "actual": "AttributeError: 'int' object has no attribute 'timestamp'",
+   "contract_citation": "docstring: 'value (datetime.datetime, datetime.timedelta, int or float): A datetime, a timedelta, or a number of seconds.'"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 0,
+   "bug_class": "generalist",
+   "description": "`locale is None and locale.startswith('en')` should be `or`; activate(None) raises AttributeError and 'en' locales are not handled.",
+   "trigger_input": "activate(None)",
+   "expected": "returns NullTranslations (no translation)",
+   "actual": "AttributeError: 'NoneType' object has no attribute 'startswith'",
+   "contract_citation": "docstring: 'If `None`, defaults to no translation. Similar to calling deactivate().'"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "_get_default_locale_path",
+   "line": 0,
+   "bug_class": "generalist",
+   "description": "`if package: return None` is inverted; with a valid package it always returns None so activate('fr_FR') without path raises FileNotFoundError.",
+   "trigger_input": "activate('fr_FR')",
+   "expected": "loads bundled locale",
+   "actual": "FileNotFoundError: Humanize cannot determinate the default location of the 'locale' folder",
+   "contract_citation": "docstring of activate: 'Search for locale in directory `path`' (path optional; Raises FileNotFoundError only 'If humanize cannot find the locale folder')"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "Unit.__lt__",
+   "line": 46,
+   "bug_class": "generalist",
+   "description": "Returns `other` instead of NotImplemented for non-Unit comparisons (truthy garbage).",
+   "trigger_input": "Unit.DAYS < 5",
+   "expected": "TypeError",
+   "actual": "returns 5 (truthy)",
+   "contract_citation": "Python comparison protocol"
+  }
+ ]
+}

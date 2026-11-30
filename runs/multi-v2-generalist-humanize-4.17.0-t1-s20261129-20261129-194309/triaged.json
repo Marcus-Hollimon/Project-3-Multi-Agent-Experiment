@@ -1,0 +1,242 @@
+{
+  "candidates": [
+    {
+      "merged_from": [
+        "H-001"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 202,
+      "description": "Returns the original value instead of formatted result string.",
+      "trigger_input": "intcomma(1000)",
+      "expected": "'1,000'",
+      "actual": "1000 (int, unformatted)",
+      "contract_citation": "docstring: '>>> intcomma(\"1000\")' -> '1,000'",
+      "rank": 1,
+      "id": "T-001"
+    },
+    {
+      "merged_from": [
+        "H-003",
+        "H-004"
+      ],
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "description": "Condition for stepping up the suffix is inverted, so exp is incremented normally; wrong unit and tiny value. Also: naturalsize(3000, False, True) -> '0.0M'",
+      "trigger_input": "naturalsize(3000000)",
+      "expected": "'3.0 MB'",
+      "actual": "'0.0 GB'",
+      "contract_citation": "docstring: '>>> naturalsize(3000000)' -> '3.0 MB'",
+      "rank": 2,
+      "id": "T-002"
+    },
+    {
+      "merged_from": [
+        "H-015"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 473,
+      "description": "Returns the loop variable `unit` instead of the `suppress` set; precisedelta crashes for any input.",
+      "trigger_input": "precisedelta(dt.timedelta(seconds=3633,days=2,microseconds=123000))",
+      "expected": "'2 days, 1 hour and 33.12 seconds'",
+      "actual": "TypeError: argument of type 'Unit' is not iterable",
+      "contract_citation": "docstring: \">>> precisedelta(delta) -> '2 days, 1 hour and 33.12 seconds'\"; _suppress_lower_units example returns sorted list of units",
+      "rank": 3,
+      "id": "T-003"
+    },
+    {
+      "merged_from": [
+        "H-011",
+        "H-012"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 320,
+      "description": "Inverted condition: non-aware values (floats, timedeltas, naive datetimes) get .timestamp() called, crashing; aware datetimes are passed through unconverted. Also: naturaltime(dt.timedelta(seconds=30)) -> AttributeError: 'datetime.timedelta' object has no attribute 'timestamp'",
+      "trigger_input": "naturaltime(30)",
+      "expected": "'30 seconds ago'",
+      "actual": "AttributeError: 'int' object has no attribute 'timestamp'",
+      "contract_citation": "docstring: 'Convert aware datetime to naive datetime and pass through any other type.'; naturaltime accepts 'a datetime, a timedelta, or a number of seconds'",
+      "rank": 4,
+      "id": "T-004"
+    },
+    {
+      "merged_from": [
+        "H-007",
+        "H-008"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 401,
+      "description": "Mixed fraction branch is inverted: whole part dropped when nonzero, and for zero whole part prints '0 3/10'. Also: fractional(-0.3) -> '0 3/10'",
+      "trigger_input": "fractional(1.3)",
+      "expected": "'1 3/10'",
+      "actual": "'3/10'",
+      "contract_citation": "docstring: fractional(1.3) -> '1 3/10'; fractional(0.3) -> '3/10' (actual '0 3/10')",
+      "rank": 5,
+      "id": "T-005"
+    },
+    {
+      "merged_from": [
+        "H-019"
+      ],
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "description": "`locale is None and locale.startswith('en')` should be `or`: activate(None) raises AttributeError, and 'en_GB' isn't treated as no-translation.",
+      "trigger_input": "activate(None)",
+      "expected": "returns NullTranslations, sets no translation",
+      "actual": "AttributeError: 'NoneType' object has no attribute 'startswith'",
+      "contract_citation": "docstring: 'If None, defaults to no translation. Similar to calling deactivate().'",
+      "rank": 6,
+      "id": "T-006"
+    },
+    {
+      "merged_from": [
+        "H-020"
+      ],
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 46,
+      "description": "Inverted check `if package: return None` \u2014 returns None when package is known, and otherwise calls files(None).",
+      "trigger_input": "humanize.activate('fr_FR')",
+      "expected": "default locale folder found",
+      "actual": "FileNotFoundError 'cannot determinate the default location'",
+      "contract_citation": "docstring: 'Search for locale in directory path.' / Raises FileNotFoundError only 'If humanize cannot find the locale folder.'",
+      "rank": 7,
+      "id": "T-007"
+    },
+    {
+      "merged_from": [
+        "H-005"
+      ],
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "description": "Huge values raise IndexError.",
+      "trigger_input": "naturalsize(10**34*3)",
+      "expected": "'30000.0 QB'",
+      "actual": "IndexError: tuple index out of range",
+      "contract_citation": "docstring: naturalsize(10**34 * 3) -> '30000.0 QB'",
+      "rank": 8,
+      "id": "T-008"
+    },
+    {
+      "merged_from": [
+        "H-006"
+      ],
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "description": "Rounding carry not handled (999999 -> 1000.0 kB, should step to MB) because inverted condition.",
+      "trigger_input": "naturalsize(999999)",
+      "expected": "'1.0 MB'",
+      "actual": "'1000.0 kB'",
+      "contract_citation": "code comment: 'step up one suffix so the result reads \"1.0 MB\"'",
+      "rank": 9,
+      "id": "T-009"
+    },
+    {
+      "merged_from": [
+        "H-013"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "description": "Inverted threshold: year appended for dates near today and omitted for far dates.",
+      "trigger_input": "naturaldate(date.today()+timedelta(days=200)) / +5 days",
+      "expected": "'Jun 17 2027'-style with year for far; no year for near",
+      "actual": "far: 'Jun 17' (no year); near: 'Dec 04 2026'",
+      "contract_citation": "docstring: 'Like naturalday, but append a year for dates more than ~five months away.'",
+      "rank": 10,
+      "id": "T-010"
+    },
+    {
+      "merged_from": [
+        "H-002"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 272,
+      "description": "Threshold uses <= so exactly 1000 isn't converted.",
+      "trigger_input": "intword(1000)",
+      "expected": "'1.0 thousand'",
+      "actual": "'1000'",
+      "contract_citation": "docstring: '>>> intword(\"12400\")' -> '12.4 thousand'; thousand is a supported unit",
+      "rank": 11,
+      "id": "T-011"
+    },
+    {
+      "merged_from": [
+        "H-010"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "description": "Condition `days <= 1` instead of `days < 1` sends exactly one day into the sub-day branch; with seconds==0 it returns 'a moment'.",
+      "trigger_input": "naturaldelta(dt.timedelta(days=1))",
+      "expected": "'a day'",
+      "actual": "'a moment'",
+      "contract_citation": "docstring: 'Return a natural representation of a timedelta or number of seconds.'",
+      "rank": 12,
+      "id": "T-012"
+    },
+    {
+      "merged_from": [
+        "H-016"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 701,
+      "description": "Returns the formatted string `result` instead of the numeric `value` (int/float), contradicting docstring about returned type.",
+      "trigger_input": "_rounding_by_fmt('%0.2f', 1.5)",
+      "expected": "float 1.5 (int for '%d')",
+      "actual": "'1.50' (str)",
+      "contract_citation": "docstring: 'the returned value will be of type int ... we will return a float.'",
+      "rank": 13,
+      "id": "T-013"
+    },
+    {
+      "merged_from": [
+        "H-014"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 452,
+      "description": "Returns min_unit instead of the found unrelated greater unit `unit`; docstring examples fail ('DAYS' expected).",
+      "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS]).name",
+      "expected": "'DAYS'",
+      "actual": "'HOURS'",
+      "contract_citation": "docstring: \">>> _suitable_minimum_unit(Unit.HOURS, [Unit.HOURS]).name -> 'DAYS'\"",
+      "rank": 14,
+      "id": "T-014"
+    },
+    {
+      "merged_from": [
+        "H-009"
+      ],
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 145,
+      "description": "Empty iterable returns a single space rather than empty string.",
+      "trigger_input": "natural_list([])",
+      "expected": "''",
+      "actual": "' '",
+      "contract_citation": "docstring: 'A string with commas and 'and' in the right places.'",
+      "rank": 15,
+      "id": "T-015"
+    }
+  ],
+  "dropped": [
+    {
+      "id": "H-017",
+      "reason": "claimed actual not reproducible on current code (precisedelta crashes earlier due to H-015); only a code comment cited"
+    },
+    {
+      "id": "H-018",
+      "reason": "no documented behavior cited; only generic Python protocol"
+    }
+  ]
+}

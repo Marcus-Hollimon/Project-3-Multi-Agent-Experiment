@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The precisedelta docstring (time.py:490) and README promise '2 days, 1 hour and 33.12 seconds' for this exact input; the test asserts it. It fails because _suppress_lower_units returns the loop variable `unit` instead of the `suppress` set, so `unit in suppress` raises TypeError.","feedback":""}

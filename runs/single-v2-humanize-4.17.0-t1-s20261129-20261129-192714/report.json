@@ -1,0 +1,123 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "run_id": "single-v2-humanize-4.17.0-t1-s20261129-20261129-192714",
+  "findings": [
+    {
+      "id": "S-001",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 108,
+      "description": "Inverted condition makes exponent always step up one suffix (and IndexError for huge values).",
+      "test_file": "proofs/S-001.py"
+    },
+    {
+      "id": "S-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 202,
+      "description": "Returns the input value instead of the formatted result.",
+      "test_file": "proofs/S-002.py"
+    },
+    {
+      "id": "S-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 272,
+      "description": "<= instead of <: 1000 is not converted to '1.0 thousand'.",
+      "test_file": "proofs/S-003.py"
+    },
+    {
+      "id": "S-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 401,
+      "description": "Mixed fraction drops the whole part.",
+      "test_file": "proofs/S-004.py"
+    },
+    {
+      "id": "S-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 599,
+      "description": "No scientific fallback for huge values; IndexError.",
+      "test_file": "proofs/S-005.py"
+    },
+    {
+      "id": "S-006",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "description": "'and' instead of 'or': activate(None) raises AttributeError.",
+      "test_file": "proofs/S-006.py"
+    },
+    {
+      "id": "S-007",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 46,
+      "description": "Inverted `if package` returns None so default path is never found.",
+      "test_file": "proofs/S-007.py"
+    },
+    {
+      "id": "S-008",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "description": "days <= 1 instead of days < 1, so 1 day 5 hours reported as hours.",
+      "test_file": "proofs/S-008.py"
+    },
+    {
+      "id": "S-009",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 321,
+      "description": "Condition inverted: naive datetimes/numbers get .timestamp() called, crashing.",
+      "test_file": "proofs/S-009.py"
+    },
+    {
+      "id": "S-010",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "description": "Inverted condition: year appended for near dates, not far ones.",
+      "test_file": "proofs/S-010.py"
+    },
+    {
+      "id": "S-011",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 452,
+      "description": "Returns min_unit instead of the found unit.",
+      "test_file": "proofs/S-011.py"
+    },
+    {
+      "id": "S-012",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 473,
+      "description": "Returns last loop `unit` instead of the suppress set; precisedelta crashes with TypeError for any input.",
+      "test_file": "proofs/S-012.py"
+    },
+    {
+      "id": "S-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 701,
+      "description": "Returns the formatted string instead of the parsed number.",
+      "test_file": "proofs/S-013.py"
+    }
+  ]
+}

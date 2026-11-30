@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturalsize(999999) returns '1000.0 kB' but the code comment in naturalsize promises stepping up one suffix so it reads '1.0 MB' (condition is inverted)",
+"test_file":"tests/test_proof.py",
+"observed_failure":"AssertionError: assert '1000.0 kB' == '1.0 MB'; binary: '1024.0 KiB' == '1.0 MiB'",
+"notes":"Contract is the in-code comment at filesize.py ~line 103-106, not a docstring; the intended behavior is explicit there."}

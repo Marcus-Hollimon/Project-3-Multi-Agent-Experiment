@@ -1,0 +1,1 @@
+{"status":"proven","claim":"intcomma(1_000_000) returns the int 1000000 instead of '1,000,000' as the docstring promises","test_file":"tests/test_proof.py","observed_failure":"AssertionError: assert 1000000 == '1,000,000'","notes":"Also returns a non-str; docstring examples intcomma('1000') -> '1,000' and 3000 -> '3,000' are asserted too."}

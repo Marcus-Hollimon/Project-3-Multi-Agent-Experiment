@@ -1,0 +1,59 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 101,
+   "bug_class": "boundary",
+   "description": "Step-up condition is inverted: exp is incremented when no rounding carry occurs, so the suffix is one too large (and index error at top).",
+   "trigger_input": "naturalsize(3000000)",
+   "expected": "'3.0 MB'",
+   "actual": "'0.0 GB'; naturalsize(1000)->'0.0 MB'; naturalsize(999999)->'1000.0 kB'; naturalsize(3*10**34) IndexError",
+   "contract_citation": "docstring: '>>> naturalsize(3000000)' -> '3.0 MB'; '30000.0 QB'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 262,
+   "bug_class": "boundary",
+   "description": "`value <= powers[0]` treats exactly 1000 as below the thousand threshold; should be `<`.",
+   "trigger_input": "intword(1000)",
+   "expected": "'1.0 thousand'",
+   "actual": "'1000'",
+   "contract_citation": "docstring: intword('12400') -> '12.4 thousand' (thousand is a supported unit)"
+  },
+  {
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 28,
+   "bug_class": "boundary",
+   "description": "Empty input returns a single space instead of empty string.",
+   "trigger_input": "natural_list([])",
+   "expected": "''",
+   "actual": "' '",
+   "contract_citation": "docstring: 'Convert an iterable of items into a human-readable string with commas and and'; empty list yields no items"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 378,
+   "bug_class": "boundary",
+   "description": "When whole_number is nonzero the whole part is dropped from mixed fraction.",
+   "trigger_input": "fractional(1.3)",
+   "expected": "'1 3/10'",
+   "actual": "'3/10'",
+   "contract_citation": "docstring: '>>> fractional(1.3)' -> '1 3/10'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 166,
+   "bug_class": "boundary",
+   "description": "Returns the input value rather than the formatted result, so no commas are added.",
+   "trigger_input": "intcomma(1000)",
+   "expected": "'1,000'",
+   "actual": "1000 (unformatted)",
+   "contract_citation": "docstring: \"intcomma('1000')\" -> '1,000'"
+  }
+ ]
+}

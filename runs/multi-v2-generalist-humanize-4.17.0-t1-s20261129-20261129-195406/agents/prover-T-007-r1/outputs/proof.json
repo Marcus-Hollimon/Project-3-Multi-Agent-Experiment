@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "_suppress_lower_units(Unit.SECONDS,[Unit.DAYS]) returns a single Unit (last loop variable) instead of the extended set promised by its docstring ['MICROSECONDS','MILLISECONDS','DAYS']",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "TypeError: 'Unit' object is not iterable on sorted(result)",
+ "notes": "Source ends with 'return unit' rather than 'return suppress'. Docstring doctest is the contract."}

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"metric() docstring says too huge/tiny values fall back to scientific() and shows metric(1e40) -> '1.00 x 10⁴⁰'. Test asserts exactly that and, for 1e-35, equality with scientific(1e-35, 2) (2 decimals matches the documented '1.00' form). Code raises IndexError in the prefix lookup for both, so the failure is the real bug.","feedback":""}

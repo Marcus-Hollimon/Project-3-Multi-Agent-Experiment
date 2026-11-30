@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The docstring of _suitable_minimum_unit promises HOURS suppressed -> 'DAYS' and HOURS+DAYS suppressed -> 'MONTHS'; the test asserts exactly these. It fails because the loop returns min_unit instead of unit.","feedback":""}

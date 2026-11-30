@@ -1,0 +1,1 @@
+{"status":"proven","claim":"_rounding_by_fmt returns the formatted string (e.g. '1.50') instead of the float/int value its docstring promises","test_file":"tests/test_proof.py","observed_failure":"assert isinstance('1.50', float) fails; '1' is not int","notes":"computed `value` is discarded; function returns `result`"}

@@ -1,0 +1,288 @@
+{
+ "candidates": [
+  {
+   "merged_from": [
+    "H-001",
+    "H-007",
+    "H-011",
+    "H-015",
+    "H-021"
+   ],
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 107,
+   "description": "Inverted step-up/rounding-carry condition: exp incremented in the normal case, wrong unit; IndexError for huge values",
+   "trigger_input": "naturalsize(3000000); naturalsize(999999); naturalsize(10**34*3)",
+   "expected": "'3.0 MB'; '1.0 MB'; '30000.0 QB'",
+   "actual": "'0.0 GB'; '1000.0 kB'; IndexError",
+   "contract_citation": "docstring: naturalsize(3000000) -> '3.0 MB'; naturalsize(10**34 * 3) -> '30000.0 QB'",
+   "rank": 1
+  },
+  {
+   "merged_from": [
+    "H-005",
+    "H-010",
+    "H-014",
+    "H-018"
+   ],
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 202,
+   "description": "Returns the input value instead of the formatted string",
+   "trigger_input": "intcomma(1000)",
+   "expected": "'1,000'",
+   "actual": "1000 (int)",
+   "contract_citation": "docstring: intcomma(\"1000\") -> '1,000'",
+   "rank": 2
+  },
+  {
+   "merged_from": [
+    "H-003",
+    "H-008",
+    "H-012",
+    "H-016",
+    "H-022"
+   ],
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 401,
+   "description": "Whole part dropped from mixed fraction when whole number nonzero",
+   "trigger_input": "fractional(1.3)",
+   "expected": "'1 3/10'",
+   "actual": "'3/10'",
+   "contract_citation": "docstring: fractional(1.3) -> '1 3/10'",
+   "rank": 3
+  },
+  {
+   "merged_from": [
+    "H-013"
+   ],
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 401,
+   "description": "Pure fractions get a spurious '0 ' prefix",
+   "trigger_input": "fractional(0.3)",
+   "expected": "'3/10'",
+   "actual": "'0 3/10'",
+   "contract_citation": "docstring: fractional(0.3) -> '3/10'",
+   "rank": 4
+  },
+  {
+   "merged_from": [
+    "H-033",
+    "H-039",
+    "H-042",
+    "H-053"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 473,
+   "description": "Returns loop variable `unit` instead of the extended `suppress` set; precisedelta crashes for every call",
+   "trigger_input": "precisedelta(60)",
+   "expected": "'1 minute'",
+   "actual": "TypeError: argument of type 'Unit' is not iterable",
+   "contract_citation": "docstring: _suppress_lower_units(Unit.SECONDS,[Unit.DAYS]) -> ['MICROSECONDS','MILLISECONDS','DAYS']; precisedelta examples",
+   "rank": 5
+  },
+  {
+   "merged_from": [
+    "H-032",
+    "H-038",
+    "H-046",
+    "H-056"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 320,
+   "description": "Condition inverted: .timestamp() called on non-datetime values, aware datetimes not converted",
+   "trigger_input": "naturaltime(30)",
+   "expected": "'30 seconds ago'",
+   "actual": "AttributeError: 'int' object has no attribute 'timestamp'",
+   "contract_citation": "docstring: 'Convert aware datetime to naive datetime and pass through any other type.'; naturaltime accepts datetime, timedelta, or number of seconds",
+   "rank": 6
+  },
+  {
+   "merged_from": [
+    "H-025",
+    "H-031",
+    "H-045",
+    "H-050"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 172,
+   "description": "`days <= 1` sends >=1-day deltas into sub-day branch; `days == 1` -> 'a day' unreachable",
+   "trigger_input": "naturaldelta(timedelta(days=1)); naturaldelta(timedelta(hours=25))",
+   "expected": "'a day'",
+   "actual": "'a moment'; 'an hour'",
+   "contract_citation": "docstring: timedelta rounded to the nearest unit that makes sense",
+   "rank": 7
+  },
+  {
+   "merged_from": [
+    "H-026",
+    "H-030",
+    "H-047",
+    "H-051"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "naturaldate",
+   "line": 381,
+   "description": "Year-append condition inverted: near dates get year, dates >~5 months away don't",
+   "trigger_input": "naturaldate(today+10d); naturaldate(today+300d)",
+   "expected": "near without year; far with year",
+   "actual": "'Dec 09 2026' near; 'Sep 25' far",
+   "contract_citation": "docstring: append a year for dates more than ~five months away",
+   "rank": 8
+  },
+  {
+   "merged_from": [
+    "H-029",
+    "H-036",
+    "H-049",
+    "H-057"
+   ],
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 78,
+   "description": "`and` instead of `or`: activate(None) dereferences None",
+   "trigger_input": "activate(None)",
+   "expected": "NullTranslations like deactivate()",
+   "actual": "AttributeError: 'NoneType' has no attribute 'startswith'",
+   "contract_citation": "docstring: 'If None, defaults to no translation. Similar to calling deactivate().'",
+   "rank": 9
+  },
+  {
+   "merged_from": [
+    "H-037",
+    "H-058"
+   ],
+   "file": "src/humanize/i18n.py",
+   "function": "_get_default_locale_path",
+   "line": 46,
+   "description": "Inverted `if package`: returns None when package exists, bundled locale never found",
+   "trigger_input": "activate('fr_FR')",
+   "expected": "loads bundled locale",
+   "actual": "FileNotFoundError: Humanize cannot determinate the default location",
+   "contract_citation": "docstring of activate: path optional; FileNotFoundError only if locale folder can't be found",
+   "rank": 10
+  },
+  {
+   "merged_from": [
+    "H-028",
+    "H-034",
+    "H-040",
+    "H-044",
+    "H-052"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 452,
+   "description": "Returns min_unit instead of found greater unit when min unit suppressed",
+   "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS]).name",
+   "expected": "'DAYS'",
+   "actual": "'HOURS'",
+   "contract_citation": "docstring doctest: _suitable_minimum_unit(Unit.HOURS, [Unit.HOURS]).name -> 'DAYS'",
+   "rank": 11
+  },
+  {
+   "merged_from": [
+    "H-041",
+    "H-043",
+    "H-055"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 701,
+   "description": "Returns formatted string `result` instead of parsed int/float",
+   "trigger_input": "_rounding_by_fmt('%d', 3.7); _rounding_by_fmt('%0.2f',1.5)",
+   "expected": "3 (int); 1.5 (float)",
+   "actual": "'3'; '1.50' (str)",
+   "contract_citation": "docstring: '%d' -> returned value of type int; rounding formats -> float",
+   "rank": 12
+  },
+  {
+   "merged_from": [
+    "H-002",
+    "H-006",
+    "H-017",
+    "H-019"
+   ],
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 272,
+   "description": "`value <= powers[0]` so exactly 1000 isn't converted to thousand",
+   "trigger_input": "intword(1000)",
+   "expected": "'1.0 thousand'",
+   "actual": "'1000'",
+   "contract_citation": "docstring: intword('12400') -> '12.4 thousand' (thousands supported)",
+   "rank": 13
+  },
+  {
+   "merged_from": [
+    "H-004",
+    "H-009",
+    "H-020"
+   ],
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 34,
+   "description": "Empty input returns ' ' instead of ''",
+   "trigger_input": "natural_list([])",
+   "expected": "''",
+   "actual": "' '",
+   "contract_citation": "docstring Returns: string with commas and 'and' in the right places (weak for empty)",
+   "rank": 14
+  },
+  {
+   "merged_from": [
+    "H-023"
+   ],
+   "file": "src/humanize/number.py",
+   "function": "metric",
+   "line": 585,
+   "description": "Huge/tiny values raise IndexError instead of falling back to scientific()",
+   "trigger_input": "metric(1e40)",
+   "expected": "'1.00 x 10^40' (scientific)",
+   "actual": "IndexError: string index out of range",
+   "contract_citation": "docstring: metric(1e40) -> '1.00 x 10⁴⁰'",
+   "rank": 15
+  },
+  {
+   "merged_from": [
+    "H-024"
+   ],
+   "file": "src/humanize/number.py",
+   "function": "_format_not_finite",
+   "line": 89,
+   "description": "-inf returns '' instead of '-Inf'",
+   "trigger_input": "intword(float('-inf'))",
+   "expected": "'-Inf'",
+   "actual": "''",
+   "contract_citation": "helper 'handle infinite and nan cases' (weak; symmetry with +Inf)",
+   "rank": 16
+  }
+ ],
+ "dropped": [
+  {
+   "id": "H-027",
+   "reason": "actual not reproducible: precisedelta crashes earlier (TypeError); secs>60 claim by inspection only, also masked by str-returning _rounding_by_fmt"
+  },
+  {
+   "id": "H-035",
+   "reason": "not reproducible; by code inspection only, masked by other bugs"
+  },
+  {
+   "id": "H-048",
+   "reason": "not reproducible; by code inspection only, masked by other bugs"
+  },
+  {
+   "id": "H-054",
+   "reason": "not reproducible; by code inspection only, masked by other bugs"
+  },
+  {
+   "id": "H-059",
+   "reason": "cites Python comparison protocol, not documented library behavior"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"naturaltime docstring says value may be datetime, timedelta, int or float, and ints/floats are past tense by default; the upstream behavior for 3 and timedelta(seconds=3) is \"3 seconds ago\". Both tests fail because _convert_aware_datetime calls value.timestamp() on non-datetimes (inverted condition), giving AttributeError.","feedback":""}

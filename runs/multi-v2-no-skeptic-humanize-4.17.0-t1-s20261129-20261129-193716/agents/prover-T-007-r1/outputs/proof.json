@@ -1,0 +1,4 @@
+{"status":"proven","claim":"intword(1000) returns '1000' but the documented pattern (threshold value gets the unit, as intword(1000000)=='1.0 million'; 12400 -> '12.4 thousand') implies '1.0 thousand'; code uses `value <= powers[0]`",
+"test_file":"tests/test_proof.py",
+"observed_failure":"assert '1000' == '1.0 thousand'",
+"notes":"Docs don't show 1000 exactly; inferred from the million example and inconsistency with intword(1001)=='1.0 thousand'."}

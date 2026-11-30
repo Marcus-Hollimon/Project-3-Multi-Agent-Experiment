@@ -1,0 +1,1 @@
+{"status":"proven","claim":"naturaldelta(timedelta(days=1)) returns 'a moment' instead of 'a day'","test_file":"tests/test_proof.py","observed_failure":"AssertionError: assert 'a moment' == 'a day'","notes":"Docstring: natural representation of a timedelta; 86400s is one day, as in naturaldelta(timedelta(days=1, seconds=1)) -> 'a day'."}

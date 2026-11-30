@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "intword(1000) returns '1000' but 1000 is exactly the thousand boundary; docs convert 12400 to '12.4 thousand' and 1000000 to '1.0 million', so '1.0 thousand' is expected (code uses value <= powers[0])",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "AssertionError: assert '1000' == '1.0 thousand'",
+ "notes": "Docstring does not state 1000 explicitly; expectation is implied by the thousand example and by 1_000_000 -> '1.0 million' (inclusive boundary). intword(1001) already gives '1.0 thousand', showing the inconsistency."}

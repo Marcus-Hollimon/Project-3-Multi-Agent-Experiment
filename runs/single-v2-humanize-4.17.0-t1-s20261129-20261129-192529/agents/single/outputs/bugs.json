@@ -1,0 +1,160 @@
+{
+ "findings": [
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 105,
+   "description": "Step-up condition negated: exp is bumped when it should not be, so units are one too large.",
+   "trigger_input": "naturalsize(3000000)",
+   "expected": "'3.0 MB'",
+   "actual": "'0.0 GB'",
+   "contract_citation": "docstring: naturalsize(3000000) -> '3.0 MB'",
+   "status": "proven",
+   "test_file": "tests/proof_1.py"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 190,
+   "description": "Returns the input value instead of the formatted result string.",
+   "trigger_input": "intcomma(1000)",
+   "expected": "'1,000'",
+   "actual": "1000 (int)",
+   "contract_citation": "docstring: intcomma(1_000_000) -> '1,000,000'",
+   "status": "proven",
+   "test_file": "tests/proof_2.py"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 258,
+   "description": "Uses <= powers[0] so 1000 is not converted to thousand.",
+   "trigger_input": "intword(1000)",
+   "expected": "'1.0 thousand'",
+   "actual": "'1000'",
+   "contract_citation": "docstring: intword('12400') -> '12.4 thousand' pattern",
+   "status": "proven",
+   "test_file": "tests/proof_3.py"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 367,
+   "description": "Mixed fractions drop the whole part.",
+   "trigger_input": "fractional(1.3)",
+   "expected": "'1 3/10'",
+   "actual": "'3/10'",
+   "contract_citation": "docstring: fractional(1.3) -> '1 3/10'",
+   "status": "proven",
+   "test_file": "tests/proof_4.py"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 63,
+   "description": "'and' should be 'or': activate(None) crashes with AttributeError.",
+   "trigger_input": "activate(None)",
+   "expected": "no translation, like deactivate()",
+   "actual": "AttributeError",
+   "contract_citation": "docstring: If None, defaults to no translation",
+   "status": "proven",
+   "test_file": "tests/proof_5.py"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "_get_default_locale_path",
+   "line": 48,
+   "description": "Inverted condition: returns None whenever a package exists.",
+   "trigger_input": "_get_default_locale_path()",
+   "expected": "path to locale folder",
+   "actual": "None",
+   "contract_citation": "activate docs: path optional, searches default locale folder",
+   "status": "proven",
+   "test_file": "tests/proof_6.py"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 262,
+   "description": "Condition inverted: non-datetime values (numbers) crash with AttributeError.",
+   "trigger_input": "naturaltime(5)",
+   "expected": "'5 seconds ago'",
+   "actual": "AttributeError",
+   "contract_citation": "naturaltime docs: value may be number of seconds",
+   "status": "proven",
+   "test_file": "tests/proof_7.py"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 150,
+   "description": "days <= 1 instead of < 1: exactly one day yields 'a moment'.",
+   "trigger_input": "naturaldelta(timedelta(days=1))",
+   "expected": "'a day'",
+   "actual": "'a moment'",
+   "contract_citation": "naturaldelta: natural representation of timedelta",
+   "status": "proven",
+   "test_file": "tests/proof_8.py"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldate",
+   "line": 330,
+   "description": "Condition inverted: year appended for near dates instead of dates > ~5 months away.",
+   "trigger_input": "naturaldate(date 5 months+ away)",
+   "expected": "'Jun 20 2025'",
+   "actual": "'Jun 20'",
+   "contract_citation": "docstring: append a year for dates more than ~five months away",
+   "status": "proven",
+   "test_file": "tests/proof_9.py"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 470,
+   "description": "Returns loop variable instead of the suppress set; precisedelta always crashes.",
+   "trigger_input": "precisedelta(timedelta(...))",
+   "expected": "'2 days, 1 hour and 33.12 seconds'",
+   "actual": "TypeError",
+   "contract_citation": "docstring example for precisedelta",
+   "status": "proven",
+   "test_file": "tests/proof_12.py"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 450,
+   "description": "Returns min_unit instead of the replacement unit.",
+   "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS])",
+   "expected": "DAYS",
+   "actual": "HOURS",
+   "contract_citation": "docstring: -> 'DAYS'",
+   "status": "proven",
+   "test_file": "tests/proof_11.py"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 695,
+   "description": "Returns the formatted string rather than numeric value.",
+   "trigger_input": "_rounding_by_fmt('%.2f',1.5)",
+   "expected": "1.5 float",
+   "actual": "'1.50'",
+   "contract_citation": "docstring: returns int/float",
+   "status": "proven",
+   "test_file": "tests/proof_13.py"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "precisedelta",
+   "line": 0,
+   "description": "precisedelta crashes (via _suppress_lower_units); also 'secs > 60' should be >= 60",
+   "trigger_input": "precisedelta(delta)",
+   "expected": "docstring example",
+   "actual": "TypeError",
+   "contract_citation": "docstring example",
+   "status": "proven",
+   "test_file": "tests/proof_10.py"
+  }
+ ]
+}

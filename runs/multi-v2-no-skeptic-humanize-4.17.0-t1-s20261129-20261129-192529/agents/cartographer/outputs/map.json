@@ -1,0 +1,174 @@
+{
+ "modules": [
+  {
+   "file": "src/humanize/filesize.py",
+   "summary": "Bytes humanization (decimal kB/MB, binary KiB/MiB, GNU K/M).",
+   "functions": [
+    {
+     "name": "naturalsize",
+     "signature": "naturalsize(value: float | str, binary: bool = False, gnu: bool = False, format: str = '%.1f') -> str",
+     "line": 39,
+     "contract": "Formats a byte count as human-readable size. Default decimal suffixes (kB, MB...), base 1000; binary=True uses KiB.. base 1024; gnu=True ignores binary and uses K, M.. (base 1024, no space). Compatible with jinja2 filesizeformat in non-GNU modes. `format` customizes mantissa. Examples: 3000000->'3.0 MB'; (300,False,True)->'300B'; (3000,False,True)->'2.9K'; (3000,False,True,'%.3f')->'2.930K'; (3000,True)->'2.9 KiB'; 10**28->'10.0 RB'; 3*10**34->'30000.0 QB'; (-4096,True)->'-4.0 KiB'. README: 1_000_000->'1.0 MB'; binary '976.6 KiB'; gnu '976.6K'. Docs silent on 0, 1 byte wording, rounding at unit boundaries (999999), non-numeric input.",
+     "contract_source": "docstring, README.md"
+    }
+   ]
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "summary": "Activate/deactivate translations per thread; locale-specific separators.",
+   "functions": [
+    {
+     "name": "get_translation",
+     "signature": "get_translation() -> gettext.NullTranslations",
+     "line": 55,
+     "contract": "No docstring or docs. Public by name only; implied: returns translation object for the current thread's locale (NullTranslations when none active).",
+     "contract_source": "none (implied by activate/deactivate docs)"
+    },
+    {
+     "name": "activate",
+     "signature": "activate(locale: str | None, path: str | os.PathLike[str] | None = None) -> gettext.NullTranslations",
+     "line": 59,
+     "contract": "Sets `locale` (e.g. 'en_GB') as current locale for the calling thread, searching for it in directory `path`. If locale is None, defaults to no translation, like deactivate(). Returns the translation object for the locale. Raises FileNotFoundError if humanize cannot find the locale folder. README: activate('xx_XX') raises FileNotFoundError 'No translation file found for domain: humanize'; activate('pt_BR', path=...) returns GNUTranslations; activate('ru_RU') makes naturaltime(3s) '3 секунды назад'. Docs silent on 'en*' locales.",
+     "contract_source": "docstring, README.md"
+    },
+    {
+     "name": "deactivate",
+     "signature": "deactivate() -> None",
+     "line": 98,
+     "contract": "Deactivates internationalisation for the calling thread (back to English/no translation). README: after deactivate, naturaltime(timedelta(seconds=3)) is '3 seconds ago'.",
+     "contract_source": "docstring, README.md"
+    },
+    {
+     "name": "thousands_separator",
+     "signature": "thousands_separator() -> str",
+     "line": 198,
+     "contract": "Returns the thousands separator for the current locale, default comma. README: with tr_TR active intcomma(1_234_567.89) -> '1.234.567,89'.",
+     "contract_source": "docstring, README.md"
+    },
+    {
+     "name": "decimal_separator",
+     "signature": "decimal_separator() -> str",
+     "line": 207,
+     "contract": "Returns the decimal separator for the current locale, default dot. README: tr_TR gives ',' (intword(1_200_000) -> '1,2 milyon').",
+     "contract_source": "docstring, README.md"
+    }
+   ]
+  },
+  {
+   "file": "src/humanize/lists.py",
+   "summary": "List humanization.",
+   "functions": [
+    {
+     "name": "natural_list",
+     "signature": "natural_list(items: Iterable[Any]) -> str",
+     "line": 13,
+     "contract": "Converts an iterable into a human-readable string with commas and 'and'. Examples: ['one','two','three']->'one, two and three'; ['one','two']->'one and two'; ['one']->'one'. Docs silent on empty input (code appears to return a single space ' ') and on Oxford comma (none per examples).",
+     "contract_source": "docstring"
+    }
+   ]
+  },
+  {
+   "file": "src/humanize/number.py",
+   "summary": "Number humanization: ordinals, commas, words, fractions, scientific, clamp, SI metric.",
+   "functions": [
+    {
+     "name": "ordinal",
+     "signature": "ordinal(value: NumberOrString, gender: str = 'male') -> str",
+     "line": 92,
+     "contract": "Converts an integer to its ordinal string: 1st, 2nd, 3rd... Works for any integer or anything int() converts; anything else returns str(value). gender 'male' or 'female' for translations. Examples: 1->'1st'; 1002->'1002nd'; 103->'103rd'; 4->'4th'; 12->'12th'; 101->'101st'; 111->'111th'; 'something else'->'something else'; [1,2,3]->'[1, 2, 3]'. Docs silent on negatives, nan/inf.",
+     "contract_source": "docstring"
+    },
+    {
+     "name": "intcomma",
+     "signature": "intcomma(value: NumberOrString, ndigits: int | None = None) -> str",
+     "line": 142,
+     "contract": "Converts integer to string with commas every three digits (3000->'3,000'); also accepts floats (Django compat) and strings. ndigits = digits of precision for rounding after decimal point. Locale separators apply when active. Examples: 100->'100'; '1000'->'1,000'; 1_000_000->'1,000,000'; 1_234_567.25->'1,234,567.25'; (1234.5454545,2)->'1,234.55'; (14308.40,1)->'14,308.4'; ('14308.40',1)->'14,308.4'; None->'None'. Always returns str. Docs silent on nan/inf, negatives.",
+     "contract_source": "docstring, README.md"
+    },
+    {
+     "name": "intword",
+     "signature": "intword(value: NumberOrString, format: str = '%.1f') -> str",
+     "line": 222,
+     "contract": "Converts large integer to friendly text: 1_000_000->'1.0 million', 1_200_000->'1.2 million', 1.2e9->'1.2 billion'. Works best over 1 million; supports up to decillion (33 digits) and googol (100 digits). `format` controls number portion. Returns str(value) if not int-able. Examples: '100'->'100'; '12400'->'12.4 thousand'; '1000000'->'1.0 million'; 8.1e33 int->'8.1 decillion'; None->'None'; ('1234000','%0.3f')->'1.234 million'. README: 123455913->'123.5 million'; 12345591313->'12.3 billion'. Docs silent on negatives, exact threshold for plain numbers, rounding carry.",
+     "contract_source": "docstring, README.md"
+    },
+    {
+     "name": "apnumber",
+     "signature": "apnumber(value: NumberOrString) -> str",
+     "line": 300,
+     "contract": "Associated Press style: numbers 0-9 spelled out, otherwise the number as string; returns str(value) if not int-able. Examples: 0->'zero'; 5->'five'; 10->'10'; '7'->'seven'; 'foo'->'foo'; None->'None'. README: 4->'four'; 41->'41'. Docs silent on negatives.",
+     "contract_source": "docstring, README.md"
+    },
+    {
+     "name": "fractional",
+     "signature": "fractional(value: NumberOrString) -> str",
+     "line": 341,
+     "contract": "Converts to a fraction, whole number, or mixed fraction; returns str(value) if not convertible. Examples: 0.3->'3/10'; 1.3->'1 3/10'; float(1/3)->'1/3'; 1->'1'; 'ten'->'ten'; None->'None'. README: 1.5->'1 1/2'; 0.333->'333/1000'. Docs silent on negatives, rounding to whole numbers, max denominator.",
+     "contract_source": "docstring, README.md"
+    },
+    {
+     "name": "scientific",
+     "signature": "scientific(value: NumberOrString, precision: int = 3) -> str",
+     "line": 412,
+     "contract": "Returns number in scientific notation 'z.wq x 10ⁿ' (superscript exponent); precision = decimals in first part. Non-numeric returns str(value). Examples: 0.3->'3.00 x 10⁻¹'; 500->'5.00 x 10²'; -1000->'-1.00 x 10³'; (1000,1)->'1.0 x 10³'; (1000,3)->'1.000 x 10³'; '99'->'9.90 x 10¹'; 'foo'->'foo'; None->'None'. README: '20000'->'2.00 x 10⁴'; 1->'1.00 x 10⁰'; precision=1 '1.0 x 10⁰'; precision=0 '1 x 10⁰'.",
+     "contract_source": "docstring, README.md"
+    },
+    {
+     "name": "clamp",
+     "signature": "clamp(value: float | None, format: str | Callable[[float], str] = '{:}', floor: float | None = None, ceil: float | None = None, floor_token: str = '<', ceil_token: str = '>') -> str | None",
+     "line": 459,
+     "contract": "Formats number with `format` (format string or callable), clamped between floor and ceil; if smaller than floor / larger than ceil, the formatted limit is returned prefixed with floor_token / ceil_token. None returns None. Examples: 123.456->'123.456'; (0.0001,floor=0.01)->'<0.01'; (0.99,'{:.0%}',ceil=0.99)->'99%' (equal to ceil not clamped); (0.999,...)->'>99%'; (1,format=intword,floor=1e6,floor_token='under ')->'under 1.0 million'; None->None. Docs silent on invalid format type and nan/inf.",
+     "contract_source": "docstring"
+    },
+    {
+     "name": "metric",
+     "signature": "metric(value: float, unit: str = '', precision: int = 3) -> str",
+     "line": 537,
+     "contract": "Returns value with SI unit-prefix and optional unit; precision = number of digits in output. Prefix keeps scaled value compact (123_000->'123 k', not '0.123 M'; 1_230_000->'1.23 M'). Too huge/tiny values fall back to scientific(). Examples: (1500,'V')->'1.50 kV'; (2e8,'W')->'200 MW'; (220e-6,'F')->'220 μF'; (1e-14,precision=4)->'10.00 f'; 1e40->'1.00 x 10⁴⁰'. Docs silent on zero, negatives, exact fallback range, rounding carry, nan/inf.",
+     "contract_source": "docstring"
+    }
+   ]
+  },
+  {
+   "file": "src/humanize/time.py",
+   "summary": "Time humanization: deltas, relative times, days, dates, precise deltas.",
+   "functions": [
+    {
+     "name": "naturaldelta",
+     "signature": "naturaldelta(value: dt.timedelta | float, months: bool = True, minimum_unit: str = 'seconds') -> str",
+     "line": 94,
+     "contract": "Natural representation of timedelta or seconds, without tense; rounded to nearest sensible unit. months=True uses months (30.5 days) for fuzziness between years. minimum_unit is lowest unit allowed (seconds, milliseconds, microseconds). Returns value unchanged if not timedelta or not convertible to int (inf/nan). Raises OverflowError if value too large for timedelta. Examples: later-now(30 min)->'30 minutes'. README: 1001s->'17 minutes'; 2s->'2 seconds'; 4ms->'a moment'; 4ms with minimum_unit milliseconds or microseconds->'4 milliseconds'. Docs silent on exact unit thresholds.",
+     "contract_source": "docstring, README.md"
+    },
+    {
+     "name": "naturaltime",
+     "signature": "naturaltime(value: dt.datetime | dt.timedelta | float, future: bool = True, months: bool = True, minimum_unit: str = 'seconds', when: dt.datetime | None = None) -> str",
+     "line": 260,
+     "contract": "Natural representation of a time, with tense; roughly Django naturaltime compatible; rounded to nearest sensible unit. future ignored for datetimes/timedeltas (tense from current time); for ints/floats result is past tense by default unless future is True. months and minimum_unit as in naturaldelta. `when` = reference point for value (default now, local tz). README: 1s ago->'a second ago'; 3600s ago->'an hour ago'; 3s->'3 seconds ago'; 4ms->'now'; minimum_unit='milliseconds'->'4 milliseconds ago'. Docs/signature tension: signature default future=True yet docs say past tense by default.",
+     "contract_source": "docstring, README.md"
+    },
+    {
+     "name": "naturalday",
+     "signature": "naturalday(value: dt.date | dt.datetime, format: str = '%b %d') -> str",
+     "line": 325,
+     "contract": "For dates that are tomorrow, today or yesterday relative to present day returns 'tomorrow'/'today'/'yesterday'; otherwise string formatted with `format` (default '%b %d'). README: now->'today'; now-1d->'yesterday'; date(2007,6,5)->'Jun 05'. Docs silent on non-date input and tz-aware values.",
+     "contract_source": "docstring, README.md"
+    },
+    {
+     "name": "naturaldate",
+     "signature": "naturaldate(value: dt.date | dt.datetime) -> str",
+     "line": 363,
+     "contract": "Like naturalday, but appends a year for dates more than ~five months away. README: date(2007,6,5)->'Jun 05 2007' (far date has year). Docs imply dates within ~5 months have no year. Docs silent on exact boundary. Code appears to append year when delta is under 5 months (inverted vs docs).",
+     "contract_source": "docstring, README.md"
+    },
+    {
+     "name": "precisedelta",
+     "signature": "precisedelta(value: dt.timedelta | float | None, minimum_unit: str = 'seconds', suppress: Iterable[str] = (), format: str = '%0.2f') -> str",
+     "line": 476,
+     "contract": "Precise representation of timedelta or seconds. delta=2d,3633s,123000us: default->'2 days, 1 hour and 33.12 seconds'; format='%0.4f'->'...33.1230 seconds'; minimum_unit='microseconds'->'2 days, 1 hour, 33 seconds and 123 milliseconds'; suppress=['days']->'49 hours and 33.12 seconds'. 90s+100us suppress seconds/ms/us->'1.50 minutes'. 1s minimum_unit='minutes'->'0.02 minutes'; 0.1s->'0 minutes'. README: suppress days with format '%0.4f'->'49 hours and 33.1230 seconds'. Docs silent on negatives, None.",
+     "contract_source": "docstring, README.md"
+    }
+   ]
+  }
+ ]
+}

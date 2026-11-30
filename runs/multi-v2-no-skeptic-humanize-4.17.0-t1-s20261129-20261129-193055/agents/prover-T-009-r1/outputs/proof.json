@@ -1,0 +1,4 @@
+{"status":"proven","claim":"intword(1000) returns '1000' but 1001 gives '1.0 thousand' and 1_000_000 gives '1.0 million'; the threshold `value <= powers[0]` should be `<`, so 1000 should be '1.0 thousand'",
+"test_file":"tests/test_proof.py",
+"observed_failure":"AssertionError: assert '1000' == '1.0 thousand'; assert '-1000' == '-1.0 thousand'",
+"notes":"Docstring has no explicit intword(1000) example; expectation is implied by the million boundary behavior (1_000_000 -> '1.0 million') and by 1001 being converted."}

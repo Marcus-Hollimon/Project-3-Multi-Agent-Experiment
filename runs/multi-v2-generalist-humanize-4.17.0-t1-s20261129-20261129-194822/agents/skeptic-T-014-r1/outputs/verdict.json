@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring of _rounding_by_fmt promises int for '%d' and float for '%.2f'. The function parses the result into `value` but ends with `return result` (a str). Tests assert float 1.5 and int 1, which correct code returns; they fail because the code returns '1.50' and '1'.","feedback":""}

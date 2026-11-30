@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturaldate has inverted threshold: appends year for dates within ~5 months and omits it for dates farther away; docstring says year is appended for dates more than ~five months away",
+"test_file":"tests/test_proof.py",
+"observed_failure":"assert 'Jun 06 2026' == 'Jun 06' (near date gets year); far date Jan 17 2027 lacks year",
+"notes":"Time frozen at 2026-06-01. The near-date test relies on the implication that dates not beyond five months have no year."}

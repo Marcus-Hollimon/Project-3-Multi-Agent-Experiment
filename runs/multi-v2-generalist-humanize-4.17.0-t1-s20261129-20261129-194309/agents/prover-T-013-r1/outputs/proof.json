@@ -1,0 +1,4 @@
+{"status":"proven","claim":"_rounding_by_fmt returns the formatted string (e.g. '1.50', '1') instead of the numeric value (float/int) the docstring promises",
+"test_file":"tests/test_proof.py",
+"observed_failure":"AssertionError: assert (False) where False = isinstance('1', int); float case returns '1.50' str",
+"notes":"Private helper, but its docstring states the return type; the function computes the numeric value and then returns result by mistake."}

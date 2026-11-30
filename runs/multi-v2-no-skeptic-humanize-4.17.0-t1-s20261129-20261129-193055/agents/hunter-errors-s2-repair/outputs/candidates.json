@@ -1,0 +1,92 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 63,
+   "bug_class": "errors",
+   "description": "Condition uses `and` so locale=None dereferences None.startswith instead of deactivating.",
+   "trigger_input": "activate(None)",
+   "expected": "returns NullTranslations, like deactivate()",
+   "actual": "AttributeError: 'NoneType' object has no attribute 'startswith'",
+   "contract_citation": "docstring: 'If `None`, defaults to no translation. Similar to calling ``deactivate()``.'"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "_get_default_locale_path",
+   "line": 38,
+   "bug_class": "errors",
+   "description": "Inverted check: returns None when package is found, so default locale path is never resolved.",
+   "trigger_input": "activate('fr_FR')",
+   "expected": "loads bundled locale",
+   "actual": "FileNotFoundError: Humanize cannot determinate the default location",
+   "contract_citation": "docstring: 'Raises: FileNotFoundError: If humanize cannot find the locale folder.' (only when truly not found)"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 262,
+   "bug_class": "errors",
+   "description": "Calls value.timestamp() on non-datetime values (int/float/timedelta/str), crashing naturaltime for documented input types.",
+   "trigger_input": "naturaltime(30)",
+   "expected": "'30 seconds ago'",
+   "actual": "AttributeError: 'int' object has no attribute 'timestamp' (same for timedelta, str)",
+   "contract_citation": "docstring: 'value (datetime.datetime, datetime.timedelta, int or float): A datetime, a timedelta, or a number of seconds.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 344,
+   "bug_class": "errors",
+   "description": "Returns loop variable `unit` instead of the suppress set, so precisedelta always crashes.",
+   "trigger_input": "precisedelta(dt.timedelta(seconds=90))",
+   "expected": "'1 minute and 30 seconds'",
+   "actual": "TypeError: argument of type 'Unit' is not iterable",
+   "contract_citation": "docstring example: precisedelta(delta) -> '2 days, 1 hour and 33.12 seconds'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 325,
+   "bug_class": "errors",
+   "description": "When min unit is suppressed returns min_unit rather than the found greater unit.",
+   "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS])",
+   "expected": "'DAYS'",
+   "actual": "returns HOURS",
+   "contract_citation": "docstring: \">>> _suitable_minimum_unit(Unit.HOURS, [Unit.HOURS]).name 'DAYS'\""
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 520,
+   "bug_class": "errors",
+   "description": "Returns the formatted string `result` instead of the parsed int/float value.",
+   "trigger_input": "_rounding_by_fmt('%0.2f', 1.5)",
+   "expected": "1.5 (float)",
+   "actual": "'1.50' (str)",
+   "contract_citation": "docstring: 'the returned value will be of type `int`... we will return a float.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "precisedelta",
+   "line": 89,
+   "bug_class": "errors",
+   "description": "Non-finite float input raises OverflowError rather than returning value unchanged; _date_and_delta only catches ValueError/TypeError.",
+   "trigger_input": "precisedelta(float('inf'))",
+   "expected": "'inf' (returned unchanged, as _date_and_delta docstring: 'If that's not possible, return (None, value)')",
+   "actual": "OverflowError: cannot convert float infinity to integer",
+   "contract_citation": "docstring of _date_and_delta: \"If that's not possible, return `(None, value)`.\""
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaltime",
+   "line": 262,
+   "bug_class": "errors",
+   "description": "None input silently returns None instead of str(value) / non-date input handled; the helper passes None through and _date_and_delta then returns None as value.",
+   "trigger_input": "naturaltime(None)",
+   "expected": "'None' string",
+   "actual": "None (non-str)",
+   "contract_citation": "docstring: 'Returns: str: A natural representation of the input'"
+  }
+ ]
+}

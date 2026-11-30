@@ -1,0 +1,4 @@
+{"status":"proven","claim":"scientific(500) returns '5.000 x 10²' but the docstring/README promise '5.00 x 10²' (default precision is 3 instead of 2; also scientific(0.3), scientific('99'))",
+"test_file":"tests/test_proof.py",
+"observed_failure":"AssertionError: assert '5.000 x 10²' == '5.00 x 10²'",
+"notes":"Docstring shows scientific(1000, 3) -> '1.000 x 10³' as explicit non-default, implying default is 2."}

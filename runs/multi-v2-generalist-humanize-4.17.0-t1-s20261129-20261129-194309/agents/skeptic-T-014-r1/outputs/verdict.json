@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The docstring of _suitable_minimum_unit promises DAYS for (HOURS,[HOURS]) and MONTHS for (HOURS,[HOURS,DAYS]). The tests assert exactly those values. They fail because the code returns min_unit (HOURS) instead of the found unsuppressed greater unit.","feedback":""}

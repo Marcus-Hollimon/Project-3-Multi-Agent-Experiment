@@ -1,0 +1,59 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 0,
+   "bug_class": "logic",
+   "description": "Returns the input value instead of the formatted result string.",
+   "trigger_input": "intcomma(1000)",
+   "expected": "'1,000'",
+   "actual": "1000 (int returned)",
+   "contract_citation": "docstring: >>> intcomma(\"1000\") -> '1,000'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 0,
+   "bug_class": "logic",
+   "description": "Threshold uses <= so exactly 1000 is not converted.",
+   "trigger_input": "intword(1000)",
+   "expected": "'1.0 thousand'",
+   "actual": "'1000'",
+   "contract_citation": "docstring: intword('12400') -> '12.4 thousand'; thousand is a supported unit"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 0,
+   "bug_class": "logic",
+   "description": "Carry condition is inverted (`not (...)`), so exp is incremented almost always, giving wrong suffix/scale.",
+   "trigger_input": "naturalsize(3000000)",
+   "expected": "'3.0 MB'",
+   "actual": "'0.0 GB'",
+   "contract_citation": "docstring: >>> naturalsize(3000000) -> '3.0 MB'"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 0,
+   "bug_class": "logic",
+   "description": "Same inverted condition for binary mode.",
+   "trigger_input": "naturalsize(3000, True)",
+   "expected": "'2.9 KiB'",
+   "actual": "'0.0 MiB'",
+   "contract_citation": "docstring: >>> naturalsize(3000, True) -> '2.9 KiB'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 0,
+   "bug_class": "logic",
+   "description": "Mixed fraction drops whole part when whole_number is nonzero (branch emits only numerator/denominator).",
+   "trigger_input": "fractional(1.3)",
+   "expected": "'1 3/10'",
+   "actual": "'3/10'",
+   "contract_citation": "docstring: >>> fractional(1.3) -> '1 3/10'"
+  }
+ ]
+}

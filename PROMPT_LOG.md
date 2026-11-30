@@ -598,3 +598,27 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported the official team results and that the single-agent runs and ablations are next.
+
+---
+
+## Entry 025 — 2026-11-29 — Phase: 6 Baseline and ablations
+
+### Student prompt (verbatim)
+
+> Usage is back. Continue.
+
+### Student decisions (recorded as student contribution)
+
+- Continue the official runs.
+
+### What Claude did
+
+- Ran 3 single-agent runs (budget auto-set to the team mean, $2.02) and 3 runs each of the no-skeptic, generalist and no-prover ablations on `humanize-4.17.0-t1-s20261129`; all graded by script (no-prover also by `grade_claims.py`).
+- Wrote `harness/compare.py` (mean and range per system, script only), saved `results/compare-humanize-4.17.0-t1-s20261129.json`, and wrote `specs/RESULTS.md`.
+- Checked the single agent's tool log for leaks: none; it read `src/`, `docs/`, `README.md` and ran the docstring examples.
+- Results: single 0.60 recall / $0.23 vs team 0.58 / $2.02; no-skeptic 0.67 recall, 0.90 precision; generalist 0.70 recall; no-prover 0 false alarms by location. The pre-set "too easy" rule is not met.
+- Updated STATUS. Committed (not pushed).
+
+### Claude's response (summary)
+
+- Reported that on tier 1 the multi-agent design shows no advantage over one agent, and proposed running both on the sealed historical benchmark (tier 3) before building the site.

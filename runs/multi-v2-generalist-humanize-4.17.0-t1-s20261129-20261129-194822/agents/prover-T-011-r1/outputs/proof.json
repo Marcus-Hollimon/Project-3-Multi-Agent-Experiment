@@ -1,0 +1,1 @@
+{"status":"proven","claim":"activate(None) raises AttributeError (condition uses 'and' instead of 'or') but the docstring promises no translation, like deactivate()","test_file":"tests/test_proof.py","observed_failure":"AttributeError: 'NoneType' object has no attribute 'startswith' at src/humanize/i18n.py:78","notes":"Only the None case is tested."}

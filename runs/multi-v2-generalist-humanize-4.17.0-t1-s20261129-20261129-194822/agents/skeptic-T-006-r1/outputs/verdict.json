@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The scientific() docstring examples with no precision arg (0.3 -> 3.00 x 10^-1, 99 -> 9.90 x 10^1, 500 -> 5.00 x 10^2) show 2 decimals, while explicit precision=3 gives 1.000. The signature default is 3, so the code returns 3.000 and the test fails for that reason.","feedback":""}

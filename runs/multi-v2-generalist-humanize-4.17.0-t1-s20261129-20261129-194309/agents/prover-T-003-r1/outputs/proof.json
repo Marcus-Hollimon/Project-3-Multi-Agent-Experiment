@@ -1,0 +1,4 @@
+{"status":"proven","claim":"precisedelta raises TypeError for the docstring example instead of returning '2 days, 1 hour and 33.12 seconds'; _suppress_lower_units returns the loop variable instead of the suppress set",
+"test_file":"tests/test_proof.py",
+"observed_failure":"TypeError: argument of type 'Unit' is not iterable at src/humanize/time.py:421 (if unit in suppress)",
+"notes":"Test uses the exact docstring example."}

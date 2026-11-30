@@ -1,0 +1,4 @@
+{"status":"proven","claim":"_rounding_by_fmt returns the formatted string (e.g. '1.50', '1') instead of the converted int/float its docstring promises",
+"test_file":"tests/test_proof.py",
+"observed_failure":"assert isinstance('1', int) fails; float test: returns string '1.50' not float",
+"notes":"Function is private, but docstring states return types explicitly; it computes `value` then returns `result`. Used at time.py:419."}

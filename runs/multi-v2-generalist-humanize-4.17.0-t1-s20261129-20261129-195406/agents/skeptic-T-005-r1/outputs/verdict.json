@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring examples and README show scientific(0.3) -> 3.00 x 10⁻¹ and scientific(\"99\") -> 9.90 x 10¹ with no precision arg (2 decimals), while explicit precision=3 gives 3 decimals. Test asserts these; fails because default precision is 3, returning 9.900 x 10¹.","feedback":""}

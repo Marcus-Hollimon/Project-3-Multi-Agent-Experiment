@@ -1,0 +1,4 @@
+{"status":"proven","claim":"metric(1e-40) raises IndexError instead of falling back to scientific() as the docstring promises (metric(1e40) crashes too, contradicting the docstring example '1.00 x 10⁴⁰')",
+"test_file":"tests/test_proof.py",
+"observed_failure":"src\humanize\number.py: ordinal_ = \"m\u03bcnpfazyrq\"[(-exponent - 1) // 3] -> IndexError: string index out of range; 2 failed",
+"notes":"Huge-value test also fails with IndexError at the 'kMGTPEZYRQ' lookup; docstring example explicitly shows metric(1e40) == '1.00 x 10⁴⁰'."}

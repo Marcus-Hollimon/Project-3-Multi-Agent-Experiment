@@ -1,0 +1,1 @@
+{"status":"proven","claim":"scientific() default precision is 3, so scientific('99') returns '9.900 x 10¹' but the docstring promises '9.90 x 10¹' (and '3.00 x 10⁻¹' for 0.3)","test_file":"tests/test_proof.py","observed_failure":"assert '9.900 x 10¹' == '9.90 x 10¹'","notes":"Docstring examples with no precision arg show 2 decimals; signature default is precision=3."}

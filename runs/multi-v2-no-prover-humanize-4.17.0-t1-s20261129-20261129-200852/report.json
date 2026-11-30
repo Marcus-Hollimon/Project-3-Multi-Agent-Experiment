@@ -1,0 +1,142 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "run_id": "multi-v2-no-prover-humanize-4.17.0-t1-s20261129-20261129-200852",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "unproven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 104,
+      "description": "Rounding-carry condition is inverted so exp is bumped for normal values: wrong unit/scale, IndexError for huge values."
+    },
+    {
+      "id": "T-002",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 181,
+      "description": "Returns the raw input value instead of the formatted string."
+    },
+    {
+      "id": "T-003",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 473,
+      "description": "Returns loop variable `unit` instead of the extended `suppress` set, so every precisedelta call crashes."
+    },
+    {
+      "id": "T-004",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 400,
+      "description": "Mixed-fraction branches are wrong: nonzero whole part is dropped; zero whole part prints '0 n/d'."
+    },
+    {
+      "id": "T-005",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "description": "Year-append condition is inverted (`not (delta.days >= 5*365/12)`): near dates get a year, dates >5 months away do not."
+    },
+    {
+      "id": "T-006",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "description": "`days <= 1` should be `days < 1`: 1 day (plus remainder) is handled by the sub-day branch, ignoring the day."
+    },
+    {
+      "id": "T-007",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 320,
+      "description": "Condition inverted: ints/floats/timedeltas get .timestamp() called and crash."
+    },
+    {
+      "id": "T-008",
+      "state": "unproven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "description": "`locale is None and locale.startswith('en')` should use `or`; None crashes."
+    },
+    {
+      "id": "T-009",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 452,
+      "description": "When min unit is suppressed, returns min_unit instead of the next greater non-suppressed unit."
+    },
+    {
+      "id": "T-010",
+      "state": "unproven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 46,
+      "description": "Inverted `if package: return None`; default locale path is never found."
+    },
+    {
+      "id": "T-011",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 590,
+      "description": "Carry-absorption/fallback wrong: no scientific() fallback for huge/tiny values (also 1e-31), IndexError."
+    },
+    {
+      "id": "T-012",
+      "state": "unproven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 27,
+      "description": "Empty input returns a single space instead of an empty string."
+    },
+    {
+      "id": "T-013",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 701,
+      "description": "Returns formatted string `result` instead of numeric `value`."
+    },
+    {
+      "id": "T-014",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 623,
+      "description": "Seconds promotion uses `secs > 60` instead of `>= 60`, so exactly 60 seconds is not carried to a minute (other units use >=). Masked currently by the _suppress_lower_units crash; confirmed by code inspection."
+    },
+    {
+      "id": "T-015",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 272,
+      "description": "`value <= powers[0]` means exactly 1000 is not converted to 'thousand'."
+    },
+    {
+      "id": "T-016",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 244,
+      "description": "Final year computation uses round(days/365) instead of floor, overstating years."
+    },
+    {
+      "id": "T-017",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "Unit.__lt__",
+      "line": 43,
+      "description": "Returns `other` instead of NotImplemented for foreign types."
+    }
+  ]
+}

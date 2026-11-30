@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The naturalsize docstring example promises naturalsize(10**34 * 3) -> '30000.0 QB'. The test asserts exactly that. It fails because the step-up logic increments exp past len(suffix), so suffix[exp-1] raises IndexError.","feedback":""}

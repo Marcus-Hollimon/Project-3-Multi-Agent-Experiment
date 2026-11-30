@@ -1,0 +1,92 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 178,
+   "bug_class": "generalist",
+   "description": "Returns the unformatted input value instead of the formatted result string.",
+   "trigger_input": "intcomma(1000000)",
+   "expected": "'1,000,000'",
+   "actual": "1000000 (int, not str)",
+   "contract_citation": "docstring: '>>> intcomma(1_000_000)' -> '1,000,000'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 224,
+   "bug_class": "generalist",
+   "description": "Threshold uses <= so exactly 1000 is not converted.",
+   "trigger_input": "intword(1000)",
+   "expected": "'1.0 thousand'",
+   "actual": "'1000'",
+   "contract_citation": "docs: 'intword(\"12400\") -> 12.4 thousand'; numbers >= thousand are converted"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 298,
+   "bug_class": "generalist",
+   "description": "Branches inverted: mixed numbers drop the whole part, and values <1 get a leading '0 '.",
+   "trigger_input": "fractional(1.3); fractional(0.3)",
+   "expected": "'1 3/10'; '3/10'",
+   "actual": "'3/10'; (0.3 gives '0 3/10')",
+   "contract_citation": "docstring: '>>> fractional(1.3)' -> '1 3/10'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "scientific",
+   "line": 330,
+   "bug_class": "generalist",
+   "description": "Default precision is 3 instead of 2.",
+   "trigger_input": "scientific(0.3)",
+   "expected": "'3.00 x 10^-1'",
+   "actual": "'3.000 x 10^-1'",
+   "contract_citation": "docstring: '>>> scientific(float(0.3))' -> '3.00 x 10^-1'; scientific('99') -> '9.90 x 10^1'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "metric",
+   "line": 585,
+   "bug_class": "generalist",
+   "description": "No scientific() fallback for huge/tiny values; raises IndexError.",
+   "trigger_input": "metric(1e40); metric(1e-35)",
+   "expected": "'1.00 x 10^40'",
+   "actual": "IndexError: string index out of range",
+   "contract_citation": "docstring: '>>> metric(1e40)' -> '1.00 x 10^40'; falls back to scientific()"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 108,
+   "bug_class": "generalist",
+   "description": "Rounding-carry condition is negated (`if not ...`), so exp is incremented in the normal case, giving wrong units/0.0 values and IndexError for huge values.",
+   "trigger_input": "naturalsize(3000000); naturalsize(3000, True); naturalsize(10**34*3)",
+   "expected": "'3.0 MB'; '2.9 KiB'; '30000.0 QB'",
+   "actual": "'0.0 GB'; '0.0 MiB'; IndexError",
+   "contract_citation": "docstring: '>>> naturalsize(3000000)' -> '3.0 MB'"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 108,
+   "bug_class": "generalist",
+   "description": "Same bug: 999999 stays in kB with 1000.0 instead of carrying to MB.",
+   "trigger_input": "naturalsize(999999)",
+   "expected": "'1.0 MB'",
+   "actual": "'1000.0 kB'",
+   "contract_citation": "code comment/behavior: rounding to base should step up suffix"
+  },
+  {
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 30,
+   "bug_class": "generalist",
+   "description": "Empty input returns a single space instead of empty string.",
+   "trigger_input": "natural_list([])",
+   "expected": "''",
+   "actual": "' '",
+   "contract_citation": "docstring: 'A string with commas and and in the right places' (empty list should give empty string)"
+  }
+ ]
+}

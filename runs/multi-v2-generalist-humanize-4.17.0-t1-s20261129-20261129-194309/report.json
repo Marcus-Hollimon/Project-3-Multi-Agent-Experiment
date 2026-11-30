@@ -1,0 +1,156 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "run_id": "multi-v2-generalist-humanize-4.17.0-t1-s20261129-20261129-194309",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 202,
+      "description": "Returns the original value instead of formatted result string.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "description": "Condition for stepping up the suffix is inverted, so exp is incremented normally; wrong unit and tiny value. Also: naturalsize(3000, False, True) -> '0.0M'",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 473,
+      "description": "Returns the loop variable `unit` instead of the `suppress` set; precisedelta crashes for any input.",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 320,
+      "description": "Inverted condition: non-aware values (floats, timedeltas, naive datetimes) get .timestamp() called, crashing; aware datetimes are passed through unconverted. Also: naturaltime(dt.timedelta(seconds=30)) -> AttributeError: 'datetime.timedelta' object has no attribute 'timestamp'",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 401,
+      "description": "Mixed fraction branch is inverted: whole part dropped when nonzero, and for zero whole part prints '0 3/10'. Also: fractional(-0.3) -> '0 3/10'",
+      "test_file": "proofs/T-005.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-006",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "description": "`locale is None and locale.startswith('en')` should be `or`: activate(None) raises AttributeError, and 'en_GB' isn't treated as no-translation.",
+      "test_file": "proofs/T-006.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-007",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 46,
+      "description": "Inverted check `if package: return None` \u2014 returns None when package is known, and otherwise calls files(None).",
+      "test_file": "proofs/T-007.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-008",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "description": "Huge values raise IndexError.",
+      "test_file": "proofs/T-008.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-009",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "description": "Rounding carry not handled (999999 -> 1000.0 kB, should step to MB) because inverted condition.",
+      "test_file": "proofs/T-009.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-010",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "description": "Inverted threshold: year appended for dates near today and omitted for far dates.",
+      "test_file": "proofs/T-010.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-011",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 272,
+      "description": "Threshold uses <= so exactly 1000 isn't converted.",
+      "test_file": "proofs/T-011.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-012",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "description": "Condition `days <= 1` instead of `days < 1` sends exactly one day into the sub-day branch; with seconds==0 it returns 'a moment'.",
+      "test_file": "proofs/T-012.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 701,
+      "description": "Returns the formatted string `result` instead of the numeric `value` (int/float), contradicting docstring about returned type.",
+      "test_file": "proofs/T-013.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-014",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 452,
+      "description": "Returns min_unit instead of the found unrelated greater unit `unit`; docstring examples fail ('DAYS' expected).",
+      "test_file": "proofs/T-014.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-015",
+      "state": "proven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 145,
+      "description": "Empty iterable returns a single space rather than empty string.",
+      "test_file": "proofs/T-015.py",
+      "skeptic": "approve"
+    }
+  ]
+}

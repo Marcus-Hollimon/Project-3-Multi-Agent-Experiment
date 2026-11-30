@@ -1,0 +1,115 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "rule": "D-034 location match (file + function)",
+  "source": "triaged.json",
+  "claims": 17,
+  "hits": 17,
+  "false_alarms": 0,
+  "claim_precision": 1.0,
+  "bugs_at_claimed_location": 16,
+  "location_recall": 0.8,
+  "rows": [
+    {
+      "id": "T-001",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "result": "hit"
+    },
+    {
+      "id": "T-002",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "result": "hit"
+    },
+    {
+      "id": "T-003",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "result": "hit"
+    },
+    {
+      "id": "T-004",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "result": "hit"
+    },
+    {
+      "id": "T-005",
+      "file": "src/humanize/number.py",
+      "function": "scientific",
+      "result": "hit"
+    },
+    {
+      "id": "T-006",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "result": "hit"
+    },
+    {
+      "id": "T-007",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "result": "hit"
+    },
+    {
+      "id": "T-008",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "result": "hit"
+    },
+    {
+      "id": "T-009",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "result": "hit"
+    },
+    {
+      "id": "T-010",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "result": "hit"
+    },
+    {
+      "id": "T-011",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "result": "hit"
+    },
+    {
+      "id": "T-012",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "result": "hit"
+    },
+    {
+      "id": "T-013",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "result": "hit"
+    },
+    {
+      "id": "T-014",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "result": "hit"
+    },
+    {
+      "id": "T-015",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "result": "hit"
+    },
+    {
+      "id": "T-016",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "result": "hit"
+    },
+    {
+      "id": "T-017",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "result": "hit"
+    }
+  ]
+}

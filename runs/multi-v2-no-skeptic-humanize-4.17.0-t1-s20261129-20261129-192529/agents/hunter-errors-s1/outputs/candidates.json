@@ -1,0 +1,48 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 150,
+   "bug_class": "errors",
+   "description": "Returns the input value instead of formatted result string (returns int, not str).",
+   "trigger_input": "intcomma(1000)",
+   "expected": "'1,000'",
+   "actual": "1000 (int)",
+   "contract_citation": "docstring: \">>> intcomma(\\\"1000\\\")\" -> '1,000'; Returns: str"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 95,
+   "bug_class": "errors",
+   "description": "Rounding-carry check is inverted, so exp is incremented almost always; wrong suffix, and IndexError for huge values.",
+   "trigger_input": "naturalsize(3000000); naturalsize(10**34*3)",
+   "expected": "'3.0 MB'; '30000.0 QB'",
+   "actual": "'0.0 GB'; IndexError: tuple index out of range",
+   "contract_citation": "docstring: '>>> naturalsize(3000000)' -> '3.0 MB'; naturalsize(10**34 * 3) -> '30000.0 QB'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 340,
+   "bug_class": "errors",
+   "description": "Mixed fraction branch drops the whole part when whole_number nonzero.",
+   "trigger_input": "fractional(1.3)",
+   "expected": "'1 3/10'",
+   "actual": "'3/10'",
+   "contract_citation": "docstring: '>>> fractional(1.3)' -> '1 3/10'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 337,
+   "bug_class": "errors",
+   "description": "Branches swapped: pure fractions get a '0 ' prefix.",
+   "trigger_input": "fractional(0.3)",
+   "expected": "'3/10'",
+   "actual": "'0 3/10'",
+   "contract_citation": "docstring: '>>> fractional(0.3)' -> '3/10'"
+  }
+ ]
+}

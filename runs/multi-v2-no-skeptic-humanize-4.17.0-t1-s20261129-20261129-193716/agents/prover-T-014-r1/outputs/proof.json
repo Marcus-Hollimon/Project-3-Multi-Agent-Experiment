@@ -1,0 +1,1 @@
+{"status":"proven","claim":"_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS]) returns HOURS (the suppressed min_unit) instead of the next non-suppressed greater unit DAYS as its docstring promises","test_file":"tests/test_proof.py","observed_failure":"assert 'HOURS' == 'DAYS' and assert 'HOURS' == 'MONTHS'","notes":"The loop returns min_unit instead of unit."}

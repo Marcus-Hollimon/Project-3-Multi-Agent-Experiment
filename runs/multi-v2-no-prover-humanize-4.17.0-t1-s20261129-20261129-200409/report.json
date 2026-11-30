@@ -1,0 +1,134 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "run_id": "multi-v2-no-prover-humanize-4.17.0-t1-s20261129-20261129-200409",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "unproven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 104,
+      "description": "Step-up condition inverted; every value >= base is scaled one unit too far (also GNU mode), and huge values raise IndexError instead of clamping to QB."
+    },
+    {
+      "id": "T-002",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 202,
+      "description": "Returns the input value instead of the formatted result: no commas, non-str returned."
+    },
+    {
+      "id": "T-003",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 371,
+      "description": "Whole part dropped for mixed fractions; values <1 get a '0 ' prefix (branches swapped)."
+    },
+    {
+      "id": "T-004",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 264,
+      "description": "Threshold uses <= so exactly 1000 isn't converted."
+    },
+    {
+      "id": "T-005",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 473,
+      "description": "Returns loop variable `unit` instead of the `suppress` set, so every precisedelta call raises TypeError."
+    },
+    {
+      "id": "T-006",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 320,
+      "description": "Condition inverted: ints/floats/timedeltas get .timestamp() called, so naturaltime on numbers/timedeltas crashes."
+    },
+    {
+      "id": "T-007",
+      "state": "unproven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "description": "`locale is None and locale.startswith('en')` should be `or`; activate(None) raises AttributeError."
+    },
+    {
+      "id": "T-008",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "description": "Year-append condition inverted: near dates get a year, far dates don't."
+    },
+    {
+      "id": "T-009",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "description": "`days <= 1` instead of `< 1`: exactly 1 day -> 'a moment', 1 day 5 hours -> '5 hours'."
+    },
+    {
+      "id": "T-010",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 599,
+      "description": "No scientific() fallback beyond the SI prefix table; IndexError."
+    },
+    {
+      "id": "T-011",
+      "state": "unproven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 29,
+      "description": "Empty input returns ' ' rather than ''."
+    },
+    {
+      "id": "T-012",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 452,
+      "description": "Returns suppressed min_unit instead of the found replacement unit."
+    },
+    {
+      "id": "T-013",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 701,
+      "description": "Returns formatted string instead of numeric value (breaks precisedelta comparisons)."
+    },
+    {
+      "id": "T-014",
+      "state": "unproven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 43,
+      "description": "Inverted `if package: return None`; default locale path never found, activate('fr_FR') fails."
+    },
+    {
+      "id": "T-015",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 623,
+      "description": "`secs > 60` instead of `>= 60`; 60 seconds not promoted to minute (reproduced after patching other crashes)."
+    },
+    {
+      "id": "T-016",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 256,
+      "description": "Final years uses round(days/365) rather than floor, inconsistent with years computed earlier."
+    }
+  ]
+}

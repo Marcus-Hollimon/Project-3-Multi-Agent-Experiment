@@ -1,0 +1,103 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 202,
+   "bug_class": "generalist",
+   "description": "Returns the original value instead of formatted result string.",
+   "trigger_input": "intcomma(1000)",
+   "expected": "'1,000'",
+   "actual": "1000 (int, unformatted)",
+   "contract_citation": "docstring: '>>> intcomma(\"1000\")' -> '1,000'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 272,
+   "bug_class": "generalist",
+   "description": "Threshold uses <= so exactly 1000 isn't converted.",
+   "trigger_input": "intword(1000)",
+   "expected": "'1.0 thousand'",
+   "actual": "'1000'",
+   "contract_citation": "docstring: '>>> intword(\"12400\")' -> '12.4 thousand'; thousand is a supported unit"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 107,
+   "bug_class": "generalist",
+   "description": "Condition for stepping up the suffix is inverted, so exp is incremented normally; wrong unit and tiny value.",
+   "trigger_input": "naturalsize(3000000)",
+   "expected": "'3.0 MB'",
+   "actual": "'0.0 GB'",
+   "contract_citation": "docstring: '>>> naturalsize(3000000)' -> '3.0 MB'"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 107,
+   "bug_class": "generalist",
+   "description": "Same inversion: gnu and binary also wrong.",
+   "trigger_input": "naturalsize(3000, False, True)",
+   "expected": "'2.9K'",
+   "actual": "'0.0M'",
+   "contract_citation": "docstring: naturalsize(3000, False, True) -> '2.9K'"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 107,
+   "bug_class": "generalist",
+   "description": "Huge values raise IndexError.",
+   "trigger_input": "naturalsize(10**34*3)",
+   "expected": "'30000.0 QB'",
+   "actual": "IndexError: tuple index out of range",
+   "contract_citation": "docstring: naturalsize(10**34 * 3) -> '30000.0 QB'"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 107,
+   "bug_class": "generalist",
+   "description": "Rounding carry not handled (999999 -> 1000.0 kB, should step to MB) because inverted condition.",
+   "trigger_input": "naturalsize(999999)",
+   "expected": "'1.0 MB'",
+   "actual": "'1000.0 kB'",
+   "contract_citation": "code comment: 'step up one suffix so the result reads \"1.0 MB\"'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 401,
+   "bug_class": "generalist",
+   "description": "Mixed fraction branch is inverted: whole part dropped when nonzero, and for zero whole part prints '0 3/10'.",
+   "trigger_input": "fractional(1.3)",
+   "expected": "'1 3/10'",
+   "actual": "'3/10'",
+   "contract_citation": "docstring: fractional(1.3) -> '1 3/10'; fractional(0.3) -> '3/10' (actual '0 3/10')"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 401,
+   "bug_class": "generalist",
+   "description": "Negative values lose/misformat sign.",
+   "trigger_input": "fractional(-0.3)",
+   "expected": "'-3/10'",
+   "actual": "'0 3/10'",
+   "contract_citation": "docstring: fractional(0.3) -> '3/10' (sign must be kept)"
+  },
+  {
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 145,
+   "bug_class": "generalist",
+   "description": "Empty iterable returns a single space rather than empty string.",
+   "trigger_input": "natural_list([])",
+   "expected": "''",
+   "actual": "' '",
+   "contract_citation": "docstring: 'A string with commas and 'and' in the right places.'"
+  }
+ ]
+}

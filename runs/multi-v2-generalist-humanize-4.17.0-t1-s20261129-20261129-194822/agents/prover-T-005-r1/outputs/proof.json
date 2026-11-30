@@ -1,0 +1,1 @@
+{"status":"proven","claim":"fractional(1.3) returns '3/10' (drops whole part) and fractional(0.3) returns '0 3/10'; docstring promises '1 3/10' and '3/10'","test_file":"tests/test_proof.py","observed_failure":"assert '3/10' == '1 3/10'; assert '0 3/10' == '3/10'","notes":"Both tests fail on current code."}

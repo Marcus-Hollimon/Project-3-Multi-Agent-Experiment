@@ -1,0 +1,1 @@
+{"status":"cannot_prove","claim":"naturaldelta docstring says 'The timedelta will be rounded to the nearest unit that makes sense', so round(1000/365)=3 years is documented rounding, not a bug; no doc line requires truncation and no internal inconsistency found.","test_file":"","observed_failure":"","notes":"Dropped per reviewer feedback."}

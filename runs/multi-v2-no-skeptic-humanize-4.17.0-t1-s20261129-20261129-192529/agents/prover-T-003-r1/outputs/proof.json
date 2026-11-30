@@ -1,0 +1,1 @@
+{"status":"proven","claim":"fractional(1.3) returns '3/10' but docstring promises '1 3/10'","test_file":"tests/test_proof.py","observed_failure":"assert '3/10' == '1 3/10' (whole part dropped)","notes":"Run with PYTHONPATH=src if humanize is not installed."}

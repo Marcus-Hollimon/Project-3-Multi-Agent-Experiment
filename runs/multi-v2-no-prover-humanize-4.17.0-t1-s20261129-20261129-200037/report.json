@@ -1,0 +1,118 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "run_id": "multi-v2-no-prover-humanize-4.17.0-t1-s20261129-20261129-200037",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 202,
+      "description": "Returns the original value instead of the formatted result, so no commas added."
+    },
+    {
+      "id": "T-002",
+      "state": "unproven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 105,
+      "description": "Inverted step-up condition (`if not (...)`): exp is incremented in the normal case, giving wrong suffix; rounding carry not handled; IndexError at top end."
+    },
+    {
+      "id": "T-003",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 329,
+      "description": "Mixed fraction drops the whole part when whole number is nonzero."
+    },
+    {
+      "id": "T-004",
+      "state": "unproven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 28,
+      "description": "Empty input returns a single space instead of an empty string."
+    },
+    {
+      "id": "T-005",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 412,
+      "description": "Returns loop variable `unit` instead of the extended `suppress` set; precisedelta crashes on every input."
+    },
+    {
+      "id": "T-006",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 300,
+      "description": "Inverted condition: calls .timestamp() on non-datetime values (ints, timedeltas), crashing naturaltime."
+    },
+    {
+      "id": "T-007",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 233,
+      "description": "`value <= powers[0]` leaves exactly 1000 unconverted; should be `<`."
+    },
+    {
+      "id": "T-008",
+      "state": "unproven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 58,
+      "description": "`locale is None and locale.startswith('en')` should be `or`; activate(None) raises."
+    },
+    {
+      "id": "T-009",
+      "state": "unproven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 44,
+      "description": "Inverted check `if package: return None`; default locale path never found."
+    },
+    {
+      "id": "T-010",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 412,
+      "description": "When min_unit is suppressed, returns min_unit instead of the found greater unit."
+    },
+    {
+      "id": "T-011",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 688,
+      "description": "Returns formatted string `result` instead of numeric `value`; also breaks later numeric comparisons in precisedelta."
+    },
+    {
+      "id": "T-012",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "description": "Year-appending condition inverted: near dates get the year, far dates do not."
+    },
+    {
+      "id": "T-013",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "description": "`days <= 1` should be `days < 1`; exactly 1 day (or 1 day + remainder) falls in sub-day branch."
+    },
+    {
+      "id": "T-014",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 623,
+      "description": "Seconds-to-minutes promotion uses `secs > 60` instead of `>= 60`; 60 rounded seconds not promoted. Only visible once other precisedelta crashes are fixed (reproduced with in-memory patches)."
+    }
+  ]
+}

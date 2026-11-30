@@ -1,0 +1,4 @@
+{"status":"proven","claim":"activate(None) raises AttributeError instead of returning no-translation as the docstring promises ('If None, defaults to no translation. Similar to calling deactivate()')",
+"test_file":"tests/test_proof.py",
+"observed_failure":"i18n.py:78: if locale is None and locale.startswith('en'): AttributeError: 'NoneType' object has no attribute 'startswith'",
+"notes":"Condition uses 'and' where 'or' is intended."}

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring of activate says None defaults to no translation, like deactivate(). Test asserts null translation and unchanged output; fails with AttributeError from `locale is None and locale.startswith`.","feedback":""}

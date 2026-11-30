@@ -1,0 +1,1 @@
+{"status":"cannot_prove","claim":"natural_list([]) returns ' ' but neither the docstring nor docs/README state or exemplify the empty-input case (only 1, 2, 3 item examples); the docs do not clearly mandate ''.","test_file":"","observed_failure":"","notes":"Reproduced ' ' but no explicit doc statement covers empty input, per reviewer feedback."}

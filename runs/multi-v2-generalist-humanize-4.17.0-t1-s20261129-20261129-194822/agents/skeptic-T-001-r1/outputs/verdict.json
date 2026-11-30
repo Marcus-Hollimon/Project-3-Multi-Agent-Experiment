@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The intcomma docstring examples promise intcomma(1_000_000) -> \"1,000,000\" and intcomma(\"1000\") -> \"1,000\", with return type str. The tests assert exactly those. They fail because the function ends with `return value` instead of `return result`, so it returns the raw input. The default locale gives no separator dependence.","feedback":""}

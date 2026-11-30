@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturaldate has the year condition inverted: far dates (>~5 months) omit the year, near dates get one, contradicting the docstring 'append a year for dates more than ~five months away.'",
+"test_file":"tests/test_proof.py",
+"observed_failure":"assert 'Jul 20' == 'Jul 20 2027' (far); assert 'Jun 25 2026' == 'Jun 25' (near)",
+"notes":"Time frozen at 2026-06-15 with freezegun. Cause: `if not (delta.days >= 5*365/12)` in naturaldate."}

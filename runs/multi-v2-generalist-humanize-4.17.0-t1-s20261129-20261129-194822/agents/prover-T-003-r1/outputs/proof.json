@@ -1,0 +1,4 @@
+{"status":"proven","claim":"_suppress_lower_units returns the loop variable `unit` instead of the suppress set, so every precisedelta call raises TypeError; the documented example '2 days, 1 hour and 33.12 seconds' fails",
+"test_file":"tests/test_proof.py",
+"observed_failure":"TypeError: argument of type 'Unit' is not iterable (time.py:421 in _quotient_and_remainder); TypeError: 'Unit' object is not iterable in _suppress_lower_units doctest case",
+"notes":"Two tests: precisedelta docstring example, and _suppress_lower_units docstring example."}

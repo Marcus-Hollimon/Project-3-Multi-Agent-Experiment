@@ -1,0 +1,1 @@
+{"status":"proven","claim":"naturaldate appends the year to near dates and omits it for dates >~5 months away; the docstring promises the opposite","test_file":"tests/test_proof.py","observed_failure":"assert 'Jan 11 2026' == 'Jan 11'; assert 'Oct 28' == 'Oct 28 2026'","notes":"Condition at time.py:381 is inverted (not delta >= 5*365/12). Time frozen with freezegun."}

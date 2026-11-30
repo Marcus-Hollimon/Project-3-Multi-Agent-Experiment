@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The docstring of _suppress_lower_units documents that (Unit.SECONDS,[Unit.DAYS]) yields sorted names [MICROSECONDS, MILLISECONDS, DAYS] and its summary says it returns the extended suppress set. The test asserts exactly that. It fails because the code ends with `return unit` (a single Unit) instead of `return suppress`.","feedback":""}

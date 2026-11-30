@@ -1,0 +1,1 @@
+{"status":"proven","claim":"metric(1e40) raises IndexError but the docstring promises '1.00 x 10⁴⁰' (fallback to scientific())","test_file":"tests/test_proof.py","observed_failure":"IndexError: string index out of range at ordinal_ = \"kMGTPEZYRQ\"[exponent // 3 - 1]","notes":"Docstring example in metric()."}

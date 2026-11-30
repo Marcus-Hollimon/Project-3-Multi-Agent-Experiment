@@ -1,0 +1,641 @@
+{
+  "benchmark": "humanize-4.17.0-t1-s20261129",
+  "systems": {
+    "multi-v2-generalist": {
+      "runs": [
+        "multi-v2-generalist-humanize-4.17.0-t1-s20261129-20261129-194309",
+        "multi-v2-generalist-humanize-4.17.0-t1-s20261129-20261129-194822",
+        "multi-v2-generalist-humanize-4.17.0-t1-s20261129-20261129-195406"
+      ],
+      "n": 3,
+      "recall": {
+        "mean": 0.7,
+        "min": 0.6,
+        "max": 0.75,
+        "values": [
+          0.6,
+          0.75,
+          0.75
+        ]
+      },
+      "precision": {
+        "mean": 0.9778,
+        "min": 0.9333,
+        "max": 1.0,
+        "values": [
+          0.9333,
+          1.0,
+          1.0
+        ]
+      },
+      "precision_excl_preexisting": {
+        "mean": 0.9778,
+        "min": 0.9333,
+        "max": 1.0,
+        "values": [
+          0.9333,
+          1.0,
+          1.0
+        ]
+      },
+      "false_positive": {
+        "mean": 0.3333,
+        "min": 0,
+        "max": 1,
+        "values": [
+          1,
+          0,
+          0
+        ]
+      },
+      "invalid_proof": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "possible_preexisting": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "unproven": {
+        "mean": 1.3333,
+        "min": 0,
+        "max": 2,
+        "values": [
+          0,
+          2,
+          2
+        ]
+      },
+      "claims": {
+        "mean": 16.3333,
+        "min": 15,
+        "max": 17,
+        "values": [
+          15,
+          17,
+          17
+        ]
+      },
+      "false_alarms": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "location_recall": {
+        "mean": 0.75,
+        "min": 0.65,
+        "max": 0.8,
+        "values": [
+          0.65,
+          0.8,
+          0.8
+        ]
+      },
+      "cost_usd": {
+        "mean": 1.5238,
+        "min": 1.3486,
+        "max": 1.6249,
+        "values": [
+          1.3486,
+          1.5979,
+          1.6249
+        ]
+      },
+      "agents": {
+        "mean": 39,
+        "min": 35,
+        "max": 42,
+        "values": [
+          35,
+          42,
+          40
+        ]
+      },
+      "wall_min": {
+        "mean": 5.4,
+        "min": 4.8,
+        "max": 6.1,
+        "values": [
+          4.8,
+          5.3,
+          6.1
+        ]
+      }
+    },
+    "multi-v2": {
+      "runs": [
+        "multi-v2-humanize-4.17.0-t1-s20261129-20261129-130856",
+        "multi-v2-humanize-4.17.0-t1-s20261129-20261129-131713",
+        "multi-v2-humanize-4.17.0-t1-s20261129-20261129-132505"
+      ],
+      "n": 3,
+      "recall": {
+        "mean": 0.5833,
+        "min": 0.4,
+        "max": 0.7,
+        "values": [
+          0.7,
+          0.65,
+          0.4
+        ]
+      },
+      "precision": {
+        "mean": 0.9778,
+        "min": 0.9333,
+        "max": 1.0,
+        "values": [
+          0.9333,
+          1.0,
+          1.0
+        ]
+      },
+      "precision_excl_preexisting": {
+        "mean": 0.9778,
+        "min": 0.9333,
+        "max": 1.0,
+        "values": [
+          0.9333,
+          1.0,
+          1.0
+        ]
+      },
+      "false_positive": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "invalid_proof": {
+        "mean": 0.3333,
+        "min": 0,
+        "max": 1,
+        "values": [
+          1,
+          0,
+          0
+        ]
+      },
+      "possible_preexisting": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "unproven": {
+        "mean": 3,
+        "min": 0,
+        "max": 6,
+        "values": [
+          0,
+          3,
+          6
+        ]
+      },
+      "claims": {
+        "mean": 16,
+        "min": 15,
+        "max": 17,
+        "values": [
+          15,
+          16,
+          17
+        ]
+      },
+      "false_alarms": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "location_recall": {
+        "mean": 0.8,
+        "min": 0.75,
+        "max": 0.85,
+        "values": [
+          0.75,
+          0.8,
+          0.85
+        ]
+      },
+      "cost_usd": {
+        "mean": 2.025,
+        "min": 1.7385,
+        "max": 2.4671,
+        "values": [
+          1.8694,
+          2.4671,
+          1.7385
+        ]
+      },
+      "agents": {
+        "mean": 45.3333,
+        "min": 40,
+        "max": 49,
+        "values": [
+          40,
+          47,
+          49
+        ]
+      },
+      "wall_min": {
+        "mean": 6.6,
+        "min": 4.7,
+        "max": 7.8,
+        "values": [
+          7.8,
+          7.3,
+          4.7
+        ]
+      }
+    },
+    "multi-v2-no-prover": {
+      "runs": [
+        "multi-v2-no-prover-humanize-4.17.0-t1-s20261129-20261129-200037",
+        "multi-v2-no-prover-humanize-4.17.0-t1-s20261129-20261129-200409",
+        "multi-v2-no-prover-humanize-4.17.0-t1-s20261129-20261129-200852"
+      ],
+      "n": 3,
+      "recall": null,
+      "precision": null,
+      "precision_excl_preexisting": null,
+      "false_positive": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "invalid_proof": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "possible_preexisting": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "unproven": {
+        "mean": 15.6667,
+        "min": 14,
+        "max": 17,
+        "values": [
+          14,
+          16,
+          17
+        ]
+      },
+      "claims": {
+        "mean": 15.6667,
+        "min": 14,
+        "max": 17,
+        "values": [
+          14,
+          16,
+          17
+        ]
+      },
+      "false_alarms": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "location_recall": {
+        "mean": 0.75,
+        "min": 0.7,
+        "max": 0.8,
+        "values": [
+          0.7,
+          0.75,
+          0.8
+        ]
+      },
+      "cost_usd": {
+        "mean": 1.3846,
+        "min": 1.2404,
+        "max": 1.4709,
+        "values": [
+          1.2404,
+          1.4709,
+          1.4424
+        ]
+      },
+      "agents": {
+        "mean": 12,
+        "min": 12,
+        "max": 12,
+        "values": [
+          12,
+          12,
+          12
+        ]
+      },
+      "wall_min": {
+        "mean": 4.2333,
+        "min": 3.5,
+        "max": 4.7,
+        "values": [
+          3.5,
+          4.7,
+          4.5
+        ]
+      }
+    },
+    "multi-v2-no-skeptic": {
+      "runs": [
+        "multi-v2-no-skeptic-humanize-4.17.0-t1-s20261129-20261129-192529",
+        "multi-v2-no-skeptic-humanize-4.17.0-t1-s20261129-20261129-193055",
+        "multi-v2-no-skeptic-humanize-4.17.0-t1-s20261129-20261129-193716"
+      ],
+      "n": 3,
+      "recall": {
+        "mean": 0.6667,
+        "min": 0.65,
+        "max": 0.7,
+        "values": [
+          0.65,
+          0.65,
+          0.7
+        ]
+      },
+      "precision": {
+        "mean": 0.8969,
+        "min": 0.875,
+        "max": 0.9333,
+        "values": [
+          0.875,
+          0.9333,
+          0.8824
+        ]
+      },
+      "precision_excl_preexisting": {
+        "mean": 0.8969,
+        "min": 0.875,
+        "max": 0.9333,
+        "values": [
+          0.875,
+          0.9333,
+          0.8824
+        ]
+      },
+      "false_positive": {
+        "mean": 0.3333,
+        "min": 0,
+        "max": 1,
+        "values": [
+          0,
+          0,
+          1
+        ]
+      },
+      "invalid_proof": {
+        "mean": 1.3333,
+        "min": 1,
+        "max": 2,
+        "values": [
+          2,
+          1,
+          1
+        ]
+      },
+      "possible_preexisting": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "unproven": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "claims": {
+        "mean": 16,
+        "min": 15,
+        "max": 17,
+        "values": [
+          16,
+          15,
+          17
+        ]
+      },
+      "false_alarms": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "location_recall": {
+        "mean": 0.7333,
+        "min": 0.7,
+        "max": 0.75,
+        "values": [
+          0.75,
+          0.7,
+          0.75
+        ]
+      },
+      "cost_usd": {
+        "mean": 1.7984,
+        "min": 1.755,
+        "max": 1.8683,
+        "values": [
+          1.772,
+          1.8683,
+          1.755
+        ]
+      },
+      "agents": {
+        "mean": 28.6667,
+        "min": 28,
+        "max": 30,
+        "values": [
+          28,
+          28,
+          30
+        ]
+      },
+      "wall_min": {
+        "mean": 5.5,
+        "min": 5.0,
+        "max": 6.0,
+        "values": [
+          5.0,
+          6.0,
+          5.5
+        ]
+      }
+    },
+    "single-v2": {
+      "runs": [
+        "single-v2-humanize-4.17.0-t1-s20261129-20261129-192529",
+        "single-v2-humanize-4.17.0-t1-s20261129-20261129-192714",
+        "single-v2-humanize-4.17.0-t1-s20261129-20261129-192914"
+      ],
+      "n": 3,
+      "recall": {
+        "mean": 0.6,
+        "min": 0.6,
+        "max": 0.6,
+        "values": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      },
+      "precision": {
+        "mean": 0.9487,
+        "min": 0.9231,
+        "max": 1.0,
+        "values": [
+          1.0,
+          0.9231,
+          0.9231
+        ]
+      },
+      "precision_excl_preexisting": {
+        "mean": 0.9487,
+        "min": 0.9231,
+        "max": 1.0,
+        "values": [
+          1.0,
+          0.9231,
+          0.9231
+        ]
+      },
+      "false_positive": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "invalid_proof": {
+        "mean": 0.6667,
+        "min": 0,
+        "max": 1,
+        "values": [
+          0,
+          1,
+          1
+        ]
+      },
+      "possible_preexisting": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "unproven": {
+        "mean": 0.3333,
+        "min": 0,
+        "max": 1,
+        "values": [
+          0,
+          0,
+          1
+        ]
+      },
+      "claims": null,
+      "false_alarms": null,
+      "location_recall": null,
+      "cost_usd": {
+        "mean": 0.2335,
+        "min": 0.2255,
+        "max": 0.2387,
+        "values": [
+          0.2255,
+          0.2387,
+          0.2364
+        ]
+      },
+      "agents": {
+        "mean": 1,
+        "min": 1,
+        "max": 1,
+        "values": [
+          1,
+          1,
+          1
+        ]
+      },
+      "wall_min": {
+        "mean": 1.4667,
+        "min": 1.4,
+        "max": 1.6,
+        "values": [
+          1.4,
+          1.6,
+          1.4
+        ]
+      }
+    }
+  }
+}

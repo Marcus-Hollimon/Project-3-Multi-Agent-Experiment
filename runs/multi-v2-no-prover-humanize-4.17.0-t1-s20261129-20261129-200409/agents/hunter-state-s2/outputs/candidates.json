@@ -1,0 +1,92 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 473,
+   "bug_class": "state",
+   "description": "Returns loop variable `unit` instead of the extended `suppress` set.",
+   "trigger_input": "precisedelta(dt.timedelta(seconds=90))",
+   "expected": "'1 minute and 30 seconds'",
+   "actual": "error/incorrect (returns a Unit, not a set)",
+   "contract_citation": "docstring: _suppress_lower_units(Unit.SECONDS,[Unit.DAYS]) -> ['MICROSECONDS','MILLISECONDS','DAYS']"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 452,
+   "bug_class": "state",
+   "description": "Returns the original suppressed min_unit instead of the found greater unit.",
+   "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS])",
+   "expected": "'DAYS'",
+   "actual": "'HOURS'",
+   "contract_citation": "docstring: _suitable_minimum_unit(Unit.HOURS,[Unit.HOURS]).name -> 'DAYS'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 701,
+   "bug_class": "state",
+   "description": "Returns the formatted string `result` rather than the converted int/float `value`.",
+   "trigger_input": "_rounding_by_fmt('%0.2f', 1.5)",
+   "expected": "float 1.5 (int for %d)",
+   "actual": "string '1.50'",
+   "contract_citation": "docstring: 'the returned value will be of type int ... we will return a float'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 172,
+   "bug_class": "state",
+   "description": "Condition `days <= 1` makes exactly 1 day enter the seconds branch, skipping the 'a day' branch.",
+   "trigger_input": "naturaldelta(dt.timedelta(days=1))",
+   "expected": "'a day'",
+   "actual": "'a moment'",
+   "contract_citation": "naturaldelta rounds to nearest sensible unit; 1 day -> 'a day' branch (days == 1)"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 320,
+   "bug_class": "state",
+   "description": "Condition inverted: naive datetimes/timedeltas get .timestamp() called (timedelta crashes); aware ones are not converted to naive as documented.",
+   "trigger_input": "naturaltime(dt.timedelta(seconds=30))",
+   "expected": "'30 seconds from now'/'ago' string",
+   "actual": "AttributeError",
+   "contract_citation": "docstring: 'Convert aware datetime to naive datetime and pass through any other type.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldate",
+   "line": 381,
+   "bug_class": "state",
+   "description": "Year-appending condition inverted: near dates get year, far dates don't.",
+   "trigger_input": "naturaldate(today + 10 days) vs +1 year",
+   "expected": "far dates include year, near ones don't",
+   "actual": "opposite",
+   "contract_citation": "docstring: 'append a year for dates more than ~five months away'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "precisedelta",
+   "line": 623,
+   "bug_class": "state",
+   "description": "`secs > 60` should be `>= 60`; 60 seconds after rounding not promoted to a minute.",
+   "trigger_input": "precisedelta(dt.timedelta(seconds=59.999),minimum_unit='seconds')",
+   "expected": "'1 minute'",
+   "actual": "'60 seconds'",
+   "contract_citation": "comment: 'Due to rounding ... 59.9 minutes was rounded to 60 minutes, and thus it should become 0 minutes and one hour more.'"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 78,
+   "bug_class": "state",
+   "description": "`locale is None and ...` raises AttributeError for None and never matches 'en*'; also _get_default_locale_path returns None when package exists (line 46 inverted).",
+   "trigger_input": "activate(None)",
+   "expected": "returns NullTranslations, deactivates",
+   "actual": "AttributeError: 'NoneType' has no attribute 'startswith'",
+   "contract_citation": "docstring: 'If None, defaults to no translation. Similar to calling deactivate().'"
+  }
+ ]
+}

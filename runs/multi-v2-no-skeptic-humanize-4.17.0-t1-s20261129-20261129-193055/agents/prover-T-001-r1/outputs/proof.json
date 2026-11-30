@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturalsize scales one unit too high: naturalsize(3000000) gives '0.0 GB' instead of documented '3.0 MB'; huge values raise IndexError",
+"test_file":"tests/test_proof.py",
+"observed_failure":"test_naturalsize_docstring_examples AssertionError; test_naturalsize_huge IndexError: tuple index out of range at filesize.py:110",
+"notes":"Assertions are the docstring examples. Inverted condition at filesize.py ~line 107 (exp += 1 when not rounding-overflow)."}

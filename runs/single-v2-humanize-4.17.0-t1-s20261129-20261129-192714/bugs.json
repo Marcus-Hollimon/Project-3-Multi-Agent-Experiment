@@ -1,0 +1,161 @@
+{
+  "findings": [
+    {
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 108,
+      "description": "Inverted condition makes exponent always step up one suffix (and IndexError for huge values).",
+      "trigger_input": "naturalsize(3000000)",
+      "expected": "'3.0 MB'",
+      "actual": "'0.0 GB'",
+      "contract_citation": "docstring: naturalsize(3000000) -> '3.0 MB'",
+      "status": "proven",
+      "test_file": "tests/proof_1.py"
+    },
+    {
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 202,
+      "description": "Returns the input value instead of the formatted result.",
+      "trigger_input": "intcomma('1000')",
+      "expected": "'1,000'",
+      "actual": "1000 (int)",
+      "contract_citation": "docstring: intcomma('1000') -> '1,000'",
+      "status": "proven",
+      "test_file": "tests/proof_3.py"
+    },
+    {
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 272,
+      "description": "<= instead of <: 1000 is not converted to '1.0 thousand'.",
+      "trigger_input": "intword(1000)",
+      "expected": "'1.0 thousand'",
+      "actual": "'1000'",
+      "contract_citation": "docstring: intword('12400') -> '12.4 thousand' (thousand is the first unit)",
+      "status": "proven",
+      "test_file": "tests/proof_4.py"
+    },
+    {
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 401,
+      "description": "Mixed fraction drops the whole part.",
+      "trigger_input": "fractional(1.3)",
+      "expected": "'1 3/10'",
+      "actual": "'3/10'",
+      "contract_citation": "docstring: fractional(1.3) -> '1 3/10'",
+      "status": "proven",
+      "test_file": "tests/proof_5.py"
+    },
+    {
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 599,
+      "description": "No scientific fallback for huge values; IndexError.",
+      "trigger_input": "metric(1e40)",
+      "expected": "'1.00 x 10\u2074\u2070'",
+      "actual": "IndexError",
+      "contract_citation": "docstring: metric(1e40) -> '1.00 x 10\u2074\u2070'",
+      "status": "proven",
+      "test_file": "tests/proof_6.py"
+    },
+    {
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "description": "'and' instead of 'or': activate(None) raises AttributeError.",
+      "trigger_input": "activate(None)",
+      "expected": "no-translation like deactivate()",
+      "actual": "AttributeError",
+      "contract_citation": "docstring: If None, defaults to no translation",
+      "status": "proven",
+      "test_file": "tests/proof_7.py"
+    },
+    {
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 46,
+      "description": "Inverted `if package` returns None so default path is never found.",
+      "trigger_input": "activate('fr_FR')",
+      "expected": "uses packaged locale folder",
+      "actual": "FileNotFoundError",
+      "contract_citation": "docstring: path searched for locale; FileNotFoundError only if folder cannot be found",
+      "status": "proven",
+      "test_file": "tests/proof_8.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "description": "days <= 1 instead of days < 1, so 1 day 5 hours reported as hours.",
+      "trigger_input": "naturaldelta(timedelta(days=1, hours=5))",
+      "expected": "'a day'",
+      "actual": "'5 hours'",
+      "contract_citation": "docstring: rounded to nearest unit that makes sense",
+      "status": "proven",
+      "test_file": "tests/proof_9.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 321,
+      "description": "Condition inverted: naive datetimes/numbers get .timestamp() called, crashing.",
+      "trigger_input": "naturaltime(3)",
+      "expected": "'3 seconds ago'",
+      "actual": "AttributeError",
+      "contract_citation": "docstring: value may be number of seconds",
+      "status": "proven",
+      "test_file": "tests/proof_10.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "description": "Inverted condition: year appended for near dates, not far ones.",
+      "trigger_input": "naturaldate(date(2025,1,15)) at 2024-01-15",
+      "expected": "'Jan 15 2025'",
+      "actual": "'Jan 15'",
+      "contract_citation": "docstring: append a year for dates more than ~five months away",
+      "status": "proven",
+      "test_file": "tests/proof_11.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 452,
+      "description": "Returns min_unit instead of the found unit.",
+      "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS])",
+      "expected": "DAYS",
+      "actual": "HOURS",
+      "contract_citation": "doctest in function",
+      "status": "proven",
+      "test_file": "tests/proof_12.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 473,
+      "description": "Returns last loop `unit` instead of the suppress set; precisedelta crashes with TypeError for any input.",
+      "trigger_input": "precisedelta(timedelta(seconds=90))",
+      "expected": "'1 minute and 30 seconds'",
+      "actual": "TypeError",
+      "contract_citation": "doctest in function; precisedelta docstring examples",
+      "status": "proven",
+      "test_file": "tests/proof_15.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 701,
+      "description": "Returns the formatted string instead of the parsed number.",
+      "trigger_input": "_rounding_by_fmt('%0.2f',1.5)",
+      "expected": "1.5",
+      "actual": "'1.50'",
+      "contract_citation": "docstring: returned value will be int/float",
+      "status": "proven",
+      "test_file": "tests/proof_14.py"
+    }
+  ],
+  "salvaged": false
+}

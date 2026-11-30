@@ -1,0 +1,1 @@
+{"status":"proven","claim":"naturalsize(3000000) returns '0.0 GB' but docstring promises '3.0 MB'; naturalsize(3000, False, True) returns '0.0M' instead of '2.9K'","test_file":"tests/test_proof.py","observed_failure":"AssertionError: assert '0.0M' == '2.9K' (and '0.0 GB' != '3.0 MB')","notes":"Both assertions copied from docstring examples in filesize.py"}

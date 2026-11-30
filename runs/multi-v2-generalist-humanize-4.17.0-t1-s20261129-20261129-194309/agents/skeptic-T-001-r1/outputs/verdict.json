@@ -1,0 +1,1 @@
+{"verdict": "approve", "reason": "The docstring examples promise intcomma(\"1000\") -> \"1,000\" and a str return (\"str: String containing commas every three digits\"). The test asserts those documented values (1000, \"1000\", 1234567). It fails because intcomma ends with `return value` instead of `return result`, so it returns the unformatted input.", "feedback": ""}

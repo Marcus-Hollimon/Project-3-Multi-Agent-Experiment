@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturaldate has its condition inverted: near dates (+60 days) get a year ('Aug 14 2023') and far dates (+9 months) get none, contradicting the docstring 'append a year for dates more than ~five months away'",
+"test_file":"tests/test_proof.py",
+"observed_failure":"AssertionError: assert 'Aug 14 2023' == 'Aug 14'; far-date test also fails (no year)",
+"notes":"Time frozen at 2023-06-15 with freezegun."}

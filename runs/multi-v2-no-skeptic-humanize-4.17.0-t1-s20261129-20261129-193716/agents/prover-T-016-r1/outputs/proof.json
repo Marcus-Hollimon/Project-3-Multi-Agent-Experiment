@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "precisedelta(timedelta(seconds=59.9), minimum_unit='seconds', format='%.0f') returns '60 seconds' instead of '1 minute' because the carry check is `secs > 60` rather than `secs >= 60`",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "AssertionError: assert '60 seconds' == '1 minute' (time.py:623 `if secs > 60`)",
+ "notes": "precisedelta crashes unconditionally on the current code because of two separate bugs: _suppress_lower_units returns `unit` instead of `suppress`, and _rounding_by_fmt returns the string `result` instead of `value`. The test monkeypatches both functions with correct versions so that only the `secs > 60` carry bug is exercised. Without the patches the test fails with TypeError from the other bugs. The '%.0f' format is used because '%d' would truncate 59.9 to 59."}

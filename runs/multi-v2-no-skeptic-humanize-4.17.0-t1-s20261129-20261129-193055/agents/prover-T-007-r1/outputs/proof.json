@@ -1,0 +1,4 @@
+{"status":"proven","claim":"_convert_aware_datetime has an inverted condition: naturaltime(30) and naturaltime(timedelta) crash with AttributeError (.timestamp on int/timedelta), and aware datetimes are left aware, causing TypeError on subtraction",
+"test_file":"tests/test_proof.py",
+"observed_failure":"AttributeError: 'int' object has no attribute 'timestamp'; AttributeError: 'datetime.timedelta' object...; TypeError: can't subtract offset-naive and offset-aware datetimes",
+"notes":"3 tests fail; docs say naturaltime accepts datetime, timedelta or number of seconds, and docstring says aware->naive, others pass through."}

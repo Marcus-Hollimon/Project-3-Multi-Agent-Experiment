@@ -1,0 +1,172 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "run_id": "multi-v2-generalist-humanize-4.17.0-t1-s20261129-20261129-194822",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 178,
+      "description": "Returns the unformatted input value instead of the formatted result string.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 108,
+      "description": "Rounding-carry condition is negated (`if not ...`), so exp is incremented in the normal case, giving wrong units/0.0 values and IndexError for huge values.",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 373,
+      "description": "Returns loop variable `unit` instead of the extended suppress set; breaks every precisedelta call. (breaks precisedelta; documented precisedelta example fails)",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 585,
+      "description": "No scientific() fallback for huge/tiny values; raises IndexError.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 298,
+      "description": "Branches inverted: mixed numbers drop the whole part, and values <1 get a leading '0 '.",
+      "test_file": "proofs/T-005.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-006",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "scientific",
+      "line": 330,
+      "description": "Default precision is 3 instead of 2.",
+      "test_file": "proofs/T-006.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-007",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 224,
+      "description": "Threshold uses <= so exactly 1000 is not converted.",
+      "test_file": "proofs/T-007.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-008",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "description": "`days <= 1` instead of `days < 1` sends exactly 1 day (+hours) into the sub-day branch: 1 day gives 'a moment', 1 day 2h gives '2 hours'.",
+      "test_file": "proofs/T-008.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-009",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 313,
+      "description": "Condition inverted: converts naive datetimes/floats/timedeltas via .timestamp() (crash) and leaves aware datetimes unconverted.",
+      "test_file": "proofs/T-009.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-010",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 352,
+      "description": "Condition inverted: appends year for dates within ~5 months, omits it for far dates.",
+      "test_file": "proofs/T-010.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-011",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 63,
+      "description": "Condition `locale is None and locale.startswith('en')` should be `or`; activate(None) raises AttributeError, activate('en_US') tries to load translation.",
+      "test_file": "proofs/T-011.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-012",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 39,
+      "description": "`if package: return None` inverted (should be `if not package`); default locale path never found, so activate('fr_FR') without path always raises.",
+      "test_file": "proofs/T-012.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 350,
+      "description": "Returns min_unit instead of the found greater unit when min unit is suppressed.",
+      "test_file": "proofs/T-013.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-014",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 590,
+      "description": "Returns the formatted string `result` instead of the numeric value.",
+      "test_file": "proofs/T-014.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-015",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 623,
+      "description": "Promotion of seconds to minutes uses `secs > 60` instead of `>= 60`, so 60 seconds remain as 60 seconds.",
+      "test_file": "proofs/T-015.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-016",
+      "state": "unproven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 30,
+      "description": "Empty input returns a single space instead of empty string."
+    },
+    {
+      "id": "T-017",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 256,
+      "description": "Final year computation uses round(days/365) instead of floor; 2 years 200 days -> '3 years'? (900 days gives 2 years via round of 2.47). Low confidence."
+    }
+  ]
+}

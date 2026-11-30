@@ -1,0 +1,307 @@
+{
+  "candidates": [
+    {
+      "merged_from": [
+        "H-001",
+        "H-008",
+        "H-009",
+        "H-011",
+        "H-016",
+        "H-022",
+        "H-023"
+      ],
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 104,
+      "description": "Rounding-carry condition is inverted so exp is bumped for normal values: wrong unit/scale, IndexError for huge values.",
+      "trigger_input": "naturalsize(3000000); naturalsize(3000, True); naturalsize(10**34*3)",
+      "expected": "'3.0 MB'; '2.9 KiB'; '30000.0 QB'",
+      "actual": "'0.0 GB'; '0.0 MiB'; IndexError: tuple index out of range",
+      "contract_citation": "docstring: naturalsize(3000000) -> '3.0 MB'; naturalsize(3000, True) -> '2.9 KiB'; naturalsize(10**34 * 3) -> '30000.0 QB'",
+      "rank": 1,
+      "id": "T-001"
+    },
+    {
+      "merged_from": [
+        "H-005",
+        "H-006",
+        "H-012",
+        "H-015",
+        "H-020"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 181,
+      "description": "Returns the raw input value instead of the formatted string.",
+      "trigger_input": "intcomma(1000)",
+      "expected": "'1,000'",
+      "actual": "1000 (int, unformatted)",
+      "contract_citation": "docstring: intcomma(\"1000\") -> '1,000'; intcomma(1000000) -> '1,000,000'; Returns: str",
+      "rank": 2,
+      "id": "T-002"
+    },
+    {
+      "merged_from": [
+        "H-033",
+        "H-043",
+        "H-046",
+        "H-054"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 473,
+      "description": "Returns loop variable `unit` instead of the extended `suppress` set, so every precisedelta call crashes.",
+      "trigger_input": "precisedelta(61)",
+      "expected": "'1 minute and 1 second'",
+      "actual": "TypeError: argument of type 'Unit' is not iterable",
+      "contract_citation": "docstring doctest: sorted(_suppress_lower_units(Unit.SECONDS,[Unit.DAYS])) -> ['MICROSECONDS','MILLISECONDS','DAYS']; precisedelta examples",
+      "rank": 3,
+      "id": "T-003"
+    },
+    {
+      "merged_from": [
+        "H-004",
+        "H-010",
+        "H-014",
+        "H-018",
+        "H-025",
+        "H-026"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 400,
+      "description": "Mixed-fraction branches are wrong: nonzero whole part is dropped; zero whole part prints '0 n/d'.",
+      "trigger_input": "fractional(1.3); fractional(0.3)",
+      "expected": "'1 3/10'; '3/10'",
+      "actual": "'3/10'; '0 3/10'",
+      "contract_citation": "docstring: fractional(1.3) -> '1 3/10'; fractional(0.3) -> '3/10'",
+      "rank": 4,
+      "id": "T-004"
+    },
+    {
+      "merged_from": [
+        "H-029",
+        "H-035",
+        "H-049",
+        "H-061"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "description": "Year-append condition is inverted (`not (delta.days >= 5*365/12)`): near dates get a year, dates >5 months away do not.",
+      "trigger_input": "naturaldate(today+timedelta(days=200)); naturaldate(today+timedelta(days=10))",
+      "expected": "200 days: year appended; 10 days: no year",
+      "actual": "'Jun 17' ; 'Dec 09 2026'",
+      "contract_citation": "docstring: 'Like naturalday, but append a year for dates more than ~five months away.'",
+      "rank": 5,
+      "id": "T-005"
+    },
+    {
+      "merged_from": [
+        "H-028",
+        "H-036",
+        "H-051",
+        "H-058"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "description": "`days <= 1` should be `days < 1`: 1 day (plus remainder) is handled by the sub-day branch, ignoring the day.",
+      "trigger_input": "naturaldelta(timedelta(days=1)); naturaldelta(timedelta(days=1,hours=5))",
+      "expected": "'a day'; 'a day'",
+      "actual": "'a moment'; '5 hours'",
+      "contract_citation": "docstring: 'rounded to the nearest unit that makes sense'; code branch `if days == 1: return _(\"a day\")` is unreachable",
+      "rank": 6,
+      "id": "T-006"
+    },
+    {
+      "merged_from": [
+        "H-037",
+        "H-040",
+        "H-050",
+        "H-060"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 320,
+      "description": "Condition inverted: ints/floats/timedeltas get .timestamp() called and crash.",
+      "trigger_input": "naturaltime(30)",
+      "expected": "'30 seconds ago'",
+      "actual": "AttributeError: 'int' object has no attribute 'timestamp'",
+      "contract_citation": "naturaltime docstring: value is 'A datetime, a timedelta, or a number of seconds'; helper docstring: pass through any other type",
+      "rank": 7,
+      "id": "T-007"
+    },
+    {
+      "merged_from": [
+        "H-032",
+        "H-041",
+        "H-053",
+        "H-063"
+      ],
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "description": "`locale is None and locale.startswith('en')` should use `or`; None crashes.",
+      "trigger_input": "humanize.i18n.activate(None)",
+      "expected": "NullTranslations (like deactivate())",
+      "actual": "AttributeError: 'NoneType' object has no attribute 'startswith'",
+      "contract_citation": "docstring: 'If None, defaults to no translation. Similar to calling deactivate().'",
+      "rank": 8,
+      "id": "T-008"
+    },
+    {
+      "merged_from": [
+        "H-031",
+        "H-034",
+        "H-044",
+        "H-048",
+        "H-055"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 452,
+      "description": "When min unit is suppressed, returns min_unit instead of the next greater non-suppressed unit.",
+      "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS])",
+      "expected": "Unit.DAYS",
+      "actual": "Unit.HOURS",
+      "contract_citation": "docstring doctest: _suitable_minimum_unit(Unit.HOURS,[Unit.HOURS]).name -> 'DAYS'",
+      "rank": 9,
+      "id": "T-009"
+    },
+    {
+      "merged_from": [
+        "H-042",
+        "H-064"
+      ],
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 46,
+      "description": "Inverted `if package: return None`; default locale path is never found.",
+      "trigger_input": "activate('fr_FR')",
+      "expected": "bundled locale loaded",
+      "actual": "FileNotFoundError: Humanize cannot determinate the default location of the 'locale' folder",
+      "contract_citation": "activate docstring: Raises FileNotFoundError only 'If humanize cannot find the locale folder' (folder is bundled)",
+      "rank": 10,
+      "id": "T-010"
+    },
+    {
+      "merged_from": [
+        "H-019",
+        "H-027"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 590,
+      "description": "Carry-absorption/fallback wrong: no scientific() fallback for huge/tiny values (also 1e-31), IndexError.",
+      "trigger_input": "metric(1e40); metric(1e-31)",
+      "expected": "'1.00 x 10\u2074\u2070'",
+      "actual": "IndexError: string index out of range",
+      "contract_citation": "docstring: 'falls back to scientific()'; metric(1e40) -> '1.00 x 10\u2074\u2070'",
+      "rank": 11,
+      "id": "T-011"
+    },
+    {
+      "merged_from": [
+        "H-003",
+        "H-013",
+        "H-017",
+        "H-024"
+      ],
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 27,
+      "description": "Empty input returns a single space instead of an empty string.",
+      "trigger_input": "natural_list([])",
+      "expected": "''",
+      "actual": "' '",
+      "contract_citation": "docstring: string with commas and 'and' in the right places (empty list has no items)",
+      "rank": 12,
+      "id": "T-012"
+    },
+    {
+      "merged_from": [
+        "H-039",
+        "H-045",
+        "H-047",
+        "H-056"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 701,
+      "description": "Returns formatted string `result` instead of numeric `value`.",
+      "trigger_input": "_rounding_by_fmt('%d',1.5); _rounding_by_fmt('%0.2f',1.5)",
+      "expected": "1 (int); 1.5 (float)",
+      "actual": "'1'; '1.50' (str)",
+      "contract_citation": "docstring: 'the returned value will be of type int ... we will return a float.'",
+      "rank": 13,
+      "id": "T-013"
+    },
+    {
+      "merged_from": [
+        "H-030",
+        "H-038",
+        "H-052",
+        "H-057"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 623,
+      "description": "Seconds promotion uses `secs > 60` instead of `>= 60`, so exactly 60 seconds is not carried to a minute (other units use >=). Masked currently by the _suppress_lower_units crash; confirmed by code inspection.",
+      "trigger_input": "precisedelta(timedelta(seconds=59.9999), minimum_unit='seconds', format='%0.0f')",
+      "expected": "'1 minute'",
+      "actual": "'60 seconds' (by inspection)",
+      "contract_citation": "code comment: 'Due to rounding, it could be that a unit is high enough to be promoted to a higher unit.'",
+      "rank": 14,
+      "id": "T-014"
+    },
+    {
+      "merged_from": [
+        "H-002",
+        "H-007",
+        "H-021"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 272,
+      "description": "`value <= powers[0]` means exactly 1000 is not converted to 'thousand'.",
+      "trigger_input": "intword(1000)",
+      "expected": "'1.0 thousand'",
+      "actual": "'1000'",
+      "contract_citation": "docstring: intword('12400') -> '12.4 thousand' (thousand is a supported unit; weak boundary citation)",
+      "rank": 15,
+      "id": "T-015"
+    },
+    {
+      "merged_from": [
+        "H-059"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 244,
+      "description": "Final year computation uses round(days/365) instead of floor, overstating years.",
+      "trigger_input": "naturaldelta(timedelta(days=365*2+300))",
+      "expected": "'2 years'",
+      "actual": "'3 years'",
+      "contract_citation": "docstring: 'rounded to the nearest unit that makes sense' (vague; rounding may be intended)",
+      "rank": 16,
+      "id": "T-016"
+    },
+    {
+      "merged_from": [
+        "H-062"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "Unit.__lt__",
+      "line": 43,
+      "description": "Returns `other` instead of NotImplemented for foreign types.",
+      "trigger_input": "Unit.DAYS < 5",
+      "expected": "TypeError",
+      "actual": "5 (truthy)",
+      "contract_citation": "Python rich comparison protocol (no docs citation)",
+      "rank": 17,
+      "id": "T-017"
+    }
+  ],
+  "dropped": []
+}

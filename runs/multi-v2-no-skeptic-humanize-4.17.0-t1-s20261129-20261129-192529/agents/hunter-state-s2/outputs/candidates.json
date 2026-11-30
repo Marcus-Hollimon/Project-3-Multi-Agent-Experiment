@@ -1,0 +1,92 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 0,
+   "bug_class": "state",
+   "description": "Returns loop variable `unit` instead of the extended suppress set, so precisedelta crashes for every call.",
+   "trigger_input": "precisedelta(dt.timedelta(days=2,seconds=5))",
+   "expected": "'2 days and 5 seconds'",
+   "actual": "TypeError: argument of type 'Unit' is not iterable",
+   "contract_citation": "docstring: \"['MICROSECONDS', 'MILLISECONDS', 'DAYS']\" and precisedelta example '2 days, 1 hour and 33.12 seconds'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 0,
+   "bug_class": "state",
+   "description": "Computes numeric value but returns the formatted string `result`, not int/float.",
+   "trigger_input": "_rounding_by_fmt('%0.2f',1.5)",
+   "expected": "float 1.5 (int for '%d')",
+   "actual": "string '1.50'",
+   "contract_citation": "docstring: 'the returned value will be of type int ... we will return a float'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 0,
+   "bug_class": "state",
+   "description": "When min unit is suppressed, returns original min_unit instead of the found greater unit.",
+   "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS]).name",
+   "expected": "'DAYS'",
+   "actual": "'HOURS'",
+   "contract_citation": "docstring: \">>> _suitable_minimum_unit(Unit.HOURS, [Unit.HOURS]).name 'DAYS'\""
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 0,
+   "bug_class": "state",
+   "description": "Condition `days <= 1` catches exactly 1 day, so 24h delta falls into the sub-day branch and yields 'a moment'.",
+   "trigger_input": "naturaldelta(dt.timedelta(days=1))",
+   "expected": "'a day'",
+   "actual": "'a moment'",
+   "contract_citation": "docstring: rounded to nearest unit that makes sense; code's own `if days == 1: return 'a day'` branch is unreachable"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 0,
+   "bug_class": "state",
+   "description": "Condition inverted/wrong: calls .timestamp() on non-aware values (ints, timedeltas) and does not convert aware ones.",
+   "trigger_input": "naturaltime(30)",
+   "expected": "'30 seconds ago'",
+   "actual": "AttributeError: 'int' object has no attribute 'timestamp'",
+   "contract_citation": "docstring: 'Convert aware datetime to naive datetime and pass through any other type.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldate",
+   "line": 0,
+   "bug_class": "state",
+   "description": "Year condition inverted: near dates get the year, far dates (>~5 months) don't.",
+   "trigger_input": "naturaldate(today+10 days) / naturaldate(today+200 days)",
+   "expected": "near: 'Dec 09'; far: 'Jun 17 2027'",
+   "actual": "near: 'Dec 09 2026'; far: 'Jun 17'",
+   "contract_citation": "docstring: 'append a year for dates more than ~five months away'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "precisedelta",
+   "line": 0,
+   "bug_class": "state",
+   "description": "Promotion check `secs > 60` should be `>= 60`; 60 seconds not promoted to a minute after rounding.",
+   "trigger_input": "precisedelta(dt.timedelta(seconds=59.9999),minimum_unit='seconds',format='%0.0f') (after fixing other bugs)",
+   "expected": "'1 minute'",
+   "actual": "'60 seconds' (by code inspection)",
+   "contract_citation": "comment: 'Due to rounding, it could be that a unit is high enough to be promoted'"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 0,
+   "bug_class": "state",
+   "description": "Condition `locale is None and locale.startswith('en')` crashes for None and never short-circuits for 'en*'.",
+   "trigger_input": "activate(None)",
+   "expected": "returns NullTranslations, same as deactivate()",
+   "actual": "AttributeError: 'NoneType' object has no attribute 'startswith'",
+   "contract_citation": "docstring: 'If None, defaults to no translation. Similar to calling deactivate().'"
+  }
+ ]
+}

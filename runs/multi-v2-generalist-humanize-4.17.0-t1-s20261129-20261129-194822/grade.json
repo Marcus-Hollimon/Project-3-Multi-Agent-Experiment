@@ -1,0 +1,303 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "control": false,
+  "grader_seconds": 22.5,
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 178,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-006"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-006"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 108,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-001"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-001"
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 373,
+      "skeptic": "approve",
+      "buggy": "fail:crash:TypeError",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-018",
+        "INJ-020"
+      ],
+      "verdict": "TRUE_POSITIVE_MULTI",
+      "bug_id": "INJ-018"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 585,
+      "skeptic": "approve",
+      "buggy": "fail:crash:IndexError",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-010"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-010"
+    },
+    {
+      "id": "T-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 298,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-008"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-008"
+    },
+    {
+      "id": "T-006",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "scientific",
+      "line": 330,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-009"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-009"
+    },
+    {
+      "id": "T-007",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 224,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-007"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-007"
+    },
+    {
+      "id": "T-008",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-013"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-013"
+    },
+    {
+      "id": "T-009",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 313,
+      "skeptic": "approve",
+      "buggy": "fail:crash:AttributeError",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-015"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-015"
+    },
+    {
+      "id": "T-010",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 352,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-016"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-016"
+    },
+    {
+      "id": "T-011",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 63,
+      "skeptic": "approve",
+      "buggy": "fail:crash:AttributeError",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-003"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-003"
+    },
+    {
+      "id": "T-012",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 39,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-002"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-002"
+    },
+    {
+      "id": "T-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 350,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-017"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-017"
+    },
+    {
+      "id": "T-014",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 590,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-020"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-020"
+    },
+    {
+      "id": "T-015",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 623,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-019"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-019"
+    },
+    {
+      "id": "T-016",
+      "state": "unproven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 30,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-017",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 256,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    }
+  ],
+  "metrics": {
+    "bugs_planted": 20,
+    "bugs_found": 15,
+    "found_bug_ids": [
+      "INJ-001",
+      "INJ-002",
+      "INJ-003",
+      "INJ-006",
+      "INJ-007",
+      "INJ-008",
+      "INJ-009",
+      "INJ-010",
+      "INJ-013",
+      "INJ-015",
+      "INJ-016",
+      "INJ-017",
+      "INJ-018",
+      "INJ-019",
+      "INJ-020"
+    ],
+    "missed_bug_ids": [
+      "INJ-004",
+      "INJ-005",
+      "INJ-011",
+      "INJ-012",
+      "INJ-014"
+    ],
+    "recall": 0.75,
+    "recall_by_source": {
+      "injected": {
+        "planted": 20,
+        "found": 15,
+        "recall": 0.75
+      }
+    },
+    "proven": 15,
+    "precision": 1.0,
+    "true_positive_findings": 15,
+    "duplicates": 0,
+    "false_positive": 0,
+    "invalid_proof": 0,
+    "possible_preexisting": 0,
+    "possible_preexisting_ids": [],
+    "precision_excl_preexisting": 1.0,
+    "unattributed": 0,
+    "control_alarms": 0,
+    "rejected": 0,
+    "unproven": 2,
+    "unproven_rate": 0.1176,
+    "skeptic_judged": 15,
+    "skeptic_agreement": 1.0
+  }
+}

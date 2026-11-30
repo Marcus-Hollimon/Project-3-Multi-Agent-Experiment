@@ -1,0 +1,1 @@
+{"status":"proven","claim":"naturaldate threshold is inverted: 200 days away gives 'Jun 17' (no year) while the docstring promises a year for dates more than ~five months away (and 10 days away wrongly gets a year)","test_file":"tests/test_proof.py","observed_failure":"assert 'Jun 17'.endswith('2027') -> AssertionError","notes":"time frozen at 2026-11-29 with freezegun"}

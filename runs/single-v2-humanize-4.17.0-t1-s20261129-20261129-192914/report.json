@@ -1,0 +1,131 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "run_id": "single-v2-humanize-4.17.0-t1-s20261129-20261129-192914",
+  "findings": [
+    {
+      "id": "S-001",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "description": "Suffix-step-up condition is inverted, so exp is incremented in the normal case (wrong unit/IndexError for big values).",
+      "test_file": "proofs/S-001.py"
+    },
+    {
+      "id": "S-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 202,
+      "description": "Returns the input value instead of the formatted result.",
+      "test_file": "proofs/S-002.py"
+    },
+    {
+      "id": "S-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 272,
+      "description": "`<= powers[0]` treats 1000 as below the thousand threshold.",
+      "test_file": "proofs/S-003.py"
+    },
+    {
+      "id": "S-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 401,
+      "description": "Mixed fraction drops the whole part when whole_number is nonzero.",
+      "test_file": "proofs/S-004.py"
+    },
+    {
+      "id": "S-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 585,
+      "description": "No scientific fallback for huge/tiny values; crashes with IndexError.",
+      "test_file": "proofs/S-005.py"
+    },
+    {
+      "id": "S-006",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "description": "`and` instead of `or` and also crashes on None (None.startswith).",
+      "test_file": "proofs/S-006.py"
+    },
+    {
+      "id": "S-007",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 46,
+      "description": "Inverted condition returns None when package exists, so default path is never found.",
+      "test_file": "proofs/S-007.py"
+    },
+    {
+      "id": "S-008",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 0,
+      "description": "Condition inverted: calls .timestamp() on non-datetimes (numbers) instead of converting aware datetimes.",
+      "test_file": "proofs/S-008.py"
+    },
+    {
+      "id": "S-009",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 0,
+      "description": "Returns min_unit instead of the found greater unit.",
+      "test_file": "proofs/S-009.py"
+    },
+    {
+      "id": "S-010",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 0,
+      "description": "Returns the loop variable `unit` instead of the suppress set.",
+      "test_file": "proofs/S-010.py"
+    },
+    {
+      "id": "S-011",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 0,
+      "description": "Condition inverted: year appended for near dates rather than dates >~5 months away.",
+      "test_file": "proofs/S-011.py"
+    },
+    {
+      "id": "S-012",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 0,
+      "description": "`days <= 1` makes exactly one day with 0 seconds yield 'a moment'.",
+      "test_file": "proofs/S-012.py"
+    },
+    {
+      "id": "S-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 0,
+      "description": "Returns formatted string instead of int/float value.",
+      "test_file": "proofs/S-013.py"
+    },
+    {
+      "id": "S-014",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 0,
+      "description": "Promotion uses `secs > 60` instead of `>= 60` so 60 seconds is not promoted to a minute."
+    }
+  ]
+}

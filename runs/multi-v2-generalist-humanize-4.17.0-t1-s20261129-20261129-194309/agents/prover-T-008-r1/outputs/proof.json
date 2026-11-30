@@ -1,0 +1,1 @@
+{"status":"proven","claim":"naturalsize(10**34*3) raises IndexError but the docstring promises '30000.0 QB'","test_file":"tests/test_proof.py","observed_failure":"IndexError: tuple index out of range at suffix[exp - 1] in filesize.py","notes":"docstring example in naturalsize"}

@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 473,
+   "bug_class": "errors",
+   "description": "Returns the loop variable `unit` instead of the extended suppress set, so every precisedelta call crashes.",
+   "trigger_input": "precisedelta(dt.timedelta(seconds=90))",
+   "expected": "'1 minute and 30 seconds'",
+   "actual": "TypeError: argument of type 'Unit' is not iterable",
+   "contract_citation": "docstring: \">>> precisedelta(delta)\" -> '2 days, 1 hour and 33.12 seconds'; _suppress_lower_units doc returns ['MICROSECONDS','MILLISECONDS','DAYS']"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 321,
+   "bug_class": "errors",
+   "description": "Naive datetimes, timedeltas and numbers are all passed to .timestamp(); the condition is inverted/wrong so naturaltime crashes for ints, floats, timedeltas.",
+   "trigger_input": "naturaltime(30)",
+   "expected": "'30 seconds ago'",
+   "actual": "AttributeError: 'int' object has no attribute 'timestamp' (same for timedelta)",
+   "contract_citation": "docstring: 'value (datetime.datetime, datetime.timedelta, int or float): A datetime, a timedelta, or a number of seconds.'"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 78,
+   "bug_class": "errors",
+   "description": "Condition `locale is None and locale.startswith('en')` dereferences None; activate(None) crashes (and 'en' locales are not handled).",
+   "trigger_input": "activate(None)",
+   "expected": "Returns NullTranslations, like deactivate()",
+   "actual": "AttributeError: 'NoneType' object has no attribute 'startswith'",
+   "contract_citation": "docstring: 'If `None`, defaults to no translation. Similar to calling ``deactivate()``.'"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "_get_default_locale_path",
+   "line": 46,
+   "bug_class": "errors",
+   "description": "Inverted check `if package: return None` makes default locale path always None, so activate('fr_FR') without path raises FileNotFoundError even though package locale folder exists.",
+   "trigger_input": "activate('fr_FR')",
+   "expected": "Translation object loaded from packaged locale folder",
+   "actual": "FileNotFoundError: Humanize cannot determinate the default location of the 'locale' folder.",
+   "contract_citation": "docstring: 'Search for locale in directory `path`.' (path optional, default None); Raises FileNotFoundError only 'If humanize cannot find the locale folder.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 452,
+   "bug_class": "errors",
+   "description": "When min unit is suppressed it returns min_unit rather than the found replacement unit, so suppressed minimum unit remains and downstream breaks/ValueError logic wrong.",
+   "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS]).name",
+   "expected": "'DAYS'",
+   "actual": "'HOURS'",
+   "contract_citation": "docstring doctest: \">>> _suitable_minimum_unit(Unit.HOURS, [Unit.HOURS]).name\" -> 'DAYS'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 701,
+   "bug_class": "errors",
+   "description": "Computes numeric value but returns the formatted string `result`; docstring says int/float returned, so later arithmetic/comparison (e.g. fmt_value > 0) raises TypeError.",
+   "trigger_input": "_rounding_by_fmt('%0.2f', 1.5)",
+   "expected": "1.5 (float)",
+   "actual": "'1.50' (str)",
+   "contract_citation": "docstring: 'the returned value will be of type `int`... we will return a float.'"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"activate docstring says None defaults to no translation, like deactivate(); _TRANSLATIONS[None] is a NullTranslations. Test asserts a NullTranslations return; it fails with AttributeError from `locale is None and locale.startswith` (should be or).","feedback":""}

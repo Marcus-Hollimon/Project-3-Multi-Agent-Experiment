@@ -1,0 +1,172 @@
+{
+  "findings": [
+    {
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "description": "Suffix-step-up condition is inverted, so exp is incremented in the normal case (wrong unit/IndexError for big values).",
+      "trigger_input": "naturalsize(3000000)",
+      "expected": "'3.0 MB'",
+      "actual": "'0.0 GB'",
+      "contract_citation": "docstring: naturalsize(3000000) -> '3.0 MB'",
+      "status": "proven",
+      "test_file": "tests/proof_1.py"
+    },
+    {
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 202,
+      "description": "Returns the input value instead of the formatted result.",
+      "trigger_input": "intcomma(1000)",
+      "expected": "'1,000'",
+      "actual": "1000",
+      "contract_citation": "docstring: intcomma(1000) -> '1,000'",
+      "status": "proven",
+      "test_file": "tests/proof_2.py"
+    },
+    {
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 272,
+      "description": "`<= powers[0]` treats 1000 as below the thousand threshold.",
+      "trigger_input": "intword(1000)",
+      "expected": "'1.0 thousand'",
+      "actual": "'1000'",
+      "contract_citation": "docstring: intword('12400') -> '12.4 thousand'",
+      "status": "proven",
+      "test_file": "tests/proof_3.py"
+    },
+    {
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 401,
+      "description": "Mixed fraction drops the whole part when whole_number is nonzero.",
+      "trigger_input": "fractional(1.3)",
+      "expected": "'1 3/10'",
+      "actual": "'3/10'",
+      "contract_citation": "docstring: fractional(1.3) -> '1 3/10'",
+      "status": "proven",
+      "test_file": "tests/proof_4.py"
+    },
+    {
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 585,
+      "description": "No scientific fallback for huge/tiny values; crashes with IndexError.",
+      "trigger_input": "metric(1e40)",
+      "expected": "'1.00 x 10\u2074\u2070'",
+      "actual": "IndexError",
+      "contract_citation": "docstring: metric(1e40) -> '1.00 x 10\u2074\u2070'",
+      "status": "proven",
+      "test_file": "tests/proof_5.py"
+    },
+    {
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "description": "`and` instead of `or` and also crashes on None (None.startswith).",
+      "trigger_input": "activate(None)",
+      "expected": "no error, no translation",
+      "actual": "AttributeError",
+      "contract_citation": "docstring: locale None defaults to no translation",
+      "status": "proven",
+      "test_file": "tests/proof_6.py"
+    },
+    {
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 46,
+      "description": "Inverted condition returns None when package exists, so default path is never found.",
+      "trigger_input": "activate('fr_FR')",
+      "expected": "default locale folder found",
+      "actual": "FileNotFoundError",
+      "contract_citation": "activate docs: searches locale dir; FileNotFoundError only if cannot find folder",
+      "status": "proven",
+      "test_file": "tests/proof_7.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 0,
+      "description": "Condition inverted: calls .timestamp() on non-datetimes (numbers) instead of converting aware datetimes.",
+      "trigger_input": "naturaltime(3)",
+      "expected": "'3 seconds ago'",
+      "actual": "AttributeError",
+      "contract_citation": "naturaltime docstring: value may be number of seconds",
+      "status": "proven",
+      "test_file": "tests/proof_8.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 0,
+      "description": "Returns min_unit instead of the found greater unit.",
+      "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS])",
+      "expected": "DAYS",
+      "actual": "HOURS",
+      "contract_citation": "function docstring example",
+      "status": "proven",
+      "test_file": "tests/proof_9.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 0,
+      "description": "Returns the loop variable `unit` instead of the suppress set.",
+      "trigger_input": "_suppress_lower_units(Unit.SECONDS,[Unit.DAYS])",
+      "expected": "set of units",
+      "actual": "a Unit",
+      "contract_citation": "function docstring example",
+      "status": "proven",
+      "test_file": "tests/proof_10.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 0,
+      "description": "Condition inverted: year appended for near dates rather than dates >~5 months away.",
+      "trigger_input": "naturaldate(date 1 year ahead)",
+      "expected": "'Jun 15 2025'",
+      "actual": "'Jun 15'",
+      "contract_citation": "naturaldate docstring: append a year for dates more than ~five months away",
+      "status": "proven",
+      "test_file": "tests/proof_13.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 0,
+      "description": "`days <= 1` makes exactly one day with 0 seconds yield 'a moment'.",
+      "trigger_input": "naturaldelta(timedelta(days=1))",
+      "expected": "'a day'",
+      "actual": "'a moment'",
+      "contract_citation": "naturaldelta: rounded to nearest sensible unit",
+      "status": "proven",
+      "test_file": "tests/proof_14.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 0,
+      "description": "Returns formatted string instead of int/float value.",
+      "trigger_input": "_rounding_by_fmt('%.2f',1.5)",
+      "expected": "1.5",
+      "actual": "'1.50'",
+      "contract_citation": "function docstring: returns int or float",
+      "status": "proven",
+      "test_file": "tests/proof_15.py"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 0,
+      "description": "Promotion uses `secs > 60` instead of `>= 60` so 60 seconds is not promoted to a minute.",
+      "trigger_input": "precisedelta(timedelta(seconds=59,microseconds=999999))",
+      "expected": "'1 minute'",
+      "actual": "'60.00 seconds'? (masked by other bugs)",
+      "contract_citation": "source comment: rounded units promoted to higher unit",
+      "status": "cannot_prove"
+    }
+  ],
+  "salvaged": false
+}

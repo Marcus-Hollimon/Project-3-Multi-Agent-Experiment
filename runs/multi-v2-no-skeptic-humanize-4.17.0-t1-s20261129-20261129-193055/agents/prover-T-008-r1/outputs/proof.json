@@ -1,0 +1,1 @@
+{"status":"proven","claim":"metric(1e40) and metric(1e-40) raise IndexError instead of falling back to scientific() as the docstring promises ('1.00 x 10⁴⁰')","test_file":"tests/test_proof.py","observed_failure":"IndexError: string index out of range from humanize.metric(1e40) / metric(1e-40)","notes":"metric(1e30) and 1e-30 work (Q, q)."}

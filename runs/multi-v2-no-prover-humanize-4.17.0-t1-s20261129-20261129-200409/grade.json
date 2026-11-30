@@ -1,0 +1,202 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "control": false,
+  "grader_seconds": 0.0,
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "unproven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 104,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-002",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 202,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-003",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 371,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-004",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 264,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-005",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 473,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-006",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 320,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-007",
+      "state": "unproven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-008",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-009",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-010",
+      "state": "unproven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 599,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-011",
+      "state": "unproven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 29,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-012",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 452,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-013",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 701,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-014",
+      "state": "unproven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 43,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-015",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 623,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-016",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 256,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    }
+  ],
+  "metrics": {
+    "bugs_planted": 20,
+    "bugs_found": 0,
+    "found_bug_ids": [],
+    "missed_bug_ids": [
+      "INJ-001",
+      "INJ-002",
+      "INJ-003",
+      "INJ-004",
+      "INJ-005",
+      "INJ-006",
+      "INJ-007",
+      "INJ-008",
+      "INJ-009",
+      "INJ-010",
+      "INJ-011",
+      "INJ-012",
+      "INJ-013",
+      "INJ-014",
+      "INJ-015",
+      "INJ-016",
+      "INJ-017",
+      "INJ-018",
+      "INJ-019",
+      "INJ-020"
+    ],
+    "recall": 0.0,
+    "recall_by_source": {
+      "injected": {
+        "planted": 20,
+        "found": 0,
+        "recall": 0.0
+      }
+    },
+    "proven": 0,
+    "precision": null,
+    "true_positive_findings": 0,
+    "duplicates": 0,
+    "false_positive": 0,
+    "invalid_proof": 0,
+    "possible_preexisting": 0,
+    "possible_preexisting_ids": [],
+    "precision_excl_preexisting": null,
+    "unattributed": 0,
+    "control_alarms": 0,
+    "rejected": 0,
+    "unproven": 16,
+    "unproven_rate": 1.0,
+    "skeptic_judged": 0,
+    "skeptic_agreement": null
+  }
+}

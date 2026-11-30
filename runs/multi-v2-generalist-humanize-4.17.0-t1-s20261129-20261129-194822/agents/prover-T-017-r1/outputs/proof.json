@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturaldelta(timedelta(days=1000)) returns '3 years' although only 2 years 270 days elapsed; final branch uses round(days/365) instead of floor (days//365) as used for the years computation and the 1-year branch",
+"test_file":"tests/test_proof.py",
+"observed_failure":"AssertionError: assert '3 years' == '2 years'",
+"notes":"Low confidence: docs do not explicitly state flooring for >=2 years; expectation inferred from years = days // 365 and the 1-year branch showing '1 year, N days' without rounding up. 900 days gives '2 years' (round 2.47) so rounding is arguably intended by someone."}

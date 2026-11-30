@@ -1,0 +1,212 @@
+[
+  {
+    "time": "19:38:33",
+    "stage": "map",
+    "agent": "cartographer",
+    "ok": true,
+    "cost": 0.2397616
+  },
+  {
+    "time": "19:38:53",
+    "stage": "hunt",
+    "agent": "hunter-errors-s1",
+    "ok": true,
+    "cost": 0.0658664
+  },
+  {
+    "time": "19:38:58",
+    "stage": "hunt",
+    "agent": "hunter-logic-s1",
+    "ok": true,
+    "cost": 0.07008360000000001
+  },
+  {
+    "time": "19:39:01",
+    "stage": "hunt",
+    "agent": "hunter-state-s1",
+    "ok": true,
+    "cost": 0.0791303
+  },
+  {
+    "time": "19:39:04",
+    "stage": "hunt",
+    "agent": "hunter-boundary-s1",
+    "ok": true,
+    "cost": 0.0831461
+  },
+  {
+    "time": "19:39:19",
+    "stage": "hunt",
+    "agent": "hunter-generalist-s1",
+    "ok": true,
+    "cost": 0.0828504
+  },
+  {
+    "time": "19:39:25",
+    "stage": "hunt",
+    "agent": "hunter-logic-s2",
+    "ok": true,
+    "cost": 0.08191340000000001
+  },
+  {
+    "time": "19:39:27",
+    "stage": "hunt",
+    "agent": "hunter-errors-s2",
+    "ok": true,
+    "cost": 0.08260780000000001
+  },
+  {
+    "time": "19:39:27",
+    "stage": "hunt",
+    "agent": "hunter-boundary-s2",
+    "ok": true,
+    "cost": 0.09632869999999999
+  },
+  {
+    "time": "19:39:53",
+    "stage": "hunt",
+    "agent": "hunter-state-s2",
+    "ok": true,
+    "cost": 0.11552449999999999
+  },
+  {
+    "time": "19:40:01",
+    "stage": "hunt",
+    "agent": "hunter-generalist-s2",
+    "ok": true,
+    "cost": 0.1105564
+  },
+  {
+    "time": "19:41:04",
+    "stage": "triage",
+    "agent": "triager",
+    "ok": true,
+    "cost": 0.17575400000000002
+  },
+  {
+    "time": "19:41:19",
+    "stage": "prove",
+    "agent": "prover-T-002-r1",
+    "ok": true,
+    "cost": 0.0186164
+  },
+  {
+    "time": "19:41:20",
+    "stage": "prove",
+    "agent": "prover-T-001-r1",
+    "ok": true,
+    "cost": 0.0229437
+  },
+  {
+    "time": "19:41:20",
+    "stage": "prove",
+    "agent": "prover-T-003-r1",
+    "ok": true,
+    "cost": 0.025345100000000002
+  },
+  {
+    "time": "19:41:20",
+    "stage": "prove",
+    "agent": "prover-T-004-r1",
+    "ok": true,
+    "cost": 0.0248131
+  },
+  {
+    "time": "19:41:34",
+    "stage": "prove",
+    "agent": "prover-T-005-r1",
+    "ok": true,
+    "cost": 0.0248005
+  },
+  {
+    "time": "19:41:35",
+    "stage": "prove",
+    "agent": "prover-T-007-r1",
+    "ok": true,
+    "cost": 0.023004999999999998
+  },
+  {
+    "time": "19:41:36",
+    "stage": "prove",
+    "agent": "prover-T-008-r1",
+    "ok": true,
+    "cost": 0.023969000000000004
+  },
+  {
+    "time": "19:41:36",
+    "stage": "prove",
+    "agent": "prover-T-006-r1",
+    "ok": true,
+    "cost": 0.0234242
+  },
+  {
+    "time": "19:41:48",
+    "stage": "prove",
+    "agent": "prover-T-009-r1",
+    "ok": true,
+    "cost": 0.020624200000000002
+  },
+  {
+    "time": "19:41:51",
+    "stage": "prove",
+    "agent": "prover-T-011-r1",
+    "ok": true,
+    "cost": 0.019779400000000003
+  },
+  {
+    "time": "19:41:53",
+    "stage": "prove",
+    "agent": "prover-T-012-r1",
+    "ok": true,
+    "cost": 0.0251437
+  },
+  {
+    "time": "19:41:54",
+    "stage": "prove",
+    "agent": "prover-T-010-r1",
+    "ok": false,
+    "cost": 0.029457599999999997
+  },
+  {
+    "time": "19:42:03",
+    "stage": "prove",
+    "agent": "prover-T-013-r1",
+    "ok": true,
+    "cost": 0.0190445
+  },
+  {
+    "time": "19:42:05",
+    "stage": "prove",
+    "agent": "prover-T-010-r1-repair",
+    "ok": true,
+    "cost": 0.0207023
+  },
+  {
+    "time": "19:42:07",
+    "stage": "prove",
+    "agent": "prover-T-014-r1",
+    "ok": true,
+    "cost": 0.0246044
+  },
+  {
+    "time": "19:42:10",
+    "stage": "prove",
+    "agent": "prover-T-015-r1",
+    "ok": true,
+    "cost": 0.0215549
+  },
+  {
+    "time": "19:42:22",
+    "stage": "prove",
+    "agent": "prover-T-017-r1",
+    "ok": true,
+    "cost": 0.0298362
+  },
+  {
+    "time": "19:42:42",
+    "stage": "prove",
+    "agent": "prover-T-016-r1",
+    "ok": true,
+    "cost": 0.07380110000000001
+  }
+]

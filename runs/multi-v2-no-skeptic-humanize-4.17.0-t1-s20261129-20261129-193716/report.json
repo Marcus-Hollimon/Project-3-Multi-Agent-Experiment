@@ -1,0 +1,176 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "run_id": "multi-v2-no-skeptic-humanize-4.17.0-t1-s20261129-20261129-193716",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 181,
+      "description": "Returns the original `value` instead of the formatted `result`, so no commas are inserted.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 104,
+      "description": "The rounding-carry condition is inverted (`if not (...)`: exp += 1), so exp is bumped in the normal case. Output goes up one unit with the wrong magnitude, and the suffix index overflows for huge values.",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 343,
+      "description": "When the whole part is nonzero the whole number is dropped from the mixed fraction. The negative branch also drops the sign (abs(numerator)).",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 473,
+      "description": "Returns loop variable `unit` instead of the `suppress` set.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-005",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 320,
+      "description": "Condition wrong: converts only non-aware/non-datetime values via .timestamp(), so timedelta/float crash.",
+      "test_file": "proofs/T-005.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-006",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "description": "The threshold test is inverted: dates less than ~five months away get the year appended and dates farther away do not.",
+      "test_file": "proofs/T-006.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-007",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 238,
+      "description": "`value <= powers[0]` treats exactly 1000 as below the thousand threshold; it should be `<`.",
+      "test_file": "proofs/T-007.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-008",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "description": "Condition `days <= 1` should be `days < 1`; an exact 1-day delta (seconds==0) falls into the sub-day branch and returns 'a moment' instead of 'a day'.",
+      "test_file": "proofs/T-008.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-009",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 520,
+      "description": "The prefix lookup is not guarded for exponents of 30 or more, so large values raise IndexError instead of falling back to scientific().",
+      "test_file": "proofs/T-009.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-010",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 470,
+      "description": "Tiny values below the smallest prefix crash with IndexError instead of falling back to scientific().",
+      "test_file": "proofs/T-010.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-011",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "description": "Condition `locale is None and locale.startswith('en')` dereferences None; activate(None) crashes (and 'en' locales are not handled).",
+      "test_file": "proofs/T-011.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-012",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 46,
+      "description": "Inverted check `if package: return None` makes default locale path always None, so activate('fr_FR') without path raises FileNotFoundError even though package locale folder exists.",
+      "test_file": "proofs/T-012.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-013",
+      "state": "proven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 34,
+      "description": "Empty input returns a single space rather than an empty string.",
+      "test_file": "proofs/T-013.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-014",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 452,
+      "description": "Returns min_unit instead of the found unit.",
+      "test_file": "proofs/T-014.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-015",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 701,
+      "description": "Returns the formatted string `result` rather than the converted numeric `value`.",
+      "test_file": "proofs/T-015.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-016",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 623,
+      "description": "Carry check `secs > 60` should be `secs >= 60`; exactly 60 seconds is not promoted to a minute after rounding.",
+      "test_file": "proofs/T-016.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-017",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 256,
+      "description": "Years computed by rounding days/365 instead of floor; 2 years 300 days shown as 3 years.",
+      "test_file": "proofs/T-017.py",
+      "skeptic": "approve"
+    }
+  ]
+}

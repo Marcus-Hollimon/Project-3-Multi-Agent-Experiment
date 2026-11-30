@@ -1,0 +1,1 @@
+{"status":"proven","claim":"natural_list([]) returns ' ' (single space) but the docs imply an empty string; output should contain only items/separators","test_file":"tests/test_proof.py","observed_failure":"assert ' ' == ''","notes":"Docs do not explicitly state the empty case; expectation inferred from the single-item example returning the bare item (no padding)."}

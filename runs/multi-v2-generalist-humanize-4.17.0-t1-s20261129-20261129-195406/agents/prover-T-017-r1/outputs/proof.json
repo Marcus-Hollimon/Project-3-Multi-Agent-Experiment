@@ -1,0 +1,4 @@
+{"status":"proven","claim":"precisedelta uses `secs > 60` so a seconds value rounded to exactly 60 is not promoted to a minute: timedelta(seconds=59.9999) gives '60 seconds' instead of '1 minute' (should be >= 60, per the source comment on rounding promotion; other units use >=)",
+"test_file":"tests/test_proof.py",
+"observed_failure":"AssertionError: - 1 minute / + 60 seconds (src/humanize/time.py:623 secs > 60)",
+"notes":"precisedelta currently crashes on any input due to two other bugs (_suppress_lower_units returns `unit` instead of the set; _rounding_by_fmt returns the string `result`). The test monkeypatches those two helpers with correct versions to isolate the `secs > 60` bug; without the patches it fails with TypeError for the other reasons."}

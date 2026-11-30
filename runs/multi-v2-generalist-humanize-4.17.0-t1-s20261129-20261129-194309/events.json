@@ -1,0 +1,247 @@
+[
+  {
+    "time": "19:44:41",
+    "stage": "map",
+    "agent": "cartographer",
+    "ok": true,
+    "cost": 0.30054739999999996
+  },
+  {
+    "time": "19:45:08",
+    "stage": "hunt",
+    "agent": "hunter-generalist-s1",
+    "ok": true,
+    "cost": 0.09650940000000001
+  },
+  {
+    "time": "19:45:18",
+    "stage": "hunt",
+    "agent": "hunter-generalist-s2",
+    "ok": true,
+    "cost": 0.1186126
+  },
+  {
+    "time": "19:45:58",
+    "stage": "triage",
+    "agent": "triager",
+    "ok": true,
+    "cost": 0.1029383
+  },
+  {
+    "time": "19:46:13",
+    "stage": "prove",
+    "agent": "prover-T-002-r1",
+    "ok": true,
+    "cost": 0.022527
+  },
+  {
+    "time": "19:46:13",
+    "stage": "prove",
+    "agent": "prover-T-003-r1",
+    "ok": true,
+    "cost": 0.0223436
+  },
+  {
+    "time": "19:46:14",
+    "stage": "prove",
+    "agent": "prover-T-001-r1",
+    "ok": true,
+    "cost": 0.023457900000000004
+  },
+  {
+    "time": "19:46:17",
+    "stage": "prove",
+    "agent": "prover-T-004-r1",
+    "ok": false,
+    "cost": 0.032513
+  },
+  {
+    "time": "19:46:25",
+    "stage": "check",
+    "agent": "skeptic-T-002-r1",
+    "ok": true,
+    "cost": 0.0273187
+  },
+  {
+    "time": "19:46:27",
+    "stage": "check",
+    "agent": "skeptic-T-003-r1",
+    "ok": true,
+    "cost": 0.028189700000000005
+  },
+  {
+    "time": "19:46:27",
+    "stage": "prove",
+    "agent": "prover-T-004-r1-repair",
+    "ok": true,
+    "cost": 0.0192905
+  },
+  {
+    "time": "19:46:29",
+    "stage": "check",
+    "agent": "skeptic-T-001-r1",
+    "ok": true,
+    "cost": 0.023105100000000003
+  },
+  {
+    "time": "19:46:40",
+    "stage": "prove",
+    "agent": "prover-T-005-r1",
+    "ok": true,
+    "cost": 0.0227626
+  },
+  {
+    "time": "19:46:42",
+    "stage": "prove",
+    "agent": "prover-T-006-r1",
+    "ok": true,
+    "cost": 0.021761700000000002
+  },
+  {
+    "time": "19:46:42",
+    "stage": "prove",
+    "agent": "prover-T-007-r1",
+    "ok": true,
+    "cost": 0.0227473
+  },
+  {
+    "time": "19:46:42",
+    "stage": "check",
+    "agent": "skeptic-T-004-r1",
+    "ok": true,
+    "cost": 0.029412400000000002
+  },
+  {
+    "time": "19:46:52",
+    "stage": "check",
+    "agent": "skeptic-T-005-r1",
+    "ok": true,
+    "cost": 0.0187365
+  },
+  {
+    "time": "19:46:54",
+    "stage": "check",
+    "agent": "skeptic-T-006-r1",
+    "ok": true,
+    "cost": 0.0196951
+  },
+  {
+    "time": "19:46:56",
+    "stage": "prove",
+    "agent": "prover-T-008-r1",
+    "ok": true,
+    "cost": 0.016826499999999998
+  },
+  {
+    "time": "19:46:57",
+    "stage": "check",
+    "agent": "skeptic-T-007-r1",
+    "ok": true,
+    "cost": 0.0244698
+  },
+  {
+    "time": "19:47:09",
+    "stage": "prove",
+    "agent": "prover-T-010-r1",
+    "ok": true,
+    "cost": 0.023416
+  },
+  {
+    "time": "19:47:09",
+    "stage": "prove",
+    "agent": "prover-T-009-r1",
+    "ok": true,
+    "cost": 0.025339599999999997
+  },
+  {
+    "time": "19:47:09",
+    "stage": "check",
+    "agent": "skeptic-T-008-r1",
+    "ok": true,
+    "cost": 0.022966900000000002
+  },
+  {
+    "time": "19:47:12",
+    "stage": "prove",
+    "agent": "prover-T-011-r1",
+    "ok": true,
+    "cost": 0.024013
+  },
+  {
+    "time": "19:47:20",
+    "stage": "prove",
+    "agent": "prover-T-012-r1",
+    "ok": true,
+    "cost": 0.0143638
+  },
+  {
+    "time": "19:47:24",
+    "stage": "check",
+    "agent": "skeptic-T-010-r1",
+    "ok": true,
+    "cost": 0.0242736
+  },
+  {
+    "time": "19:47:27",
+    "stage": "check",
+    "agent": "skeptic-T-011-r1",
+    "ok": true,
+    "cost": 0.0253605
+  },
+  {
+    "time": "19:47:29",
+    "stage": "check",
+    "agent": "skeptic-T-009-r1",
+    "ok": true,
+    "cost": 0.0308336
+  },
+  {
+    "time": "19:47:37",
+    "stage": "check",
+    "agent": "skeptic-T-012-r1",
+    "ok": true,
+    "cost": 0.034430999999999996
+  },
+  {
+    "time": "19:47:39",
+    "stage": "prove",
+    "agent": "prover-T-013-r1",
+    "ok": true,
+    "cost": 0.0216422
+  },
+  {
+    "time": "19:47:41",
+    "stage": "prove",
+    "agent": "prover-T-014-r1",
+    "ok": true,
+    "cost": 0.0227777
+  },
+  {
+    "time": "19:47:42",
+    "stage": "prove",
+    "agent": "prover-T-015-r1",
+    "ok": true,
+    "cost": 0.0187674
+  },
+  {
+    "time": "19:47:52",
+    "stage": "check",
+    "agent": "skeptic-T-013-r1",
+    "ok": true,
+    "cost": 0.019401
+  },
+  {
+    "time": "19:47:53",
+    "stage": "check",
+    "agent": "skeptic-T-014-r1",
+    "ok": true,
+    "cost": 0.0226202
+  },
+  {
+    "time": "19:47:59",
+    "stage": "check",
+    "agent": "skeptic-T-015-r1",
+    "ok": true,
+    "cost": 0.024659100000000003
+  }
+]

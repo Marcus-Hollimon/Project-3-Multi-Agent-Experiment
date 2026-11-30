@@ -1,0 +1,93 @@
+[
+  {
+    "time": "19:30:23",
+    "stage": "single",
+    "agent": "single",
+    "ok": true,
+    "cost": 0.23637480000000002
+  },
+  {
+    "time": "19:30:25",
+    "stage": "check",
+    "finding": "S-001",
+    "state": "proven"
+  },
+  {
+    "time": "19:30:26",
+    "stage": "check",
+    "finding": "S-002",
+    "state": "proven"
+  },
+  {
+    "time": "19:30:27",
+    "stage": "check",
+    "finding": "S-003",
+    "state": "proven"
+  },
+  {
+    "time": "19:30:28",
+    "stage": "check",
+    "finding": "S-004",
+    "state": "proven"
+  },
+  {
+    "time": "19:30:30",
+    "stage": "check",
+    "finding": "S-005",
+    "state": "proven"
+  },
+  {
+    "time": "19:30:31",
+    "stage": "check",
+    "finding": "S-006",
+    "state": "proven"
+  },
+  {
+    "time": "19:30:32",
+    "stage": "check",
+    "finding": "S-007",
+    "state": "proven"
+  },
+  {
+    "time": "19:30:34",
+    "stage": "check",
+    "finding": "S-008",
+    "state": "proven"
+  },
+  {
+    "time": "19:30:35",
+    "stage": "check",
+    "finding": "S-009",
+    "state": "proven"
+  },
+  {
+    "time": "19:30:36",
+    "stage": "check",
+    "finding": "S-010",
+    "state": "proven"
+  },
+  {
+    "time": "19:30:38",
+    "stage": "check",
+    "finding": "S-011",
+    "state": "proven"
+  },
+  {
+    "time": "19:30:39",
+    "stage": "check",
+    "finding": "S-012",
+    "state": "proven"
+  },
+  {
+    "time": "19:30:41",
+    "stage": "check",
+    "finding": "S-013",
+    "state": "proven"
+  },
+  {
+    "time": "19:30:41",
+    "stage": "check",
+    "finding": "S-014",
+    "state": "unproven"
+  }
+]

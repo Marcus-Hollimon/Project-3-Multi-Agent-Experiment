@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "_rounding_by_fmt returns the formatted string ('3', '1.50') instead of the parsed int/float its docstring promises",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "assert ('1.50' == 1.5); %d case likewise returns '3' (str) not int 3",
+ "notes": "Function parses into `value` but returns `result`. Private helper, but its docstring states the return types explicitly."}

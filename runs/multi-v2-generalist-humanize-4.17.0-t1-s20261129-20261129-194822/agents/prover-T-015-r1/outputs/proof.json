@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "precisedelta promotes seconds to minutes only when secs > 60, so a value rounded to 60 seconds stays '60 seconds' (and '59 minutes and 60 seconds' instead of '1 hour'); the source comment says rounded units must be promoted, and every other unit uses >=",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "AssertionError: assert '60 seconds' == '1 minute'; AssertionError: assert '59 minutes and 60 seconds' == '1 hour'",
+ "notes": "On the current code precisedelta crashes on every input because of two other defects: _suppress_lower_units returns `unit` instead of `suppress` (TypeError), and _rounding_by_fmt returns the string `result` instead of the number (TypeError '>' str vs int). The test monkeypatches both in an autouse fixture so it isolates the `secs > 60` bug; without the patches it fails with those TypeErrors instead. Fixing `>` to `>=` at the secs line makes the test pass once the other two defects are fixed."}

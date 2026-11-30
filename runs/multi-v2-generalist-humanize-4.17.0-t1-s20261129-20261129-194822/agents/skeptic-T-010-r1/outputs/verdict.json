@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring of naturaldate says it appends a year for dates more than ~five months away. The code has the condition inverted (if not delta>=5*365/12 appends year). Test uses frozen time, clearly far/near dates, and fails because code returns Jul 20 for far and Jun 25 2026 for near.","feedback":""}

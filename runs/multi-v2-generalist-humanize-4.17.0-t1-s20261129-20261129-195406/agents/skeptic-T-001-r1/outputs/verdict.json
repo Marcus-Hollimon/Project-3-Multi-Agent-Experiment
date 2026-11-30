@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The naturalsize docstring examples promise '3.0 MB', '2.9 KiB' and '30000.0 QB'; the tests assert exactly those. They fail because the carry condition at filesize.py:~92 is inverted (`if not (...)` increments exp when it should not), giving '0.0 GB', '0.0 MiB' and an IndexError. Correct code would pass all three.","feedback":""}

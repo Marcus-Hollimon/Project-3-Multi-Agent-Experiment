@@ -1,0 +1,1 @@
+{"status":"proven","claim":"activate(None) raises AttributeError ('and' instead of 'or' in the guard) though the docstring says None defaults to no translation like deactivate()","test_file":"tests/test_proof.py","observed_failure":"AttributeError: 'NoneType' object has no attribute 'startswith' in humanize/i18n.py activate","notes":""}

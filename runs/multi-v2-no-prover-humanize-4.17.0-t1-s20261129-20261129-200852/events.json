@@ -1,0 +1,86 @@
+[
+  {
+    "time": "20:09:57",
+    "stage": "map",
+    "agent": "cartographer",
+    "ok": true,
+    "cost": 0.2453193
+  },
+  {
+    "time": "20:10:17",
+    "stage": "hunt",
+    "agent": "hunter-logic-s1",
+    "ok": true,
+    "cost": 0.0644652
+  },
+  {
+    "time": "20:10:19",
+    "stage": "hunt",
+    "agent": "hunter-errors-s1",
+    "ok": true,
+    "cost": 0.06903480000000001
+  },
+  {
+    "time": "20:10:22",
+    "stage": "hunt",
+    "agent": "hunter-boundary-s1",
+    "ok": true,
+    "cost": 0.0761879
+  },
+  {
+    "time": "20:10:23",
+    "stage": "hunt",
+    "agent": "hunter-state-s1",
+    "ok": true,
+    "cost": 0.0768094
+  },
+  {
+    "time": "20:10:46",
+    "stage": "hunt",
+    "agent": "hunter-errors-s2",
+    "ok": true,
+    "cost": 0.08245519999999999
+  },
+  {
+    "time": "20:10:50",
+    "stage": "hunt",
+    "agent": "hunter-generalist-s1",
+    "ok": true,
+    "cost": 0.10397459999999999
+  },
+  {
+    "time": "20:10:51",
+    "stage": "hunt",
+    "agent": "hunter-boundary-s2",
+    "ok": true,
+    "cost": 0.1033945
+  },
+  {
+    "time": "20:10:55",
+    "stage": "hunt",
+    "agent": "hunter-logic-s2",
+    "ok": true,
+    "cost": 0.1027173
+  },
+  {
+    "time": "20:11:18",
+    "stage": "hunt",
+    "agent": "hunter-state-s2",
+    "ok": true,
+    "cost": 0.0965759
+  },
+  {
+    "time": "20:11:40",
+    "stage": "hunt",
+    "agent": "hunter-generalist-s2",
+    "ok": true,
+    "cost": 0.13916509999999999
+  },
+  {
+    "time": "20:13:20",
+    "stage": "triage",
+    "agent": "triager",
+    "ok": true,
+    "cost": 0.28232310000000005
+  }
+]

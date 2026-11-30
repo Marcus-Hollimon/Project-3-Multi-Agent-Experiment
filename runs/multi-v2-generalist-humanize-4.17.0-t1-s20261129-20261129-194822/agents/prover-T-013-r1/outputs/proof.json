@@ -1,0 +1,1 @@
+{"status":"proven","claim":"_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS]) returns HOURS but docstring promises 'DAYS' (and 'MONTHS' for [HOURS, DAYS]); code returns min_unit instead of the found unit","test_file":"tests/test_proof.py","observed_failure":"assert 'HOURS' == 'DAYS'; assert 'HOURS' == 'MONTHS'","notes":"Line 452 'return min_unit' should be 'return unit'."}

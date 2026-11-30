@@ -1,0 +1,285 @@
+{
+ "candidates": [
+  {
+   "merged_from": [
+    "H-001",
+    "H-006",
+    "H-012",
+    "H-014",
+    "H-015",
+    "H-022"
+   ],
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 107,
+   "description": "Inverted condition: exponent is incremented in the normal case, so every value is scaled one unit too high (and huge values raise IndexError).",
+   "trigger_input": "naturalsize(3000000); naturalsize(3000, True); naturalsize(3000, False, True); naturalsize(10**34*3)",
+   "expected": "'3.0 MB'; '2.9 KiB'; '2.9K'; '30000.0 QB'",
+   "actual": "'0.0 GB'; '0.0 MiB'; '0.0M'; IndexError",
+   "contract_citation": "docstring: naturalsize(3000000) -> '3.0 MB'; naturalsize(3000, True) -> '2.9 KiB'; naturalsize(3000, False, True) -> '2.9K'; naturalsize(10**34 * 3) -> '30000.0 QB'",
+   "rank": 1
+  },
+  {
+   "merged_from": [
+    "H-027",
+    "H-029",
+    "H-040",
+    "H-045",
+    "H-053"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 473,
+   "description": "Function returns the loop variable `unit` instead of the `suppress` set, so precisedelta always crashes.",
+   "trigger_input": "precisedelta(dt.timedelta(seconds=90)); precisedelta(61)",
+   "expected": "'1 minute and 30 seconds'",
+   "actual": "TypeError: argument of type 'Unit' is not iterable",
+   "contract_citation": "docstring: sorted(_suppress_lower_units(Unit.SECONDS, [Unit.DAYS])) names -> ['MICROSECONDS','MILLISECONDS','DAYS']; precisedelta examples e.g. '2 days, 1 hour and 33.12 seconds'",
+   "rank": 2
+  },
+  {
+   "merged_from": [
+    "H-004",
+    "H-005",
+    "H-010",
+    "H-013",
+    "H-019"
+   ],
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 203,
+   "description": "Function returns the original `value` instead of the formatted `result`, so no commas are ever inserted.",
+   "trigger_input": "intcomma(1000); intcomma('1000')",
+   "expected": "'1,000'",
+   "actual": "1000 (unformatted, original value)",
+   "contract_citation": "docstring: intcomma('1000') -> '1,000'; intcomma(1_000_000) -> '1,000,000'; 'String containing commas every three digits'",
+   "rank": 3
+  },
+  {
+   "merged_from": [
+    "H-003",
+    "H-011",
+    "H-021"
+   ],
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 401,
+   "description": "When whole part is nonzero, branch prints only numerator/denominator and drops the whole part.",
+   "trigger_input": "fractional(1.3); fractional(-1.3)",
+   "expected": "'1 3/10'; '-1 3/10'",
+   "actual": "'3/10'; '-3/10'",
+   "contract_citation": "docstring: fractional(1.3) -> '1 3/10'",
+   "rank": 4
+  },
+  {
+   "merged_from": [
+    "H-007",
+    "H-016"
+   ],
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 409,
+   "description": "When whole part is zero, the mixed-number form is emitted ('0 3/10') instead of the bare fraction.",
+   "trigger_input": "fractional(0.3)",
+   "expected": "'3/10'",
+   "actual": "'0 3/10'",
+   "contract_citation": "docstring: fractional(0.3) -> '3/10'",
+   "rank": 5
+  },
+  {
+   "merged_from": [
+    "H-028",
+    "H-030",
+    "H-041",
+    "H-046",
+    "H-052"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 452,
+   "description": "Returns `min_unit` instead of the found larger non-suppressed `unit` when min_unit is suppressed.",
+   "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS])",
+   "expected": "Unit.DAYS",
+   "actual": "Unit.HOURS",
+   "contract_citation": "docstring: _suitable_minimum_unit(Unit.HOURS, [Unit.HOURS]).name -> 'DAYS'; ([HOURS, DAYS]) -> 'MONTHS'",
+   "rank": 6
+  },
+  {
+   "merged_from": [
+    "H-039",
+    "H-049",
+    "H-057"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 322,
+   "description": "Condition is inverted: non-aware values (int/float/timedelta/naive) are passed through .timestamp(), so naturaltime fails for numbers/timedeltas, and aware datetimes are left aware.",
+   "trigger_input": "naturaltime(30); naturaltime(dt.timedelta(hours=3)); naturaltime(datetime.now(timezone.utc))",
+   "expected": "'30 seconds ago'; '3 hours ago'-style; aware datetime handled",
+   "actual": "AttributeError: 'int' object has no attribute 'timestamp'; TypeError naive/aware subtraction",
+   "contract_citation": "docstring: 'Convert aware datetime to naive datetime and pass through any other type.'; naturaltime value: 'A datetime, a timedelta, or a number of seconds'",
+   "rank": 7
+  },
+  {
+   "merged_from": [
+    "H-009",
+    "H-018"
+   ],
+   "file": "src/humanize/number.py",
+   "function": "metric",
+   "line": 592,
+   "description": "For very large/small values the exponent-bucket handling indexes past the prefix strings instead of falling back to scientific().",
+   "trigger_input": "metric(1e40); metric(1e-40)",
+   "expected": "'1.00 x 10⁴⁰' (fallback to scientific())",
+   "actual": "IndexError: string index out of range",
+   "contract_citation": "docstring: 'For numbers that are either too huge or too tiny ... it falls back to scientific()'; metric(1e40) -> '1.00 x 10⁴⁰'",
+   "rank": 8
+  },
+  {
+   "merged_from": [
+    "H-002",
+    "H-008",
+    "H-020"
+   ],
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 272,
+   "description": "Threshold uses <= powers[0], so exactly 1000 is not converted to words (1001 is).",
+   "trigger_input": "intword(1000)",
+   "expected": "'1.0 thousand'",
+   "actual": "'1000'",
+   "contract_citation": "docstring: intword('12400') -> '12.4 thousand'; 1_000_000 -> '1.0 million' (same boundary at each power)",
+   "rank": 9
+  },
+  {
+   "merged_from": [
+    "H-035",
+    "H-037",
+    "H-059"
+   ],
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 78,
+   "description": "Condition `locale is None and locale.startswith('en')` should be `or`; activate(None) calls .startswith on None.",
+   "trigger_input": "activate(None)",
+   "expected": "Returns NullTranslations, same as deactivate()",
+   "actual": "AttributeError: 'NoneType' object has no attribute 'startswith'",
+   "contract_citation": "docstring: 'If `None`, defaults to no translation. Similar to calling ``deactivate()``.'",
+   "rank": 10
+  },
+  {
+   "merged_from": [
+    "H-036",
+    "H-038",
+    "H-060"
+   ],
+   "file": "src/humanize/i18n.py",
+   "function": "_get_default_locale_path",
+   "line": 46,
+   "description": "Inverted condition `if package: return None`, so the bundled locale folder is never found and activate(locale) raises.",
+   "trigger_input": "activate('fr_FR')",
+   "expected": "Loads bundled French translation",
+   "actual": "FileNotFoundError: Humanize cannot determinate the default location of the 'locale' folder",
+   "contract_citation": "docstring: activate path default is package locale; 'Raises: FileNotFoundError: If humanize cannot find the locale folder.'",
+   "rank": 11
+  },
+  {
+   "merged_from": [
+    "H-024",
+    "H-032",
+    "H-051",
+    "H-055"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 172,
+   "description": "Early-branch condition `days <= 1` should be `days < 1`, so deltas of one day or more are rendered by the seconds/hours branch, ignoring the day.",
+   "trigger_input": "naturaldelta(timedelta(days=1)); naturaldelta(timedelta(days=1,hours=5))",
+   "expected": "'a day'; day-level text",
+   "actual": "'a moment'; '5 hours'",
+   "contract_citation": "docstring: 'The timedelta will be rounded to the nearest unit that makes sense.'",
+   "rank": 12
+  },
+  {
+   "merged_from": [
+    "H-025",
+    "H-031",
+    "H-050",
+    "H-056"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "naturaldate",
+   "line": 381,
+   "description": "Year-appending condition is inverted: year added for near dates, omitted for far dates.",
+   "trigger_input": "naturaldate(today+3 days); naturaldate(today+400 days)",
+   "expected": "'Dec 02' (no year); 'Jan 03 2028' (with year)",
+   "actual": "'Dec 02 2026'; 'Jan 03'",
+   "contract_citation": "docstring: 'append a year for dates more than ~five months away.'",
+   "rank": 13
+  },
+  {
+   "merged_from": [
+    "H-017"
+   ],
+   "file": "src/humanize/number.py",
+   "function": "scientific",
+   "line": 412,
+   "description": "Default precision is 3 but docstring examples show 2 decimals.",
+   "trigger_input": "scientific(500); scientific(0.3)",
+   "expected": "'5.00 x 10²'; '3.00 x 10⁻¹'",
+   "actual": "'5.000 x 10²'; '3.000 x 10⁻¹'",
+   "contract_citation": "docstring: scientific(int(500)) -> '5.00 x 10²'; scientific(float(0.3)) -> '3.00 x 10⁻¹'",
+   "rank": 14
+  },
+  {
+   "merged_from": [
+    "H-034",
+    "H-042",
+    "H-047"
+   ],
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 701,
+   "description": "Returns the formatted string `result` instead of the computed int/float `value`.",
+   "trigger_input": "_rounding_by_fmt('%0.2f', 1.5)",
+   "expected": "1.5 (float)",
+   "actual": "'1.50' (str)",
+   "contract_citation": "docstring: 'the returned value will be of type `int`... we will return a float.'",
+   "rank": 15
+  }
+ ],
+ "dropped": [
+  {
+   "id": "H-023",
+   "reason": "no explicit contract for empty list; ' ' behaviour not contradicted by docs"
+  },
+  {
+   "id": "H-026",
+   "reason": "not reproducible on its own: precisedelta crashes first (covered by _suppress_lower_units entry); code comment only"
+  },
+  {
+   "id": "H-033",
+   "reason": "same as H-026: not reproducible, masked by crash"
+  },
+  {
+   "id": "H-048",
+   "reason": "same as H-026: not reproducible, masked by crash"
+  },
+  {
+   "id": "H-054",
+   "reason": "same as H-026: not reproducible, masked by crash"
+  },
+  {
+   "id": "H-043",
+   "reason": "cited contract is for private _date_and_delta, not used by precisedelta; no documented behavior for inf"
+  },
+  {
+   "id": "H-044",
+   "reason": "claimed actual (None) not reproduced: naturaltime(None) returns 'None' string"
+  },
+  {
+   "id": "H-058",
+   "reason": "no documented contract; only Python protocol convention"
+  }
+ ]
+}

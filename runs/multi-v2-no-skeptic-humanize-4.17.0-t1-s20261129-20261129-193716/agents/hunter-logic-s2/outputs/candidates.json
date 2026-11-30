@@ -1,0 +1,81 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 172,
+   "bug_class": "logic",
+   "description": "Condition `days <= 1` should be `days < 1`; exactly one day falls into the sub-day branch.",
+   "trigger_input": "naturaldelta(dt.timedelta(days=1))",
+   "expected": "'a day'",
+   "actual": "'a moment'",
+   "contract_citation": "naturaldelta branch for days == 1 returns _('a day'); docstring: 'rounded to the nearest unit that makes sense'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldate",
+   "line": 381,
+   "bug_class": "logic",
+   "description": "Condition inverted: dates far away (>= ~5 months) get no year, near dates get the year.",
+   "trigger_input": "naturaldate(today+400 days) / naturaldate(today+10 days)",
+   "expected": "far date with year, near date without",
+   "actual": "far: 'Jan 03' (no year); near: 'Dec 09 2026'",
+   "contract_citation": "docstring: 'append a year for dates more than ~five months away'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 320,
+   "bug_class": "logic",
+   "description": "Condition wrong: converts only non-aware/non-datetime values via .timestamp(), so timedelta/float crash.",
+   "trigger_input": "naturaltime(30)",
+   "expected": "'30 seconds ago'",
+   "actual": "AttributeError: 'int' object has no attribute 'timestamp'",
+   "contract_citation": "naturaltime docstring: value may be 'a datetime, a timedelta, or a number of seconds'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 473,
+   "bug_class": "logic",
+   "description": "Returns loop variable `unit` instead of the `suppress` set.",
+   "trigger_input": "precisedelta(delta)",
+   "expected": "'2 days, 1 hour and 33.12 seconds'",
+   "actual": "TypeError: argument of type 'Unit' is not iterable",
+   "contract_citation": "docstring example: precisedelta(delta) -> '2 days, 1 hour and 33.12 seconds'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 452,
+   "bug_class": "logic",
+   "description": "Returns min_unit instead of the found unit.",
+   "trigger_input": "_suitable_minimum_unit(Unit.HOURS,[Unit.HOURS])",
+   "expected": "'DAYS'",
+   "actual": "Unit.HOURS",
+   "contract_citation": "docstring: '>>> _suitable_minimum_unit(Unit.HOURS, [Unit.HOURS]).name' -> 'DAYS'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 701,
+   "bug_class": "logic",
+   "description": "Returns the formatted string `result` rather than the converted numeric `value`.",
+   "trigger_input": "_rounding_by_fmt('%0.2f', 1.5)",
+   "expected": "float/int 1.5",
+   "actual": "'1.50' string",
+   "contract_citation": "docstring: 'the returned value will be of type int ... we will return a float'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "precisedelta",
+   "line": 623,
+   "bug_class": "logic",
+   "description": "`secs > 60` should be `>= 60`; 60 seconds not promoted to a minute after rounding.",
+   "trigger_input": "precisedelta(dt.timedelta(seconds=59.999), minimum_unit='seconds', format='%0.0f') (after other bugs fixed)",
+   "expected": "'1 minute'",
+   "actual": "'60 seconds'",
+   "contract_citation": "comment: 'a unit is high enough to be promoted to a higher unit... 60 minutes ... become 0 minutes and one hour'"
+  }
+ ]
+}

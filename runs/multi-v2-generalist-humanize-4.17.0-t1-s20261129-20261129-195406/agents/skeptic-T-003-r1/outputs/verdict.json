@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The metric() docstring promises metric(1e40) -> 1.00 x 10⁴⁰ (fallback to scientific()). The test asserts exactly that. It fails because the code raises IndexError at the kMGTPEZYRQ lookup.","feedback":""}

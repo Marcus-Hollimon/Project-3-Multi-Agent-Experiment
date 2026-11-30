@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring of naturaldate says it appends a year for dates more than ~five months away. Code at time.py:381 uses `if not (delta.days >= 5*365/12)`, which is inverted. With time frozen, +274 days gives no year and +60 days gives a year. The test asserts the documented behavior with unambiguous values and fails for that reason.","feedback":""}
