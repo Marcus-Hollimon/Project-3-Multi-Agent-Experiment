@@ -1,0 +1,4 @@
+{"status":"proven","claim":"precisedelta(float('inf')) raises OverflowError, while nan is returned as 'nan'; naturaldelta documents inf/nan are returned unchanged and naturaldelta(inf) returns 'inf'",
+"test_file":"tests/test_proof.py",
+"observed_failure":"OverflowError: cannot convert float infinity to integer (src/humanize/time.py:90 in _date_and_delta, called from precisedelta line 539)",
+"notes":"precisedelta's own docstring does not state the inf case; expectation is implied by naturaldelta's documented contract and by precisedelta's 'if date is None: return str(value)' fallback (nan already handled this way). _date_and_delta only catches ValueError/TypeError, not OverflowError."}

@@ -1,0 +1,248 @@
+{
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 337,
+      "description": "When the fractional part rounds to 1/1 the whole part is not carried, giving a malformed mixed fraction.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-003",
+          "H-004"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "fractional",
+        "line": 337,
+        "description": "When the fractional part rounds to 1/1 the whole part is not carried, giving a malformed mixed fraction.",
+        "trigger_input": "fractional(2.9999)",
+        "expected": "'3'",
+        "actual": "'2 1/1'",
+        "contract_citation": "docstring: 'a string representation of a fraction, or a whole number, or a mixed fraction'",
+        "rank": 1,
+        "id": "T-001"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-001-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "fractional(2.9999) returns '2 1/1' (and fractional(0.9999) returns '1/1') instead of the whole number '3' ('1'); docstring promises a fraction, whole number, or mixed fraction",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: assert '1/1' == '1' (and '2 1/1' != '3')",
+            "notes": "Expectation is implied: 'x 1/1' is not a valid mixed fraction; it equals a whole number."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring promises output as a fraction, whole number, or mixed fraction (e.g. '1 3/10'). fractional(2.9999) returns '2 1/1', where the fractional part rounds to 1/1 (a whole unit) and isn't carried; that is not a valid mixed fraction and equals the whole number 3. Test expects '3' and fails with '2 1/1'. Test is deterministic. The second test (0.9999 -> '1') is slightly weaker since '1/1' is arguably a fraction, but the first test alone proves the bug.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "line": 92,
+      "description": "_date_and_delta catches only ValueError/TypeError, so round(inf) raises OverflowError; naturaltime(nan) returns 'nan' and naturaldelta(inf) returns 'inf'.",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-005"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "naturaltime",
+        "line": 92,
+        "description": "_date_and_delta catches only ValueError/TypeError, so round(inf) raises OverflowError; naturaltime(nan) returns 'nan' and naturaldelta(inf) returns 'inf'.",
+        "trigger_input": "naturaltime(float('inf'))",
+        "expected": "'inf' returned unchanged",
+        "actual": "OverflowError: cannot convert float infinity to integer",
+        "contract_citation": "naturaldelta docstring: 'cannot be converted to int (cannot be float due to inf or nan). In that case, a value is returned unchanged' (naturaltime shares the value handling)",
+        "rank": 2,
+        "id": "T-002"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-002-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaltime(float('inf')) raises OverflowError instead of returning 'inf' unchanged, as naturaldelta does and as the documented 'returned unchanged' rule for non-int-convertible values (inf/nan) promises",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "src/humanize/time.py:89: value = value if precise else round(value) -> OverflowError: cannot convert float infinity to integer (both inf and -inf tests fail)",
+            "notes": "The unchanged-return contract is written in naturaldelta's docstring; naturaltime's own docstring does not repeat it, so the expectation is implied by shared value handling (naturaltime(nan) -> 'nan', naturaldelta(inf) -> 'inf' already work)."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "naturaldelta's docstring promises that values not convertible to int (float inf/nan) are returned unchanged, and naturaldelta(inf) and naturaltime(nan) already do this. naturaltime's own docstring doesn't repeat the rule, but it passes the value through the same handling (_date_and_delta returns (None, value) and naturaltime returns str(value)). The tests assert 'inf' and '-inf' and explain the reasoning in a comment. They fail because round(inf) in _date_and_delta raises OverflowError, which is not caught.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-003",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 92,
+      "description": "precisedelta(inf) raises OverflowError via _date_and_delta, while nan and non-numeric values are returned as str(value).",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "merged_from": [
+          "H-006"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "precisedelta",
+        "line": 92,
+        "description": "precisedelta(inf) raises OverflowError via _date_and_delta, while nan and non-numeric values are returned as str(value).",
+        "trigger_input": "precisedelta(float('inf'))",
+        "expected": "'inf' returned unchanged",
+        "actual": "OverflowError: cannot convert float infinity to integer",
+        "contract_citation": "naturaldelta docstring: 'In that case, a value is returned unchanged' (inf/nan); precisedelta shares the handling",
+        "rank": 3,
+        "id": "T-003"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-003-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "precisedelta(float('inf')) raises OverflowError, while nan is returned as 'nan'; naturaldelta documents inf/nan are returned unchanged and naturaldelta(inf) returns 'inf'",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: cannot convert float infinity to integer (src/humanize/time.py:90 in _date_and_delta, called from precisedelta line 539)",
+            "notes": "precisedelta's own docstring does not state the inf case; expectation is implied by naturaldelta's documented contract and by precisedelta's 'if date is None: return str(value)' fallback (nan already handled this way). _date_and_delta only catches ValueError/TypeError, not OverflowError."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "reject",
+            "reason": "The 'returned unchanged' text is in naturaldelta's docstring only. precisedelta's docstring and the docs say nothing about inf/nan or non-finite/non-numeric input. The test imports naturaldelta's contract into a different function, so the expectation is invented by analogy. The code's str(value) fallback for nan is an implementation detail, not a documented promise. The failure itself is real (OverflowError), but the documentation leaves the expected behavior open.",
+            "feedback": "Cite a documented line in precisedelta (or docs/README) that promises non-finite input is returned unchanged or handled a particular way. If none exists, this cannot be fixed as a documented-contract bug. Do not rely on naturaldelta's docstring, since precisedelta is a separate function with its own docstring."
+          }
+        },
+        {
+          "round": 2,
+          "prover": "prover-T-003-r2",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "precisedelta(float('inf')) raises OverflowError, but no documentation for precisedelta (docstring, docs, README) promises how non-finite input is handled. The only related text is the naturaldelta docstring and the private _date_and_delta docstring ('If that's not possible, return (None, value)'), which is not a public contract for precisedelta.",
+            "test_file": "",
+            "observed_failure": "",
+            "notes": "Reviewer feedback required a citation in precisedelta's own docs; none exists."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 102,
+      "description": "NaN input crashes with ValueError instead of returning a string.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-001"
+        ],
+        "file": "src/humanize/filesize.py",
+        "function": "naturalsize",
+        "line": 102,
+        "description": "NaN input crashes with ValueError instead of returning a string.",
+        "trigger_input": "naturalsize(float('nan'))",
+        "expected": "a string result such as 'NaN'",
+        "actual": "ValueError: cannot convert float NaN to integer",
+        "contract_citation": "docstring Args: 'value (int, float, str)'; Returns: 'str: Human readable representation of a filesize.'",
+        "rank": 4,
+        "id": "T-004"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-004-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturalsize(float('nan')) raises ValueError instead of returning a str, though the docstring accepts float and promises a str return",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "ValueError: cannot convert float NaN to integer at filesize.py:102 (exp = int(min(log(abs_bytes, base), ...)))",
+            "notes": "Docs do not specify the exact NaN text; test only asserts a str is returned. inf already returns a string ('inf QB')."
+          },
+          "orchestrator_check": "fail:crash:ValueError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "naturalsize docstring accepts value (int, float, str) and promises 'str: Human readable representation of a filesize'. NaN is a float; the test asserts only that a str is returned (no invented text). It fails because int(min(log(nan,...))) raises ValueError at filesize.py:102. Other functions in the library (number.py) handle NaN explicitly, and inf already returns a string.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-005",
+      "state": "unproven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 102,
+      "description": "Infinite input gives the nonsensical 'inf QB'.",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "merged_from": [
+          "H-002"
+        ],
+        "file": "src/humanize/filesize.py",
+        "function": "naturalsize",
+        "line": 102,
+        "description": "Infinite input gives the nonsensical 'inf QB'.",
+        "trigger_input": "naturalsize(float('inf'))",
+        "expected": "a non-finite representation such as '+Inf'",
+        "actual": "'inf QB'",
+        "contract_citation": "docstring Returns: 'str: Human readable representation of a filesize.' (weak: inf is not explicitly addressed)",
+        "rank": 5,
+        "id": "T-005"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-005-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturalsize(float('inf')) returns 'inf QB', not a sensible filesize/non-finite representation (library convention is '+Inf')",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: 'QB' is contained here: inf QB",
+            "notes": "Docs weak: only 'Human readable representation of a filesize'. Expectation of '+Inf' follows number.py _format_not_finite convention; the first assertion ('QB' not in result) is the weaker core claim. Also naturalsize(nan) raises ValueError."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "reject",
+            "reason": "Nothing in filesize.py, docs or README mentions infinity or NaN. The only contract is the generic 'Human readable representation of a filesize', which leaves infinite input open. The test asserts the exact string '+Inf', borrowed from number.py's convention for a different function. That is an invented expectation.",
+            "feedback": "Cite documentation that actually specifies non-finite handling for naturalsize. If none exists, this cannot be fixed as a proof of a documented bug."
+          }
+        },
+        {
+          "round": 2,
+          "prover": "prover-T-005-r2",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "No documentation specifies non-finite handling for naturalsize; docstring only says human readable filesize. The +Inf convention is in number.py helpers, not a promise for naturalsize.",
+            "test_file": "",
+            "observed_failure": "",
+            "notes": "naturalsize(inf) returns inf QB; docs do not address it."
+          }
+        }
+      ]
+    }
+  ]
+}

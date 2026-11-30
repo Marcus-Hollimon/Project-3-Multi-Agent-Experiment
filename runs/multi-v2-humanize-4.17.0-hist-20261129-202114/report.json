@@ -1,0 +1,34 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "run_id": "multi-v2-humanize-4.17.0-hist-20261129-202114",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 286,
+      "description": "Just below a power threshold, value rounds to 1000.0 of the lower unit instead of '1.0' of the next unit; the float equality check against the int power misses it.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 389,
+      "description": "When the fractional part rounds up to 1 via limit_denominator(1000), the result is an improper 'N 1/1' (or '1/1') instead of the next whole number.",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-003",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 85,
+      "description": "round(inf) raises OverflowError, which is not caught (only ValueError/TypeError), so naturaltime/precisedelta crash on inf while naturaldelta returns 'inf'. Low confidence: may be upstream behaviour."
+    }
+  ]
+}

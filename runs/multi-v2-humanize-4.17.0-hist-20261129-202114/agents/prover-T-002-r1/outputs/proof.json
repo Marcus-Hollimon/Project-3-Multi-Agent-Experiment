@@ -1,0 +1,1 @@
+{"status":"proven","claim":"fractional(1.9999) returns '1 1/1' and fractional(0.9999) returns '1/1' instead of whole numbers '2' and '1'","test_file":"tests/test_proof.py","observed_failure":"assert '1 1/1' == '2'; assert '1/1' == '1'","notes":"Docstring promises a fraction, whole number, or mixed fraction; fractional(1)->'1'. N/1 fractions are implied to be whole numbers."}

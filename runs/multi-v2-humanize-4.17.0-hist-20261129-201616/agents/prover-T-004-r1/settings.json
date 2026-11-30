@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<venv>/Scripts/python.exe\" \"<repo>/harness/hooks/guard.py\""
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<venv>/Scripts/python.exe\" \"<repo>/harness/hooks/pre_compact.py\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<venv>/Scripts/python.exe\" \"<repo>/harness/hooks/after_compact.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

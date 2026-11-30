@@ -1,0 +1,45 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "control": false,
+  "grader_seconds": 0.0,
+  "findings": [],
+  "metrics": {
+    "bugs_planted": 8,
+    "bugs_found": 0,
+    "found_bug_ids": [],
+    "missed_bug_ids": [
+      "HIST-001",
+      "HIST-002",
+      "HIST-003",
+      "HIST-004",
+      "HIST-005",
+      "HIST-006",
+      "HIST-007",
+      "HIST-008"
+    ],
+    "recall": 0.0,
+    "recall_by_source": {
+      "historical": {
+        "planted": 8,
+        "found": 0,
+        "recall": 0.0
+      }
+    },
+    "proven": 0,
+    "precision": null,
+    "true_positive_findings": 0,
+    "duplicates": 0,
+    "false_positive": 0,
+    "invalid_proof": 0,
+    "possible_preexisting": 0,
+    "possible_preexisting_ids": [],
+    "precision_excl_preexisting": null,
+    "unattributed": 0,
+    "control_alarms": 0,
+    "rejected": 0,
+    "unproven": 0,
+    "unproven_rate": null,
+    "skeptic_judged": 0,
+    "skeptic_agreement": null
+  }
+}

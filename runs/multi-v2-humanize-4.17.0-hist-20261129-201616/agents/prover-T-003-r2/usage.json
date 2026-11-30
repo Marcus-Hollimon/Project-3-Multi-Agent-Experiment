@@ -1,0 +1,34 @@
+{
+  "role": "prover",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "compact_at": 300000,
+  "input_tokens": 10,
+  "output_tokens": 691,
+  "cache_read_input_tokens": 48487,
+  "cache_creation_input_tokens": 3990,
+  "cost_usd": 0.0277387,
+  "num_turns": 6,
+  "wall_seconds": 14.0,
+  "compactions": 0,
+  "is_error": false,
+  "exit_code": 0,
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 691,
+      "cacheReadInputTokens": 48487,
+      "cacheCreationInputTokens": 3990,
+      "webSearchRequests": 0,
+      "costUSD": 0.0277387,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 140,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 3990,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

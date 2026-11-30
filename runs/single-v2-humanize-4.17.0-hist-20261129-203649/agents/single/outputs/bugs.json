@@ -1,0 +1,5 @@
+{"findings": [{"file": "src/humanize/number.py", "function": "fractional", "line": 405,
+ "description": "When the fractional part rounds up to 1 (limit_denominator(1000)), result is the malformed mixed fraction '1 1/1' instead of the whole number '2'.",
+ "trigger_input": "fractional(1.9999)", "expected": "'2'", "actual": "'1 1/1'",
+ "contract_citation": "docstring: returns a fraction, a whole number, or a mixed fraction",
+ "status": "proven", "test_file": "tests/proof_1.py"}]}

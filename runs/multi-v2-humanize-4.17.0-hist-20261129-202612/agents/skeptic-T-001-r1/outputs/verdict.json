@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring promises converting an integer to a string with commas every three digits, with no size limit; the test asserts 10**400 equals format(...,\",\") and it fails because float(value) in the finiteness check raises OverflowError.","feedback":""}

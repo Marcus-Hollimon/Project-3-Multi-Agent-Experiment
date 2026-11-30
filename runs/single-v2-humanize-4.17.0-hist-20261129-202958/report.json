@@ -1,0 +1,33 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "run_id": "single-v2-humanize-4.17.0-hist-20261129-202958",
+  "findings": [
+    {
+      "id": "S-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 653,
+      "description": "When minimum_unit='years', the loop `continue`s after formatting years, skipping the `if unit == min_unit: break`, so leftover sub-year units (microseconds) are appended.",
+      "test_file": "proofs/S-001.py"
+    },
+    {
+      "id": "S-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 589,
+      "description": "Rounding after choosing digits can add a digit, so the output has more digits than `precision`.",
+      "test_file": "proofs/S-002.py"
+    },
+    {
+      "id": "S-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 397,
+      "description": "When the fractional part rounds to 1 (denominator limit), output is an invalid '1 1/1' instead of the next whole number.",
+      "test_file": "proofs/S-003.py"
+    }
+  ]
+}

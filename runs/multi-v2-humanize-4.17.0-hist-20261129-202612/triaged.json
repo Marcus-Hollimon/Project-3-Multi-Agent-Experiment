@@ -1,0 +1,40 @@
+{
+  "candidates": [
+    {
+      "merged_from": [
+        "H-002"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 150,
+      "description": "Huge ints raise OverflowError from float() finiteness check.",
+      "trigger_input": "intcomma(10**400)",
+      "expected": "comma-grouped string",
+      "actual": "OverflowError: int too large to convert to float",
+      "contract_citation": "docstring: Converts an integer to a string containing commas every three digits.",
+      "rank": 1,
+      "id": "T-001"
+    },
+    {
+      "merged_from": [
+        "H-001"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 212,
+      "description": "Huge ints raise OverflowError from float(value) before int().",
+      "trigger_input": "intword(10**400)",
+      "expected": "a string",
+      "actual": "OverflowError: int too large to convert to float",
+      "contract_citation": "docstring: Friendly text representation as a string, unless the value passed could not be coaxed into an int.",
+      "rank": 2,
+      "id": "T-002"
+    }
+  ],
+  "dropped": [
+    {
+      "id": "H-003",
+      "reason": "reproduced, but cited contract is only a sibling-function convention; docs promise no NaN/inf behavior for naturalsize"
+    }
+  ]
+}

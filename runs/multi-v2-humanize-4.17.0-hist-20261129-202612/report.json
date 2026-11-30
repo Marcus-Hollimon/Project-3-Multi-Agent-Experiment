@@ -1,0 +1,26 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "run_id": "multi-v2-humanize-4.17.0-hist-20261129-202612",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 150,
+      "description": "Huge ints raise OverflowError from float() finiteness check.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 212,
+      "description": "Huge ints raise OverflowError from float(value) before int().",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve"
+    }
+  ]
+}

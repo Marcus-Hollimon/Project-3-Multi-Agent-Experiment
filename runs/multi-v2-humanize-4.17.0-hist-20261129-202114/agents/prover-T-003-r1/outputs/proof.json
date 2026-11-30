@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturaltime(float('inf')) raises OverflowError (round(inf) in _date_and_delta, only ValueError/TypeError caught) while naturaldelta returns 'inf'; naturaltime's code path (date is None -> str(value)) and the naturaldelta docs say non-convertible values like inf are returned unchanged",
+"test_file":"tests/test_proof.py",
+"observed_failure":"OverflowError: cannot convert float infinity to integer at src/humanize/time.py:89 (round(value)); 2 failed",
+"notes":"naturaltime docstring does not itself state the inf behaviour; expectation is implied by the naturaldelta contract and the str(value) fallback in naturaltime. Low-moderate confidence on intent."}

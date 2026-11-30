@@ -1,0 +1,15 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "run_id": "single-v2-humanize-4.17.0-hist-20261129-203649",
+  "findings": [
+    {
+      "id": "S-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 405,
+      "description": "When the fractional part rounds up to 1 (limit_denominator(1000)), result is the malformed mixed fraction '1 1/1' instead of the whole number '2'.",
+      "test_file": "proofs/S-001.py"
+    }
+  ]
+}

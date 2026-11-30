@@ -1,0 +1,148 @@
+{
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 286,
+      "description": "Just below a power threshold, value rounds to 1000.0 of the lower unit instead of '1.0' of the next unit; the float equality check against the int power misses it.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/number.py",
+        "function": "intword",
+        "line": 286,
+        "description": "Just below a power threshold, value rounds to 1000.0 of the lower unit instead of '1.0' of the next unit; the float equality check against the int power misses it.",
+        "trigger_input": "intword(10**33-1)",
+        "expected": "'1.0 decillion'",
+        "actual": "'1000.0 nonillion'",
+        "contract_citation": "docstring: '1_000_000 becomes \"1.0 million\"'; 'Supports up to decillion (33 digits)'",
+        "merged_from": [
+          "H-002"
+        ],
+        "rank": 1,
+        "id": "T-001"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-001-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "intword(10**33-1) returns '1000.0 nonillion' instead of '1.0 decillion'; the float equality check rounded_value*power == powers[ordinal+1] misses due to float error (10**6-1 works, large powers do not)",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "AssertionError: - 1.0 decillion + 1000.0 nonillion",
+            "notes": "Docs only imply the rollover via the '1.0 million' pattern; the code itself has a rollover branch showing intent."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docs promise rounding to '1.0 <unit>' style output (1_000_000 -> '1.0 million'); code has an explicit rollover branch, and intword(10**6-1), 10**9-1, 10**15-1 all correctly give '1.0 <next unit>'. intword(10**33-1) (and 10**30-1) return '1000.0 nonillion' because the float equality check rounded_value*power == powers[ordinal+1] fails from float error. Test is deterministic, imports correctly, and correct code would pass.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 389,
+      "description": "When the fractional part rounds up to 1 via limit_denominator(1000), the result is an improper 'N 1/1' (or '1/1') instead of the next whole number.",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/number.py",
+        "function": "fractional",
+        "line": 389,
+        "description": "When the fractional part rounds up to 1 via limit_denominator(1000), the result is an improper 'N 1/1' (or '1/1') instead of the next whole number.",
+        "trigger_input": "fractional(1.9999); fractional(0.9999)",
+        "expected": "'2' (a whole number) and '1'",
+        "actual": "'1 1/1' and '1/1'",
+        "contract_citation": "docstring: 'returns a string representation of a fraction, or a whole number, or a mixed fraction'; fractional(1) -> '1'",
+        "merged_from": [
+          "H-001"
+        ],
+        "rank": 2,
+        "id": "T-002"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-002-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "fractional(1.9999) returns '1 1/1' and fractional(0.9999) returns '1/1' instead of whole numbers '2' and '1'",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "assert '1 1/1' == '2'; assert '1/1' == '1'",
+            "notes": "Docstring promises a fraction, whole number, or mixed fraction; fractional(1)->'1'. N/1 fractions are implied to be whole numbers."
+          },
+          "orchestrator_check": "fail:assertion",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring says fractional returns a fraction, whole number, or mixed fraction, with fractional(1) -> '1'. Code comments treat integer variants like 1.0000 as whole numbers. fractional(1.9999) returns '1 1/1', which is not a valid mixed fraction. The test expects '2'; the value rounds to 2 under limit_denominator(1000). fractional(0.9999) returns '1/1' where the same rule implies '1'. Both tests fail for that reason, with no test-side error.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-003",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 85,
+      "description": "round(inf) raises OverflowError, which is not caught (only ValueError/TypeError), so naturaltime/precisedelta crash on inf while naturaldelta returns 'inf'. Low confidence: may be upstream behaviour.",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "file": "src/humanize/time.py",
+        "function": "_date_and_delta",
+        "line": 85,
+        "description": "round(inf) raises OverflowError, which is not caught (only ValueError/TypeError), so naturaltime/precisedelta crash on inf while naturaldelta returns 'inf'. Low confidence: may be upstream behaviour.",
+        "trigger_input": "naturaltime(float('inf'))",
+        "expected": "'inf' (value returned unchanged, as naturaldelta documents for non-convertible values like inf/nan)",
+        "actual": "OverflowError: cannot convert float infinity to integer",
+        "contract_citation": "naturaldelta docstring: 'In that case, a `value` is returned unchanged.' (cannot be float due to 'inf' or 'nan')",
+        "merged_from": [
+          "H-004"
+        ],
+        "rank": 3,
+        "id": "T-003"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-003-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaltime(float('inf')) raises OverflowError (round(inf) in _date_and_delta, only ValueError/TypeError caught) while naturaldelta returns 'inf'; naturaltime's code path (date is None -> str(value)) and the naturaldelta docs say non-convertible values like inf are returned unchanged",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: cannot convert float infinity to integer at src/humanize/time.py:89 (round(value)); 2 failed",
+            "notes": "naturaltime docstring does not itself state the inf behaviour; expectation is implied by the naturaldelta contract and the str(value) fallback in naturaltime. Low-moderate confidence on intent."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "reject",
+            "reason": "The only doc line cited (inf/nan returned unchanged) is in the naturaldelta docstring and applies to naturaldelta only. The naturaltime docstring says nothing about inf/nan and has no such promise. naturaldelta's inf handling is explicit special-casing, and it also documents 'Raises OverflowError' for huge values. The expectation that naturaltime(inf) returns 'inf' is therefore an extrapolation from a different function plus an internal fallback (str(value)), not a documented contract. The prover also admits low confidence on intent. The test does fail for the stated reason (OverflowError from round(inf)), but the expected value is not promised by the docs for this function.",
+            "feedback": "Cannot be fixed as-is. To approve, point to a doc line, docstring or README/docs example that promises naturaltime (or precisedelta) returns non-finite floats unchanged, or that says it never raises OverflowError for them. Without that, the claim is a design preference and not a documented-behaviour bug. Also, the second test (-inf) adds no new evidence."
+          }
+        },
+        {
+          "round": 2,
+          "prover": "prover-T-003-r2",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "naturaltime(float('inf')) raises OverflowError, but no doc promises naturaltime/precisedelta return non-finite floats unchanged. Only naturaldelta's docstring says so (and its inf handling already works). naturaltime's docstring and docs/README are silent on inf/nan/OverflowError, so this is a design preference, not a documented-behaviour bug.",
+            "test_file": "",
+            "observed_failure": "OverflowError: cannot convert float infinity to integer (naturaltime(float('inf')))",
+            "notes": "Reviewer feedback requires an explicit doc line for naturaltime/precisedelta; grep of src/docs/README found none."
+          }
+        }
+      ]
+    }
+  ]
+}

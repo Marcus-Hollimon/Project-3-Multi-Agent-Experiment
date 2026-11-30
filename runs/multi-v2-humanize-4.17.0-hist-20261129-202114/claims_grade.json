@@ -1,0 +1,31 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "rule": "D-034 location match (file + function)",
+  "source": "triaged.json",
+  "claims": 3,
+  "hits": 2,
+  "false_alarms": 1,
+  "claim_precision": 0.6667,
+  "bugs_at_claimed_location": 2,
+  "location_recall": 0.25,
+  "rows": [
+    {
+      "id": "T-001",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "result": "hit"
+    },
+    {
+      "id": "T-002",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "result": "hit"
+    },
+    {
+      "id": "T-003",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "result": "false_alarm"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"status":"cannot_prove","claim":"No documentation specifies non-finite handling for naturalsize; docstring only says human readable filesize. The +Inf convention is in number.py helpers, not a promise for naturalsize.","test_file":"","observed_failure":"","notes":"naturalsize(inf) returns inf QB; docs do not address it."}

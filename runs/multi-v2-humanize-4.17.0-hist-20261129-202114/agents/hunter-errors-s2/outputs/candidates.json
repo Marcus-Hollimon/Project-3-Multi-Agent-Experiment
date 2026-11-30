@@ -1,0 +1,5 @@
+{"candidates": [{"file": "src/humanize/time.py", "function": "_date_and_delta", "line": 85,
+"bug_class": "errors", "description": "round(inf) raises OverflowError, which is not caught (only ValueError/TypeError), so naturaltime/precisedelta crash on inf while naturaldelta returns 'inf'. Low confidence: may be upstream behaviour.",
+"trigger_input": "naturaltime(float('inf'))", "expected": "'inf' (value returned unchanged, as naturaldelta documents for non-convertible values like inf/nan)",
+"actual": "OverflowError: cannot convert float infinity to integer",
+"contract_citation": "naturaldelta docstring: 'In that case, a `value` is returned unchanged.' (cannot be float due to 'inf' or 'nan')"}]}

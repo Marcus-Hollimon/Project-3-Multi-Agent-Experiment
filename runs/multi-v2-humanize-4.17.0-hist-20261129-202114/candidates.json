@@ -1,0 +1,56 @@
+{
+  "candidates": [
+    {
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 389,
+      "bug_class": "boundary",
+      "description": "When the fractional part rounds up to 1 via limit_denominator(1000), the result is an improper 'N 1/1' (or '1/1') instead of the next whole number.",
+      "trigger_input": "fractional(1.9999); fractional(0.9999)",
+      "expected": "'2' (a whole number) and '1'",
+      "actual": "'1 1/1' and '1/1'",
+      "contract_citation": "docstring: 'returns a string representation of a fraction, or a whole number, or a mixed fraction'; fractional(1) -> '1'",
+      "hunter": "hunter-boundary-s1",
+      "id": "H-001"
+    },
+    {
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 286,
+      "bug_class": "boundary",
+      "description": "Just below a power threshold, value rounds to 1000.0 of the lower unit instead of '1.0' of the next unit; the float equality check against the int power misses it.",
+      "trigger_input": "intword(10**33-1)",
+      "expected": "'1.0 decillion'",
+      "actual": "'1000.0 nonillion'",
+      "contract_citation": "docstring: '1_000_000 becomes \"1.0 million\"'; 'Supports up to decillion (33 digits)'",
+      "hunter": "hunter-boundary-s1",
+      "id": "H-002"
+    },
+    {
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 277,
+      "bug_class": "boundary",
+      "description": "Values between 10**36 and 10**100 are not given a sensible unit: they are printed as a huge number of decillions.",
+      "trigger_input": "intword(10**99)",
+      "expected": "a compact value, or googol-scale wording",
+      "actual": "'999999999999999945322333868247445125709646570021247924665841614848.0 decillion'",
+      "contract_citation": "docstring: 'Supports up to decillion (33 digits) and googol (100 digits)'",
+      "hunter": "hunter-boundary-s1",
+      "id": "H-003"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 85,
+      "bug_class": "errors",
+      "description": "round(inf) raises OverflowError, which is not caught (only ValueError/TypeError), so naturaltime/precisedelta crash on inf while naturaldelta returns 'inf'. Low confidence: may be upstream behaviour.",
+      "trigger_input": "naturaltime(float('inf'))",
+      "expected": "'inf' (value returned unchanged, as naturaldelta documents for non-convertible values like inf/nan)",
+      "actual": "OverflowError: cannot convert float infinity to integer",
+      "contract_citation": "naturaldelta docstring: 'In that case, a `value` is returned unchanged.' (cannot be float due to 'inf' or 'nan')",
+      "hunter": "hunter-errors-s2",
+      "id": "H-004"
+    }
+  ]
+}

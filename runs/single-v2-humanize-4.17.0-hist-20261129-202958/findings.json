@@ -1,0 +1,88 @@
+{
+  "findings": [
+    {
+      "id": "S-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 653,
+      "description": "When minimum_unit='years', the loop `continue`s after formatting years, skipping the `if unit == min_unit: break`, so leftover sub-year units (microseconds) are appended.",
+      "test_file": "proofs/S-001.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/time.py",
+        "function": "precisedelta",
+        "line": 653,
+        "description": "When minimum_unit='years', the loop `continue`s after formatting years, skipping the `if unit == min_unit: break`, so leftover sub-year units (microseconds) are appended.",
+        "trigger_input": "precisedelta(timedelta(days=364, seconds=77760), minimum_unit='years')",
+        "expected": "'1 year'",
+        "actual": "'1 year and 77760000000 microseconds'",
+        "contract_citation": "minimum_unit: lowest unit that can be used; _quotient_and_remainder: remainder is zero when unit is minimum_unit",
+        "status": "proven",
+        "test_file": "tests/proof_1.py",
+        "id": "S-001"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    },
+    {
+      "id": "S-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 589,
+      "description": "Rounding after choosing digits can add a digit, so the output has more digits than `precision`.",
+      "test_file": "proofs/S-002.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/number.py",
+        "function": "metric",
+        "line": 589,
+        "description": "Rounding after choosing digits can add a digit, so the output has more digits than `precision`.",
+        "trigger_input": "metric(99.99)",
+        "expected": "'100' (3 digits)",
+        "actual": "'100.0'",
+        "contract_citation": "docstring: precision - The number of digits the output should contain",
+        "status": "proven",
+        "test_file": "tests/proof_2.py",
+        "id": "S-002"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    },
+    {
+      "id": "S-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 397,
+      "description": "When the fractional part rounds to 1 (denominator limit), output is an invalid '1 1/1' instead of the next whole number.",
+      "test_file": "proofs/S-003.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/number.py",
+        "function": "fractional",
+        "line": 397,
+        "description": "When the fractional part rounds to 1 (denominator limit), output is an invalid '1 1/1' instead of the next whole number.",
+        "trigger_input": "fractional(1.9999)",
+        "expected": "'2'",
+        "actual": "'1 1/1'",
+        "contract_citation": "docstring: returns a fraction, or a whole number, or a mixed fraction",
+        "status": "proven",
+        "test_file": "tests/proof_3.py",
+        "id": "S-003"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    }
+  ]
+}

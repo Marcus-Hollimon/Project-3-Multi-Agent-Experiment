@@ -1,0 +1,27 @@
+[
+  {
+    "time": "20:33:25",
+    "stage": "single",
+    "agent": "single",
+    "ok": true,
+    "cost": 0.5591638
+  },
+  {
+    "time": "20:33:26",
+    "stage": "check",
+    "finding": "S-001",
+    "state": "proven"
+  },
+  {
+    "time": "20:33:27",
+    "stage": "check",
+    "finding": "S-002",
+    "state": "proven"
+  },
+  {
+    "time": "20:33:29",
+    "stage": "check",
+    "finding": "S-003",
+    "state": "proven"
+  }
+]

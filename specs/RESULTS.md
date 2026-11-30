@@ -48,3 +48,39 @@ no separate claim list. `no-prover` has no proofs, so it has no proof metrics.
   systems whose means differ by less than that spread.
 - The pre-set "too easy" rule (team v1 recall ≥ 0.9 and baseline ≥ 0.8, spec 02) is **not** met
   (team 0.58), so no escalation is triggered by rule.
+
+## Tier 3: `humanize-4.17.0-hist` (8 real historical bugs, D-021)
+
+Same models and prompts as tier 1. The single agent's cap was the team's mean here ($1.53). 3 runs per system.
+
+| Metric | multi-v2 (n=3) | single-v2 (n=3) |
+|---|---|---|
+| Recall (proven) | 0.167 (0.125–0.25) | 0.125 (0–0.25) |
+| Precision (official) | 0.611 (0.333–1) | 0.833 (0.667–1) |
+| Precision excl. pre-existing | 1 | 0.833 (0.667–1) |
+| False positives | 0 | 0.333 (0–1) |
+| Invalid proofs | 1 (0–2) | 0 |
+| Possible pre-existing | 1 (0–2) | 0 |
+| Unproven | 1 (0–2) | 0 |
+| Claims | 3.33 (2–5) | — |
+| Claims not at a planted bug | 1 (0–2) | — |
+| Recall (claims, by location) | 0.25 | — |
+| Cost (USD) | 1.53 (1.31–1.71) | 0.487 (0.375–0.559) |
+| Agent calls | 20.3 (17–25) | 1 |
+| Wall time (min) | 4.4 (3.6–4.8) | 3.1 (2.6–3.5) |
+
+### What the numbers say (n = 3 per system)
+
+- **Both systems mostly fail on real bugs.** The team proved 1.33 of 8 on average (recall 0.17, range
+  0.125–0.25); the single agent 1 of 8 (0.125, range 0–0.25; one run proved nothing). Compare tier 1:
+  0.58 and 0.60. The difficulty ladder (spec 02) now has its answer: injected one-token bugs are mostly
+  found, real regressions mostly are not.
+- **The team is slightly ahead, but within the noise.** Its range (0.125–0.25) overlaps the single
+  agent's (0–0.25); with 8 bugs one bug is 0.125 of recall.
+- **The team made no false positives**; the single agent made 1 in 3 runs. The team's lower official
+  precision (0.61) comes from possible pre-existing bugs (D-030: 3 across its runs, crashes inside the
+  original library), not from invented ones; excluding them it is 1.0 vs 0.83.
+- **The team now uses more of the gap in cost less extremely:** $1.53 vs $0.49 (about 3×, against 8× on
+  tier 1). The single agent spent 32% of its cap and again reported `5/5` modules covered.
+- Few claims at all: the team triaged only 2–5 candidates per run (vs ~16 on tier 1); the hunters
+  rarely suspected these functions. 1 of its claims per run on average was not at a planted bug.

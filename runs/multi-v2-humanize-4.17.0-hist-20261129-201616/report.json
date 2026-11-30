@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "run_id": "multi-v2-humanize-4.17.0-hist-20261129-201616",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 337,
+      "description": "When the fractional part rounds to 1/1 the whole part is not carried, giving a malformed mixed fraction.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "line": 92,
+      "description": "_date_and_delta catches only ValueError/TypeError, so round(inf) raises OverflowError; naturaltime(nan) returns 'nan' and naturaldelta(inf) returns 'inf'.",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-003",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 92,
+      "description": "precisedelta(inf) raises OverflowError via _date_and_delta, while nan and non-numeric values are returned as str(value)."
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 102,
+      "description": "NaN input crashes with ValueError instead of returning a string.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-005",
+      "state": "unproven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 102,
+      "description": "Infinite input gives the nonsensical 'inf QB'."
+    }
+  ]
+}

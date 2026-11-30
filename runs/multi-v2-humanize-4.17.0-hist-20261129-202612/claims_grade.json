@@ -1,0 +1,25 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "rule": "D-034 location match (file + function)",
+  "source": "triaged.json",
+  "claims": 2,
+  "hits": 2,
+  "false_alarms": 0,
+  "claim_precision": 1.0,
+  "bugs_at_claimed_location": 2,
+  "location_recall": 0.25,
+  "rows": [
+    {
+      "id": "T-001",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "result": "hit"
+    },
+    {
+      "id": "T-002",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "result": "hit"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "candidates": [
+    {
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 102,
+      "bug_class": "errors",
+      "description": "NaN input crashes with ValueError at int(min(log(...))) instead of being handled like the other number functions (which return 'NaN').",
+      "trigger_input": "naturalsize(float('nan'))",
+      "expected": "graceful string such as 'NaN' (value documented as int, float, str; sibling functions return 'NaN')",
+      "actual": "ValueError: cannot convert float NaN to integer",
+      "contract_citation": "docstring Args: 'value (int, float, str): Integer to convert.'; Returns: 'str: Human readable representation of a filesize.'",
+      "hunter": "hunter-errors-s1",
+      "id": "H-001"
+    },
+    {
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 102,
+      "bug_class": "errors",
+      "description": "Infinite input is not handled as non-finite; yields nonsensical 'inf QB' while sibling functions return '+Inf'.",
+      "trigger_input": "naturalsize(float('inf'))",
+      "expected": "'+Inf' consistent with _format_not_finite",
+      "actual": "'inf QB'",
+      "contract_citation": "docstring Returns: 'str: Human readable representation of a filesize.'",
+      "hunter": "hunter-errors-s1",
+      "id": "H-002"
+    },
+    {
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 337,
+      "bug_class": "state",
+      "description": "When the fractional part rounds (limit_denominator(1000)) to 1/1, the whole number is not carried, producing a nonsensical mixed fraction instead of a whole number.",
+      "trigger_input": "fractional(2.9999)",
+      "expected": "'3' (docstring: returns 'a whole number' or a proper fraction/mixed fraction)",
+      "actual": "'2 1/1'",
+      "contract_citation": "docstring: 'a string representation of a fraction, or a whole number, or a mixed fraction'",
+      "hunter": "hunter-state-s1",
+      "id": "H-003"
+    },
+    {
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 388,
+      "bug_class": "generalist",
+      "description": "When the fractional part rounds (limit_denominator(1000)) to a whole number, the whole part is not incremented and output is a malformed mixed fraction.",
+      "trigger_input": "fractional(2.9999)",
+      "expected": "'3' (a whole number, per docstring 'or a whole number')",
+      "actual": "'2 1/1'",
+      "contract_citation": "docstring: 'a string representation of a fraction or a whole number or a mixed fraction'",
+      "hunter": "hunter-generalist-s1",
+      "id": "H-004"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 92,
+      "bug_class": "errors",
+      "description": "Only ValueError/TypeError are caught around round()/timedelta(); round(inf) raises OverflowError, so naturaltime(inf) crashes while naturaldelta(inf) (which handles OverflowError) returns 'inf'.",
+      "trigger_input": "naturaltime(float('inf'))",
+      "expected": "'inf' returned unchanged, consistent with naturaldelta docs: 'cannot be converted to int (cannot be float due to inf or nan). In that case, a value is returned unchanged'",
+      "actual": "OverflowError: cannot convert float infinity to integer (naturaltime(nan) returns 'nan')",
+      "contract_citation": "naturaldelta docstring: 'In that case, a `value` is returned unchanged.'; naturaltime delegates to the same value handling",
+      "hunter": "hunter-errors-s2",
+      "id": "H-005"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 539,
+      "bug_class": "errors",
+      "description": "precisedelta passes inf through _date_and_delta, which only catches ValueError/TypeError, so inf raises OverflowError while nan and non-numeric are returned as str(value).",
+      "trigger_input": "precisedelta(float('inf'))",
+      "expected": "'inf' returned like nan/'abc' (non-convertible values returned unchanged)",
+      "actual": "OverflowError: cannot convert float infinity to integer (precisedelta(nan) -> 'nan')",
+      "contract_citation": "naturaldelta docstring: 'cannot be converted to int (cannot be float due to inf or nan)... a value is returned unchanged'",
+      "hunter": "hunter-errors-s2",
+      "id": "H-006"
+    }
+  ]
+}

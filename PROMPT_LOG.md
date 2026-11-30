@@ -622,3 +622,25 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported that on tier 1 the multi-agent design shows no advantage over one agent, and proposed running both on the sealed historical benchmark (tier 3) before building the site.
+
+---
+
+## Entry 026 — 2026-11-29 — Phase: 6 Baseline and ablations
+
+### Student prompt (verbatim)
+
+> Push and run tier 3
+
+### Student decisions (recorded as student contribution)
+
+- Push the tier-1 results, then run team and single ×3 on the historical benchmark (tier 3).
+
+### What Claude did
+
+- Pushed f0b24ec. Ran 3 team runs, then 3 single-agent runs (cap = team mean, $1.53) on `humanize-4.17.0-hist`; all graded by script.
+- Results: team recall 0.17 (0.125–0.25) vs single 0.125 (0–0.25); team 0 false positives, single 1 in 3 runs; team official precision 0.61, lowered by 3 possible pre-existing bugs (1.0 excluding them) vs single 0.83; cost $1.53 vs $0.49.
+- Saved `results/compare-humanize-4.17.0-hist.json`, added the tier-3 section to `specs/RESULTS.md`, updated STATUS. Committed and pushed.
+
+### Claude's response (summary)
+
+- Reported that both systems mostly fail on real historical bugs, with the team slightly ahead but within noise, and that the React site is next.

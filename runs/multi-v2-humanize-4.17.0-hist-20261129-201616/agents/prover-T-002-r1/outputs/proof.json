@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "naturaltime(float('inf')) raises OverflowError instead of returning 'inf' unchanged, as naturaldelta does and as the documented 'returned unchanged' rule for non-int-convertible values (inf/nan) promises",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "src\humanize\time.py:89: value = value if precise else round(value) -> OverflowError: cannot convert float infinity to integer (both inf and -inf tests fail)",
+ "notes": "The unchanged-return contract is written in naturaldelta's docstring; naturaltime's own docstring does not repeat it, so the expectation is implied by shared value handling (naturaltime(nan) -> 'nan', naturaldelta(inf) -> 'inf' already work)."}

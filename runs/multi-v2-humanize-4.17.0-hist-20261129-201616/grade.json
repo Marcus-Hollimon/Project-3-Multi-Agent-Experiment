@@ -1,0 +1,111 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "control": false,
+  "grader_seconds": 6.9,
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 337,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "HIST-003"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "HIST-003"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "line": 92,
+      "skeptic": "approve",
+      "buggy": "fail:crash:OverflowError",
+      "original": "fail:crash:OverflowError",
+      "fails_on_bugs": [],
+      "verdict": "INVALID_PROOF",
+      "reason": "fails_on_original",
+      "possible_preexisting": true
+    },
+    {
+      "id": "T-003",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 92,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 102,
+      "skeptic": "approve",
+      "buggy": "fail:crash:ValueError",
+      "original": "fail:crash:ValueError",
+      "fails_on_bugs": [],
+      "verdict": "INVALID_PROOF",
+      "reason": "fails_on_original",
+      "possible_preexisting": true
+    },
+    {
+      "id": "T-005",
+      "state": "unproven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 102,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    }
+  ],
+  "metrics": {
+    "bugs_planted": 8,
+    "bugs_found": 1,
+    "found_bug_ids": [
+      "HIST-003"
+    ],
+    "missed_bug_ids": [
+      "HIST-001",
+      "HIST-002",
+      "HIST-004",
+      "HIST-005",
+      "HIST-006",
+      "HIST-007",
+      "HIST-008"
+    ],
+    "recall": 0.125,
+    "recall_by_source": {
+      "historical": {
+        "planted": 8,
+        "found": 1,
+        "recall": 0.125
+      }
+    },
+    "proven": 3,
+    "precision": 0.3333,
+    "true_positive_findings": 1,
+    "duplicates": 0,
+    "false_positive": 0,
+    "invalid_proof": 2,
+    "possible_preexisting": 2,
+    "possible_preexisting_ids": [
+      "T-002",
+      "T-004"
+    ],
+    "precision_excl_preexisting": 1.0,
+    "unattributed": 0,
+    "control_alarms": 0,
+    "rejected": 0,
+    "unproven": 2,
+    "unproven_rate": 0.4,
+    "skeptic_judged": 3,
+    "skeptic_agreement": 0.3333
+  }
+}

@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "intcomma(10**400) raises OverflowError (float() finiteness check) instead of returning a comma-grouped string as the docstring promises for integers",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "src/humanize/number.py:192: OverflowError: int too large to convert to float",
+ "notes": "Docstring states no size limit; Python ints are arbitrary precision."}

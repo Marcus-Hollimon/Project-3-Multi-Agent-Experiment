@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 150,
+      "description": "Huge ints raise OverflowError from float() finiteness check.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-002"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "intcomma",
+        "line": 150,
+        "description": "Huge ints raise OverflowError from float() finiteness check.",
+        "trigger_input": "intcomma(10**400)",
+        "expected": "comma-grouped string",
+        "actual": "OverflowError: int too large to convert to float",
+        "contract_citation": "docstring: Converts an integer to a string containing commas every three digits.",
+        "rank": 1,
+        "id": "T-001"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-001-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "intcomma(10**400) raises OverflowError (float() finiteness check) instead of returning a comma-grouped string as the docstring promises for integers",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "src/humanize/number.py:192: OverflowError: int too large to convert to float",
+            "notes": "Docstring states no size limit; Python ints are arbitrary precision."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring promises converting an integer to a string with commas every three digits, with no size limit; the test asserts 10**400 equals format(...,\",\") and it fails because float(value) in the finiteness check raises OverflowError.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 212,
+      "description": "Huge ints raise OverflowError from float(value) before int().",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-001"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "intword",
+        "line": 212,
+        "description": "Huge ints raise OverflowError from float(value) before int().",
+        "trigger_input": "intword(10**400)",
+        "expected": "a string",
+        "actual": "OverflowError: int too large to convert to float",
+        "contract_citation": "docstring: Friendly text representation as a string, unless the value passed could not be coaxed into an int.",
+        "rank": 2,
+        "id": "T-002"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-002-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "intword(10**400) raises OverflowError (float(value) in the isfinite check) instead of returning a string as the docstring promises",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: int too large to convert to float at humanize/number.py intword: math.isfinite(float(value))",
+            "notes": "Docstring supports up to googol and returns a string; a huge int is a valid int, so no exception is documented."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "intword docstring Returns: a string unless the value could not be coaxed into an int. 10**400 is a valid int, but the code raises OverflowError at float(value) in the isfinite check (number.py:262). The test only asserts isinstance(result, str), so it does not depend on a specific format. The failure output matches that cause. A correct fix could return any string, e.g. a fallback, so correct code can pass.",
+            "feedback": ""
+          }
+        }
+      ]
+    }
+  ]
+}

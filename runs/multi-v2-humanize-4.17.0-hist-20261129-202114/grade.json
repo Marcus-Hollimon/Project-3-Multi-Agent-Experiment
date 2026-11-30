@@ -1,0 +1,86 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "control": false,
+  "grader_seconds": 7.0,
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 286,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "HIST-005"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "HIST-005"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 389,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "HIST-003"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "HIST-003"
+    },
+    {
+      "id": "T-003",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 85,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    }
+  ],
+  "metrics": {
+    "bugs_planted": 8,
+    "bugs_found": 2,
+    "found_bug_ids": [
+      "HIST-003",
+      "HIST-005"
+    ],
+    "missed_bug_ids": [
+      "HIST-001",
+      "HIST-002",
+      "HIST-004",
+      "HIST-006",
+      "HIST-007",
+      "HIST-008"
+    ],
+    "recall": 0.25,
+    "recall_by_source": {
+      "historical": {
+        "planted": 8,
+        "found": 2,
+        "recall": 0.25
+      }
+    },
+    "proven": 2,
+    "precision": 1.0,
+    "true_positive_findings": 2,
+    "duplicates": 0,
+    "false_positive": 0,
+    "invalid_proof": 0,
+    "possible_preexisting": 0,
+    "possible_preexisting_ids": [],
+    "precision_excl_preexisting": 1.0,
+    "unattributed": 0,
+    "control_alarms": 0,
+    "rejected": 0,
+    "unproven": 1,
+    "unproven_rate": 0.3333,
+    "skeptic_judged": 2,
+    "skeptic_agreement": 1.0
+  }
+}
