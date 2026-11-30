@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"intword docstring Returns: str (friendly text, or str(value) when not coercible to int). 10**400 is a valid int, yet float(value) in the finiteness check raises OverflowError, which is not caught. The test only asserts a str is returned, which any sensible correct handling satisfies. It fails for the claimed reason.","feedback":""}

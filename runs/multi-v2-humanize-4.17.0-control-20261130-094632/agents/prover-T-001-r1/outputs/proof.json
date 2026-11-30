@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturaltime(inf) and precisedelta(inf) raise OverflowError, while naturaldelta(inf) returns 'inf'; the docs say non-convertible values (inf/nan) are returned unchanged",
+"test_file":"tests/test_proof.py",
+"observed_failure":"OverflowError: cannot convert float infinity to integer at src/humanize/time.py:87 (dt.timedelta(seconds=value)) for test_naturaltime_inf and test_precisedelta_inf; test_naturaldelta_inf_baseline passes",
+"notes":"The explicit 'returned unchanged' text is in naturaldelta's docstring. naturaltime and precisedelta share _date_and_delta, which has a (None, value) fallback path, so the same behavior is implied. Expected value is str(value) = 'inf', matching naturaldelta. The 'Raises OverflowError' note concerns too-large finite values, not inf."}

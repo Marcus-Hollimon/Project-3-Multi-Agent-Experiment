@@ -89,4 +89,5 @@ export const fmt = (v: number | null | undefined, digits = 2) =>
 export const usd = (v: number | null | undefined) => (v === null || v === undefined ? "—" : `$${v.toFixed(2)}`);
 export const pct = (v: number | null | undefined) => (v === null || v === undefined ? "—" : `${Math.round(v * 100)}%`);
 export const benchLabel = (b: string) =>
-  b.includes("hist") ? "Tier 3 · real historical bugs" : b.includes("t1") ? "Tier 1 · injected bugs" : "Dev fixture";
+  b.includes("hist") ? "Tier 3 · real historical bugs" : b.includes("t1") ? "Tier 1 · injected bugs"
+    : b.endsWith("-control") ? "Clean control · no bugs" : "Dev fixture";

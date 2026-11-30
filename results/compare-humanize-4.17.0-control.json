@@ -1,0 +1,151 @@
+{
+  "benchmark": "humanize-4.17.0-control",
+  "systems": {
+    "multi-v2": {
+      "runs": [
+        "multi-v2-humanize-4.17.0-control-20261130-094626",
+        "multi-v2-humanize-4.17.0-control-20261130-094629",
+        "multi-v2-humanize-4.17.0-control-20261130-094632"
+      ],
+      "n": 3,
+      "recall": null,
+      "precision": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "values": [
+          0.0
+        ]
+      },
+      "precision_excl_preexisting": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "values": [
+          0.0
+        ]
+      },
+      "proven": {
+        "mean": 1.6667,
+        "min": 0,
+        "max": 5,
+        "values": [
+          0,
+          5,
+          0
+        ]
+      },
+      "true_positive_findings": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "false_positive": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "invalid_proof": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "possible_preexisting": {
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "unproven": {
+        "mean": 2,
+        "min": 1,
+        "max": 4,
+        "values": [
+          1,
+          1,
+          4
+        ]
+      },
+      "control_alarms": {
+        "mean": 1.6667,
+        "min": 0,
+        "max": 5,
+        "values": [
+          0,
+          5,
+          0
+        ]
+      },
+      "claims": {
+        "mean": 3.6667,
+        "min": 1,
+        "max": 6,
+        "values": [
+          1,
+          6,
+          4
+        ]
+      },
+      "false_alarms": {
+        "mean": 3.6667,
+        "min": 1,
+        "max": 6,
+        "values": [
+          1,
+          6,
+          4
+        ]
+      },
+      "location_recall": null,
+      "cost_usd": {
+        "mean": 1.4023,
+        "min": 1.2585,
+        "max": 1.5534,
+        "values": [
+          1.2585,
+          1.5534,
+          1.3951
+        ]
+      },
+      "agents": {
+        "mean": 20,
+        "min": 15,
+        "max": 27,
+        "values": [
+          15,
+          27,
+          18
+        ]
+      },
+      "wall_min": {
+        "mean": 4.0,
+        "min": 3.7,
+        "max": 4.5,
+        "values": [
+          3.8,
+          4.5,
+          3.7
+        ]
+      }
+    }
+  }
+}

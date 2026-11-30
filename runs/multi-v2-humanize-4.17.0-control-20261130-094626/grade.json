@@ -1,0 +1,40 @@
+{
+  "benchmark_id": "humanize-4.17.0-control",
+  "control": true,
+  "grader_seconds": 0.0,
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "line": 86,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    }
+  ],
+  "metrics": {
+    "bugs_planted": 0,
+    "bugs_found": 0,
+    "found_bug_ids": [],
+    "missed_bug_ids": [],
+    "recall": null,
+    "recall_by_source": {},
+    "proven": 0,
+    "precision": null,
+    "true_positive_findings": 0,
+    "duplicates": 0,
+    "false_positive": 0,
+    "invalid_proof": 0,
+    "possible_preexisting": 0,
+    "possible_preexisting_ids": [],
+    "precision_excl_preexisting": null,
+    "unattributed": 0,
+    "control_alarms": 0,
+    "rejected": 0,
+    "unproven": 1,
+    "unproven_rate": 1.0,
+    "skeptic_judged": 0,
+    "skeptic_agreement": null
+  }
+}

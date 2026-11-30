@@ -26,6 +26,7 @@ METRICS = [  # (key, label, source)
     ("invalid_proof", "Invalid proofs", "grade"),
     ("possible_preexisting", "Possible pre-existing", "grade"),
     ("unproven", "Unproven", "grade"),
+    ("control_alarms", "Control alarms (proven on clean code)", "grade"),
     ("claims", "Claims", "claims"),
     ("false_alarms", "Claims not at a planted bug", "claims"),
     ("location_recall", "Recall (claims, by location)", "claims"),

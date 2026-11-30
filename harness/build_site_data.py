@@ -125,6 +125,9 @@ def benchmarks() -> dict:
     for s in sorted((ROOT / "benchmark" / "build").glob("*/summary.json")):
         data = j(s)
         data.pop("examples", None)
+        if data.get("control"):   # the unmodified library: no bugs, no key (D-039)
+            out["control"] = {**data, "review": j(ROOT / "results" / "control_review.json")}
+            continue
         if reveal:
             data["answer_key"] = answer_key(data["benchmark_id"])
         out["variants"].append(data)

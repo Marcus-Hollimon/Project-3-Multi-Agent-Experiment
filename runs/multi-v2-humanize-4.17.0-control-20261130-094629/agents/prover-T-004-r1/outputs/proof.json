@@ -1,0 +1,1 @@
+{"status":"proven","claim":"scientific(10**400) raises OverflowError instead of returning a string, though docs say value may be an int and the function returns str","test_file":"tests/test_proof.py","observed_failure":"OverflowError: int too large to convert to float (number.py line 448, value = float(value))","notes":"Test only asserts a str is returned, not the exact format."}

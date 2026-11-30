@@ -64,6 +64,14 @@
      3
     ]
    },
+   "control_alarms": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "values": [
+     0
+    ]
+   },
    "claims": null,
    "false_alarms": null,
    "location_recall": null,
@@ -180,6 +188,16 @@
      2
     ]
    },
+   "control_alarms": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "values": [
+     0,
+     0,
+     0
+    ]
+   },
    "claims": null,
    "false_alarms": null,
    "location_recall": null,
@@ -291,6 +309,14 @@
      0
     ]
    },
+   "control_alarms": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "values": [
+     0
+    ]
+   },
    "claims": null,
    "false_alarms": null,
    "location_recall": null,
@@ -389,6 +415,14 @@
     ]
    },
    "unproven": {
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "values": [
+     0
+    ]
+   },
+   "control_alarms": {
     "mean": 0,
     "min": 0,
     "max": 0,

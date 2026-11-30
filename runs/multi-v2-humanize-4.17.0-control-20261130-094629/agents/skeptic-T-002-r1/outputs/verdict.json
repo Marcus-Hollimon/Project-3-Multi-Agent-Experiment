@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"apnumber docstring says numbers outside 0-9 return the number as a string, always a string; test asserts str(10**400); fails with OverflowError from float(value) in the isfinite check","feedback":""}

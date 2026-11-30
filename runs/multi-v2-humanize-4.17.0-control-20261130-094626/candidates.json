@@ -1,0 +1,95 @@
+{
+  "candidates": [
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 170,
+      "bug_class": "boundary",
+      "description": "Month count uses round(days/30.5) instead of whole 30.5-day months, so 15+ days (e.g. 29 days) is already reported as 'a month' and 'a month' is reported for 29-45 days. Low confidence: docstring only says 'rounded to the nearest unit'.",
+      "trigger_input": "naturaldelta(dt.timedelta(days=29))",
+      "expected": "'29 days' (a month is 30.5 days per docstring 'based on 30.5 days')",
+      "actual": "'a month'",
+      "contract_citation": "docstring: 'a number of months (based on 30.5 days) will be used for fuzziness between years'",
+      "hunter": "hunter-boundary-s2",
+      "id": "H-001"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 196,
+      "bug_class": "boundary",
+      "description": "Minute/hour thresholds use round() so 90s-119s gives '2 minutes' and 5400s-7199s '2 hours'; 'a minute'/'an hour' ends early at 1.5x. Low confidence (rounding is arguably documented).",
+      "trigger_input": "naturaldelta(dt.timedelta(seconds=119)); naturaldelta(dt.timedelta(seconds=5400))",
+      "expected": "'a minute' / 'an hour' (unit changes only when next unit is reached)",
+      "actual": "'2 minutes' / '2 hours'",
+      "contract_citation": "docstring: 'The timedelta will be rounded to the nearest unit that makes sense.'",
+      "hunter": "hunter-boundary-s2",
+      "id": "H-002"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "line": 1,
+      "bug_class": "errors",
+      "description": "naturaltime(float('inf')) raises OverflowError from round() in _date_and_delta (only ValueError/TypeError caught), while nan and naturaldelta(inf) return the value as a string. Low confidence: naturaltime docstring does not state this explicitly.",
+      "trigger_input": "naturaltime(float('inf'))",
+      "expected": "'inf' returned unchanged, consistent with naturaldelta contract: 'a value is returned unchanged' for non-convertible values (inf/nan)",
+      "actual": "OverflowError: cannot convert float infinity to integer (naturaltime(nan) returns 'nan')",
+      "contract_citation": "naturaldelta docstring: 'cannot be converted to int (cannot be float due to inf or nan). In that case, a value is returned unchanged.'",
+      "hunter": "hunter-errors-s2",
+      "id": "H-003"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 183,
+      "bug_class": "generalist",
+      "description": "Minutes are rounded instead of floored, so 90s becomes '2 minutes' and 3599s becomes 'an hour' (boundary 60<=s<120 should be 'a minute', 3599 should be '59 minutes').",
+      "trigger_input": "naturaldelta(90); naturaldelta(3599)",
+      "expected": "'a minute'; '59 minutes'",
+      "actual": "'2 minutes'; 'an hour'",
+      "contract_citation": "docstring: 'The timedelta will be rounded to the nearest unit that makes sense' / upstream threshold semantics (a minute for 60..119s)",
+      "hunter": "hunter-generalist-s2",
+      "id": "H-004"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 195,
+      "bug_class": "generalist",
+      "description": "Hours are rounded instead of floored: 5400s (1.5h) gives '2 hours'; 7199s gives '2 hours' instead of '1 hour'; 86399s gives 'a day'.",
+      "trigger_input": "naturaldelta(5400); naturaldelta(86399)",
+      "expected": "'an hour'; '23 hours'",
+      "actual": "'2 hours'; 'a day'",
+      "contract_citation": "docstring: 'rounded to the nearest unit that makes sense'; hour boundaries 3600..7199 = 'an hour'",
+      "hunter": "hunter-generalist-s2",
+      "id": "H-005"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 153,
+      "bug_class": "generalist",
+      "description": "num_months uses round() rather than truncation, so 364 days gives 'a year' and 729 days gives '2 years' (the num_months==12 branches), while 'months' fuzziness is meant to be between years.",
+      "trigger_input": "naturaldelta(364*86400); naturaldelta(729*86400)",
+      "expected": "'11 months'; '1 year, 11 months'",
+      "actual": "'a year'; '2 years'",
+      "contract_citation": "docstring: 'a number of months (based on 30.5 days) will be used for fuzziness between years'",
+      "hunter": "hunter-generalist-s2",
+      "id": "H-006"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 251,
+      "bug_class": "generalist",
+      "description": "Final years computed with round(days/365) instead of floor division, so 1.5+ years over 2 get rounded up (e.g. 2.6 years -> '3 years').",
+      "trigger_input": "naturaldelta(dt.timedelta(days=int(2.6*365)))",
+      "expected": "'2 years'",
+      "actual": "'3 years'",
+      "contract_citation": "naturaldelta output for years >=2 should be whole elapsed years",
+      "hunter": "hunter-generalist-s2",
+      "id": "H-007"
+    }
+  ]
+}

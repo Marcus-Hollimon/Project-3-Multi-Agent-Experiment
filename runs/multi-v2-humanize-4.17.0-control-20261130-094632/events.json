@@ -1,0 +1,128 @@
+[
+  {
+    "time": "09:47:25",
+    "stage": "map",
+    "agent": "cartographer",
+    "ok": true,
+    "cost": 0.200135
+  },
+  {
+    "time": "09:47:42",
+    "stage": "hunt",
+    "agent": "hunter-logic-s1",
+    "ok": true,
+    "cost": 0.059726600000000005
+  },
+  {
+    "time": "09:47:43",
+    "stage": "hunt",
+    "agent": "hunter-state-s1",
+    "ok": true,
+    "cost": 0.0709016
+  },
+  {
+    "time": "09:47:44",
+    "stage": "hunt",
+    "agent": "hunter-errors-s1",
+    "ok": true,
+    "cost": 0.0672579
+  },
+  {
+    "time": "09:47:50",
+    "stage": "hunt",
+    "agent": "hunter-boundary-s1",
+    "ok": true,
+    "cost": 0.0824708
+  },
+  {
+    "time": "09:48:01",
+    "stage": "hunt",
+    "agent": "hunter-generalist-s1",
+    "ok": true,
+    "cost": 0.07615330000000001
+  },
+  {
+    "time": "09:48:09",
+    "stage": "hunt",
+    "agent": "hunter-boundary-s2",
+    "ok": true,
+    "cost": 0.0984534
+  },
+  {
+    "time": "09:48:13",
+    "stage": "hunt",
+    "agent": "hunter-logic-s2",
+    "ok": true,
+    "cost": 0.1019871
+  },
+  {
+    "time": "09:48:16",
+    "stage": "hunt",
+    "agent": "hunter-errors-s2",
+    "ok": true,
+    "cost": 0.09751169999999999
+  },
+  {
+    "time": "09:48:34",
+    "stage": "hunt",
+    "agent": "hunter-state-s2",
+    "ok": true,
+    "cost": 0.1139966
+  },
+  {
+    "time": "09:48:37",
+    "stage": "hunt",
+    "agent": "hunter-generalist-s2",
+    "ok": true,
+    "cost": 0.10216720000000001
+  },
+  {
+    "time": "09:49:02",
+    "stage": "triage",
+    "agent": "triager",
+    "ok": true,
+    "cost": 0.06467730000000001
+  },
+  {
+    "time": "09:49:18",
+    "stage": "prove",
+    "agent": "prover-T-002-r1",
+    "ok": true,
+    "cost": 0.030490899999999998
+  },
+  {
+    "time": "09:49:18",
+    "stage": "prove",
+    "agent": "prover-T-004-r1",
+    "ok": true,
+    "cost": 0.030759299999999996
+  },
+  {
+    "time": "09:49:19",
+    "stage": "prove",
+    "agent": "prover-T-003-r1",
+    "ok": true,
+    "cost": 0.0339994
+  },
+  {
+    "time": "09:49:29",
+    "stage": "prove",
+    "agent": "prover-T-001-r1",
+    "ok": true,
+    "cost": 0.0538666
+  },
+  {
+    "time": "09:49:54",
+    "stage": "check",
+    "agent": "skeptic-T-001-r1",
+    "ok": true,
+    "cost": 0.0644216
+  },
+  {
+    "time": "09:50:13",
+    "stage": "prove",
+    "agent": "prover-T-001-r2",
+    "ok": true,
+    "cost": 0.0461213
+  }
+]

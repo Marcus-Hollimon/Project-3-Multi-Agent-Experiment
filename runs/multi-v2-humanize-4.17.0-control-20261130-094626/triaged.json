@@ -1,0 +1,45 @@
+{
+  "candidates": [
+    {
+      "merged_from": [
+        "H-003"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "line": 86,
+      "description": "naturaltime(float('inf')) raises OverflowError from round() in _date_and_delta (only ValueError/TypeError caught), while naturaltime(nan) and naturaldelta(inf) return the value as a string.",
+      "trigger_input": "naturaltime(float('inf'))",
+      "expected": "'inf' returned unchanged, like nan and naturaldelta(inf)",
+      "actual": "OverflowError: cannot convert float infinity to integer",
+      "contract_citation": "naturaldelta docstring: 'cannot be converted to int (cannot be float due to inf or nan). In that case, a value is returned unchanged.'",
+      "rank": 1,
+      "id": "T-001"
+    }
+  ],
+  "dropped": [
+    {
+      "id": "H-001",
+      "reason": "documented rounding to nearest unit ('rounded to the nearest unit that makes sense'); behavior matches the contract, no documented floor semantics"
+    },
+    {
+      "id": "H-002",
+      "reason": "documented rounding to nearest unit ('rounded to the nearest unit that makes sense'); behavior matches the contract, no documented floor semantics"
+    },
+    {
+      "id": "H-004",
+      "reason": "documented rounding to nearest unit ('rounded to the nearest unit that makes sense'); behavior matches the contract, no documented floor semantics"
+    },
+    {
+      "id": "H-005",
+      "reason": "documented rounding to nearest unit ('rounded to the nearest unit that makes sense'); behavior matches the contract, no documented floor semantics"
+    },
+    {
+      "id": "H-006",
+      "reason": "documented rounding to nearest unit ('rounded to the nearest unit that makes sense'); behavior matches the contract, no documented floor semantics"
+    },
+    {
+      "id": "H-007",
+      "reason": "documented rounding to nearest unit ('rounded to the nearest unit that makes sense'); behavior matches the contract, no documented floor semantics"
+    }
+  ]
+}

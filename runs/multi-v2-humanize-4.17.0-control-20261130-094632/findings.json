@@ -1,0 +1,171 @@
+{
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta (naturaltime/precisedelta)",
+      "line": 89,
+      "description": "naturaltime(inf) and precisedelta(inf) raise OverflowError because _date_and_delta only catches ValueError/TypeError; naturaldelta(inf) returns 'inf' and nan is returned unchanged.",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "file": "src/humanize/time.py",
+        "function": "_date_and_delta (naturaltime/precisedelta)",
+        "line": 89,
+        "description": "naturaltime(inf) and precisedelta(inf) raise OverflowError because _date_and_delta only catches ValueError/TypeError; naturaldelta(inf) returns 'inf' and nan is returned unchanged.",
+        "trigger_input": "humanize.naturaltime(float('inf')); humanize.precisedelta(float('inf'))",
+        "expected": "'inf' returned unchanged",
+        "actual": "OverflowError: cannot convert float infinity to integer",
+        "contract_citation": "src/humanize/time.py docstring: 'a value is returned unchanged' when it cannot be converted (inf/nan)",
+        "merged_from": [
+          "H-003",
+          "H-004"
+        ],
+        "rank": 1,
+        "id": "T-001"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-001-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaltime(inf) and precisedelta(inf) raise OverflowError, while naturaldelta(inf) returns 'inf'; the docs say non-convertible values (inf/nan) are returned unchanged",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: cannot convert float infinity to integer at src/humanize/time.py:87 (dt.timedelta(seconds=value)) for test_naturaltime_inf and test_precisedelta_inf; test_naturaldelta_inf_baseline passes",
+            "notes": "The explicit 'returned unchanged' text is in naturaldelta's docstring. naturaltime and precisedelta share _date_and_delta, which has a (None, value) fallback path, so the same behavior is implied. Expected value is str(value) = 'inf', matching naturaldelta. The 'Raises OverflowError' note concerns too-large finite values, not inf."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "reject",
+            "reason": "The 'returned unchanged' promise for inf/nan is only in naturaldelta's docstring (time.py:111-115), and naturaldelta passes. The public docstrings of naturaltime and precisedelta say nothing about inf/nan. Their Returns sections only describe a natural or precise representation. The only related text is the private helper _date_and_delta's 'If that's not possible, return (None, value)'. That is an internal detail, not a user-facing contract. Also, naturaldelta's 'Raises OverflowError' note could reasonably extend to naturaltime. The expected 'inf' for these two functions is therefore inferred, not documented.",
+            "feedback": "Cite a user-facing doc line (docs/, README, or the naturaltime/precisedelta docstring) that promises non-convertible or non-finite input is returned unchanged or as str(value) for these functions. If none exists, this can't be fixed as a proof. Drop the two failing tests, or reframe the claim as an inconsistency with naturaldelta, which is not a documented contract."
+          }
+        },
+        {
+          "round": 2,
+          "prover": "prover-T-001-r2",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "naturaltime(inf)/precisedelta(inf) raise OverflowError, but no user-facing doc (docs/, README, naturaltime/precisedelta docstrings) promises non-finite input is returned unchanged. That promise appears only in the naturaldelta docstring, which already behaves correctly. The gap is an inconsistency with naturaldelta, not a documented contract.",
+            "test_file": "",
+            "observed_failure": "naturaltime(float('inf')) and precisedelta(float('inf')) raise OverflowError; nan is returned as 'nan'",
+            "notes": "grep of docs/README for unchanged/inf/nan found nothing relevant to these two functions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-002",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 256,
+      "description": "For >=2 years, years=round(days/365) rather than floor; 1000 days (2y270d) gives '3 years', overstating, inconsistent with the 1-year branch that floors.",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "file": "src/humanize/time.py",
+        "function": "naturaldelta",
+        "line": 256,
+        "description": "For >=2 years, years=round(days/365) rather than floor; 1000 days (2y270d) gives '3 years', overstating, inconsistent with the 1-year branch that floors.",
+        "trigger_input": "naturaldelta(timedelta(days=1000))",
+        "expected": "'2 years'",
+        "actual": "'3 years'",
+        "contract_citation": "docstring: 'The timedelta will be rounded to the nearest unit that makes sense.' (weak; the year branch above uses floor division)",
+        "merged_from": [
+          "H-005",
+          "H-006"
+        ],
+        "rank": 2,
+        "id": "T-002"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-002-r1",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "naturaldelta(timedelta(days=1000)) returns '3 years'; the docstring only promises 'rounded to the nearest unit that makes sense', and round(2.74)=3 is nearest rounding, so the docs allow this behavior.",
+            "test_file": "",
+            "observed_failure": "",
+            "notes": "No doc text requires flooring for >=2 years."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-003",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 207,
+      "description": "Hours use round(), so 5400s gives '2 hours' and 86399s gives 'a day' (the hours==24 branch). Upstream floors: 3600-7199s is 'an hour', and 86399s is '23 hours'.",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "file": "src/humanize/time.py",
+        "function": "naturaldelta",
+        "line": 207,
+        "description": "Hours use round(), so 5400s gives '2 hours' and 86399s gives 'a day' (the hours==24 branch). Upstream floors: 3600-7199s is 'an hour', and 86399s is '23 hours'.",
+        "trigger_input": "naturaldelta(5400); naturaldelta(86399)",
+        "expected": "'an hour' and '23 hours'",
+        "actual": "'2 hours' and 'a day'",
+        "contract_citation": "naturaldelta docstring: 'rounded to the nearest unit that makes sense' (ambiguous; upstream floors)",
+        "merged_from": [
+          "H-002"
+        ],
+        "rank": 3,
+        "id": "T-003"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-003-r1",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "Docstring says 'rounded to the nearest unit that makes sense' and README shows naturaldelta(1001s)=='17 minutes' (16.68 min rounded, floor would give 16). Rounding hours (5400s->'2 hours', 86399s->'a day') is consistent with the documented rounding; upstream flooring is not documented here.",
+            "test_file": "",
+            "observed_failure": "",
+            "notes": "No documented contract requires flooring."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-004",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 197,
+      "description": "Minutes are computed with round() so 90-119s become '2 minutes' (and 3570-3599s become 'an hour' via minutes==60). The unit switch happens at the wrong threshold; the original floors (60<=s<120 is 'a minute').",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "file": "src/humanize/time.py",
+        "function": "naturaldelta",
+        "line": 197,
+        "description": "Minutes are computed with round() so 90-119s become '2 minutes' (and 3570-3599s become 'an hour' via minutes==60). The unit switch happens at the wrong threshold; the original floors (60<=s<120 is 'a minute').",
+        "trigger_input": "naturaldelta(90); naturaldelta(3599)",
+        "expected": "'a minute' and '59 minutes' (truncated within the unit)",
+        "actual": "'2 minutes' and 'an hour'",
+        "contract_citation": "naturaldelta docstring: 'The timedelta will be rounded to the nearest unit that makes sense.' (ambiguous; upstream floors)",
+        "merged_from": [
+          "H-001"
+        ],
+        "rank": 4,
+        "id": "T-004"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-004-r1",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "naturaldelta(90)->\"2 minutes\" and naturaldelta(3599)->\"an hour\" are reproducible, but the docstring says \"rounded to the nearest unit that makes sense\", which permits rounding; no doc text requires flooring.",
+            "test_file": "",
+            "observed_failure": "",
+            "notes": "Hours also round in the same way, consistent with the documented rounding."
+          }
+        }
+      ]
+    }
+  ]
+}

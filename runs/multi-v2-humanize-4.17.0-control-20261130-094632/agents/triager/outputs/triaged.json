@@ -1,0 +1,63 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/time.py",
+   "function": "_date_and_delta (naturaltime/precisedelta)",
+   "line": 89,
+   "description": "naturaltime(inf) and precisedelta(inf) raise OverflowError because _date_and_delta only catches ValueError/TypeError; naturaldelta(inf) returns 'inf' and nan is returned unchanged.",
+   "trigger_input": "humanize.naturaltime(float('inf')); humanize.precisedelta(float('inf'))",
+   "expected": "'inf' returned unchanged",
+   "actual": "OverflowError: cannot convert float infinity to integer",
+   "contract_citation": "src/humanize/time.py docstring: 'a value is returned unchanged' when it cannot be converted (inf/nan)",
+   "merged_from": [
+    "H-003",
+    "H-004"
+   ],
+   "rank": 1
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 256,
+   "description": "For >=2 years, years=round(days/365) rather than floor; 1000 days (2y270d) gives '3 years', overstating, inconsistent with the 1-year branch that floors.",
+   "trigger_input": "naturaldelta(timedelta(days=1000))",
+   "expected": "'2 years'",
+   "actual": "'3 years'",
+   "contract_citation": "docstring: 'The timedelta will be rounded to the nearest unit that makes sense.' (weak; the year branch above uses floor division)",
+   "merged_from": [
+    "H-005",
+    "H-006"
+   ],
+   "rank": 2
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 207,
+   "description": "Hours use round(), so 5400s gives '2 hours' and 86399s gives 'a day' (the hours==24 branch). Upstream floors: 3600-7199s is 'an hour', and 86399s is '23 hours'.",
+   "trigger_input": "naturaldelta(5400); naturaldelta(86399)",
+   "expected": "'an hour' and '23 hours'",
+   "actual": "'2 hours' and 'a day'",
+   "contract_citation": "naturaldelta docstring: 'rounded to the nearest unit that makes sense' (ambiguous; upstream floors)",
+   "merged_from": [
+    "H-002"
+   ],
+   "rank": 3
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 197,
+   "description": "Minutes are computed with round() so 90-119s become '2 minutes' (and 3570-3599s become 'an hour' via minutes==60). The unit switch happens at the wrong threshold; the original floors (60<=s<120 is 'a minute').",
+   "trigger_input": "naturaldelta(90); naturaldelta(3599)",
+   "expected": "'a minute' and '59 minutes' (truncated within the unit)",
+   "actual": "'2 minutes' and 'an hour'",
+   "contract_citation": "naturaldelta docstring: 'The timedelta will be rounded to the nearest unit that makes sense.' (ambiguous; upstream floors)",
+   "merged_from": [
+    "H-001"
+   ],
+   "rank": 4
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,100 @@
+{
+  "benchmark_id": "humanize-4.17.0-control",
+  "control": true,
+  "grader_seconds": 1.5,
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "ordinal",
+      "line": 104,
+      "skeptic": "approve",
+      "buggy": "fail:crash:OverflowError",
+      "original": "fail:crash:OverflowError",
+      "fails_on_bugs": [],
+      "verdict": "CONTROL_ALARM"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "apnumber",
+      "line": 300,
+      "skeptic": "approve",
+      "buggy": "fail:crash:OverflowError",
+      "original": "fail:crash:OverflowError",
+      "fails_on_bugs": [],
+      "verdict": "CONTROL_ALARM"
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 343,
+      "skeptic": "approve",
+      "buggy": "fail:crash:OverflowError",
+      "original": "fail:crash:OverflowError",
+      "fails_on_bugs": [],
+      "verdict": "CONTROL_ALARM"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "scientific",
+      "line": 383,
+      "skeptic": "approve",
+      "buggy": "fail:crash:OverflowError",
+      "original": "fail:crash:OverflowError",
+      "fails_on_bugs": [],
+      "verdict": "CONTROL_ALARM"
+    },
+    {
+      "id": "T-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 233,
+      "skeptic": "approve",
+      "buggy": "fail:crash:OverflowError",
+      "original": "fail:crash:OverflowError",
+      "fails_on_bugs": [],
+      "verdict": "CONTROL_ALARM"
+    },
+    {
+      "id": "T-006",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 78,
+      "skeptic": null,
+      "verdict": "NOT_TESTED"
+    }
+  ],
+  "metrics": {
+    "bugs_planted": 0,
+    "bugs_found": 0,
+    "found_bug_ids": [],
+    "missed_bug_ids": [],
+    "recall": null,
+    "recall_by_source": {},
+    "proven": 5,
+    "precision": 0.0,
+    "true_positive_findings": 0,
+    "duplicates": 0,
+    "false_positive": 0,
+    "invalid_proof": 0,
+    "possible_preexisting": 0,
+    "possible_preexisting_ids": [],
+    "precision_excl_preexisting": 0.0,
+    "unattributed": 0,
+    "control_alarms": 5,
+    "rejected": 0,
+    "unproven": 1,
+    "unproven_rate": 0.1667,
+    "skeptic_judged": 5,
+    "skeptic_agreement": 0.0
+  }
+}

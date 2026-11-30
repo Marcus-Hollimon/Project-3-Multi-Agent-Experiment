@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The ordinal docstring says it works for any integer. The test asserts ordinal(10**400) == str(10**400)+'th', and the number ends in 0 so the suffix is 'th'. It fails because float(value) at number.py:134 raises OverflowError, which the except (TypeError, ValueError) does not catch.","feedback":""}

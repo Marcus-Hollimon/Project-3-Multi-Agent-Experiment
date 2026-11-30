@@ -1,0 +1,64 @@
+{
+  "benchmark_id": "humanize-4.17.0-control",
+  "run_id": "multi-v2-humanize-4.17.0-control-20261130-094629",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "ordinal",
+      "line": 104,
+      "description": "float(value) is called to check finiteness, which raises OverflowError for huge ints; only TypeError/ValueError are caught.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "apnumber",
+      "line": 300,
+      "description": "float(value) overflow on huge ints; a valid int should return str(value).",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 343,
+      "description": "float(value) overflow on huge ints is not handled.",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "scientific",
+      "line": 383,
+      "description": "float(value) overflow on huge ints is not caught, only ValueError/TypeError.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 233,
+      "description": "Same float() overflow on huge ints; the docs say it supports googol and returns str(value) for uncoercible values, not a crash.",
+      "test_file": "proofs/T-005.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-006",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 78,
+      "description": "round(inf) raises OverflowError, which is not caught, so naturaltime(inf) and precisedelta(inf) crash. naturaldelta(inf) returns 'inf' unchanged, and nan is returned unchanged by all of them."
+    }
+  ]
+}

@@ -768,3 +768,27 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Explained the polish, agreed with the conclusion and showed the overlap numbers that support it, with one caveat: context isolation was not tested, so the result covers a small library one agent can read whole. Asked about pushing and about running the clean controls.
+
+---
+
+## Entry 033 — 2026-11-30 — Phase: 8 Summative evaluation
+
+### Student prompt (verbatim)
+
+> LEt's do the clean control run. No reason not to then you can do the summative eval.
+
+### Student decisions (recorded as student contribution)
+
+- Run the clean controls (spec 02, Source 3), then finish the summative evaluation with the result.
+
+### What Claude did
+
+- Wrote `benchmark/control.py`: the unmodified humanize 4.17.0 in exactly the buggy workspaces' layout (a self-test checks the source is byte-identical and the file list matches). Committed it before running.
+- Ran the team (`multi-v2`) 3 times on `humanize-4.17.0-control`, graded by script. Proven alarms per run: 0, 5, 0. Suspicions raised: 1, 6, 4. Cost $1.26–$1.55 per run, $4.21 in total.
+- Read the 5 alarm proofs: one root cause. On the original library, `ordinal`, `apnumber`, `fractional`, `scientific` and `intword` raise OverflowError for `10**400` although their docstrings promise a string. humanize fixed the same crash in `intcomma` before 4.17.0 (#392, our HIST-007).
+- Spec 03 says a person reviews control alarms. Recorded the evidence and Claude's recommendation (`real_upstream_bug`) in `results/control_review.json`, with the decision left to the student; the site reads it from there.
+- Added `control_alarms` to `compare.py`; site: a clean-control section on Conclusions (criteria row now data-driven, "awaiting review"), a rewritten critique, the "Clean control" label. Updated SUMMATIVE, RESULTS, spec 02, D-039, STATUS. 92 self-tests pass. Committed (not pushed).
+
+### Claude's response (summary)
+
+- Reported the control result and asked the student to classify the 5 alarms, and whether to push.

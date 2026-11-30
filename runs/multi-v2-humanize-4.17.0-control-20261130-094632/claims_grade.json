@@ -1,0 +1,37 @@
+{
+  "benchmark_id": "humanize-4.17.0-control",
+  "rule": "D-034 location match (file + function)",
+  "source": "triaged.json",
+  "claims": 4,
+  "hits": 0,
+  "false_alarms": 4,
+  "claim_precision": 0.0,
+  "bugs_at_claimed_location": 0,
+  "location_recall": null,
+  "rows": [
+    {
+      "id": "T-001",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta (naturaltime/precisedelta)",
+      "result": "false_alarm"
+    },
+    {
+      "id": "T-002",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "result": "false_alarm"
+    },
+    {
+      "id": "T-003",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "result": "false_alarm"
+    },
+    {
+      "id": "T-004",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "result": "false_alarm"
+    }
+  ]
+}

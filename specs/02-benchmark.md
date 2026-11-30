@@ -81,6 +81,7 @@ Size limit found while building: humanize has only 37 functions, 25 with mutatio
 Target: 15–25 injected bugs per variant.
 
 ### Source 3: Clean controls
+**Built and run 2026-11-30 (D-039):** `benchmark/control.py` writes `benchmark/build/humanize-4.17.0-control/work`; the grader treats any `-control` id as having no bugs. Three team runs; results in `specs/RESULTS.md`.
 - The **unmodified** pinned library is run through the full pipeline as its own run.
 - Every "proven" bug reported there is either a **false alarm** (most likely) or a **real, previously unknown upstream bug**. The grader can't tell these apart automatically. They are reviewed by hand and the outcome is recorded, never silently dropped.
 

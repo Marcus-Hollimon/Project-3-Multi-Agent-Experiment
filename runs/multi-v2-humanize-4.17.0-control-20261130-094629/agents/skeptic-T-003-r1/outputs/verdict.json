@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring says fractional returns a whole number, or the str of the value if it could not be converted. For 10**400 both readings give str(10**400). The test asserts that. It fails because float(value) raises OverflowError, which the except (TypeError, ValueError) does not catch.","feedback":""}

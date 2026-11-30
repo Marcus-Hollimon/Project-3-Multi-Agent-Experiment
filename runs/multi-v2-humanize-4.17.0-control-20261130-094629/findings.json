@@ -1,0 +1,283 @@
+{
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "ordinal",
+      "line": 104,
+      "description": "float(value) is called to check finiteness, which raises OverflowError for huge ints; only TypeError/ValueError are caught.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-001"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "ordinal",
+        "line": 104,
+        "description": "float(value) is called to check finiteness, which raises OverflowError for huge ints; only TypeError/ValueError are caught.",
+        "trigger_input": "ordinal(10**400)",
+        "expected": "'1000...0th' (works for any integer)",
+        "actual": "OverflowError: int too large to convert to float",
+        "contract_citation": "docstring: 'Works for any integer or anything int() will turn into an integer.'",
+        "rank": 1,
+        "id": "T-001"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-001-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "ordinal(10**400) raises OverflowError, but the docstring promises it works for any integer",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: int too large to convert to float at number.py:134 math.isfinite(float(value))",
+            "notes": "Expected value is str(10**400)+'th' (ends in 0)."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "The ordinal docstring says it works for any integer. The test asserts ordinal(10**400) == str(10**400)+'th', and the number ends in 0 so the suffix is 'th'. It fails because float(value) at number.py:134 raises OverflowError, which the except (TypeError, ValueError) does not catch.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "apnumber",
+      "line": 300,
+      "description": "float(value) overflow on huge ints; a valid int should return str(value).",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-003"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "apnumber",
+        "line": 300,
+        "description": "float(value) overflow on huge ints; a valid int should return str(value).",
+        "trigger_input": "apnumber(10**400)",
+        "expected": "str(10**400) ('Otherwise, the number')",
+        "actual": "OverflowError",
+        "contract_citation": "docstring: 'For numbers 0-9, the number spelled out. Otherwise, the number. This always returns a string'",
+        "rank": 2,
+        "id": "T-002"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-002-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "apnumber(10**400) raises OverflowError, but docstring says numbers outside 0-9 are returned as the number, always a string",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "src/humanize/number.py:333: OverflowError: int too large to convert to float (float(value) in math.isfinite check)",
+            "notes": "Only the huge-int case; float inf/nan handling is separate."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "apnumber docstring says numbers outside 0-9 return the number as a string, always a string; test asserts str(10**400); fails with OverflowError from float(value) in the isfinite check",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 343,
+      "description": "float(value) overflow on huge ints is not handled.",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-004"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "fractional",
+        "line": 343,
+        "description": "float(value) overflow on huge ints is not handled.",
+        "trigger_input": "fractional(10**400)",
+        "expected": "the whole number as a string",
+        "actual": "OverflowError",
+        "contract_citation": "docstring: 'a string representation of a fraction or a whole number ... or the str output of the value, if it could not be converted'",
+        "rank": 3,
+        "id": "T-003"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-003-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "fractional(10**400) raises OverflowError instead of returning the whole number string (docstring: whole number, or str of value if not convertible)",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: int too large to convert to float at number.py float(value)",
+            "notes": "Expectation str(10**400) follows from fractional(1)=='1' and the str fallback."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "Docstring says fractional returns a whole number, or the str of the value if it could not be converted. For 10**400 both readings give str(10**400). The test asserts that. It fails because float(value) raises OverflowError, which the except (TypeError, ValueError) does not catch.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "scientific",
+      "line": 383,
+      "description": "float(value) overflow on huge ints is not caught, only ValueError/TypeError.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-005"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "scientific",
+        "line": 383,
+        "description": "float(value) overflow on huge ints is not caught, only ValueError/TypeError.",
+        "trigger_input": "scientific(10**400)",
+        "expected": "a string (scientific notation or str(value))",
+        "actual": "OverflowError",
+        "contract_citation": "docstring: 'Return number in string scientific notation z.wq x 10\u207f.'; accepts int per Args 'value (int, float, str)'",
+        "rank": 4,
+        "id": "T-004"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-004-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "scientific(10**400) raises OverflowError instead of returning a string, though docs say value may be an int and the function returns str",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: int too large to convert to float (number.py line 448, value = float(value))",
+            "notes": "Test only asserts a str is returned, not the exact format."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "scientific() docstring says value is int/float/str and returns str; invalid input returns str(value) rather than raising. 10**400 is a valid int, but float(value) raises an uncaught OverflowError (number.py:448). The test only asserts a str is returned, so any correct implementation passes it, and it fails for the claimed reason.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 233,
+      "description": "Same float() overflow on huge ints; the docs say it supports googol and returns str(value) for uncoercible values, not a crash.",
+      "test_file": "proofs/T-005.py",
+      "skeptic": "approve",
+      "reason": null,
+      "candidate": {
+        "merged_from": [
+          "H-002"
+        ],
+        "file": "src/humanize/number.py",
+        "function": "intword",
+        "line": 233,
+        "description": "Same float() overflow on huge ints; the docs say it supports googol and returns str(value) for uncoercible values, not a crash.",
+        "trigger_input": "intword(10**400)",
+        "expected": "a string such as '1e+300 googol'-style text or str(value)",
+        "actual": "OverflowError: int too large to convert to float",
+        "contract_citation": "docstring: 'Supports up to decillion (33 digits) and googol (100 digits).'; Returns: 'Friendly text representation as a string'",
+        "rank": 5,
+        "id": "T-005"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-005-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "intword(10**400) raises OverflowError (float(value) in the finiteness check) instead of returning a string as documented",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: int too large to convert to float at 'if not math.isfinite(float(value))' in intword",
+            "notes": "Test only asserts a str is returned (docstring Returns: str). Only OverflowError is not caught by except (TypeError, ValueError); the later value / power division would also overflow."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "approve",
+            "reason": "intword docstring Returns: str (friendly text, or str(value) when not coercible to int). 10**400 is a valid int, yet float(value) in the finiteness check raises OverflowError, which is not caught. The test only asserts a str is returned, which any sensible correct handling satisfies. It fails for the claimed reason.",
+            "feedback": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "T-006",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 78,
+      "description": "round(inf) raises OverflowError, which is not caught, so naturaltime(inf) and precisedelta(inf) crash. naturaldelta(inf) returns 'inf' unchanged, and nan is returned unchanged by all of them.",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "merged_from": [
+          "H-008"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "_date_and_delta",
+        "line": 78,
+        "description": "round(inf) raises OverflowError, which is not caught, so naturaltime(inf) and precisedelta(inf) crash. naturaldelta(inf) returns 'inf' unchanged, and nan is returned unchanged by all of them.",
+        "trigger_input": "naturaltime(float('inf'))",
+        "expected": "'inf' (value returned unchanged when it cannot be converted, as naturaldelta does)",
+        "actual": "OverflowError: cannot convert float infinity to integer",
+        "contract_citation": "naturaldelta docstring: 'In that case, a `value` is returned unchanged' (non-convertible values, inf/nan). naturaltime uses the same logic. precisedelta(inf) also raises OverflowError. The docs only say this explicitly for naturaldelta, so the citation is weak for the other two.",
+        "rank": 6,
+        "id": "T-006"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-006-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaltime(float('inf')) raises OverflowError, while naturaldelta(inf) returns 'inf' (value returned unchanged when not convertible)",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "src/humanize/time.py:86: value = value if precise else round(value) -> OverflowError: cannot convert float infinity to integer",
+            "notes": "Docs state 'returned unchanged' explicitly only for naturaldelta; naturaltime has an explicit 'if date is None: return str(value)' path for non-convertible values, which round(inf) bypasses. Test covers naturaltime only; precisedelta not tested."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "reject",
+            "reason": "The 'returned unchanged for inf/nan' promise is only in naturaldelta's docstring (time.py ~line 112-115). naturaltime's docstring says nothing about non-convertible values: it only says it returns 'A natural representation of the input'. The naturaldelta docstring also lists 'Raises: OverflowError', and naturaltime has no such promise either way. The test's expected 'inf' from naturaltime is inferred from a different function plus an internal code path (date is None), not from a documented contract. The candidate itself calls the citation weak.",
+            "feedback": "Either find documentation (docstring or docs/) that explicitly says naturaltime (or precisedelta) returns non-finite values unchanged, or reframe the test around naturaldelta, which does document this. naturaldelta(inf) already passes, so there is no bug there. As it stands, this cannot be fixed with the current evidence."
+          }
+        },
+        {
+          "round": 2,
+          "prover": "prover-T-006-r2",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "naturaltime(inf) and precisedelta(inf) raise OverflowError (reproduced), but no docstring or docs text says naturaltime/precisedelta return non-finite values unchanged. That promise is documented only for naturaldelta, which already works. Neither function's docs allow or forbid the crash.",
+            "test_file": "",
+            "observed_failure": "OverflowError: cannot convert float infinity to integer",
+            "notes": "Reviewer feedback agreed that the contract is not documented for these functions."
+          }
+        }
+      ]
+    }
+  ]
+}

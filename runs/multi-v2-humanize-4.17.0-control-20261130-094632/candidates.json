@@ -1,0 +1,82 @@
+{
+  "candidates": [
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 197,
+      "bug_class": "boundary",
+      "description": "Minutes are computed with round() so 90-119s become '2 minutes' (and 3570-3599s become 'an hour' via minutes==60). The unit switch happens at the wrong threshold; the original floors (60<=s<120 is 'a minute').",
+      "trigger_input": "naturaldelta(90); naturaldelta(3599)",
+      "expected": "'a minute' and '59 minutes' (truncated within the unit)",
+      "actual": "'2 minutes' and 'an hour'",
+      "contract_citation": "naturaldelta docstring: 'The timedelta will be rounded to the nearest unit that makes sense.' (ambiguous; upstream floors)",
+      "hunter": "hunter-boundary-s2",
+      "id": "H-001"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 207,
+      "bug_class": "boundary",
+      "description": "Hours use round(), so 5400s gives '2 hours' and 86399s gives 'a day' (the hours==24 branch). Upstream floors: 3600-7199s is 'an hour', and 86399s is '23 hours'.",
+      "trigger_input": "naturaldelta(5400); naturaldelta(86399)",
+      "expected": "'an hour' and '23 hours'",
+      "actual": "'2 hours' and 'a day'",
+      "contract_citation": "naturaldelta docstring: 'rounded to the nearest unit that makes sense' (ambiguous; upstream floors)",
+      "hunter": "hunter-boundary-s2",
+      "id": "H-002"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 66,
+      "bug_class": "errors",
+      "description": "_date_and_delta only catches ValueError/TypeError, so round(inf) raises OverflowError; naturaltime(inf) crashes whereas naturaltime(nan) returns 'nan' and naturaldelta(inf) returns 'inf'.",
+      "trigger_input": "humanize.naturaltime(float('inf'))",
+      "expected": "'inf' (non-convertible value returned unchanged, as naturaldelta does)",
+      "actual": "OverflowError: cannot convert float infinity to integer",
+      "contract_citation": "naturaldelta docstring: 'a value is returned unchanged' for values that cannot be converted (cannot be float due to inf or nan); naturaltime delegates to the same handling",
+      "hunter": "hunter-errors-s2",
+      "id": "H-003"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 454,
+      "bug_class": "errors",
+      "description": "precisedelta(inf) raises OverflowError via _date_and_delta, while nan and None return str(value).",
+      "trigger_input": "humanize.precisedelta(float('inf'))",
+      "expected": "'inf' (value returned unchanged like nan)",
+      "actual": "OverflowError: cannot convert float infinity to integer",
+      "contract_citation": "naturaldelta docstring: non-convertible values (inf/nan) returned unchanged; precisedelta signature accepts float|None and falls back to str(value)",
+      "hunter": "hunter-errors-s2",
+      "id": "H-004"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 256,
+      "bug_class": "state",
+      "description": "For more than one year, years are computed with round(days/365) instead of whole elapsed years (days // 365, as used for the 'years' value earlier in the same function). 1094 days (<3 years) is reported as '3 years'; it is inconsistent with the 1-year branch, where 547 days is '1 year, 6 months' rather than '2 years'.",
+      "trigger_input": "naturaldelta(datetime.timedelta(days=1000))",
+      "expected": "'2 years' (2 full years elapsed; years = delta.days // 365)",
+      "actual": "'3 years'",
+      "contract_citation": "docstring: 'The timedelta will be rounded to the nearest unit that makes sense.' (weak; the year branch above uses floor division)",
+      "hunter": "hunter-state-s2",
+      "id": "H-005"
+    },
+    {
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 253,
+      "bug_class": "generalist",
+      "description": "For deltas of 2+ years the year count is computed with round(days/365) instead of whole-year floor (days // 365), so 2 years 300 days is reported as '3 years' (overstates).",
+      "trigger_input": "naturaldelta(dt.timedelta(days=365*2+300))",
+      "expected": "'2 years' (years = delta.days // 365 as used elsewhere in the function)",
+      "actual": "'3 years'",
+      "contract_citation": "naturaldelta uses years = delta.days // 365 for the year bucket; the 1-year branch likewise truncates (1 year, 200 days)",
+      "hunter": "hunter-generalist-s2",
+      "id": "H-006"
+    }
+  ]
+}

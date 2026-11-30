@@ -1,0 +1,14 @@
+{
+  "benchmark_id": "humanize-4.17.0-control",
+  "run_id": "multi-v2-humanize-4.17.0-control-20261130-094626",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "line": 86,
+      "description": "naturaltime(float('inf')) raises OverflowError from round() in _date_and_delta (only ValueError/TypeError caught), while naturaltime(nan) and naturaldelta(inf) return the value as a string."
+    }
+  ]
+}

@@ -9,11 +9,19 @@ Written 2026-11-30, after all official runs and the reveal. Every number here is
 | Precision | ≥ 0.9 | Team 0.98; single 0.95; generalist 0.98; no-skeptic 0.90 | **Yes** |
 | Recall on injected bugs | ≥ 0.6 | Team 0.58 (runs 0.40–0.70); single 0.60; generalist 0.70 | **No for the team** (just under, within its own spread); yes for single and generalist |
 | Recall on historical bugs | reported separately | Team 0.17, single 0.125 (8 bugs) | Reported |
-| Clean controls | ≤ 1 false alarm per clean run | **Not run.** No full pipeline run on the unmodified library was made. The closest evidence: on tier 1 the team's proofs never failed on the original library (0 false positives, 0 possible pre-existing), so none of them would have been an alarm on clean code | **Not measured** |
+| Clean controls | ≤ 1 false alarm per clean run | 3 team runs on the unmodified library (D-039): **0, 5, 0** proven alarms. The 5 are one root cause: huge integers make `ordinal`, `apnumber`, `fractional`, `scientific` and `intword` raise OverflowError although their docstrings promise a string. The hunters raised 1, 6 and 4 suspicions | **Awaiting the student's review** (spec 03: a person decides false alarm vs real upstream bug). If real, met; if false alarms, not met |
 | Beats the single-agent baseline | more proven bugs at a comparable budget, or explain why not | Tie on recall (0.58 vs 0.60) at about 8.7× the cost | **No, explained in §3** |
 | Every number reproducible | from committed data and scripts | The seal verifies from a fresh clone; the grader, comparison and site-data scripts run offline; 90 self-tests | **Yes** |
 
 The iteration stop rule (spec 04) also needs recording: **one iteration (prompts v2) was kept, then tuning stopped**, because the dev fixture was saturated (recall 1.0 in 3 of 3 v2 runs). It could no longer show a gain, and tuning on the official benchmarks was not allowed. The "too easy" rule (v1 recall ≥ 0.9 and single ≥ 0.8) was not triggered, so the official tier stayed at tier 1. Tier 3 was then run as planned.
+
+### Clean controls in detail (added 2026-11-30)
+
+- Workspace: `benchmark/build/humanize-4.17.0-control/work`, the vendored library unmodified, laid out exactly like the buggy workspaces (`benchmark/control.py`; a self-test checks the source is byte-identical).
+- The pipeline cannot know it is a control: same prompts, same budget, same system (`multi-v2`).
+- Run `-094626`: 1 suspicion, unproven. Run `-094632`: 4 suspicions, all unproven. Run `-094629`: 6 suspicions, 5 proven; the grader marks each `CONTROL_ALARM` because it fails on the clean code. Mean cost $1.40, 4.0 min.
+- The 11 suspicions in total are what the no-prover ablation would have reported as bugs on bug-free code. The proof stage stopped 6 of them; the 5 that got through are proven crashes.
+- Evidence for the review is in `results/control_review.json`. Claude recommends `real_upstream_bug`: one root cause (`float(value)` raising OverflowError outside the caught exceptions), docstrings that promise the input is handled, and humanize's own earlier fix of the same crash in `intcomma` (#392, our HIST-007). The decision is the student's.
 
 ## 2. The four reasons for multi-agent, tested
 
@@ -60,12 +68,12 @@ The overlap numbers in §3 support this directly. Our additions:
 
 - 3 runs per system. The team's tier-1 recall ranged 0.40–0.70, so smaller differences are not claimed.
 - One library, one model (Sonnet 5.5, medium effort), one prompt version per system.
-- No clean-control runs (see §1).
+- Clean controls were run for the team only, not the single agent; one of three control runs produced 5 alarms awaiting review (§1).
 - No-prover claims are scored by location, which is generous to that ablation.
 - Development tokens cover only the main Claude Code conversation recorded in its transcript file; subagents and the harness's sign-in checks are excluded (D-038).
 
 ## 6. What we would do next
 
-1. Run a clean control (the unmodified library through the full pipeline, ×3) to close the open success criterion.
+1. Run the single agent on the clean control, and report the huge-integer crash to humanize if the review confirms it.
 2. Test context isolation for real: tier 4 (two libraries, ~5k lines) for team vs single.
 3. Spend the multi-agent budget where the bottleneck is: several provers trying different tests for each located-but-unproven bug, instead of more hunters.

@@ -1,0 +1,58 @@
+{
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "line": 86,
+      "description": "naturaltime(float('inf')) raises OverflowError from round() in _date_and_delta (only ValueError/TypeError caught), while naturaltime(nan) and naturaldelta(inf) return the value as a string.",
+      "reason": "prover could not prove it",
+      "candidate": {
+        "merged_from": [
+          "H-003"
+        ],
+        "file": "src/humanize/time.py",
+        "function": "naturaltime",
+        "line": 86,
+        "description": "naturaltime(float('inf')) raises OverflowError from round() in _date_and_delta (only ValueError/TypeError caught), while naturaltime(nan) and naturaldelta(inf) return the value as a string.",
+        "trigger_input": "naturaltime(float('inf'))",
+        "expected": "'inf' returned unchanged, like nan and naturaldelta(inf)",
+        "actual": "OverflowError: cannot convert float infinity to integer",
+        "contract_citation": "naturaldelta docstring: 'cannot be converted to int (cannot be float due to inf or nan). In that case, a value is returned unchanged.'",
+        "rank": 1,
+        "id": "T-001"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "prover": "prover-T-001-r1",
+          "proof": {
+            "status": "proven",
+            "claim": "naturaltime(float('inf')) raises OverflowError, though the docs say values that cannot be converted to int (inf/nan) are returned unchanged (as naturaldelta(inf) and naturaltime(nan) do)",
+            "test_file": "tests/test_proof.py",
+            "observed_failure": "OverflowError: cannot convert float infinity to integer at src/humanize/time.py:86 (round(value))",
+            "notes": "The contract is quoted from naturaldelta's docstring. naturaltime's own docstring doesn't repeat it, but it shares _date_and_delta. naturaldelta's 'Raises OverflowError' note concerns values too large for timedelta, not inf."
+          },
+          "orchestrator_check": "fail:crash:OverflowError",
+          "skeptic": {
+            "verdict": "reject",
+            "reason": "The 'returned unchanged for inf/nan' contract is in naturaldelta's docstring only. naturaltime's docstring and the docs make no such promise (its Returns section just says 'A natural representation'). The test's last assertion carries over a contract from a sibling function, which is an inference and not a documented promise. The failure is real (OverflowError at time.py:86), but the expected value is not documented for naturaltime.",
+            "feedback": "Cite a doc line that covers naturaltime's handling of inf, or an explicit statement that naturaltime shares naturaldelta's non-convertible-value contract. None exists in src/docs/README now. If none is found, the claim can't be fixed: naturaltime's docs leave inf open."
+          }
+        },
+        {
+          "round": 2,
+          "prover": "prover-T-001-r2",
+          "proof": {
+            "status": "cannot_prove",
+            "claim": "naturaltime(inf) raises OverflowError, but no doc line covers naturaltime's handling of inf/nan. The 'returned unchanged' contract is in naturaldelta's docstring only, and naturaltime's docstring has no Raises or non-convertible-value clause. The docs leave this case open.",
+            "test_file": "",
+            "observed_failure": "",
+            "notes": "naturaltime(inf) raises OverflowError from round() in _date_and_delta. The reviewer's feedback that no doc statement extends naturaldelta's contract to naturaltime is correct, and I found none."
+          }
+        }
+      ]
+    }
+  ]
+}

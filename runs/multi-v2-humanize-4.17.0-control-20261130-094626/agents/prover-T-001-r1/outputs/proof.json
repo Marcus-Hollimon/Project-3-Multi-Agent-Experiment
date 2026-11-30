@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturaltime(float('inf')) raises OverflowError, though the docs say values that cannot be converted to int (inf/nan) are returned unchanged (as naturaldelta(inf) and naturaltime(nan) do)",
+"test_file":"tests/test_proof.py",
+"observed_failure":"OverflowError: cannot convert float infinity to integer at src/humanize/time.py:86 (round(value))",
+"notes":"The contract is quoted from naturaldelta's docstring. naturaltime's own docstring doesn't repeat it, but it shares _date_and_delta. naturaldelta's 'Raises OverflowError' note concerns values too large for timedelta, not inf."}

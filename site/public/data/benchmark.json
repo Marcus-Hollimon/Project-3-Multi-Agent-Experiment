@@ -742,5 +742,79 @@
  "seal_verify": {
   "ok": true,
   "output": "OK       humanize-4.17.0-hist             manifest_sha256\nOK       humanize-4.17.0-hist             sealed_tree_sha256\nOK       humanize-4.17.0-hist             work_tree_sha256\nOK       humanize-4.17.0-t1-s20261129     manifest_sha256\nOK       humanize-4.17.0-t1-s20261129     sealed_tree_sha256\nOK       humanize-4.17.0-t1-s20261129     work_tree_sha256\nOK       humanize-dev                     manifest_sha256\nOK       humanize-dev                     sealed_tree_sha256\nOK       humanize-dev                     work_tree_sha256\nseal verified"
+ },
+ "control": {
+  "benchmark_id": "humanize-4.17.0-control",
+  "control": true,
+  "bugs": 0,
+  "by_file": {},
+  "source": "benchmark/vendor/humanize-4.17.0, unmodified",
+  "work_tree_sha256": "7a42ed0cd62813d1f55eff83c3b3125b24d31eda8efd053067e9e482cbb1f562",
+  "vendor_src_tree_sha256": "15a8f0b9da25b6f179b894f0424ce896e63ded864145c018c6b22f23e040acbe",
+  "review": {
+   "spec": "specs/03-grading.md: CONTROL_ALARM is reviewed by hand as false_alarm or real_upstream_bug; the count itself is the script's",
+   "reviewer": "student",
+   "decision": null,
+   "decided": null,
+   "claude_recommendation": "real_upstream_bug",
+   "claude_reasons": [
+    "All five are one root cause: float(value) in a finiteness check raises OverflowError for a huge int, and the except clause catches only TypeError/ValueError.",
+    "Each docstring promises the input is handled: 'Works for any integer' (ordinal), 'This always returns a string' (apnumber), returns str or str(value) (fractional, scientific, intword).",
+    "humanize's maintainers fixed the same crash in a sibling function before 4.17.0: 'Fix intcomma overflow for large Python integers (#392)', which is HIST-007 in our tier-3 benchmark.",
+    "The same pre-existing crash class appeared in the dev runs and was labelled possible_preexisting under D-030."
+   ],
+   "alarms": [
+    {
+     "run": "multi-v2-humanize-4.17.0-control-20261130-094629",
+     "id": "T-001",
+     "file": "src/humanize/number.py",
+     "function": "ordinal",
+     "trigger_input": "ordinal(10**400)",
+     "contract_citation": "docstring: 'Works for any integer or anything int() will turn into an integer.'",
+     "result_on_original": "fail:crash:OverflowError",
+     "proof": "runs/multi-v2-humanize-4.17.0-control-20261130-094629/proofs/T-001.py"
+    },
+    {
+     "run": "multi-v2-humanize-4.17.0-control-20261130-094629",
+     "id": "T-002",
+     "file": "src/humanize/number.py",
+     "function": "apnumber",
+     "trigger_input": "apnumber(10**400)",
+     "contract_citation": "docstring: 'For numbers 0-9, the number spelled out. Otherwise, the number. This always returns a string'",
+     "result_on_original": "fail:crash:OverflowError",
+     "proof": "runs/multi-v2-humanize-4.17.0-control-20261130-094629/proofs/T-002.py"
+    },
+    {
+     "run": "multi-v2-humanize-4.17.0-control-20261130-094629",
+     "id": "T-003",
+     "file": "src/humanize/number.py",
+     "function": "fractional",
+     "trigger_input": "fractional(10**400)",
+     "contract_citation": "docstring: 'a string representation of a fraction or a whole number ... or the str output of the value, if it could not be converted'",
+     "result_on_original": "fail:crash:OverflowError",
+     "proof": "runs/multi-v2-humanize-4.17.0-control-20261130-094629/proofs/T-003.py"
+    },
+    {
+     "run": "multi-v2-humanize-4.17.0-control-20261130-094629",
+     "id": "T-004",
+     "file": "src/humanize/number.py",
+     "function": "scientific",
+     "trigger_input": "scientific(10**400)",
+     "contract_citation": "docstring: 'Return number in string scientific notation z.wq x 10ⁿ.'; accepts int per Args 'value (int, float, str)'",
+     "result_on_original": "fail:crash:OverflowError",
+     "proof": "runs/multi-v2-humanize-4.17.0-control-20261130-094629/proofs/T-004.py"
+    },
+    {
+     "run": "multi-v2-humanize-4.17.0-control-20261130-094629",
+     "id": "T-005",
+     "file": "src/humanize/number.py",
+     "function": "intword",
+     "trigger_input": "intword(10**400)",
+     "contract_citation": "docstring: 'Supports up to decillion (33 digits) and googol (100 digits).'; Returns: 'Friendly text representation as a string'",
+     "result_on_original": "fail:crash:OverflowError",
+     "proof": "runs/multi-v2-humanize-4.17.0-control-20261130-094629/proofs/T-005.py"
+    }
+   ]
+  }
  }
 }

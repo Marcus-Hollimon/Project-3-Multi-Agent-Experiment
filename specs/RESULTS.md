@@ -99,3 +99,15 @@ Counts are official runs that proved the bug, out of 3 per system (from each run
 **Tier 3 (8 historical bugs).**
 - Never proven: HIST-001 (tz-aware dates), HIST-002 (`naturalsize` rounding rollover), HIST-004 (`naturaldelta` year truncation), HIST-008 (far-future `OverflowError`).
 - HIST-003 (`fractional`): team 2/3, single 2/3. HIST-005 (`intword` carry) and HIST-007 (`intcomma` overflow): team 1/3 each, single 0. HIST-006 (`metric` digit): single 1/3, team 0.
+
+## Clean control: `humanize-4.17.0-control` (unmodified library, D-039)
+
+| Metric | multi-v2 (n=3) |
+|---|---|
+| Proven findings = control alarms | 1.67 (0–5); per run 0, 5, 0 |
+| Unproven | 2 (1–4) |
+| Suspicions raised (triaged claims) | 3.67 (1–6) |
+| Cost (USD) | 1.40 (1.26–1.55) |
+| Wall time (min) | 4.0 (3.7–4.5) |
+
+The 5 alarms (one run) are OverflowError crashes on `10**400` in five `number.py` functions whose docstrings promise a string; they await the student's review (`results/control_review.json`). Source: `results/compare-humanize-4.17.0-control.json`.

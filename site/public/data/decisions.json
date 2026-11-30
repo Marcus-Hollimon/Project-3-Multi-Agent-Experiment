@@ -340,5 +340,14 @@
   "decision": "**Development tokens from the transcript.** `harness/dev_tokens.py` reads the largest Claude Code transcript for this project (the development conversation), counts each API call once (deduplicated by message id), records the manual compactions and assigns calls to student prompts matched to PROMPT_LOG by verbatim text. Output is numbers, timestamps and entry numbers only; it is committed as `results/dev_tokens.json` because CI cannot read local transcripts",
   "options": "Leave development tokens off the site / report from the transcript",
   "reason": "Spec 04 promised development tokens with compactions marked; the site previously said they were not available"
+ },
+ {
+  "id": "D-039",
+  "date": "2026-11-30",
+  "who": "Student (run it), Claude (method)",
+  "student": true,
+  "decision": "**Clean controls.** `benchmark/control.py` builds the unmodified library in the exact workspace layout; the team (`multi-v2`, unchanged prompts and budget) ran 3 times; graded by `harness/grade.py` (every proven finding = `CONTROL_ALARM`). Result: 0, 5, 0 alarms. The hand review spec 03 requires is recorded as data in `results/control_review.json` (reviewer: student, decision pending), with Claude's evidence and recommendation; the site reads the decision from that file. `compare.py` gained a `control_alarms` metric",
+  "options": "Skip controls / run them / have Claude classify the alarms",
+  "reason": "The success criterion needs it. Classifying an alarm as a real bug is a judgment, so it stays with a person, as the spec says, and the raw count is always shown"
  }
 ]

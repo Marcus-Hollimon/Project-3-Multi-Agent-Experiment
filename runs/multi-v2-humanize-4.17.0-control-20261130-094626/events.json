@@ -1,0 +1,107 @@
+[
+  {
+    "time": "09:47:38",
+    "stage": "map",
+    "agent": "cartographer",
+    "ok": true,
+    "cost": 0.2541975
+  },
+  {
+    "time": "09:47:59",
+    "stage": "hunt",
+    "agent": "hunter-logic-s1",
+    "ok": true,
+    "cost": 0.0689396
+  },
+  {
+    "time": "09:47:59",
+    "stage": "hunt",
+    "agent": "hunter-errors-s1",
+    "ok": true,
+    "cost": 0.0699753
+  },
+  {
+    "time": "09:48:00",
+    "stage": "hunt",
+    "agent": "hunter-boundary-s1",
+    "ok": true,
+    "cost": 0.0763064
+  },
+  {
+    "time": "09:48:04",
+    "stage": "hunt",
+    "agent": "hunter-state-s1",
+    "ok": true,
+    "cost": 0.07663170000000002
+  },
+  {
+    "time": "09:48:18",
+    "stage": "hunt",
+    "agent": "hunter-logic-s2",
+    "ok": true,
+    "cost": 0.0710066
+  },
+  {
+    "time": "09:48:27",
+    "stage": "hunt",
+    "agent": "hunter-generalist-s1",
+    "ok": true,
+    "cost": 0.0871882
+  },
+  {
+    "time": "09:48:28",
+    "stage": "hunt",
+    "agent": "hunter-errors-s2",
+    "ok": true,
+    "cost": 0.08331140000000001
+  },
+  {
+    "time": "09:48:36",
+    "stage": "hunt",
+    "agent": "hunter-boundary-s2",
+    "ok": true,
+    "cost": 0.11505989999999999
+  },
+  {
+    "time": "09:48:45",
+    "stage": "hunt",
+    "agent": "hunter-state-s2",
+    "ok": true,
+    "cost": 0.0885379
+  },
+  {
+    "time": "09:48:55",
+    "stage": "hunt",
+    "agent": "hunter-generalist-s2",
+    "ok": true,
+    "cost": 0.0976566
+  },
+  {
+    "time": "09:49:15",
+    "stage": "triage",
+    "agent": "triager",
+    "ok": true,
+    "cost": 0.052743899999999996
+  },
+  {
+    "time": "09:49:32",
+    "stage": "prove",
+    "agent": "prover-T-001-r1",
+    "ok": true,
+    "cost": 0.031194100000000002
+  },
+  {
+    "time": "09:49:53",
+    "stage": "check",
+    "agent": "skeptic-T-001-r1",
+    "ok": true,
+    "cost": 0.0424648
+  },
+  {
+    "time": "09:50:12",
+    "stage": "prove",
+    "agent": "prover-T-001-r2",
+    "ok": true,
+    "cost": 0.0433134
+  }
+]

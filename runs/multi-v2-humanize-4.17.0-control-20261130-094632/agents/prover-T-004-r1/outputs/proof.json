@@ -1,0 +1,1 @@
+{"status":"cannot_prove","claim":"naturaldelta(90)->\"2 minutes\" and naturaldelta(3599)->\"an hour\" are reproducible, but the docstring says \"rounded to the nearest unit that makes sense\", which permits rounding; no doc text requires flooring.","test_file":"","observed_failure":"","notes":"Hours also round in the same way, consistent with the documented rounding."}

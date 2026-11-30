@@ -74,3 +74,19 @@ def test_dev_tokens_dedupes_calls_and_assigns_them_to_prompts(tmp_path, monkeypa
     assert d["compactions"] == [{"ts": "2026-11-29T02:00:00Z", "pre_tokens": 200000, "trigger": "manual"}]
     assert d["series"][0]["context"] == 108
     assert "Build the site" not in json.dumps(d)           # no transcript text in the output
+
+
+def test_control_workspace_is_the_unmodified_library_in_the_benchmark_layout(tmp_path):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "benchmark"))
+    import control  # noqa: E402
+    import inject  # noqa: E402
+    import seal  # noqa: E402
+    d = control.build(tmp_path)
+    work = d / "work"
+    assert seal.tree_hash(work / "src") == seal.tree_hash(inject.VENDOR / "src")       # byte-identical source
+    real = inject.ROOT / "benchmark" / "build" / "humanize-4.17.0-t1-s20261129" / "work"
+    if real.is_dir():   # same files as a buggy workspace, apart from the source contents
+        rel = lambda root: sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if "__pycache__" not in p.parts)
+        assert rel(work) == rel(real)
+    s = json.loads((d / "summary.json").read_text())
+    assert s["control"] is True and s["bugs"] == 0

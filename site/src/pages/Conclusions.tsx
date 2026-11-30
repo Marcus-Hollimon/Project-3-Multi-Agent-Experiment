@@ -7,31 +7,49 @@ import { tierIds } from "./Home";
 type OverlapMean = { hunters: number; candidates: number; triaged: number; duplicate_share: number; bugs_located: number;
   hunters_per_located_bug: number; bugs_named_by_one_hunter: number };
 type Overlap = { rule: string; benchmarks: Record<string, Record<string, { mean: OverlapMean }>> };
+type Alarm = { run: string; id: string; function: string; trigger_input: string; contract_citation: string;
+  result_on_original: string; proof: string };
+type Review = { reviewer: string; decision: "real_upstream_bug" | "false_alarm" | null; decided: string | null;
+  claude_recommendation: string; claude_reasons: string[]; alarms: Alarm[] };
+type Bench = { control?: { benchmark_id: string; review: Review | null } };
 
 // The student's own words, verbatim from PROMPT_LOG entry 032.
 const STUDENT_LESSON = "It seems this is a good lesson that multi agent stuff is mostly unjustified, and the work has to genuinely 100% parallel, like each agent splitting off to do reasearch and do entirely different searches. If many are looking at the same thing in this case, it didn't do much better than just 1.";
 
-function Mark({ v }: { v: "yes" | "no" | "open" }) {
-  return v === "yes" ? <Chip color="#2fb37a">met</Chip> : v === "no" ? <Chip color="#e0525a">not met</Chip> : <Chip color="#8b95a5">not measured</Chip>;
+function Mark({ v }: { v: "yes" | "no" | "open" | "review" }) {
+  return v === "yes" ? <Chip color="#2fb37a">met</Chip> : v === "no" ? <Chip color="#e0525a">not met</Chip>
+    : v === "review" ? <Chip color="#f2a93b">awaiting review</Chip> : <Chip color="#8b95a5">not measured</Chip>;
 }
 
 export default function Conclusions() {
   const r = useData<Results>("results");
   const o = useData<Overlap>("overlap");
-  if (!r || !o) return <Loading />;
+  const b = useData<Bench>("benchmark");
+  const meta = useData<{ repo: string }>("meta");
+  if (!r || !o || !b) return <Loading />;
+  const ctl = b.control, rev = ctl?.review ?? null;
+  const cs = ctl ? r.benchmarks[ctl.benchmark_id]?.["multi-v2"] : undefined;
+  const alarms = cs ? (range(cs, "control_alarms")?.values ?? []) : [];
+  const claimsCtl = cs ? (range(cs, "claims")?.values ?? []) : [];
+  const ctlVerdict: "yes" | "no" | "open" | "review" = !alarms.length ? "open"
+    : alarms.every((a) => a <= 1) || rev?.decision === "real_upstream_bug" ? "yes"
+    : rev?.decision === "false_alarm" ? "no" : "review";
   const { t1, t3 } = tierIds(r);
   const s = r.benchmarks[t1];
   const m = (sys: string, k: string, b = s) => range(b[sys], k)?.mean ?? NaN;
   const ov = o.benchmarks[t1];
   const spec = ov["multi-v2"].mean, gen = ov["multi-v2-generalist"].mean;
   const pair = [{ name: "Specialists (team)", system: "multi-v2", ...spec }, { name: "Generalists", system: "multi-v2-generalist", ...gen }];
-  const criteria: { c: string; target: string; got: string; v: "yes" | "no" | "open" }[] = [
+  const criteria: { c: string; target: string; got: string; v: "yes" | "no" | "open" | "review" }[] = [
     { c: "Precision", target: "≥ 0.9", v: m("multi-v2", "precision") >= 0.9 ? "yes" : "no",
       got: `Team ${fmt(m("multi-v2", "precision"))}, single ${fmt(m("single-v2", "precision"))}` },
     { c: "Recall on injected bugs", target: "≥ 0.6", v: m("multi-v2", "recall") >= 0.6 ? "yes" : "no",
       got: `Team ${fmt(m("multi-v2", "recall"))} (runs ${fmt(range(s["multi-v2"], "recall")!.min)}–${fmt(range(s["multi-v2"], "recall")!.max)}); single ${fmt(m("single-v2", "recall"))}; generalist ${fmt(m("multi-v2-generalist", "recall"))}` },
-    { c: "Clean controls", target: "≤ 1 false alarm per clean run", v: "open",
-      got: "No run on the unmodified library was made. On tier 1 none of the team's proofs failed on the original library, so none would have been an alarm on clean code." },
+    { c: "Clean controls", target: "≤ 1 false alarm per clean run", v: ctlVerdict,
+      got: alarms.length
+        ? `${alarms.length} team runs on the unmodified library: ${alarms.join(", ")} proven alarms. ${alarms.some((a) => a > 1)
+          ? `The alarms are one crash on huge integers that the docstrings say is handled; ${rev?.decision ? `the student's review: ${rev.decision.replace(/_/g, " ")}` : "they await the student's review (real upstream bug or false alarm)"}.` : ""}`
+        : "Not run." },
     { c: "Beats the single agent", target: "more proven bugs at a comparable budget, or explain why not", v: "no",
       got: `Tie on recall at ${fmt(m("multi-v2", "cost_usd") / m("single-v2", "cost_usd"), 1)}× the cost. Explained below.` },
     { c: "Reproducible", target: "every number from committed data and scripts", v: "yes",
@@ -42,14 +60,54 @@ export default function Conclusions() {
       <PageHead title="Conclusions"
         lede="What the experiment showed, measured against the success criteria we set before the runs, and what we take from it." />
 
-      <Section title="Did we meet our own success criteria?" takeaway="Two of five met, two not met, one not measured. The proof requirement worked; the team did not earn its cost.">
+      <Section title="Did we meet our own success criteria?"
+        takeaway={(() => {
+          const n = (v: string) => criteria.filter((x) => x.v === v).length;
+          const parts = [`${n("yes")} of ${criteria.length} met`, `${n("no")} not met`];
+          if (n("review")) parts.push(`${n("review")} awaiting the student's review`);
+          if (n("open")) parts.push(`${n("open")} not measured`);
+          return `${parts.join(", ")}. The proof requirement worked; the team did not earn its cost.`;
+        })()}>
         <div className="table-wrap">
           <table className="table">
-            <thead><tr><th>Criterion</th><th>Target</th><th>Measured (tier 1, mean of 3 runs)</th><th></th></tr></thead>
+            <thead><tr><th>Criterion</th><th>Target</th><th>Measured (tier 1 unless noted, mean of 3 runs)</th><th></th></tr></thead>
             <tbody>{criteria.map((x) => <tr key={x.c}><td><b>{x.c}</b></td><td>{x.target}</td><td>{x.got}</td><td><Mark v={x.v} /></td></tr>)}</tbody>
           </table>
         </div>
       </Section>
+
+      {ctl && alarms.length > 0 && (
+        <Section title="Clean controls: the team on the unmodified library"
+          takeaway={<>Three team runs on humanize 4.17.0 with no bugs planted. The hunters still raised{" "}
+            {claimsCtl.join(", ")} suspicions per run, and an ordinary AI reviewer would have reported all of them. The prover and
+            the script stopped all but {alarms.reduce((a, x) => a + x, 0)}, which were proven in a single run.</>}>
+          <Stats>
+            {alarms.map((a, i) => <Stat key={i} value={a} label={`Run ${i + 1}: proven alarms`} sub={`${claimsCtl[i]} suspicions raised`}
+              color={a ? "#f2a93b" : "#2fb37a"} />)}
+          </Stats>
+          {rev && rev.alarms.length > 0 && (
+            <>
+              <h3>The {rev.alarms.length} alarms, for review</h3>
+              <p className="small">Each test crashes with <code>OverflowError</code> on the original library. The spec has a person,
+                not a script or an AI, decide whether a control alarm is a false alarm or a real bug already in the library.{" "}
+                <b>Decision: {rev.decision ? rev.decision.replace(/_/g, " ") : `pending (${rev.reviewer})`}.</b></p>
+              <div className="table-wrap">
+                <table className="table">
+                  <thead><tr><th>Function</th><th>Input</th><th>What the docs promise</th><th>Proof</th></tr></thead>
+                  <tbody>{rev.alarms.map((a) => (
+                    <tr key={a.id}><td><code>{a.function}</code></td><td><code>{a.trigger_input}</code></td>
+                      <td className="small">{a.contract_citation}</td>
+                      <td>{meta ? <a href={`${meta.repo}/blob/main/${a.proof}`}>{a.id}</a> : a.id}</td></tr>
+                  ))}</tbody>
+                </table>
+              </div>
+              <More label={`Claude's recommendation: ${rev.claude_recommendation.replace(/_/g, " ")}`}>
+                <ul className="small">{rev.claude_reasons.map((x) => <li key={x}>{x}</li>)}</ul>
+              </More>
+            </>
+          )}
+        </Section>
+      )}
 
       <Section title="Why the team didn't beat one agent: its hunters looked at the same code"
         takeaway={<>Four specialist hunters read each part of the library. {Math.round(spec.duplicate_share * 100)}% of their
@@ -111,14 +169,14 @@ export default function Conclusions() {
           <ul className="small">
             <li>3 runs per system; the team's tier-1 recall spread was 0.40–0.70, so smaller differences are not claimed.</li>
             <li>One library, one model (Sonnet 5.5, medium effort).</li>
-            <li>No clean-control runs.</li>
+            <li>Clean controls were run for the team only, not the single agent.</li>
             <li>No-prover claims are scored by location, which is generous to that ablation.</li>
             <li>Tuning stopped after one iteration: the dev fixture reached recall 1.0 and could not show further gains.</li>
           </ul>
         </Section>
         <Section title="What we would do next">
           <ol className="small">
-            <li>Run clean controls (the unmodified library, ×3) to close the open criterion.</li>
+            <li>Run the single agent on the clean control too, and report the huge-integer crash upstream if the review confirms it.</li>
             <li>Test context isolation for real: two libraries (~5k lines), team vs single.</li>
             <li>Spend the extra agents where the bottleneck is: several provers per located-but-unproven bug, not more hunters.</li>
           </ol>

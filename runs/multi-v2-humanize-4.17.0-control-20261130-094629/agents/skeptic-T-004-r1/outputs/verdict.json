@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"scientific() docstring says value is int/float/str and returns str; invalid input returns str(value) rather than raising. 10**400 is a valid int, but float(value) raises an uncaught OverflowError (number.py:448). The test only asserts a str is returned, so any correct implementation passes it, and it fails for the claimed reason.","feedback":""}

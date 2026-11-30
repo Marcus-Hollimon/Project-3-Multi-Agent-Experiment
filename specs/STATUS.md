@@ -1,7 +1,7 @@
 # STATUS — read this first after a compact or a clear
 
 **Last updated:** 2026-11-29
-**Current phase:** 8 — Summative evaluation done (2026-11-30, D-037/D-038, `specs/SUMMATIVE.md`, site page Conclusions). All official runs, the reveal and the site are complete. Earlier detail is in the Done list, `specs/RESULTS.md` and `specs/ITERATIONS.md`. **Headline:** proofs gave the team 0 false positives on tier 1, but one agent tied it on recall (0.60 vs 0.58) at ~1/9 of the cost; specialist hunters duplicated each other (67% of candidates), and 2 generalists located as many bugs. Development tokens are on the Tokens page (`harness/dev_tokens.py`). **Open:** the clean-control criterion was never run (marked "not measured"); running it costs agent runs and needs the student's OK. **Next:** the student reviews the site and checks with the teacher; then any fixes they ask for.
+**Current phase:** 8 — Summative evaluation done (2026-11-30, D-037/D-038, `specs/SUMMATIVE.md`, site page Conclusions). All official runs, the reveal and the site are complete. Earlier detail is in the Done list, `specs/RESULTS.md` and `specs/ITERATIONS.md`. **Headline:** proofs gave the team 0 false positives on tier 1, but one agent tied it on recall (0.60 vs 0.58) at ~1/9 of the cost; specialist hunters duplicated each other (67% of candidates), and 2 generalists located as many bugs. Development tokens are on the Tokens page (`harness/dev_tokens.py`). **Clean controls run (D-039):** 3 team runs on the unmodified library gave 0, 5, 0 proven alarms; the 5 are one OverflowError crash on huge integers. **Open:** the student's review of those 5 (`results/control_review.json`, field `decision`: `real_upstream_bug` or `false_alarm`); then re-run `harness/build_site_data.py`. **Next:** the student reviews the site and checks with the teacher; then any fixes they ask for.
 
 ## Resume brief (context that isn't written down anywhere else)
 - **Student:** Marcus Hollimon (GitHub `Marcus-Hollimon`). Repo: https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment (public, branch `main`, pushes work without a prompt). Commit identity is set per repo to the noreply email.
@@ -16,7 +16,7 @@
 - **Survey clones** were in the session scratchpad (temporary). humanize 4.17.0 is now vendored in `benchmark/vendor/` (D-018). Historical-bug mining needs the full git history: `git clone --filter=blob:none https://github.com/python-humanize/humanize` into a scratch folder, then `benchmark/historical.py --repo <clone>` (rebuild takes ~2 min; the output is deterministic given the tag).
 - **Project venv:** `.venv\Scripts\python.exe` has pytest 9.2 + freezegun only (humanize deliberately NOT installed; tests use `PYTHONPATH=<copy>/src`).
 - **Injector facts:** 253 candidate sites in 25 of humanize's 37 functions, so one-bug-per-function caps a variant near 20–25 bugs. ~4 s per candidate. Spread over seeds 1-5 is in `benchmark/spread.json`. Avoid printing `sealed/` contents into the conversation; use `build/<id>/summary.json` (location-free).
-- **Last exchange:** PROMPT_LOG entry 032. The next entry is 033.
+- **Last exchange:** PROMPT_LOG entry 033. The next entry is 034.
 
 ## Done
 - Project chosen: proof-backed bug hunt (D-005)

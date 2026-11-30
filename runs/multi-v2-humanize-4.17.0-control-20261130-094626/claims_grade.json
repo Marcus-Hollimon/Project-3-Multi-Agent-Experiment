@@ -1,0 +1,19 @@
+{
+  "benchmark_id": "humanize-4.17.0-control",
+  "rule": "D-034 location match (file + function)",
+  "source": "triaged.json",
+  "claims": 1,
+  "hits": 0,
+  "false_alarms": 1,
+  "claim_precision": 0.0,
+  "bugs_at_claimed_location": 0,
+  "location_recall": null,
+  "rows": [
+    {
+      "id": "T-001",
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "result": "false_alarm"
+    }
+  ]
+}
