@@ -832,3 +832,15 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported that the live site shows the final results.
+
+---
+
+## Entry 036 — 2026-11-30 — Phase: 8 Summative evaluation
+
+### Student prompt (verbatim)
+
+> (pasted the suggested `/compact ...` line as a message; it arrived as text, so no compaction ran)
+
+### What Claude did
+
+- Nothing to change. Explained that the line must be entered as the `/compact` command itself to compact, and gave the updated line (next entry 037).
