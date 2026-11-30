@@ -1,0 +1,11 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -317,7 +317,7 @@
+ 
+     import datetime as dt
+ 
+-    if isinstance(value, dt.datetime) and value.tzinfo is not None:
++    if not (isinstance(value, dt.datetime) and value.tzinfo is not None):
+         value = dt.datetime.fromtimestamp(value.timestamp())
+     return value
+ 

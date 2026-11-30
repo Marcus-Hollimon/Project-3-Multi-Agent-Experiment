@@ -1,0 +1,11 @@
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -586,8 +586,6 @@
+         return _format_not_finite(value)
+     exponent = math.floor(math.log10(abs(value))) if value != 0 else 0
+ 
+-    if exponent >= 33 or exponent < -30:
+-        return scientific(value, precision - 1) + unit
+ 
+     old_bucket = exponent // 3 * 3
+     value /= 10**old_bucket

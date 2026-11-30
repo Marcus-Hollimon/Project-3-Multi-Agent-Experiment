@@ -1,0 +1,8 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -698,4 +698,4 @@
+     except ValueError:
+         value = float(result)
+ 
+-    return value
++    return result

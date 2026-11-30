@@ -1,0 +1,612 @@
+[
+ {
+  "candidate": 146,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/time.py",
+  "function": "naturaldelta",
+  "line": 193,
+  "result": "rejected_equivalent_no_test_fails",
+  "tests_failed": 0,
+  "seconds": 2.72
+ },
+ {
+  "candidate": 223,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 623,
+  "result": "kept",
+  "tests_failed": 1,
+  "seconds": 2.68
+ },
+ {
+  "candidate": 134,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/time.py",
+  "function": "naturaldelta",
+  "line": 172,
+  "result": "kept",
+  "tests_failed": 15,
+  "seconds": 2.86
+ },
+ {
+  "candidate": 42,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/number.py",
+  "function": "_format_not_finite",
+  "line": 89,
+  "result": "rejected_equivalent_no_test_fails",
+  "tests_failed": 0,
+  "seconds": 2.7
+ },
+ {
+  "candidate": 226,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 626,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 63,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/number.py",
+  "function": "intword",
+  "line": 274,
+  "result": "kept",
+  "tests_failed": 1,
+  "seconds": 2.8
+ },
+ {
+  "candidate": 179,
+  "operator": "wrong_constant",
+  "file": "src/humanize/time.py",
+  "function": "naturaltime",
+  "line": 262,
+  "result": "kept",
+  "tests_failed": 7,
+  "seconds": 2.72
+ },
+ {
+  "candidate": 97,
+  "operator": "dropped_guard",
+  "file": "src/humanize/number.py",
+  "function": "metric",
+  "line": 589,
+  "result": "kept",
+  "tests_failed": 3,
+  "seconds": 2.77
+ },
+ {
+  "candidate": 11,
+  "operator": "condition_negation",
+  "file": "src/humanize/filesize.py",
+  "function": "naturalsize",
+  "line": 107,
+  "result": "kept",
+  "tests_failed": 69,
+  "seconds": 2.79
+ },
+ {
+  "candidate": 150,
+  "operator": "dropped_guard",
+  "file": "src/humanize/time.py",
+  "function": "naturaldelta",
+  "line": 201,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 211,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/time.py",
+  "function": "_suitable_minimum_unit",
+  "line": 451,
+  "result": "rejected_equivalent_no_test_fails",
+  "tests_failed": 0,
+  "seconds": 2.71
+ },
+ {
+  "candidate": 190,
+  "operator": "condition_negation",
+  "file": "src/humanize/time.py",
+  "function": "_convert_aware_datetime",
+  "line": 320,
+  "result": "kept",
+  "tests_failed": 46,
+  "seconds": 2.86
+ },
+ {
+  "candidate": 251,
+  "operator": "arith_off_by_one",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 675,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 122,
+  "operator": "return_swap",
+  "file": "src/humanize/time.py",
+  "function": "Unit.__lt__",
+  "line": 46,
+  "result": "kept",
+  "tests_failed": 1,
+  "seconds": 2.95
+ },
+ {
+  "candidate": 21,
+  "operator": "bool_op_swap",
+  "file": "src/humanize/i18n.py",
+  "function": "activate",
+  "line": 78,
+  "result": "kept",
+  "tests_failed": 1,
+  "seconds": 2.8
+ },
+ {
+  "candidate": 239,
+  "operator": "bool_op_swap",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 657,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 224,
+  "operator": "bool_op_swap",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 623,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 216,
+  "operator": "return_swap",
+  "file": "src/humanize/time.py",
+  "function": "_suppress_lower_units",
+  "line": 473,
+  "result": "kept",
+  "tests_failed": 86,
+  "seconds": 2.74
+ },
+ {
+  "candidate": 94,
+  "operator": "wrong_constant",
+  "file": "src/humanize/number.py",
+  "function": "metric",
+  "line": 539,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 244,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 660,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 185,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/time.py",
+  "function": "naturaltime",
+  "line": 300,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 252,
+  "operator": "return_swap",
+  "file": "src/humanize/time.py",
+  "function": "_rounding_by_fmt",
+  "line": 701,
+  "result": "kept",
+  "tests_failed": 73,
+  "seconds": 2.69
+ },
+ {
+  "candidate": 76,
+  "operator": "condition_negation",
+  "file": "src/humanize/number.py",
+  "function": "fractional",
+  "line": 403,
+  "result": "kept",
+  "tests_failed": 11,
+  "seconds": 2.69
+ },
+ {
+  "candidate": 203,
+  "operator": "condition_negation",
+  "file": "src/humanize/time.py",
+  "function": "naturaldate",
+  "line": 381,
+  "result": "kept",
+  "tests_failed": 26,
+  "seconds": 2.62
+ },
+ {
+  "candidate": 16,
+  "operator": "return_swap",
+  "file": "src/humanize/filesize.py",
+  "function": "naturalsize",
+  "line": 111,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 230,
+  "operator": "bool_op_swap",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 629,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 182,
+  "operator": "dropped_guard",
+  "file": "src/humanize/time.py",
+  "function": "naturaltime",
+  "line": 296,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 27,
+  "operator": "wrong_constant",
+  "file": "src/humanize/lists.py",
+  "function": "natural_list",
+  "line": 34,
+  "result": "kept",
+  "tests_failed": 1,
+  "seconds": 2.62
+ },
+ {
+  "candidate": 218,
+  "operator": "condition_negation",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 549,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 240,
+  "operator": "bool_op_swap",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 657,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 213,
+  "operator": "return_swap",
+  "file": "src/humanize/time.py",
+  "function": "_suitable_minimum_unit",
+  "line": 452,
+  "result": "kept",
+  "tests_failed": 6,
+  "seconds": 2.62
+ },
+ {
+  "candidate": 15,
+  "operator": "arith_off_by_one",
+  "file": "src/humanize/filesize.py",
+  "function": "naturalsize",
+  "line": 110,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 127,
+  "operator": "wrong_constant",
+  "file": "src/humanize/time.py",
+  "function": "naturaldelta",
+  "line": 96,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 43,
+  "operator": "wrong_constant",
+  "file": "src/humanize/number.py",
+  "function": "_format_not_finite",
+  "line": 91,
+  "result": "rejected_equivalent_no_test_fails",
+  "tests_failed": 0,
+  "seconds": 2.63
+ },
+ {
+  "candidate": 56,
+  "operator": "return_swap",
+  "file": "src/humanize/number.py",
+  "function": "intcomma",
+  "line": 204,
+  "result": "kept",
+  "tests_failed": 39,
+  "seconds": 2.64
+ },
+ {
+  "candidate": 7,
+  "operator": "bool_op_swap",
+  "file": "src/humanize/filesize.py",
+  "function": "naturalsize",
+  "line": 94,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 25,
+  "operator": "dropped_guard",
+  "file": "src/humanize/lists.py",
+  "function": "natural_list",
+  "line": 33,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 29,
+  "operator": "arith_off_by_one",
+  "file": "src/humanize/lists.py",
+  "function": "natural_list",
+  "line": 36,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 62,
+  "operator": "condition_negation",
+  "file": "src/humanize/number.py",
+  "function": "intword",
+  "line": 274,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 67,
+  "operator": "arith_off_by_one",
+  "file": "src/humanize/number.py",
+  "function": "intword",
+  "line": 286,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 238,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 657,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 247,
+  "operator": "arith_off_by_one",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 663,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 177,
+  "operator": "condition_negation",
+  "file": "src/humanize/time.py",
+  "function": "naturaldelta",
+  "line": 242,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 26,
+  "operator": "condition_negation",
+  "file": "src/humanize/lists.py",
+  "function": "natural_list",
+  "line": 33,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 243,
+  "operator": "arith_off_by_one",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 660,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 114,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/number.py",
+  "function": "metric",
+  "line": 604,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 105,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/number.py",
+  "function": "metric",
+  "line": 596,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 38,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/number.py",
+  "function": "_format_not_finite",
+  "line": 87,
+  "result": "rejected_equivalent_no_test_fails",
+  "tests_failed": 0,
+  "seconds": 2.62
+ },
+ {
+  "candidate": 109,
+  "operator": "arith_off_by_one",
+  "file": "src/humanize/number.py",
+  "function": "metric",
+  "line": 600,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 234,
+  "operator": "condition_negation",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 637,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 93,
+  "operator": "wrong_constant",
+  "file": "src/humanize/number.py",
+  "function": "metric",
+  "line": 539,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 77,
+  "operator": "wrong_constant",
+  "file": "src/humanize/number.py",
+  "function": "scientific",
+  "line": 414,
+  "result": "kept",
+  "tests_failed": 12,
+  "seconds": 2.65
+ },
+ {
+  "candidate": 103,
+  "operator": "arith_off_by_one",
+  "file": "src/humanize/number.py",
+  "function": "metric",
+  "line": 594,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 99,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/number.py",
+  "function": "metric",
+  "line": 589,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 0,
+  "operator": "wrong_constant",
+  "file": "src/humanize/filesize.py",
+  "function": "naturalsize",
+  "line": 41,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 73,
+  "operator": "dropped_guard",
+  "file": "src/humanize/number.py",
+  "function": "fractional",
+  "line": 396,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 66,
+  "operator": "bool_op_swap",
+  "file": "src/humanize/number.py",
+  "function": "intword",
+  "line": 286,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 139,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/time.py",
+  "function": "naturaldelta",
+  "line": 174,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 107,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/number.py",
+  "function": "metric",
+  "line": 596,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 221,
+  "operator": "bool_op_swap",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 620,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 32,
+  "operator": "arith_off_by_one",
+  "file": "src/humanize/lists.py",
+  "function": "natural_list",
+  "line": 38,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 228,
+  "operator": "condition_negation",
+  "file": "src/humanize/time.py",
+  "function": "precisedelta",
+  "line": 629,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 180,
+  "operator": "wrong_constant",
+  "file": "src/humanize/time.py",
+  "function": "naturaltime",
+  "line": 263,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 204,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/time.py",
+  "function": "naturaldate",
+  "line": 381,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 119,
+  "operator": "dropped_guard",
+  "file": "src/humanize/time.py",
+  "function": "Unit.__lt__",
+  "line": 44,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 19,
+  "operator": "condition_negation",
+  "file": "src/humanize/i18n.py",
+  "function": "_get_default_locale_path",
+  "line": 46,
+  "result": "kept",
+  "tests_failed": 5,
+  "seconds": 2.74
+ },
+ {
+  "candidate": 12,
+  "operator": "comparison_boundary",
+  "file": "src/humanize/filesize.py",
+  "function": "naturalsize",
+  "line": 107,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 1,
+  "operator": "wrong_constant",
+  "file": "src/humanize/filesize.py",
+  "function": "naturalsize",
+  "line": 42,
+  "result": "skipped_function_already_has_bug"
+ },
+ {
+  "candidate": 123,
+  "operator": "wrong_constant",
+  "file": "src/humanize/time.py",
+  "function": "_date_and_delta",
+  "line": 68,
+  "result": "kept",
+  "tests_failed": 3,
+  "seconds": 2.6
+ },
+ {
+  "candidate": 35,
+  "operator": "dropped_guard",
+  "file": "src/humanize/number.py",
+  "function": "_format_not_finite",
+  "line": 87,
+  "result": "kept",
+  "tests_failed": 14,
+  "seconds": 2.62
+ }
+]

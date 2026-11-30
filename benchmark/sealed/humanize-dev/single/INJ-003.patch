@@ -1,0 +1,11 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -623,7 +623,7 @@
+     if secs >= 60 and MINUTES not in suppress_set:
+         secs -= 60
+         minutes += 1
+-    if minutes >= 60 and HOURS not in suppress_set:
++    if minutes > 60 and HOURS not in suppress_set:
+         minutes -= 60
+         hours += 1
+     if hours >= 24 and DAYS not in suppress_set:

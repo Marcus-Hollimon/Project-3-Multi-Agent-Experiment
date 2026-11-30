@@ -1,0 +1,11 @@
+--- a/src/humanize/lists.py
++++ b/src/humanize/lists.py
+@@ -31,7 +31,7 @@
+     """
+     item_list = [str(item) for item in items]
+     if not item_list:
+-        return ""
++        return " "
+     if len(item_list) == 1:
+         return item_list[0]
+     elif len(item_list) == 2:

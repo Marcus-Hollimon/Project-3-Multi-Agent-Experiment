@@ -1,0 +1,20 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "bugs": 8,
+  "by_file": {
+    "filesize.py": 1,
+    "i18n.py": 0,
+    "lists.py": 0,
+    "number.py": 4,
+    "time.py": 3
+  },
+  "fix_years": [
+    "2026"
+  ],
+  "rejections": {
+    "kept": 8,
+    "rejected_does_not_apply_to_4.17.0": 18,
+    "rejected_too_large": 5
+  },
+  "manifest_sha256": "212ba7c25967b6135e329bbc4a852f37e2833da76ed8ca0c4f9db858b2ff11d5"
+}

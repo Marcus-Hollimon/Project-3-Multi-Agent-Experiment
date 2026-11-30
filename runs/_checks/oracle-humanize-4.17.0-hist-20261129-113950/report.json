@@ -1,0 +1,78 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "findings": [
+    {
+      "id": "ORACLE-HIST-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": null,
+      "test_file": "proofs/ORACLE-HIST-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-HIST-002",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": null,
+      "test_file": "proofs/ORACLE-HIST-002.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-HIST-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": null,
+      "test_file": "proofs/ORACLE-HIST-003.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-HIST-004",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": null,
+      "test_file": "proofs/ORACLE-HIST-004.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-HIST-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": null,
+      "test_file": "proofs/ORACLE-HIST-005.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-HIST-006",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": null,
+      "test_file": "proofs/ORACLE-HIST-006.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-HIST-007",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": null,
+      "test_file": "proofs/ORACLE-HIST-007.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-HIST-008",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_abs_timedelta",
+      "line": null,
+      "test_file": "proofs/ORACLE-HIST-008.py",
+      "skeptic": "approve"
+    }
+  ],
+  "note": "grader self-check: proofs are the library's own hidden tests"
+}

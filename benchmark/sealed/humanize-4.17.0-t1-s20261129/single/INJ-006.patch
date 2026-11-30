@@ -1,0 +1,11 @@
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -201,7 +201,7 @@
+         result = f"{value:,}"
+     if thousands_sep != "," or decimal_sep != ".":
+         result = result.translate(str.maketrans(",.", thousands_sep + decimal_sep))
+-    return result
++    return value
+ 
+ 
+ powers = [10**x for x in (3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 100)]

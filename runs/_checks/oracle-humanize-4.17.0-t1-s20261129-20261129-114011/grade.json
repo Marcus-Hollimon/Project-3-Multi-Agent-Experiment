@@ -1,0 +1,355 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "control": false,
+  "grader_seconds": 49.1,
+  "findings": [
+    {
+      "id": "ORACLE-INJ-001",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-001"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-001"
+    },
+    {
+      "id": "ORACLE-INJ-002",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 46,
+      "skeptic": "approve",
+      "buggy": "invalid:test_exception:ValueError",
+      "original": "invalid:skipped",
+      "fails_on_bugs": [],
+      "verdict": "INVALID_PROOF"
+    },
+    {
+      "id": "ORACLE-INJ-003",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "skeptic": "approve",
+      "buggy": "invalid:test_exception:ValueError",
+      "original": "invalid:skipped",
+      "fails_on_bugs": [],
+      "verdict": "INVALID_PROOF"
+    },
+    {
+      "id": "ORACLE-INJ-004",
+      "state": "proven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 34,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-004"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-004"
+    },
+    {
+      "id": "ORACLE-INJ-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "_format_not_finite",
+      "line": 87,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-005"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-005"
+    },
+    {
+      "id": "ORACLE-INJ-006",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 204,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "invalid:skipped",
+      "fails_on_bugs": [],
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "id": "ORACLE-INJ-007",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-005",
+        "INJ-007"
+      ],
+      "verdict": "TRUE_POSITIVE_MULTI",
+      "bug_id": "INJ-007"
+    },
+    {
+      "id": "ORACLE-INJ-008",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 403,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-005",
+        "INJ-008"
+      ],
+      "verdict": "TRUE_POSITIVE_MULTI",
+      "bug_id": "INJ-008"
+    },
+    {
+      "id": "ORACLE-INJ-009",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "scientific",
+      "line": 414,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-005",
+        "INJ-009"
+      ],
+      "verdict": "TRUE_POSITIVE_MULTI",
+      "bug_id": "INJ-009"
+    },
+    {
+      "id": "ORACLE-INJ-010",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 589,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-005",
+        "INJ-010"
+      ],
+      "verdict": "TRUE_POSITIVE_MULTI",
+      "bug_id": "INJ-010"
+    },
+    {
+      "id": "ORACLE-INJ-011",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "__lt__",
+      "line": 46,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-011"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-011"
+    },
+    {
+      "id": "ORACLE-INJ-012",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 68,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-006",
+        "INJ-012",
+        "INJ-013",
+        "INJ-014",
+        "INJ-015"
+      ],
+      "verdict": "TRUE_POSITIVE_MULTI",
+      "bug_id": "INJ-012"
+    },
+    {
+      "id": "ORACLE-INJ-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-006",
+        "INJ-013"
+      ],
+      "verdict": "TRUE_POSITIVE_MULTI",
+      "bug_id": "INJ-013"
+    },
+    {
+      "id": "ORACLE-INJ-014",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "line": 262,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-006",
+        "INJ-012",
+        "INJ-013",
+        "INJ-014",
+        "INJ-015"
+      ],
+      "verdict": "TRUE_POSITIVE_MULTI",
+      "bug_id": "INJ-014"
+    },
+    {
+      "id": "ORACLE-INJ-015",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 320,
+      "skeptic": "approve",
+      "buggy": "invalid:test_exception:ValueError",
+      "original": "invalid:skipped",
+      "fails_on_bugs": [],
+      "verdict": "INVALID_PROOF"
+    },
+    {
+      "id": "ORACLE-INJ-016",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-016"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-016"
+    },
+    {
+      "id": "ORACLE-INJ-017",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 452,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-017",
+        "INJ-018",
+        "INJ-020"
+      ],
+      "verdict": "TRUE_POSITIVE_MULTI",
+      "bug_id": "INJ-017"
+    },
+    {
+      "id": "ORACLE-INJ-018",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 473,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "invalid:skipped",
+      "fails_on_bugs": [],
+      "verdict": "FALSE_POSITIVE"
+    },
+    {
+      "id": "ORACLE-INJ-019",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 623,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-018",
+        "INJ-019",
+        "INJ-020"
+      ],
+      "verdict": "TRUE_POSITIVE_MULTI",
+      "bug_id": "INJ-019"
+    },
+    {
+      "id": "ORACLE-INJ-020",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 701,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "invalid:skipped",
+      "fails_on_bugs": [],
+      "verdict": "FALSE_POSITIVE"
+    }
+  ],
+  "metrics": {
+    "bugs_planted": 20,
+    "bugs_found": 14,
+    "found_bug_ids": [
+      "INJ-001",
+      "INJ-004",
+      "INJ-005",
+      "INJ-007",
+      "INJ-008",
+      "INJ-009",
+      "INJ-010",
+      "INJ-011",
+      "INJ-012",
+      "INJ-013",
+      "INJ-014",
+      "INJ-016",
+      "INJ-017",
+      "INJ-019"
+    ],
+    "missed_bug_ids": [
+      "INJ-002",
+      "INJ-003",
+      "INJ-006",
+      "INJ-015",
+      "INJ-018",
+      "INJ-020"
+    ],
+    "recall": 0.7,
+    "recall_by_source": {
+      "injected": {
+        "planted": 20,
+        "found": 14,
+        "recall": 0.7
+      }
+    },
+    "proven": 20,
+    "precision": 0.7,
+    "true_positive_findings": 14,
+    "duplicates": 0,
+    "false_positive": 3,
+    "invalid_proof": 3,
+    "unattributed": 0,
+    "control_alarms": 0,
+    "rejected": 0,
+    "unproven": 0,
+    "unproven_rate": 0.0,
+    "skeptic_judged": 20,
+    "skeptic_agreement": 0.7
+  }
+}

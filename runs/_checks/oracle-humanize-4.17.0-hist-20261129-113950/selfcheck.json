@@ -1,0 +1,15 @@
+{
+  "benchmark": "humanize-4.17.0-hist",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "verdicts": [
+    "TRUE_POSITIVE",
+    "TRUE_POSITIVE_MULTI"
+  ],
+  "control_verdicts": [
+    "INVALID_PROOF"
+  ],
+  "grader_seconds": 17.8,
+  "evidence": "runs/_checks/oracle-humanize-4.17.0-hist-20261129-113950"
+}

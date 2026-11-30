@@ -1,0 +1,11 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -169,7 +169,7 @@
+     days = delta.days % 365
+     num_months = round(days / 30.5)
+ 
+-    if years == 0 and days < 1:
++    if years == 0 and days <= 1:
+         if delta.seconds == 0:
+             if min_unit == Unit.MICROSECONDS and delta.microseconds < 1000:
+                 return (

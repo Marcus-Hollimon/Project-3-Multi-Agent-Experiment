@@ -1,0 +1,11 @@
+--- a/src/humanize/i18n.py
++++ b/src/humanize/i18n.py
+@@ -75,7 +75,7 @@
+     Raises:
+         FileNotFoundError: If humanize cannot find the locale folder.
+     """
+-    if locale is None or locale.startswith("en"):
++    if locale is None and locale.startswith("en"):
+         _CURRENT.locale = None
+         return _TRANSLATIONS[None]
+ 

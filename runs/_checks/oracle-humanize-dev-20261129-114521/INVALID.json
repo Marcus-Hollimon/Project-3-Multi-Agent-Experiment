@@ -1,0 +1,4 @@
+{
+  "status": "invalid",
+  "reason": "Superseded: the self-check used the first killing test even when that test is skipped on the original (uncompiled translations). Fixed to pick a test that passes on the original. Grader rules were already D-024."
+}

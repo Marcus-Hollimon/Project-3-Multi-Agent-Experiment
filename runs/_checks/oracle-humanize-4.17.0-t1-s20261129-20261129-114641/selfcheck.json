@@ -1,0 +1,16 @@
+{
+  "benchmark": "humanize-4.17.0-t1-s20261129",
+  "ok": true,
+  "recall": 1.0,
+  "bugs_without_passing_oracle": 0,
+  "precision": 1.0,
+  "verdicts": [
+    "TRUE_POSITIVE",
+    "TRUE_POSITIVE_MULTI"
+  ],
+  "control_verdicts": [
+    "INVALID_PROOF"
+  ],
+  "grader_seconds": 45.3,
+  "evidence": "runs/_checks/oracle-humanize-4.17.0-t1-s20261129-20261129-114641"
+}

@@ -1,0 +1,224 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "library": "humanize",
+  "version": "4.17.0",
+  "generator": "benchmark/historical.py",
+  "upstream_tag": "4.17.0",
+  "candidates_total": 31,
+  "bugs": [
+    {
+      "bug_id": "HIST-001",
+      "source": "historical",
+      "upstream_commit": "a47a89ea9111a5eaba138c391e8a564134a15c60",
+      "fix_date": "2026-02-22",
+      "fix_subject": "fix: handle tz-aware datetimes in naturalday and naturaldate (#297)",
+      "files": [
+        "src/humanize/time.py"
+      ],
+      "functions": [
+        "src/humanize/time.py::naturaldate",
+        "src/humanize/time.py::naturalday"
+      ],
+      "changed_lines": 19,
+      "apply_mode": "exact",
+      "oracle_tests": [
+        "tests/test_time.py::test_naturaldate_tz_aware"
+      ],
+      "killed_by": [
+        "tests/test_time.py::test_naturaldate_tz_aware"
+      ],
+      "doctest_also_fails": false
+    },
+    {
+      "bug_id": "HIST-002",
+      "source": "historical",
+      "upstream_commit": "823ad6096e1e5ba82ea876ce761fc2efebd76157",
+      "fix_date": "2026-06-30",
+      "fix_subject": "Fix `naturalsize()` rounding rollover at unit boundaries (#329)",
+      "files": [
+        "src/humanize/filesize.py"
+      ],
+      "functions": [
+        "src/humanize/filesize.py::naturalsize"
+      ],
+      "changed_lines": 6,
+      "apply_mode": "-C2",
+      "oracle_tests": [
+        "tests/test_filesize.py::test_naturalsize[test_args70-1.0 MB]",
+        "tests/test_filesize.py::test_naturalsize[test_args71-1.0 GB]",
+        "tests/test_filesize.py::test_naturalsize[test_args72-1.0 TB]",
+        "tests/test_filesize.py::test_naturalsize[test_args73-1.0 MiB]",
+        "tests/test_filesize.py::test_naturalsize[test_args74-1.0 GiB]",
+        "tests/test_filesize.py::test_naturalsize[test_args75-1.0M]"
+      ],
+      "killed_by": [
+        "tests/test_filesize.py::test_naturalsize[test_args70-1.0 MB]",
+        "tests/test_filesize.py::test_naturalsize[test_args71-1.0 GB]",
+        "tests/test_filesize.py::test_naturalsize[test_args72-1.0 TB]",
+        "tests/test_filesize.py::test_naturalsize[test_args73-1.0 MiB]",
+        "tests/test_filesize.py::test_naturalsize[test_args74-1.0 GiB]",
+        "tests/test_filesize.py::test_naturalsize[test_args75-1.0M]"
+      ],
+      "doctest_also_fails": false
+    },
+    {
+      "bug_id": "HIST-003",
+      "source": "historical",
+      "upstream_commit": "08cf2c3026cfd7c553e397e1d91ea069eb2a4978",
+      "fix_date": "2026-08-29",
+      "fix_subject": "Fix fractional() emitting degenerate output when the fraction rounds to a whole (#354)",
+      "files": [
+        "src/humanize/number.py"
+      ],
+      "functions": [
+        "src/humanize/number.py::fractional"
+      ],
+      "changed_lines": 10,
+      "apply_mode": "exact",
+      "oracle_tests": [
+        "tests/test_number.py::test_fractional[-2.9999999--3]",
+        "tests/test_number.py::test_fractional[0-0]",
+        "tests/test_number.py::test_fractional[0.0-0]",
+        "tests/test_number.py::test_fractional[0.9999999-1]",
+        "tests/test_number.py::test_fractional[2.9999999-3]"
+      ],
+      "killed_by": [
+        "tests/test_number.py::test_fractional[-2.9999999--3]",
+        "tests/test_number.py::test_fractional[0-0]",
+        "tests/test_number.py::test_fractional[0.0-0]",
+        "tests/test_number.py::test_fractional[0.9999999-1]",
+        "tests/test_number.py::test_fractional[2.9999999-3]"
+      ],
+      "doctest_also_fails": false
+    },
+    {
+      "bug_id": "HIST-004",
+      "source": "historical",
+      "upstream_commit": "392aef707c0e74341ab4a51420984e9ea6b566c5",
+      "fix_date": "2026-09-16",
+      "fix_subject": "Fix `naturaldelta` truncating years instead of rounding (#295)",
+      "files": [
+        "src/humanize/time.py"
+      ],
+      "functions": [
+        "src/humanize/time.py::naturaldelta"
+      ],
+      "changed_lines": 1,
+      "apply_mode": "exact",
+      "oracle_tests": [
+        "tests/test_time.py::test_naturaldelta[test_input34-3 years]",
+        "tests/test_time.py::test_naturaldelta[test_input35-3 years]",
+        "tests/test_time.py::test_naturaltime[test_input30-2,192 years from now]"
+      ],
+      "killed_by": [
+        "tests/test_time.py::test_naturaldelta[test_input34-3 years]",
+        "tests/test_time.py::test_naturaldelta[test_input35-3 years]",
+        "tests/test_time.py::test_naturaltime[test_input30-2,192 years from now]"
+      ],
+      "doctest_also_fails": false
+    },
+    {
+      "bug_id": "HIST-005",
+      "source": "historical",
+      "upstream_commit": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "fix_date": "2026-09-16",
+      "fix_subject": "Fix `intword()` rounding carry for very large numbers (#346)",
+      "files": [
+        "src/humanize/number.py"
+      ],
+      "functions": [
+        "src/humanize/number.py::intword"
+      ],
+      "changed_lines": 8,
+      "apply_mode": "exact",
+      "oracle_tests": [
+        "tests/test_number.py::test_intword_rounding_rollover"
+      ],
+      "killed_by": [
+        "tests/test_number.py::test_intword_rounding_rollover"
+      ],
+      "doctest_also_fails": false
+    },
+    {
+      "bug_id": "HIST-006",
+      "source": "historical",
+      "upstream_commit": "e46732ed235019682b7bfc6c44443e247b332e95",
+      "fix_date": "2026-09-16",
+      "fix_subject": "Fix `metric()` showing an extra significant digit on rounding carry (#359)",
+      "files": [
+        "src/humanize/number.py"
+      ],
+      "functions": [
+        "src/humanize/number.py::metric"
+      ],
+      "changed_lines": 5,
+      "apply_mode": "exact",
+      "oracle_tests": [
+        "tests/test_number.py::test_metric[[-9999]--10.0 k]",
+        "tests/test_number.py::test_metric[[9.999, '', 2]-10]",
+        "tests/test_number.py::test_metric[[9.99999]-10.0]",
+        "tests/test_number.py::test_metric[[99999]-100 k]",
+        "tests/test_number.py::test_metric[[9999]-10.0 k]"
+      ],
+      "killed_by": [
+        "tests/test_number.py::test_metric[[-9999]--10.0 k]",
+        "tests/test_number.py::test_metric[[9.999, '', 2]-10]",
+        "tests/test_number.py::test_metric[[9.99999]-10.0]",
+        "tests/test_number.py::test_metric[[99999]-100 k]",
+        "tests/test_number.py::test_metric[[9999]-10.0 k]"
+      ],
+      "doctest_also_fails": false
+    },
+    {
+      "bug_id": "HIST-007",
+      "source": "historical",
+      "upstream_commit": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "fix_date": "2026-09-16",
+      "fix_subject": "Fix intcomma overflow for large Python integers (#392)",
+      "files": [
+        "src/humanize/number.py"
+      ],
+      "functions": [
+        "src/humanize/number.py::intcomma"
+      ],
+      "changed_lines": 2,
+      "apply_mode": "exact",
+      "oracle_tests": [
+        "tests/test_number.py::test_intcomma_large_integer[-1]",
+        "tests/test_number.py::test_intcomma_large_integer[1]"
+      ],
+      "killed_by": [
+        "tests/test_number.py::test_intcomma_large_integer[-1]",
+        "tests/test_number.py::test_intcomma_large_integer[1]"
+      ],
+      "doctest_also_fails": false
+    },
+    {
+      "bug_id": "HIST-008",
+      "source": "historical",
+      "upstream_commit": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+      "fix_date": "2026-11-12",
+      "fix_subject": "Fix `OverflowError` in `naturaltime`/`precisedelta` for far-future dates (#479)",
+      "files": [
+        "src/humanize/time.py"
+      ],
+      "functions": [
+        "src/humanize/time.py::_abs_timedelta"
+      ],
+      "changed_lines": 5,
+      "apply_mode": "exact",
+      "oracle_tests": [
+        "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+        "tests/test_time.py::test_naturaltime[test_input30-2,192 years from now]",
+        "tests/test_time.py::test_precisedelta_multiple_units[val13-seconds-2,191 years, 9 months and 10 days]"
+      ],
+      "killed_by": [
+        "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+        "tests/test_time.py::test_naturaltime[test_input30-2,192 years from now]",
+        "tests/test_time.py::test_precisedelta_multiple_units[val13-seconds-2,191 years, 9 months and 10 days]"
+      ],
+      "doctest_also_fails": false
+    }
+  ],
+  "combined_variant_failing_tests": 25
+}

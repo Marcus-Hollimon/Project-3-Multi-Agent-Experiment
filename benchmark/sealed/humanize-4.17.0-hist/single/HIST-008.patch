@@ -1,0 +1,14 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -61,7 +61,10 @@
+     Returns:
+         datetime.timedelta: Absolute timedelta.
+     """
+-    return abs(delta)
++    if delta.days < 0:
++        now = _now()
++        return now - (now + delta)
++    return delta
+ 
+ 
+ def _date_and_delta(

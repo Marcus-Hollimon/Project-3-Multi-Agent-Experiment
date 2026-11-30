@@ -1,0 +1,83 @@
+{
+  "benchmark_id": "humanize-dev",
+  "control": false,
+  "grader_seconds": 6.3,
+  "findings": [
+    {
+      "id": "ORACLE-INJ-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-001"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-001"
+    },
+    {
+      "id": "ORACLE-INJ-002",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-002"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-002"
+    },
+    {
+      "id": "ORACLE-INJ-003",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "skeptic": "approve",
+      "buggy": "fail",
+      "original": "pass",
+      "fails_on_bugs": [
+        "INJ-003"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "INJ-003"
+    }
+  ],
+  "metrics": {
+    "bugs_planted": 3,
+    "bugs_found": 3,
+    "found_bug_ids": [
+      "INJ-001",
+      "INJ-002",
+      "INJ-003"
+    ],
+    "missed_bug_ids": [],
+    "recall": 1.0,
+    "recall_by_source": {
+      "injected": {
+        "planted": 3,
+        "found": 3,
+        "recall": 1.0
+      }
+    },
+    "proven": 3,
+    "precision": 1.0,
+    "true_positive_findings": 3,
+    "duplicates": 0,
+    "false_positive": 0,
+    "invalid_proof": 0,
+    "unattributed": 0,
+    "control_alarms": 0,
+    "rejected": 0,
+    "unproven": 0,
+    "unproven_rate": 0.0,
+    "skeptic_judged": 3,
+    "skeptic_agreement": 1.0
+  }
+}

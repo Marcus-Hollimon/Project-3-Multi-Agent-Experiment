@@ -1,0 +1,11 @@
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -84,8 +84,6 @@
+ 
+     if math.isnan(value):
+         return "NaN"
+-    if math.isinf(value) and value < 0:
+-        return "-Inf"
+     if math.isinf(value) and value > 0:
+         return "+Inf"
+     return ""

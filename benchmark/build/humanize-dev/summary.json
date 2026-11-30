@@ -1,0 +1,27 @@
+{
+  "benchmark_id": "humanize-dev",
+  "bugs": 3,
+  "by_operator": {
+    "comparison_boundary": 3,
+    "arith_off_by_one": 0,
+    "bool_op_swap": 0,
+    "condition_negation": 0,
+    "dropped_guard": 0,
+    "wrong_constant": 0,
+    "return_swap": 0
+  },
+  "by_file": {
+    "filesize.py": 0,
+    "i18n.py": 0,
+    "lists.py": 0,
+    "number.py": 1,
+    "time.py": 2
+  },
+  "rejections": {
+    "kept": 3,
+    "rejected_equivalent_no_test_fails": 3,
+    "rejected_only_doctests_fail": 1,
+    "skipped_function_already_has_bug": 2
+  },
+  "manifest_sha256": "dfbca406f39ef1ee7c8c28a648f0ec19492c78738daf862f092412e3e97ddf31"
+}

@@ -1,0 +1,11 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -449,7 +449,7 @@
+     if min_unit in suppress:
+         for unit in Unit:
+             if unit > min_unit and unit not in suppress:
+-                return unit
++                return min_unit
+ 
+         msg = "Minimum unit is suppressed and no suitable replacement was found"
+         raise ValueError(msg)

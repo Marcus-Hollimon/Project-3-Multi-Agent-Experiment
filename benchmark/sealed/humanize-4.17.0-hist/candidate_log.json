@@ -1,0 +1,225 @@
+[
+ {
+  "sha": "318888db38",
+  "date": "2026-11-12",
+  "subject": "Fix `OverflowError` in `naturaltime`/`precisedelta` for far-future dates (#479)",
+  "result": "kept",
+  "apply": "exact",
+  "changed_lines": 5,
+  "tests_failed": 3,
+  "oracle_tests": 3
+ },
+ {
+  "sha": "392aef707c",
+  "date": "2026-09-16",
+  "subject": "Fix `naturaldelta` truncating years instead of rounding (#295)",
+  "result": "kept",
+  "apply": "exact",
+  "changed_lines": 1,
+  "tests_failed": 3,
+  "oracle_tests": 3
+ },
+ {
+  "sha": "ca892b368a",
+  "date": "2026-09-16",
+  "subject": "Fix `intword()` rounding carry for very large numbers (#346)",
+  "result": "kept",
+  "apply": "exact",
+  "changed_lines": 8,
+  "tests_failed": 1,
+  "oracle_tests": 1
+ },
+ {
+  "sha": "bada0f88b4",
+  "date": "2026-09-16",
+  "subject": "Fix translation loss during catalog updates (#391)",
+  "result": "rejected_too_large",
+  "changed_lines": 51
+ },
+ {
+  "sha": "e46732ed23",
+  "date": "2026-09-16",
+  "subject": "Fix `metric()` showing an extra significant digit on rounding carry (#359)",
+  "result": "kept",
+  "apply": "exact",
+  "changed_lines": 5,
+  "tests_failed": 5,
+  "oracle_tests": 5
+ },
+ {
+  "sha": "984526c024",
+  "date": "2026-09-16",
+  "subject": "Fix intcomma overflow for large Python integers (#392)",
+  "result": "kept",
+  "apply": "exact",
+  "changed_lines": 2,
+  "tests_failed": 2,
+  "oracle_tests": 2
+ },
+ {
+  "sha": "08cf2c3026",
+  "date": "2026-08-29",
+  "subject": "Fix fractional() emitting degenerate output when the fraction rounds to a whole (#354)",
+  "result": "kept",
+  "apply": "exact",
+  "changed_lines": 10,
+  "tests_failed": 5,
+  "oracle_tests": 5
+ },
+ {
+  "sha": "823ad6096e",
+  "date": "2026-06-30",
+  "subject": "Fix `naturalsize()` rounding rollover at unit boundaries (#329)",
+  "result": "kept",
+  "apply": "-C2",
+  "changed_lines": 6,
+  "tests_failed": 6,
+  "oracle_tests": 6
+ },
+ {
+  "sha": "7574e0cc37",
+  "date": "2026-06-30",
+  "subject": "Carry `metric()` to the next SI prefix when rounding reaches 1000 (#328)",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "a47a89ea91",
+  "date": "2026-02-22",
+  "subject": "fix: handle tz-aware datetimes in naturalday and naturaldate (#297)",
+  "result": "kept",
+  "apply": "exact",
+  "changed_lines": 19,
+  "tests_failed": 1,
+  "oracle_tests": 1
+ },
+ {
+  "sha": "6d89dfa967",
+  "date": "2025-11-01",
+  "subject": "naturaldelta rounds the value to the nearest unit that makes sense",
+  "result": "rejected_too_large",
+  "changed_lines": 43
+ },
+ {
+  "sha": "38c99686b9",
+  "date": "2025-11-07",
+  "subject": "Fix plural form for `intword` and improve performance (#273)",
+  "result": "rejected_too_large",
+  "changed_lines": 48
+ },
+ {
+  "sha": "11e62eeedb",
+  "date": "2025-02-17",
+  "subject": "Fix regression in naturalsize for float",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "e5a3976c5a",
+  "date": "2023-12-04",
+  "subject": "metric: fix precision format",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "77112a4cf3",
+  "date": "2023-08-19",
+  "subject": "filesize: add support for the ronna and quetta prefixes",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "647e731254",
+  "date": "2023-06-30",
+  "subject": "Fix issue #122",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "8705e2967e",
+  "date": "2023-01-04",
+  "subject": "Fix intword for 1000 decillion",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "b239865493",
+  "date": "2022-12-26",
+  "subject": "feat: add latest metric prefixes",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "33005e5abf",
+  "date": "2022-08-25",
+  "subject": "Fix intcomma() failing with a string as input when ndigits is not None",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "b1ee687582",
+  "date": "2022-08-08",
+  "subject": "Fix metric(0) crash.",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "520aac16c4",
+  "date": "2022-07-08",
+  "subject": "Fix intword for negative numbers",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "03863fed6c",
+  "date": "2022-06-21",
+  "subject": "Fix intcomma with ndigits=0",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "43ebe21b5f",
+  "date": "2022-06-16",
+  "subject": "Fix scientific() on small positive numbers.",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "62706fd4cb",
+  "date": "2020-10-19",
+  "subject": "Represent with a zero if the delta is too small",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "2f179b6b5c",
+  "date": "2020-03-05",
+  "subject": "Fix: AP style for 0 is 'zero'",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "e6905d74ce",
+  "date": "2020-02-08",
+  "subject": "Fix some code inspections",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "b44d8978e7",
+  "date": "2020-02-06",
+  "subject": "Fix Flake8",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "17f0780d01",
+  "date": "2014-10-30",
+  "subject": "Fixed naturaltime ignoring the months parameter + added test cases",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "1bf3f4c741",
+  "date": "2013-07-10",
+  "subject": "add humanize.humandate which overflows to include the year on dates 365+ days in the past, unlike humanize.humanday which always shows the month+day (fixes #2)",
+  "result": "rejected_does_not_apply_to_4.17.0"
+ },
+ {
+  "sha": "7ca03c457a",
+  "date": "2012-01-18",
+  "subject": "100% test coverage, fix a few bugs with humanize.time.naturaltime, added a humanize.time.naturaldelta which returns strings like \"a day\" or \"1 year, 3 months\" without any tense (ago/from now), version bump",
+  "result": "rejected_too_large",
+  "changed_lines": 122
+ },
+ {
+  "sha": "b95a05e9dc",
+  "date": "2011-10-09",
+  "subject": "filesize from jinja2 (newly fixed version since the old one is apparently hopelessly broken) now added to filesize as \"naturalsize\" to be consistent with naturaltime and naturalday",
+  "result": "rejected_too_large",
+  "changed_lines": 41
+ }
+]

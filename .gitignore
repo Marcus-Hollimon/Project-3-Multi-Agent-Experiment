@@ -16,12 +16,9 @@ venv/
 Thumbs.db
 .DS_Store
 
-# Benchmark: sealed answer key stays out of git until the reveal (see specs/02-benchmark.md, Sealing)
-benchmark/sealed/
-benchmark/build/
+# Benchmark: sealed answer key and builds were git-ignored until the reveal (2026-11-29, PROMPT_LOG 030); now committed
 
 # Site
 node_modules/
 site/dist/
-# Grader self-checks against the real answer keys hold bug locations: revealed with benchmark/sealed/
-runs/_checks/oracle-*/
+# Grader self-checks (runs/_checks/oracle-*) were revealed with benchmark/sealed/

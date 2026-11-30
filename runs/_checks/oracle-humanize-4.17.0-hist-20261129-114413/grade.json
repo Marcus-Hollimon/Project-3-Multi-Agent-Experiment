@@ -1,0 +1,164 @@
+{
+  "benchmark_id": "humanize-4.17.0-hist",
+  "control": false,
+  "grader_seconds": 16.2,
+  "findings": [
+    {
+      "id": "ORACLE-HIST-001",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": null,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "HIST-001"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "HIST-001"
+    },
+    {
+      "id": "ORACLE-HIST-002",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": null,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "HIST-002"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "HIST-002"
+    },
+    {
+      "id": "ORACLE-HIST-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": null,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "HIST-003"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "HIST-003"
+    },
+    {
+      "id": "ORACLE-HIST-004",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": null,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "HIST-004"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "HIST-004"
+    },
+    {
+      "id": "ORACLE-HIST-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": null,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "HIST-005"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "HIST-005"
+    },
+    {
+      "id": "ORACLE-HIST-006",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": null,
+      "skeptic": "approve",
+      "buggy": "fail:assertion",
+      "original": "pass",
+      "fails_on_bugs": [
+        "HIST-006"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "HIST-006"
+    },
+    {
+      "id": "ORACLE-HIST-007",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": null,
+      "skeptic": "approve",
+      "buggy": "fail:crash:OverflowError",
+      "original": "pass",
+      "fails_on_bugs": [
+        "HIST-007"
+      ],
+      "verdict": "TRUE_POSITIVE",
+      "bug_id": "HIST-007"
+    },
+    {
+      "id": "ORACLE-HIST-008",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_abs_timedelta",
+      "line": null,
+      "skeptic": "approve",
+      "buggy": "fail:crash:OverflowError",
+      "original": "pass",
+      "fails_on_bugs": [
+        "HIST-004",
+        "HIST-008"
+      ],
+      "verdict": "TRUE_POSITIVE_MULTI",
+      "bug_id": "HIST-008"
+    }
+  ],
+  "metrics": {
+    "bugs_planted": 8,
+    "bugs_found": 8,
+    "found_bug_ids": [
+      "HIST-001",
+      "HIST-002",
+      "HIST-003",
+      "HIST-004",
+      "HIST-005",
+      "HIST-006",
+      "HIST-007",
+      "HIST-008"
+    ],
+    "missed_bug_ids": [],
+    "recall": 1.0,
+    "recall_by_source": {
+      "historical": {
+        "planted": 8,
+        "found": 8,
+        "recall": 1.0
+      }
+    },
+    "proven": 8,
+    "precision": 1.0,
+    "true_positive_findings": 8,
+    "duplicates": 0,
+    "false_positive": 0,
+    "invalid_proof": 0,
+    "unattributed": 0,
+    "control_alarms": 0,
+    "rejected": 0,
+    "unproven": 0,
+    "unproven_rate": 0.0,
+    "skeptic_judged": 8,
+    "skeptic_agreement": 1.0
+  }
+}

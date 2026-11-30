@@ -1,0 +1,11 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -470,7 +470,7 @@
+             break
+         suppress.add(unit)
+ 
+-    return suppress
++    return unit
+ 
+ 
+ def precisedelta(

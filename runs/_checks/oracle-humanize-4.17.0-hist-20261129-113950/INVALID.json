@@ -1,0 +1,4 @@
+{
+  "status": "invalid",
+  "reason": "Graded with the first draft of the grader failure rules (crash origin by stack frame; any skipped test made a proof invalid), replaced by D-024 the same day. Kept as evidence of what the self-check caught."
+}

@@ -1,0 +1,186 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "findings": [
+    {
+      "id": "ORACLE-INJ-001",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "test_file": "proofs/ORACLE-INJ-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-002",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "_get_default_locale_path",
+      "line": 46,
+      "test_file": "proofs/ORACLE-INJ-002.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-003",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 78,
+      "test_file": "proofs/ORACLE-INJ-003.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-004",
+      "state": "proven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 34,
+      "test_file": "proofs/ORACLE-INJ-004.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "_format_not_finite",
+      "line": 87,
+      "test_file": "proofs/ORACLE-INJ-005.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-006",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 204,
+      "test_file": "proofs/ORACLE-INJ-006.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-007",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "test_file": "proofs/ORACLE-INJ-007.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-008",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 403,
+      "test_file": "proofs/ORACLE-INJ-008.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-009",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "scientific",
+      "line": 414,
+      "test_file": "proofs/ORACLE-INJ-009.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-010",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 589,
+      "test_file": "proofs/ORACLE-INJ-010.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-011",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "__lt__",
+      "line": 46,
+      "test_file": "proofs/ORACLE-INJ-011.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-012",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_date_and_delta",
+      "line": 68,
+      "test_file": "proofs/ORACLE-INJ-012.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 172,
+      "test_file": "proofs/ORACLE-INJ-013.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-014",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaltime",
+      "line": 262,
+      "test_file": "proofs/ORACLE-INJ-014.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-015",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 320,
+      "test_file": "proofs/ORACLE-INJ-015.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-016",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "test_file": "proofs/ORACLE-INJ-016.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-017",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 452,
+      "test_file": "proofs/ORACLE-INJ-017.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-018",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 473,
+      "test_file": "proofs/ORACLE-INJ-018.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-019",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 623,
+      "test_file": "proofs/ORACLE-INJ-019.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "ORACLE-INJ-020",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 701,
+      "test_file": "proofs/ORACLE-INJ-020.py",
+      "skeptic": "approve"
+    }
+  ],
+  "note": "grader self-check: proofs are the library's own hidden tests"
+}

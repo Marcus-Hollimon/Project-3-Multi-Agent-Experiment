@@ -1,0 +1,26 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261129",
+  "bugs": 20,
+  "by_operator": {
+    "comparison_boundary": 3,
+    "arith_off_by_one": 0,
+    "bool_op_swap": 1,
+    "condition_negation": 5,
+    "dropped_guard": 2,
+    "wrong_constant": 4,
+    "return_swap": 5
+  },
+  "by_file": {
+    "filesize.py": 1,
+    "i18n.py": 2,
+    "lists.py": 1,
+    "number.py": 6,
+    "time.py": 10
+  },
+  "rejections": {
+    "kept": 20,
+    "rejected_equivalent_no_test_fails": 5,
+    "skipped_function_already_has_bug": 45
+  },
+  "manifest_sha256": "511d5a406bf51ea596979469b991e21cd231f65eb3083c848ba8f88c809aa483"
+}

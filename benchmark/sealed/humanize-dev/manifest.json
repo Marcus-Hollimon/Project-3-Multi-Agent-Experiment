@@ -1,0 +1,88 @@
+{
+  "benchmark_id": "humanize-dev",
+  "library": "humanize",
+  "version": "4.17.0",
+  "seed": 0,
+  "generator": "benchmark/inject.py",
+  "tier": 1,
+  "candidates_total": 253,
+  "candidates_tried": 7,
+  "bugs": [
+    {
+      "bug_id": "INJ-001",
+      "source": "injected",
+      "operator": "comparison_boundary",
+      "description": "`<` -> `<=`",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 274,
+      "original": "if value < powers[0]:",
+      "mutated": "if value <= powers[0]:",
+      "edit": {
+        "file": "src/humanize/number.py",
+        "start": 7614,
+        "end": 7615,
+        "original": "<",
+        "mutated": "<="
+      },
+      "killed_by": [
+        "tests/test_number.py::test_intword[test_args3-1.0 thousand]"
+      ],
+      "doctest_also_fails": false
+    },
+    {
+      "bug_id": "INJ-002",
+      "source": "injected",
+      "operator": "comparison_boundary",
+      "description": "`<=` -> `<`",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "original": "if 3600 <= delta.seconds:",
+      "mutated": "if 3600 < delta.seconds:",
+      "edit": {
+        "file": "src/humanize/time.py",
+        "start": 6109,
+        "end": 6111,
+        "original": "<=",
+        "mutated": "<"
+      },
+      "killed_by": [
+        "tests/test_time.py::test_naturaldelta_minimum_unit_default[3600.004-an hour]",
+        "tests/test_time.py::test_naturaldelta_minimum_unit_explicit[microseconds-3600.004-an hour]",
+        "tests/test_time.py::test_naturaldelta_minimum_unit_explicit[milliseconds-3600.004-an hour]",
+        "tests/test_time.py::test_naturaldelta_minimum_unit_explicit[seconds-3600.004-an hour]",
+        "tests/test_time.py::test_naturaltime_minimum_unit_default[3600.004-an hour ago]",
+        "tests/test_time.py::test_naturaltime_minimum_unit_explicit[microseconds-3600.004-an hour ago]",
+        "tests/test_time.py::test_naturaltime_minimum_unit_explicit[milliseconds-3600.004-an hour ago]",
+        "tests/test_time.py::test_naturaltime_minimum_unit_explicit[seconds-3600.004-an hour ago]"
+      ],
+      "doctest_also_fails": false
+    },
+    {
+      "bug_id": "INJ-003",
+      "source": "injected",
+      "operator": "comparison_boundary",
+      "description": "`>=` -> `>`",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 626,
+      "original": "if minutes >= 60 and HOURS not in suppress_set:",
+      "mutated": "if minutes > 60 and HOURS not in suppress_set:",
+      "edit": {
+        "file": "src/humanize/time.py",
+        "start": 19822,
+        "end": 19824,
+        "original": ">=",
+        "mutated": ">"
+      },
+      "killed_by": [
+        "tests/test_time.py::test_precisedelta_custom_format[32399-minutes-%0.0f-9 hours]",
+        "tests/test_time.py::test_precisedelta_custom_format[val29-minutes-%0.0f-1 month]",
+        "tests/test_time.py::test_precisedelta_custom_format[val36-minutes-%0.0f-1 hour]"
+      ],
+      "doctest_also_fails": false
+    }
+  ],
+  "combined_variant_failing_tests": 12
+}

@@ -1,0 +1,15 @@
+{
+  "benchmark": "humanize-dev",
+  "ok": true,
+  "recall": 1.0,
+  "bugs_without_passing_oracle": 0,
+  "precision": 1.0,
+  "verdicts": [
+    "TRUE_POSITIVE"
+  ],
+  "control_verdicts": [
+    "INVALID_PROOF"
+  ],
+  "grader_seconds": 6.0,
+  "evidence": "runs/_checks/oracle-humanize-dev-20261129-114730"
+}
