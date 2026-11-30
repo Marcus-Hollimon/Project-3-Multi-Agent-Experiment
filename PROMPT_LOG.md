@@ -644,3 +644,26 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported that both systems mostly fail on real historical bugs, with the team slightly ahead but within noise, and that the React site is next.
+
+---
+
+## Entry 027 — 2026-11-29 — Phase: 7 Site
+
+### Student prompt (verbatim)
+
+> Build the site
+
+### Student decisions (recorded as student contribution)
+
+- Build the React site.
+
+### What Claude did
+
+- Wrote `harness/build_site_data.py`: generates `site/public/data/*.json` from runs/, benchmark summaries and seal, agents/, PROMPT_LOG.md, DECISIONS.md, ITERATIONS.md and a fresh pytest run (87/87). Added proven / true-positive counts to `harness/compare.py`.
+- Built the site in `site/` (React 18 + Vite 5 + TypeScript + Recharts, pinned): Home, The Problem, Why Multi-Agent, How It Works (clickable pipeline with every prompt version and schema), Benchmark (seal commit before first run), Findings (all 276 findings with test code and grader checks, plus an animated story of one bug), Results (both precision figures, D-031), Iterations, Validation, Critiques, Timeline (verbatim prompts, student decisions highlighted, decision log), Tokens.
+- Checked every page in the browser preview: no console errors, charts render, works at phone width with no sideways scroll, light and dark mode. Fixed overlapping chart labels.
+- Added the GitHub Pages workflow (`.github/workflows/pages.yml`) and a preview config (`.claude/launch.json`). Recorded D-035. Updated STATUS. Committed (not pushed).
+
+### Claude's response (summary)
+
+- Summarized the site, and explained that pushing deploys it once Pages is enabled in the repository settings (Source: GitHub Actions).

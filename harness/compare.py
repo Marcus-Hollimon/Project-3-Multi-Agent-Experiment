@@ -20,6 +20,8 @@ METRICS = [  # (key, label, source)
     ("recall", "Recall (proven)", "grade"),
     ("precision", "Precision (official)", "grade"),
     ("precision_excl_preexisting", "Precision excl. pre-existing", "grade"),
+    ("proven", "Proven findings", "grade"),
+    ("true_positive_findings", "True-positive findings", "grade"),
     ("false_positive", "False positives", "grade"),
     ("invalid_proof", "Invalid proofs", "grade"),
     ("possible_preexisting", "Possible pre-existing", "grade"),

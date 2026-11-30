@@ -1,0 +1,236 @@
+[
+ {
+  "n": 1,
+  "date": "2026-11-29",
+  "phase": "Brainstorming",
+  "prompt": "@\"C:\\Users\\junni\\Downloads\\multi-agent systems.pptx\"\nI have this assignment for this task, that will of course need a github. Use the screenshot to connect to it. We first need to come up with a good idea that makes a multi-agent workflow worth using. Keep track of each back and forth prompt AND token usage. Project 3 (the one I am working on right now):\n\n[Pasted: Project 3 brief, option 2 — multi-agent pipeline. Sections: DESIGN, IMPLEMENT, TEST AND EVALUATE, REFINE, ITERATE, SUMMATIVE EVALUATION.]\n\nEND OF PROJECT 3 TEXT. Now this is text from the past project, project 2 that I think is still relevant here and must be done, despite not being explicitly stated. Definitely referring to the validation, and proving to someone else it works. Definitely keep track of prompts as well, just as back up in case she might want it this time around as well. DO NOT track tokens. I think with multi-agent that's just a hassle, if you think it's easy then we can do it, there is nothing here in project 3 saying we have to, but if you think it's easy the sure. We will spend the beginning of this brainstorming something good for multi-agent layout a variety of options. She said multi-agent is quite token expensive, and that it works best on like tasks that can be done in parallel? Regardless give me some ideas for something worth making a multi-agent workflow for.\n\n[Pasted: Project 2 excerpts — (1) agentic, spec-driven development with Claude Code; (2) validation web interface for tests; (3) contribution/timeline web interface with timestamps and stored Q&A; (4) token-usage web interface.]\n\nEND OF PROJECT 2 TEXT. Also one more thing I want to note. I prefer compacting to clearing, I heard in some workflows you can make the subagents autocompact at certain points and continue, I would like to do that if possible, I heard it was from some top performer at a hackathon. Alright. That's the end of this ridiculously long prompt.",
+  "decisions": "",
+  "did": "- Read all 62 slides of `multi-agent systems.pptx` (lecture: orchestrator-worker, sequential, concurrent, group chat / maker-checker, handoff, magentic patterns; when to use and avoid multi-agent; \"3-10x more tokens than single agent\").\n- Checked the deck's only image-only slide (61): it is the pattern comparison table, not a GitHub screenshot. No screenshot was attached, so the GitHub repo is not connected yet.\n- Checked the machine: `git`, `gh` (GitHub CLI), Python and Node are **not installed**. These are needed before we can clone the repo or run code.\n- Created this prompt log.",
+  "response": "- Recommended tracking tokens after all: it is nearly free (Claude Code transcripts and the Claude API both report token counts per call), and \"multi-agent cost vs single-agent cost\" is one of the strongest pieces of evidence for the DESIGN and EVALUATE sections.\n- Proposed 6 project ideas, ranked by: real parallelism, measurable ground truth (so results can be proven to a skeptical reviewer), and room for weakness → refine iterations.\n- Recommended the top pick: a code-review \"bug hunt\" swarm tested on code with deliberately planted bugs.\n- Explained subagent auto-compaction and the \"state file\" pattern that makes it safe.\n- Asked for: the GitHub screenshot / repo URL, and the student's pick of idea."
+ },
+ {
+  "n": 2,
+  "date": "2026-11-29",
+  "phase": "Brainstorming",
+  "prompt": "[Screenshot: empty GitHub repo `Marcus-Hollimon/Project-3-Multi-Agent-Experiment`, public, HTTPS URL https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment.git]\nUse this folder i suppose. Give me some more ideas. Think expansively.",
+  "decisions": "",
+  "did": "- Recorded the repo URL. The repo is empty, so it will be created locally with `git init` and pushed once git is installed (git is still missing on this machine).\n- Generated a wider set of ideas (games and simulations, creative work, personal and student life, science and data, adversarial and red-team), each tagged with its orchestration pattern and how it could be evaluated.",
+  "response": "- 15 more ideas grouped by theme, with a shortlist of the 4 strongest across both rounds.\n- Next steps: pick an idea, install git, push the first commit."
+ },
+ {
+  "n": 3,
+  "date": "2026-11-29",
+  "phase": "Setup + Brainstorming",
+  "prompt": "Download git for me. also for the social deduction game how exactly does it fulfill the criteria of project 3. I would love to do it only if it can actually fulfill the project.",
+  "decisions": "",
+  "did": "- Installed Git for Windows 2.56.1 with `winget install --id Git.Git` (the installer was downloaded from the official git-for-windows GitHub release and its hash was verified). Verified with `git --version`.\n- The first attempt failed with a winget source cache error; the retry also accepted the Microsoft Store source's terms through a command-line flag.\n- Mapped the social deduction game onto every section of the Project 3 brief, plus the Project 2 carry-overs (validation, timeline, tokens).",
+  "response": "- The game fulfills every section. The key point: hidden roles *require* separate agent contexts, which gives the strongest possible answer to \"why multi-agent instead of single-agent\".\n- Proposed measurable metrics (secret leaks, rule violations, deduction accuracy, win-rate balance, tokens per game) and a likely weakness → refinement sequence.\n- Named the honest risks (randomness needs many games, so cost; \"it's just a game\" critique) and how to handle them."
+ },
+ {
+  "n": 4,
+  "date": "2026-11-29",
+  "phase": "Brainstorming",
+  "prompt": "I think bug-hunt makes more sense unfortunately. Project 3 the critical reviewer was always in the context of someone who is skeptical of A.I. code and methods and it's testing and how a person knows it works. This is a fun idea, but I think bug-hunt is probably might be the best here... give me just a few more ideas before we just do the bug hunt. It says \"problem\" making me think it has to be an actual issue that needs to be solved or something, or what is made has to be a solution to something that exists?? Give me some more ideas based on my thoughts so far.",
+  "decisions": "",
+  "did": "",
+  "response": "- Agreed that \"problem\" should be read as a real, existing pain point. Gave 5 ideas in the AI-code-trust space, each graded by a machine-computed answer key (tests, mutation score, package registries) instead of AI judgment.\n- Recommended combining the bug hunt with the \"evidence, not opinion\" principle: an agent's finding only counts when an executable test proves it."
+ },
+ {
+  "n": 5,
+  "date": "2026-11-29",
+  "phase": "Design",
+  "prompt": "Proof-backed bug hunt looks good. Let's do that. We want a site maybe on github pages that can visual display this, our findings, my prompts(and your responses), etc. (everything). With an intutive design used to appeal to a skeptical person and fully justifies the multi-agent approach. Now.. what exactly will be being bug hunted?",
+  "decisions": "- **Project chosen: Proof-backed bug hunt.**\n- Deliverable: a GitHub Pages site showing everything (findings, prompts and responses, and so on), designed for a skeptical reviewer and justifying the multi-agent approach.",
+  "did": "",
+  "response": "- Proposed the hunt target: small, real, well-tested open-source Python libraries, with bugs from three sources: (1) real historical bugs, made by reverting real fixes; (2) bugs injected by a deterministic mutation script, with no AI involved; (3) clean \"control\" code that has no bugs, to measure false alarms. The answer key stays hidden from the agents.\n- Defined what counts as proof: a test that fails on the buggy code and passes on the original code, run by a script rather than judged by an AI.\n- Flagged the \"the model memorized this library\" critique and how the design handles it.\n- Python needs to be installed next."
+ },
+ {
+  "n": 6,
+  "date": "2026-11-29",
+  "phase": "Setup",
+  "prompt": "Yes, use this",
+  "decisions": "- Approved the target design: real Python libraries; historical, injected and control bugs; a hidden answer key; proof = a test that fails on the buggy code and passes on the original.\n- Picked `C:\\Users\\junni\\Claude Folder` as the permanent location.",
+  "did": "- Installed Python 3.13.17 with `winget install --id Python.Python.3.13` (official python.org installer, hash verified).\n- Created the project folder `Project-3-Multi-Agent-Experiment` inside the chosen folder, ran `git init -b main`, and added the GitHub remote `origin`.\n- Moved this prompt log into the project and added `README.md` and `.gitignore`.\n- Found that git has no author name or email configured. Commits are needed, so Claude asked the student which identity to use: a public repo shows the commit email.",
+  "response": ""
+ },
+ {
+  "n": 7,
+  "date": "2026-11-29",
+  "phase": "Setup",
+  "prompt": "GitHub private email",
+  "decisions": "",
+  "did": "- Looked up the public GitHub account ID through the GitHub API to build the noreply address.\n- Set the git identity **for this repo only**: name \"Marcus Hollimon\", email `258990119+Marcus-Hollimon@users.noreply.github.com`.\n- Made the first commit (README, .gitignore, PROMPT_LOG) and pushed it to `origin/main`.",
+  "response": ""
+ },
+ {
+  "n": 8,
+  "date": "2026-11-29",
+  "phase": "1 Specs",
+  "prompt": "Write the specs",
+  "decisions": "",
+  "did": "- Checked how agents could be run: neither the Claude Code CLI nor an Anthropic API key is present, so the runner is left as open decision D-008.\n- Wrote `CLAUDE.md` (project rules for Claude: verbatim prompt logging, decision log, no AI in grading, append-only runs, token recording, compaction protocol).\n- Wrote the specs in `specs/`:\n  - `00-overview.md`: the problem (noisy AI reviewers, trust); four reasons for multi-agent, each paired with a test; success criteria (precision ≥ 0.9, recall ≥ 0.6 on injected bugs, ≤ 1 control false alarm, beat the single-agent baseline); phases.\n  - `01-agents.md`: code orchestrator; Cartographer → 4 specialist Hunters (parallel) → Triager → Provers (parallel) ↔ Skeptic (maker-checker) → Reporter; script Grader; NOTES.md state files for compaction; the 5-step agent-specification process.\n  - `02-benchmark.md`: library selection criteria and candidates; historical, injected and control bugs; mutation operators; validity filter; visible vs hidden files; answer-key format; commit-reveal sealing.\n  - `03-grading.md`: finding states, oracle checks (buggy / original / single-bug versions), verdicts, metrics, at least 3 runs per configuration, grader self-tests.\n  - `04-experiment.md`: run records, single-agent baseline, three ablations, iteration format, token tracking, budgets.\n  - `05-site.md`: 12 pages for a skeptical reviewer.\n  - `DECISIONS.md` (D-001 to D-012, marking student vs Claude decisions) and `STATUS.md` (the compaction anchor).\n- Committed and pushed.",
+  "response": "- Summarized the design and highlighted the decisions needing student input: runner backend (D-008) and review of the agent roster and success criteria."
+ },
+ {
+  "n": 9,
+  "date": "2026-11-29",
+  "phase": "1 Specs",
+  "prompt": "Claude Code headless. I will read through all these on my own time, my next prompt will take a while.",
+  "decisions": "- D-008: agents run through Claude Code headless on the student's subscription.\n- The student will review all specs offline before the next step.",
+  "did": "- Installed the Claude Code CLI 2.1.332 with `winget install --id Anthropic.ClaudeCode` (official download, hash verified).\n- Test call `claude -p ... --output-format json` ran, and the JSON includes the `usage` and `total_cost_usd` fields the token tracking needs. It returned \"Not logged in\", so the student has to sign in once.\n- Updated `DECISIONS.md` (D-008 closed) and `STATUS.md`. Committed and pushed.",
+  "response": ""
+ },
+ {
+  "n": 10,
+  "date": "2026-11-29",
+  "phase": "1 Specs (pre-compact)",
+  "prompt": "Write your own compact text, so when I'm back after reading those files i don't have to deal with a cold cache.",
+  "decisions": "",
+  "did": "- Added a \"Resume brief\" to `specs/STATUS.md` with the conversation context that isn't in any other file: the student's preferences, the instructor's reviewer framing, lecture concepts, rejected ideas, machine setup, and the next log entry number.\n- Wrote a ready-to-paste `/compact` instruction for the student, and explained what compacting can and can't do about a cold cache.\n- Committed and pushed.",
+  "response": ""
+ },
+ {
+  "n": 11,
+  "date": "2026-11-29",
+  "phase": "1 Specs → 2 Benchmark",
+  "prompt": "Alright I have read through all the files and I agree. Let's go do it. But one thing. For the github page, feel free to use react (or whatever else) to make a fun, easy to use, intutitive site. Keep things digestible, and try not to through straight word salad and data at the person's face. Cleanly separate each thing. Also really try and use data visualization, that is so much easier to read and digest than reading through all this. Alright. Let's go.",
+  "decisions": "- Approved all Phase 1 specs (D-014).\n- Site direction: React (or similar) allowed; fun, intuitive, digestible; no walls of text or raw data; cleanly separated sections; heavy use of data visualization (D-013).",
+  "did": "- Confirmed the Claude CLI is signed in: a headless test call returned `is_error: false` with token usage ($0.0032 on haiku, about 43k tokens of cached context per call).\n- Rewrote the site spec's tech section and added a \"Student direction\" section to `specs/05-site.md`: React + Vite + TypeScript, Recharts, deployed by GitHub Actions; chart first, one idea per card, stat tiles, interactive filters, one featured bug animated through the pipeline, a fixed color and icon per agent, and a planned visual for every page.\n- Installed Node.js 26.13.1 LTS with `winget install --id OpenJS.NodeJS.LTS` (official nodejs.org installer, hash verified).\n- Surveyed the six candidate libraries: cloned each, measured source and test size, license and fix commits that touch tests, and ran the test suites of the top two on Windows. Results are in `specs/02-benchmark.md`.\n- Picked `humanize` 4.17.0 as the primary library and `python-tabulate` as the secondary (D-009), with the student able to veto.\n- Updated `DECISIONS.md` (D-009, D-013, D-014), `STATUS.md` and `CLAUDE.md`. Committed and pushed.",
+  "response": "- Explained the library pick and the site plan, and asked whether to go ahead with the mutation script (`benchmark/inject.py`) next."
+ },
+ {
+  "n": 12,
+  "date": "2026-11-29",
+  "phase": "2 Benchmark",
+  "prompt": "This seems good, if it's too easy for these powerful models, we can up the difficulty. Also let's make the subagents, sonnet 5.5 on medium. What do you think about that. Otherwise continue!",
+  "decisions": "- Accepted humanize as the library (D-009 stands).\n- All subagents run Sonnet 5.5 at medium effort (D-015).\n- If the benchmark is too easy, raise the difficulty (D-016).",
+  "did": "- Checked the headless CLI: `--model` and `--effort` flags both exist, so `claude -p --model claude-sonnet-5-5 --effort medium` works.\n- Agreed with Sonnet 5.5 medium and added one rule: the single-agent baseline must use the same model and effort, so the comparison measures the architecture, not the model (`04-experiment.md`, D-015).\n- Wrote a difficulty ladder into `02-benchmark.md` (D-016) with the \"too easy\" trigger fixed in advance: v1 recall ≥ 0.9 and baseline recall ≥ 0.8. Tiers: simple operators → subtler mutations → semantic/historical bugs → both libraries at once.\n- Vendored humanize 4.17.0 (commit a950045) into `benchmark/vendor/` with a `VENDOR.md` note (D-018). Created `.venv` with pytest and freezegun. Git-ignored `benchmark/sealed/` and `benchmark/build/` so the answer key can't reach the public repo before the reveal.\n- Wrote `benchmark/inject.py`: AST-based, seeded, no AI. Seven operators; validity filter runs humanize's 700+ tests per candidate; one bug per function; operator caps; writes the visible workspace (no tests), the sealed manifest, per-bug patches, a log of every rejected candidate, and a location-free summary.\n- Found that humanize's docstring examples run as tests and are visible to agents, so a bug now counts only if a hidden test catches it (D-017).\n- Wrote `benchmark/test_inject.py`: 11 self-tests (each operator on a known snippet, docstrings never mutated, every candidate compiles, determinism, stale edits refused). All pass.\n- Built seed 1: 20 valid bugs (5 bool swaps, 5 negations, 5 dropped guards, 2 off-by-one, 2 wrong constants, 1 return swap; 10 in time.py, 7 in number.py). Only 1 candidate was rejected as equivalent. Rebuilt the same seed to check it reproduces exactly.\n- Updated `STATUS.md`, `DECISIONS.md` (D-015 to D-018). Committed and pushed.",
+  "response": "- Agreed with Sonnet 5.5 medium (with the same-model baseline rule), explained the difficulty ladder, and reported the first benchmark build. Noted that humanize's small size caps a variant near 20–25 bugs and that seed 1 has no comparison-boundary bugs."
+ },
+ {
+  "n": 13,
+  "date": "2026-11-29",
+  "phase": "2 Benchmark (+ early Phase 3 runner)",
+  "prompt": "Lets leave the number of bugs random, but if a type is consistently too low, find a way to plant more. This sounds good, Commit it. But also ensure that these subagents  autocompact at let's say.... 300k tokens? If you haven't already set that feature. And of course they would have to have their own state files to reread after compacting. Continue.",
+  "decisions": "- Bug counts per type stay random; a type that is consistently too low must get more (D-020).\n- Approved committing the line-ending fix.\n- Every subagent auto-compacts at 300k tokens and re-reads its own state file afterwards (D-019).",
+  "did": "- Committed and pushed `.gitattributes`, which keeps the vendored library byte-exact on every OS.\n- Searched the Claude CLI for compaction controls: it has a `--autocompact <tokens>` flag (minimum 100k) and `PreCompact` / `SessionStart` (matcher `compact`) hooks.\n- Wrote `harness/agent_runner.py`. Each agent runs `claude -p` with Sonnet 5.5 at medium effort, `--autocompact 300000`, a state-file protocol added to its system prompt, and two hooks:\n  - `after_compact.py` puts the agent's `NOTES.md` back into its context after every compaction.\n  - `pre_compact.py` logs each compaction to `compactions.jsonl`.\n- Isolated each agent: its workspace is outside the repo (so this project's `CLAUDE.md` and the answer key can't load), no user or project settings, no MCP servers, only the listed tools, an optional dollar cap, and token usage written to `usage.json`.\n- Proved it live with `harness/demo_compaction.py` (haiku, 100k window, six long files to read). **Passed:** 3 compactions, `NOTES.md` re-injected 3 times, all 6 code words correct, $0.06. Evidence is in `runs/_checks/`.\n- Found that the runner's recorded `settings.json` contained local paths with the Windows username. Changed the runner to record a redacted copy and redacted the check's copy before committing. (The username also appears in the verbatim student prompts in entries 001 and 006, which are already public; left as is under the verbatim rule.)\n- Bug-type balance:\n  - Changed `inject.py` to pick a bug type at random first, then a site of that type.\n  - Wrote `benchmark/operator_spread.py`, which builds 5 seeds in parallel and flags types under 2 bugs in most seeds.\n  - It flagged comparison boundary (mean 0.8). A probe showed 31 sites but only 18 valid mutants, in just 5 functions, which other types usually took first.\n  - Added a boost (boundary bugs get first pick up to 3): the mean rose to 3.2, with no type flagged and 20 valid bugs in every seed.\n- Updated `01-agents.md`, `02-benchmark.md`, `DECISIONS.md` (D-019, D-020) and `STATUS.md`. Committed and pushed.",
+  "response": "- Reported that 300k compaction with `NOTES.md` re-injection is built and verified live, and showed the before/after bug-type spread. Noted that off-by-one and wrong-constant bugs are borderline low but not flagged. Next: historical bugs, then the dev fixture, then sealing."
+ },
+ {
+  "n": 14,
+  "date": "2026-11-29",
+  "phase": "2 Benchmark",
+  "prompt": "Lets continue to mining real historical bugs from humanizes's git history, you can leave my username, it's cool. After you complete that task write your own compact text. Actually you have a standing order to write your own compact text, whenever you feel it's suitable.",
+  "decisions": "- Go ahead with historical-bug mining.\n- The Windows username can stay in the repo.\n- **Standing order:** Claude writes its own compact text whenever it judges the moment suitable.",
+  "did": "- Saved the standing order in `CLAUDE.md` (compaction protocol), in `STATUS.md`, and in Claude's memory, so it survives compaction.\n- Wrote `benchmark/historical.py` (no AI):\n  - finds fix commits that change both source and tests, and reverse-applies only the source part onto the vendored 4.17.0;\n  - runs the 4.17.0 suite and keeps a bug only if a test in the fix's own test file fails;\n  - maps the change to functions, combines bugs newest first with one per function, and writes the same sealed layout as the injector.\n- Ran it on humanize's history: 31 candidate commits → **8 kept** (all 2026 fixes, 1–19 lines each, 1–6 oracle tests each, none caught by a visible docstring example); 18 no longer apply to 4.17.0 and 5 are too large.\n- Leak check: the visible `docs/` folder has no changelog, and the agents' workspace has no git history.\n- Recorded D-021 (oracle rule, separate historical variant) and the results in `02-benchmark.md`. Updated `STATUS.md`. Committed and pushed.\n- Wrote a ready-to-paste compact text (standing order).",
+  "response": "- Reported the 8 historical bugs and the rejection breakdown, noted that the recent fix dates help with the memorization critique, and gave the compact text."
+ },
+ {
+  "n": 15,
+  "date": "2026-11-29",
+  "phase": "2 Benchmark",
+  "prompt": "continue\n\n(Sent after a `/compact` using Claude's compact text.)",
+  "decisions": "- None new. Continue with the plan in STATUS.",
+  "did": "- Built the dev fixture `humanize-dev` (seed 0, 3 bugs, all comparison_boundary; for developing prompts and the harness, never reported).\n- Fixed the official seed by rule before building: **20261129**, the build date (D-022). Seeds 0–5 were excluded because they had already been looked at. Built `humanize-4.17.0-t1-s20261129`: 20 bugs, 5 rejected as equivalent mutants.\n- The official build has 0 arith_off_by_one bugs. Checked it against the pre-set low-type rule (under 2 in more than half the seeds): arith is under 2 in 3 of 6 seeds and wrong_constant in 2 of 6, so neither is flagged. Kept the build to avoid seed shopping, and listed it as an open question.\n- Wrote `benchmark/seal.py`. It records the manifest hash plus tree hashes of each sealed folder and of each agent `work/` folder in `benchmark/SEAL.txt`. `--verify` re-checks them. Added 6 self-tests (`benchmark/test_seal.py`); all 17 benchmark self-tests pass. Pinned `sealed/` and `build/` as `-text` in `.gitattributes` (D-023).\n- Sealed all 3 benchmarks, verified, updated `02-benchmark.md` and STATUS, and committed locally. The push was blocked by the permission check, so it waits for the student's OK.",
+  "response": "- Reported Phase 2 done: three sealed benchmarks, the seed rule, and the zero-arith caveat. Asked for an OK to push the seal (it needs a public timestamp before any agent run). Phase 3 (grader, then orchestrator) is next."
+ },
+ {
+  "n": 16,
+  "date": "2026-11-29",
+  "phase": "2 Benchmark",
+  "prompt": "It's alright, no need for a stricter rule. push the seal commit to github.",
+  "decisions": "- Keep the low-type rule as it is. The official tier-1 build (0 arith_off_by_one bugs) stands.\n- Push the seal commit.",
+  "did": "- Closed the open question in STATUS, logged this entry, committed, and pushed the seal to GitHub (public timestamp before any agent run).",
+  "response": "- Confirmed the push and the commit hash. Phase 3 is next."
+ },
+ {
+  "n": 17,
+  "date": "2026-11-29",
+  "phase": "3 Harness",
+  "prompt": "Yes, start Phase 3",
+  "decisions": "- Start Phase 3.",
+  "did": "- Wrote the grader `harness/grade.py` (no AI). It runs every proof test against the buggy code, the original, and each original-plus-one-bug version, one pytest process per version. A plugin records whether each test failed by assertion, crashed, skipped, or failed to import. It then assigns the spec 03 verdicts and computes the metrics: recall overall and per source, precision, duplicates, unproven rate, and skeptic agreement. It refuses to overwrite a grade, since runs are append-only.\n- Wrote the leak check `harness/leakcheck.py`. It flags any workspace file with the same bytes as a sealed file or a hidden test, even if renamed.\n- Wrote 23 fixture tests on a toy library with two known bugs (`harness/tests/test_grade.py`), covering every verdict, timeouts, skips, metrics and the leak check. They found one real grader bug: a timed-out proof was keyed by file path instead of finding id. Fixed.\n- Wrote an end-to-end self-check (`harness/selfcheck_oracle.py`). It uses humanize's own hidden tests as perfect proofs on the real sealed benchmarks, so a correct grader must reach recall 1.0.\n  - The first run gave 0.7 on the official set. This exposed an over-strict first-draft rule: a crash had to come from library code, which rejected real proofs where the bug surfaced inside freezegun. It also showed that humanize skips 146 translation tests here.\n  - Replaced the rule with D-024: a crash counts when the original passes, skips are ignored, and a crash that also happens on the original is a broken test.\n  - The self-check now picks killing tests that pass on the original. **Result: recall 1.0 and precision 1.0 on all 3 benchmarks, all INVALID on the clean control, and every bug has a clean oracle test.**\n- Kept the superseded check runs, marked with `INVALID.json`.\n- Noticed the check folders name the bugs' killing tests, so they are git-ignored until the reveal (D-025).\n- Updated spec 03, DECISIONS (D-024, D-025) and STATUS. Committed.",
+  "response": "- Reported the grader, its tests, the end-to-end result and the two things the self-check caught. Next: agent schemas, v1 prompts, and the orchestrator."
+ },
+ {
+  "n": 18,
+  "date": "2026-11-29",
+  "phase": "3 Harness",
+  "prompt": "Push and continue",
+  "decisions": "- Push the grader commit and continue with the orchestrator.",
+  "did": "- Pushed the grader commit.\n- **Agent sandbox (D-027).** Agents need a shell to run Python, and a shell could read the sealed key or `pip install` the original humanize.\n  - Added `--restricted` to every agent, and a PreToolUse guard hook (`harness/hooks/guard.py`) that keeps all tools inside the workspace, blocks installs, git and network use, and logs every tool call. It has 26 unit tests.\n  - Live check (`harness/demo_guard.py`, Haiku): with a decoy secret next to the workspace, 5 of 5 read attempts were denied, the secret never leaked, cost $0.002.\n- **Agent contracts.** Wrote JSON schemas for every agent output (`agents/schemas/`) with a small validator (`harness/schema.py`), and v1 prompts for cartographer, hunter (one template, 4 specialists), triager, prover and skeptic (`agents/*.v1.md`).\n- **Orchestrator (`harness/orchestrate.py`).** Stages map → hunt (parallel) → triage → prove ↔ skeptic (parallel per candidate, 2 rejection rounds) → report.\n  - Each agent gets a fresh, leak-checked workspace outside the repo.\n  - Outputs are schema-checked, with one repair attempt.\n  - Every proof is re-run by code on a fresh copy before any skeptic sees it (D-028).\n  - The report is assembled by code (D-026).\n  - Budget caps, token roll-up by stage and role, and a full config record (git commit, seal and prompt hashes).\n- Five offline tests drive the whole pipeline with scripted fake agents on the toy library (schema repair, duplicates, skeptic reject → approve, pre-check catching a passing test, cannot-prove, budget cap, append-only, no-skeptic ablation), then grade it: recall 1.0, precision 1.0. All 71 self-tests pass.\n- Updated spec 01, DECISIONS (D-026 to D-028) and STATUS. Committed and pushed.",
+  "response": "- Reported the sandbox, contracts and orchestrator. Asked the student to approve the first live Sonnet dry run on `humanize-dev`, which spends real usage."
+ },
+ {
+  "n": 19,
+  "date": "2026-11-29",
+  "phase": "3 Harness",
+  "prompt": "Let's do that first live run!\n\n(with a screenshot of Claude's paragraph proposing the first live run)",
+  "decisions": "- Approved the first live Sonnet dry run on the dev fixture.",
+  "did": "- **Ran** `harness/orchestrate.py --benchmark humanize-dev --grade` (v1 prompts) → `runs/multi-v1-humanize-dev-20261129-120558`.\n  - Mechanics: 23 agent calls, $1.60, 4.4 min, 0 schema errors, 0 compactions, 5 agents used NOTES.md.\n  - Funnel: 17 raw candidates → 6 triaged → 3 proven, 3 unproven.\n  - Grade: recall 2/3, precision 2/3. 2 true positives, 1 INVALID_PROOF, 0 false positives.\n- **Diagnosed \"contract laundering\".** The Cartographer wrote a threshold it saw in the code into map.json and labeled it \"docstring\"; the real docstring says nothing like it. The prover trusted the map and gave up on that candidate.\n  - Wrote prompts v2 for all five roles: contracts must come from written text; map.json is a summary that may be wrong; a clearly implied expectation is acceptable if explained.\n  - v2 is now the default (`--prompt-version` selects another). Recorded as iteration 1 in the new `specs/ITERATIONS.md`, with the result pending 3 v2 runs.\n- **Fixed guard false positives (D-029).** 9 of 11 denials were harmless commands (`...` and `~l.617` in text, the agent's own saved tool output).\n  - The rules were narrowed and the real denials replayed: real path uses are still blocked.\n  - 8 new tests; 79 self-tests pass; the seal verifies.\n- Found that T-004 is a real upstream behavior (`naturaltime(inf)` crashes on the original too). The grader correctly doesn't credit it but labels it `broken_test`. Raised as an open question.\n- Updated spec 01, DECISIONS (D-029), STATUS. Committed.",
+  "response": "- Reported the run, the laundering diagnosis and the v2 fix. Asked to push and run v2 three times on the dev fixture (about $5), and asked how to treat pre-existing upstream bugs."
+ },
+ {
+  "n": 20,
+  "date": "2026-11-29",
+  "phase": "3 Harness",
+  "prompt": "relabel it, if it found a different type of bug that should be noted separately. Push and continue!\n\n(followed by a stray message: \"w\")",
+  "decisions": "- **D-030:** a proof that crashes on the original humanize too is relabelled from `broken_test` to \"fails on original\" and noted separately as a possible pre-existing bug, a different type of bug from the planted ones.\n- Push and continue with the v2 runs.",
+  "did": "- Pushed 069dac8.\n- **D-030 in the grader.** The pytest plugin records where each crash was raised.\n  - Raised inside the library's `src/` on the original, with the same exception as on the buggy code → `fails_on_original` + `possible_preexisting`. Otherwise → `broken_test`.\n  - The labels are script-only; credit and precision are unchanged, as pre-registered.\n  - Metrics gained `possible_preexisting` and `possible_preexisting_ids`. A new fixture (PREEXIST) covers it, alongside the existing TYPO fixture; 80 self-tests pass.\n  - The v1 run was re-labelled into a new file, `grade.relabel-D030.json`, with `grade.json` unchanged (append-only). The verdicts are identical, and T-004 is now `fails_on_original`.\n- **Ran v2 ×3 on `humanize-dev`** (iteration 1 result):\n  - Recall 1.0 in all 3 runs (v1: 0.667).\n  - Precision mean 0.69 (0.33–1.0). One run proved 5 real pre-existing `inf` crashes, plus one assertion-type false positive that is also plausibly pre-existing.\n  - About $1.48 per run, 0 schema errors.\n  - Verdict: v2 kept.\n- Updated spec 03, DECISIONS (D-030), ITERATIONS, STATUS. Committed and pushed.",
+  "response": "- Reported the v2 results, and asked whether the site should also show a second precision figure that excludes possible pre-existing bugs. Next up: the single-agent baseline."
+ },
+ {
+  "n": 21,
+  "date": "2026-11-29",
+  "phase": "3 Harness",
+  "prompt": "Have the site show precisions without possible pre-existing bugs. What's next?",
+  "decisions": "- **D-031:** the site shows two precision figures: the official, pre-registered one, and a secondary one that leaves out possible pre-existing bugs.",
+  "did": "- Added `precision_excl_preexisting` to the grader's metrics (same true positives; possible pre-existing findings removed from the denominator). The official `precision` is unchanged. One new assertion in the fixture test; 80 self-tests pass.\n- Did not regrade old runs (append-only); the site can compute the same figure from fields already in their `grade.json`.\n- Updated spec 03, spec 05, DECISIONS (D-031), STATUS. Committed.",
+  "response": "- Explained what comes next: the single-agent baseline (one agent, same model, tools and sandbox, budget equal to the multi-agent mean), its dev-fixture check, then the official runs and ablations."
+ },
+ {
+  "n": 22,
+  "date": "2026-11-29",
+  "phase": "3 Harness",
+  "prompt": "Push and build it",
+  "decisions": "- Push cf70f2e, then build the single-agent baseline.",
+  "did": "- Pushed cf70f2e.\n- **Built the single-agent baseline (D-032):** `harness/single.py`, prompt `agents/single.v1.md`, schema `agents/schemas/bugs.json`.\n  - One agent does the whole task with the same model, effort, tools, sandbox, compaction and leak check as the team.\n  - One task-wide spending cap equal to the mean cost of the complete multi-agent runs on the same benchmark; a schema-repair call only gets what is left.\n  - The same code pre-check of proofs; no skeptic, no retry loop. Partly written output is salvaged entry by entry.\n  - The prompt carries the same guidance as the team's prompts (contracts from written text, the four bug kinds, proof rules) and nothing about the fixture.\n  - 5 offline tests; 85 self-tests pass. The orchestrator now records only its own role prompts in `config.json`.\n- **Live dev check** `runs/single-v1-humanize-dev-20261129-130012`: budget $1.46 (mean of the 3 v2 runs). Found and proved all 3 dev bugs, precision 1.0, 0 false positives. It spent $0.22 in 66 s (13 turns, 1 guard denial), then stopped; it read 4 of the 5 modules and never opened `i18n.py`.\n- Updated DECISIONS (D-032), spec 04, STATUS. Committed and pushed.",
+  "response": "- Reported that the baseline matches the team on the dev fixture at about a seventh of the cost, so the 3-bug fixture can't separate the systems; the official benchmark will. Asked whether the baseline prompt should require it to examine every listed module before stopping (the team covers every module by construction)."
+ },
+ {
+  "n": 23,
+  "date": "2026-11-29",
+  "phase": "3 Harness",
+  "prompt": "Yes, require coverage",
+  "decisions": "- **D-033:** the single-agent baseline prompt must require examining every listed module before stopping.",
+  "did": "- Wrote `agents/single.v2.md`: v1 plus a Coverage section (examine every listed module and public function, keep a module checklist in NOTES.md, finding bugs early is not a reason to stop); the final line now reports modules examined / listed. Nothing about how many bugs exist. `single.py` defaults to v2; the prompt test covers v1 and v2; 85 self-tests pass.\n- Recorded D-033. Committed (5c58f9c).\n- **Dev check** `runs/single-v2-humanize-dev-20261129-130451`: the tool log shows it read all 5 modules (v1 skipped `i18n.py`). Found and proved all 3 dev bugs, precision 1.0, $0.22, 79 s, 12 tool calls (1 harmless `/tmp` denial). Final line `DONE 3 5/5`. It wrote the checklist but did not tick modules off.\n- Updated STATUS. Committed.",
+  "response": "- Reported that coverage now happens. Asked to push and start the official runs."
+ },
+ {
+  "n": 24,
+  "date": "2026-11-29",
+  "phase": "3 → 6 Official runs",
+  "prompt": "Push and start runs",
+  "decisions": "- Push, then start the official runs.",
+  "did": "- Pushed. Ran 3 official team runs (multi-v2) on the sealed tier-1 benchmark `humanize-4.17.0-t1-s20261129` (20 bugs), each graded by script:\n  - recall 0.70, 0.65, 0.40 (mean 0.58); precision 0.93, 1.0, 1.0; 0 false positives; 1 invalid proof; cost $1.87, $2.47, $1.74 (mean $2.03); 40–49 agent calls, 5–8 min each.\n- Meanwhile built the ablations (D-034): `--generalist` (one hunter per shard, same total allowance), `--no-prover` (triaged claims, no proofs), and `harness/grade_claims.py` (script-only location scoring of claims). 87 self-tests.\n- Fixed run provenance: other runs' files in `runs/` no longer mark the code \"+dirty\" (explains the +dirty on earlier dev runs). An ablation commit swept in a partial snapshot of official run 1 (completed later, nothing overwritten).\n- The usage limit was reached before the single-agent and ablation runs. Updated STATUS. Committed and pushed.",
+  "response": "- Reported the official team results and that the single-agent runs and ablations are next."
+ },
+ {
+  "n": 25,
+  "date": "2026-11-29",
+  "phase": "6 Baseline and ablations",
+  "prompt": "Usage is back. Continue.",
+  "decisions": "- Continue the official runs.",
+  "did": "- Ran 3 single-agent runs (budget auto-set to the team mean, $2.02) and 3 runs each of the no-skeptic, generalist and no-prover ablations on `humanize-4.17.0-t1-s20261129`; all graded by script (no-prover also by `grade_claims.py`).\n- Wrote `harness/compare.py` (mean and range per system, script only), saved `results/compare-humanize-4.17.0-t1-s20261129.json`, and wrote `specs/RESULTS.md`.\n- Checked the single agent's tool log for leaks: none; it read `src/`, `docs/`, `README.md` and ran the docstring examples.\n- Results: single 0.60 recall / $0.23 vs team 0.58 / $2.02; no-skeptic 0.67 recall, 0.90 precision; generalist 0.70 recall; no-prover 0 false alarms by location. The pre-set \"too easy\" rule is not met.\n- Updated STATUS. Committed (not pushed).",
+  "response": "- Reported that on tier 1 the multi-agent design shows no advantage over one agent, and proposed running both on the sealed historical benchmark (tier 3) before building the site."
+ },
+ {
+  "n": 26,
+  "date": "2026-11-29",
+  "phase": "6 Baseline and ablations",
+  "prompt": "Push and run tier 3",
+  "decisions": "- Push the tier-1 results, then run team and single ×3 on the historical benchmark (tier 3).",
+  "did": "- Pushed f0b24ec. Ran 3 team runs, then 3 single-agent runs (cap = team mean, $1.53) on `humanize-4.17.0-hist`; all graded by script.\n- Results: team recall 0.17 (0.125–0.25) vs single 0.125 (0–0.25); team 0 false positives, single 1 in 3 runs; team official precision 0.61, lowered by 3 possible pre-existing bugs (1.0 excluding them) vs single 0.83; cost $1.53 vs $0.49.\n- Saved `results/compare-humanize-4.17.0-hist.json`, added the tier-3 section to `specs/RESULTS.md`, updated STATUS. Committed and pushed.",
+  "response": "- Reported that both systems mostly fail on real historical bugs, with the team slightly ahead but within noise, and that the React site is next."
+ }
+]
