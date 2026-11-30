@@ -80,7 +80,7 @@ Same models and prompts as tier 1. The single agent's cap was the team's mean he
 - **The team made no false positives**; the single agent made 1 in 3 runs. The team's lower official
   precision (0.61) comes from possible pre-existing bugs (D-030: 3 across its runs, crashes inside the
   original library), not from invented ones; excluding them it is 1.0 vs 0.83.
-- **The team now uses more of the gap in cost less extremely:** $1.53 vs $0.49 (about 3×, against 8× on
+- **The cost gap is smaller here:** $1.53 vs $0.49 (about 3×, against 8× on
   tier 1). The single agent spent 32% of its cap and again reported `5/5` modules covered.
 - Few claims at all: the team triaged only 2–5 candidates per run (vs ~16 on tier 1); the hunters
   rarely suspected these functions. 1 of its claims per run on average was not at a planted bug.
