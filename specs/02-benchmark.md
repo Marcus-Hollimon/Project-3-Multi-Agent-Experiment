@@ -129,4 +129,6 @@ Each tier is a separate benchmark id; the site shows recall per tier, so "how ha
 
 **Benchmarks sealed:** `humanize-dev` (seed 0, 3 bugs, dev fixture for building prompts and the harness; its results are never reported), `humanize-4.17.0-t1-s20261129` (official tier 1, seed fixed by date rule, D-022), and `humanize-4.17.0-hist` (8 historical bugs, tier 3).
 
+**Revealed (2026-11-29, commit afb0e6f, PROMPT_LOG 030):** after all official runs, `benchmark/sealed/`, `benchmark/build/` and the grader self-checks `runs/_checks/oracle-*` were committed. `seal.py --verify` passed on the working copy and on a fresh clone of the commit, so the committed bytes match the hashes in `SEAL.txt` (commit 9a6aa8a, before the first agent run). The site's Benchmark page shows the answer key and re-runs the check when its data is built (D-036).
+
 Practical note: the agents run locally, so "hidden" means not in their workspace and blocked by tool permissions. The public repo history is a separate concern, handled by commit-reveal.

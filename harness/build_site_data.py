@@ -115,11 +115,49 @@ def benchmarks() -> dict:
                     ":(glob)runs/*-humanize-*/config.json").splitlines()   # first agent run, not harness checks
     out = {"seal_txt": seal_text, "seal_commit": seal_commit[-1].split("|") if seal_commit else None,
            "first_run_commit": first_run[0].split("|") if first_run else None, "variants": []}
+    reveal = git("log", "--diff-filter=A", "--reverse", "--format=%H|%cI|%s", "--", "benchmark/sealed").splitlines()
+    out["reveal_commit"] = reveal[0].split("|") if reveal else None
+    if reveal:   # the answer key is public: show it, and re-check the seal now
+        v = subprocess.run([sys.executable, str(ROOT / "benchmark" / "seal.py"), "--verify"],
+                           cwd=ROOT, capture_output=True, text=True)
+        out["seal_verify"] = {"ok": v.returncode == 0, "output": v.stdout.strip()}
     for s in sorted((ROOT / "benchmark" / "build").glob("*/summary.json")):
         data = j(s)
         data.pop("examples", None)
+        if reveal:
+            data["answer_key"] = answer_key(data["benchmark_id"])
         out["variants"].append(data)
     return out
+
+
+def answer_key(benchmark: str) -> list[dict]:
+    """Each planted bug, and how many official graded runs of each system proved it.
+    Run sets match compare.summarize; the no-prover ablation proves nothing, so it has no column."""
+    manifest = j(ROOT / "benchmark" / "sealed" / benchmark / "manifest.json")
+    found: dict[str, dict[str, int]] = {}
+    totals: dict[str, int] = {}
+    for system, s in compare.summarize(benchmark).items():
+        if system.endswith("-no-prover"):
+            continue
+        totals[system] = s["n"]
+        for run in s["runs"]:
+            g = j(ROOT / "runs" / run / "grade.relabel-D030.json") or j(ROOT / "runs" / run / "grade.json") or {}
+            for b in (g.get("metrics") or {}).get("found_bug_ids", []):
+                found.setdefault(b, {}).setdefault(system, 0)
+                found[b][system] += 1
+    rows = []
+    for b in manifest["bugs"]:
+        row = {"bug_id": b["bug_id"], "source": b["source"], "killing_tests": len(b.get("killed_by") or []),
+               "found_by": found.get(b["bug_id"], {}), "runs": totals}
+        if b["source"] == "injected":
+            row.update(file=b["file"], function=b["function"], line=b["line"], kind=b["operator"],
+                       original=b["original"].strip(), mutated=b["mutated"].strip())
+        else:
+            row.update(file=", ".join(b["files"]), function=", ".join(f.split("::")[-1] for f in b["functions"]),
+                       kind=b["fix_subject"], upstream_commit=b["upstream_commit"], fix_date=b["fix_date"],
+                       changed_lines=b["changed_lines"])
+        rows.append(row)
+    return rows
 
 
 # ---------------------------------------------------------------------------- documents

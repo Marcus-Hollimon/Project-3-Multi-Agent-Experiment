@@ -84,3 +84,18 @@ Same models and prompts as tier 1. The single agent's cap was the team's mean he
   tier 1). The single agent spent 32% of its cap and again reported `5/5` modules covered.
 - Few claims at all: the team triaged only 2–5 candidates per run (vs ~16 on tier 1); the hunters
   rarely suspected these functions. 1 of its claims per run on average was not at a planted bug.
+
+## After the reveal: which bugs were found (D-036)
+
+Counts are official runs that proved the bug, out of 3 per system (from each run's `found_bug_ids`). Full table with each bug's code change: the site's Benchmark page.
+
+**Tier 1 (20 injected bugs).**
+- Never proven by any system: INJ-012 (`time._date_and_delta`, wrong constant) and INJ-014 (`time.naturaltime`, wrong constant).
+- 12 bugs were proven by all four proving systems in at least 2 of 3 runs (6 in every run). The averages are mostly made of these.
+- Proven by a team variant but never by the single agent: INJ-004 (`lists.natural_list`, team 2/3), INJ-005 (`number._format_not_finite`, no-skeptic 1/3), INJ-009 (`number.scientific`, generalist 2/3, no-skeptic 1/3), INJ-011 (`time.Unit.__lt__`, team 1/3), INJ-019 (`time.precisedelta`, generalist 2/3, no-skeptic 1/3).
+- Proven by the single agent but by no team variant: none.
+- So the team's breadth shows up on a few harder bugs, but not reliably within one configuration, which is why the mean recall ties.
+
+**Tier 3 (8 historical bugs).**
+- Never proven: HIST-001 (tz-aware dates), HIST-002 (`naturalsize` rounding rollover), HIST-004 (`naturaldelta` year truncation), HIST-008 (far-future `OverflowError`).
+- HIST-003 (`fractional`): team 2/3, single 2/3. HIST-005 (`intword` carry) and HIST-007 (`intcomma` overflow): team 1/3 each, single 0. HIST-006 (`metric` digit): single 1/3, team 0.

@@ -699,3 +699,26 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported the push, the workflow result and the live site URL.
+
+---
+
+## Entry 030 — 2026-11-29 — Phase: 7 Reveal
+
+### Student prompt (verbatim)
+
+> Do the reveal
+
+### Student decisions (recorded as student contribution)
+
+- Reveal the answer key now that all official runs are done.
+
+### What Claude did
+
+- Ran `benchmark/seal.py --verify` on the working copy: all 9 hashes match.
+- Removed the reveal entries from `.gitignore` and committed `benchmark/sealed/`, `benchmark/build/` and `runs/_checks/oracle-*` (afb0e6f). Cloned the repository fresh and ran `seal.py --verify` there: passed, so the committed bytes match `SEAL.txt` from 9a6aa8a (committed before the first agent run).
+- Extended `harness/build_site_data.py` to add the reveal commit, a fresh seal check and each benchmark's answer key with per-system counts of runs that proved each bug. Added the answer-key table and reveal note to the Benchmark page; updated the Validation page note. Checked it in the browser preview (no console errors, no sideways scroll at phone width).
+- Recorded D-036; added the per-bug results to `specs/RESULTS.md`, the reveal note to spec 02, and updated STATUS. Committed and pushed.
+
+### Claude's response (summary)
+
+- Reported the verified reveal and the per-bug picture: tier 1 has 2 bugs nobody found and 5 found only by a team variant (none only by the single agent); tier 3 has 4 historical bugs nobody found.

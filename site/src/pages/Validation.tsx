@@ -49,7 +49,7 @@ export default function Validation() {
         <div className="cmd">{v.command}</div>
       </Section>
       <Section title="The end-to-end check" takeaway="Before any agent ran, harness/selfcheck_oracle.py fed the library's own hidden tests to the grader as if they were proofs: it must score recall 1.0 and precision 1.0, and the same tests must all be invalid on the original-only control.">
-        <p className="small muted">Its output names each bug's location, so it is published with the answer key at the reveal (D-025).</p>
+        <p className="small muted">Its output names each bug's location, so it stayed out of git until the reveal (D-025); it is now in <code>runs/_checks/oracle-*</code>.</p>
       </Section>
     </>
   );

@@ -134,3 +134,7 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-siz
 .tl-prompt { background: var(--code-bg); border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
 .cmd { background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 6px 0; overflow-x: auto; font-size: 13px; white-space: pre; }
 .badge { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; overflow-wrap: anywhere; }
+.key-table td.key-cell { text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13px; white-space: nowrap; }
+.key-table th { white-space: nowrap; }
+.key-table summary { cursor: pointer; }
+.key-table .cmd { white-space: pre-wrap; overflow-wrap: anywhere; }

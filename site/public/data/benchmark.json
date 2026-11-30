@@ -29,7 +29,146 @@
     "rejected_does_not_apply_to_4.17.0": 18,
     "rejected_too_large": 5
    },
-   "manifest_sha256": "212ba7c25967b6135e329bbc4a852f37e2833da76ed8ca0c4f9db858b2ff11d5"
+   "manifest_sha256": "212ba7c25967b6135e329bbc4a852f37e2833da76ed8ca0c4f9db858b2ff11d5",
+   "answer_key": [
+    {
+     "bug_id": "HIST-001",
+     "source": "historical",
+     "killing_tests": 1,
+     "found_by": {},
+     "runs": {
+      "multi-v2": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/time.py",
+     "function": "naturaldate, naturalday",
+     "kind": "fix: handle tz-aware datetimes in naturalday and naturaldate (#297)",
+     "upstream_commit": "a47a89ea9111a5eaba138c391e8a564134a15c60",
+     "fix_date": "2026-02-22",
+     "changed_lines": 19
+    },
+    {
+     "bug_id": "HIST-002",
+     "source": "historical",
+     "killing_tests": 6,
+     "found_by": {},
+     "runs": {
+      "multi-v2": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/filesize.py",
+     "function": "naturalsize",
+     "kind": "Fix `naturalsize()` rounding rollover at unit boundaries (#329)",
+     "upstream_commit": "823ad6096e1e5ba82ea876ce761fc2efebd76157",
+     "fix_date": "2026-06-30",
+     "changed_lines": 6
+    },
+    {
+     "bug_id": "HIST-003",
+     "source": "historical",
+     "killing_tests": 5,
+     "found_by": {
+      "multi-v2": 2,
+      "single-v2": 2
+     },
+     "runs": {
+      "multi-v2": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/number.py",
+     "function": "fractional",
+     "kind": "Fix fractional() emitting degenerate output when the fraction rounds to a whole (#354)",
+     "upstream_commit": "08cf2c3026cfd7c553e397e1d91ea069eb2a4978",
+     "fix_date": "2026-08-29",
+     "changed_lines": 10
+    },
+    {
+     "bug_id": "HIST-004",
+     "source": "historical",
+     "killing_tests": 3,
+     "found_by": {},
+     "runs": {
+      "multi-v2": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/time.py",
+     "function": "naturaldelta",
+     "kind": "Fix `naturaldelta` truncating years instead of rounding (#295)",
+     "upstream_commit": "392aef707c0e74341ab4a51420984e9ea6b566c5",
+     "fix_date": "2026-09-16",
+     "changed_lines": 1
+    },
+    {
+     "bug_id": "HIST-005",
+     "source": "historical",
+     "killing_tests": 1,
+     "found_by": {
+      "multi-v2": 1
+     },
+     "runs": {
+      "multi-v2": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/number.py",
+     "function": "intword",
+     "kind": "Fix `intword()` rounding carry for very large numbers (#346)",
+     "upstream_commit": "ca892b368a535a79cc5e2181d052245b94fd6652",
+     "fix_date": "2026-09-16",
+     "changed_lines": 8
+    },
+    {
+     "bug_id": "HIST-006",
+     "source": "historical",
+     "killing_tests": 5,
+     "found_by": {
+      "single-v2": 1
+     },
+     "runs": {
+      "multi-v2": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/number.py",
+     "function": "metric",
+     "kind": "Fix `metric()` showing an extra significant digit on rounding carry (#359)",
+     "upstream_commit": "e46732ed235019682b7bfc6c44443e247b332e95",
+     "fix_date": "2026-09-16",
+     "changed_lines": 5
+    },
+    {
+     "bug_id": "HIST-007",
+     "source": "historical",
+     "killing_tests": 2,
+     "found_by": {
+      "multi-v2": 1
+     },
+     "runs": {
+      "multi-v2": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/number.py",
+     "function": "intcomma",
+     "kind": "Fix intcomma overflow for large Python integers (#392)",
+     "upstream_commit": "984526c02448110a8392dde3f5e26096dfd7c729",
+     "fix_date": "2026-09-16",
+     "changed_lines": 2
+    },
+    {
+     "bug_id": "HIST-008",
+     "source": "historical",
+     "killing_tests": 3,
+     "found_by": {},
+     "runs": {
+      "multi-v2": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/time.py",
+     "function": "_abs_timedelta",
+     "kind": "Fix `OverflowError` in `naturaltime`/`precisedelta` for far-future dates (#479)",
+     "upstream_commit": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "fix_date": "2026-11-12",
+     "changed_lines": 5
+    }
+   ]
   },
   {
    "benchmark_id": "humanize-4.17.0-t1-s20261129",
@@ -55,7 +194,447 @@
     "rejected_equivalent_no_test_fails": 5,
     "skipped_function_already_has_bug": 45
    },
-   "manifest_sha256": "511d5a406bf51ea596979469b991e21cd231f65eb3083c848ba8f88c809aa483"
+   "manifest_sha256": "511d5a406bf51ea596979469b991e21cd231f65eb3083c848ba8f88c809aa483",
+   "answer_key": [
+    {
+     "bug_id": "INJ-001",
+     "source": "injected",
+     "killing_tests": 68,
+     "found_by": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/filesize.py",
+     "function": "naturalsize",
+     "line": 107,
+     "kind": "condition_negation",
+     "original": "if exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:",
+     "mutated": "if not (exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base):"
+    },
+    {
+     "bug_id": "INJ-002",
+     "source": "injected",
+     "killing_tests": 5,
+     "found_by": {
+      "multi-v2-generalist": 2,
+      "multi-v2": 1,
+      "single-v2": 1
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/i18n.py",
+     "function": "_get_default_locale_path",
+     "line": 46,
+     "kind": "condition_negation",
+     "original": "if not package:",
+     "mutated": "if package:"
+    },
+    {
+     "bug_id": "INJ-003",
+     "source": "injected",
+     "killing_tests": 1,
+     "found_by": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 2,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/i18n.py",
+     "function": "activate",
+     "line": 78,
+     "kind": "bool_op_swap",
+     "original": "if locale is None or locale.startswith(\"en\"):",
+     "mutated": "if locale is None and locale.startswith(\"en\"):"
+    },
+    {
+     "bug_id": "INJ-004",
+     "source": "injected",
+     "killing_tests": 1,
+     "found_by": {
+      "multi-v2-generalist": 1,
+      "multi-v2": 2,
+      "multi-v2-no-skeptic": 2
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/lists.py",
+     "function": "natural_list",
+     "line": 34,
+     "kind": "wrong_constant",
+     "original": "return \"\"",
+     "mutated": "return \" \""
+    },
+    {
+     "bug_id": "INJ-005",
+     "source": "injected",
+     "killing_tests": 14,
+     "found_by": {
+      "multi-v2-no-skeptic": 1
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/number.py",
+     "function": "_format_not_finite",
+     "line": 87,
+     "kind": "dropped_guard",
+     "original": "if math.isinf(value) and value < 0:",
+     "mutated": "(lines removed)"
+    },
+    {
+     "bug_id": "INJ-006",
+     "source": "injected",
+     "killing_tests": 38,
+     "found_by": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/number.py",
+     "function": "intcomma",
+     "line": 204,
+     "kind": "return_swap",
+     "original": "return result",
+     "mutated": "return value"
+    },
+    {
+     "bug_id": "INJ-007",
+     "source": "injected",
+     "killing_tests": 1,
+     "found_by": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/number.py",
+     "function": "intword",
+     "line": 274,
+     "kind": "comparison_boundary",
+     "original": "if value < powers[0]:",
+     "mutated": "if value <= powers[0]:"
+    },
+    {
+     "bug_id": "INJ-008",
+     "source": "injected",
+     "killing_tests": 10,
+     "found_by": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/number.py",
+     "function": "fractional",
+     "line": 403,
+     "kind": "condition_negation",
+     "original": "if not whole_number:",
+     "mutated": "if whole_number:"
+    },
+    {
+     "bug_id": "INJ-009",
+     "source": "injected",
+     "killing_tests": 11,
+     "found_by": {
+      "multi-v2-generalist": 2,
+      "multi-v2-no-skeptic": 1
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/number.py",
+     "function": "scientific",
+     "line": 414,
+     "kind": "wrong_constant",
+     "original": "def scientific(value: NumberOrString, precision: int = 2) -> str:",
+     "mutated": "def scientific(value: NumberOrString, precision: int = 3) -> str:"
+    },
+    {
+     "bug_id": "INJ-010",
+     "source": "injected",
+     "killing_tests": 2,
+     "found_by": {
+      "multi-v2-generalist": 2,
+      "multi-v2": 2,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 2
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/number.py",
+     "function": "metric",
+     "line": 589,
+     "kind": "dropped_guard",
+     "original": "if exponent >= 33 or exponent < -30:",
+     "mutated": "(lines removed)"
+    },
+    {
+     "bug_id": "INJ-011",
+     "source": "injected",
+     "killing_tests": 1,
+     "found_by": {
+      "multi-v2": 1
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/time.py",
+     "function": "Unit.__lt__",
+     "line": 46,
+     "kind": "return_swap",
+     "original": "return NotImplemented",
+     "mutated": "return other"
+    },
+    {
+     "bug_id": "INJ-012",
+     "source": "injected",
+     "killing_tests": 3,
+     "found_by": {},
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/time.py",
+     "function": "_date_and_delta",
+     "line": 68,
+     "kind": "wrong_constant",
+     "original": "value: Any, *, now: dt.datetime | None = None, precise: bool = False",
+     "mutated": "value: Any, *, now: dt.datetime | None = None, precise: bool = True"
+    },
+    {
+     "bug_id": "INJ-013",
+     "source": "injected",
+     "killing_tests": 15,
+     "found_by": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 2,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/time.py",
+     "function": "naturaldelta",
+     "line": 172,
+     "kind": "comparison_boundary",
+     "original": "if years == 0 and days < 1:",
+     "mutated": "if years == 0 and days <= 1:"
+    },
+    {
+     "bug_id": "INJ-014",
+     "source": "injected",
+     "killing_tests": 7,
+     "found_by": {},
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/time.py",
+     "function": "naturaltime",
+     "line": 262,
+     "kind": "wrong_constant",
+     "original": "future: bool = False,",
+     "mutated": "future: bool = True,"
+    },
+    {
+     "bug_id": "INJ-015",
+     "source": "injected",
+     "killing_tests": 46,
+     "found_by": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/time.py",
+     "function": "_convert_aware_datetime",
+     "line": 320,
+     "kind": "condition_negation",
+     "original": "if isinstance(value, dt.datetime) and value.tzinfo is not None:",
+     "mutated": "if not (isinstance(value, dt.datetime) and value.tzinfo is not None):"
+    },
+    {
+     "bug_id": "INJ-016",
+     "source": "injected",
+     "killing_tests": 26,
+     "found_by": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/time.py",
+     "function": "naturaldate",
+     "line": 381,
+     "kind": "condition_negation",
+     "original": "if delta.days >= 5 * 365 / 12:",
+     "mutated": "if not (delta.days >= 5 * 365 / 12):"
+    },
+    {
+     "bug_id": "INJ-017",
+     "source": "injected",
+     "killing_tests": 4,
+     "found_by": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 2,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/time.py",
+     "function": "_suitable_minimum_unit",
+     "line": 452,
+     "kind": "return_swap",
+     "original": "return unit",
+     "mutated": "return min_unit"
+    },
+    {
+     "bug_id": "INJ-018",
+     "source": "injected",
+     "killing_tests": 84,
+     "found_by": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 2,
+      "single-v2": 3
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/time.py",
+     "function": "_suppress_lower_units",
+     "line": 473,
+     "kind": "return_swap",
+     "original": "return suppress",
+     "mutated": "return unit"
+    },
+    {
+     "bug_id": "INJ-019",
+     "source": "injected",
+     "killing_tests": 1,
+     "found_by": {
+      "multi-v2-generalist": 2,
+      "multi-v2-no-skeptic": 1
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/time.py",
+     "function": "precisedelta",
+     "line": 623,
+     "kind": "comparison_boundary",
+     "original": "if secs >= 60 and MINUTES not in suppress_set:",
+     "mutated": "if secs > 60 and MINUTES not in suppress_set:"
+    },
+    {
+     "bug_id": "INJ-020",
+     "source": "injected",
+     "killing_tests": 71,
+     "found_by": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 2,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "runs": {
+      "multi-v2-generalist": 3,
+      "multi-v2": 3,
+      "multi-v2-no-skeptic": 3,
+      "single-v2": 3
+     },
+     "file": "src/humanize/time.py",
+     "function": "_rounding_by_fmt",
+     "line": 701,
+     "kind": "return_swap",
+     "original": "return value",
+     "mutated": "return result"
+    }
+   ]
   },
   {
    "benchmark_id": "humanize-dev",
@@ -82,7 +661,86 @@
     "rejected_only_doctests_fail": 1,
     "skipped_function_already_has_bug": 2
    },
-   "manifest_sha256": "dfbca406f39ef1ee7c8c28a648f0ec19492c78738daf862f092412e3e97ddf31"
+   "manifest_sha256": "dfbca406f39ef1ee7c8c28a648f0ec19492c78738daf862f092412e3e97ddf31",
+   "answer_key": [
+    {
+     "bug_id": "INJ-001",
+     "source": "injected",
+     "killing_tests": 1,
+     "found_by": {
+      "multi-v2": 3,
+      "single-v1": 1,
+      "single-v2": 1
+     },
+     "runs": {
+      "multi-v1": 1,
+      "multi-v2": 3,
+      "single-v1": 1,
+      "single-v2": 1
+     },
+     "file": "src/humanize/number.py",
+     "function": "intword",
+     "line": 274,
+     "kind": "comparison_boundary",
+     "original": "if value < powers[0]:",
+     "mutated": "if value <= powers[0]:"
+    },
+    {
+     "bug_id": "INJ-002",
+     "source": "injected",
+     "killing_tests": 8,
+     "found_by": {
+      "multi-v1": 1,
+      "multi-v2": 3,
+      "single-v1": 1,
+      "single-v2": 1
+     },
+     "runs": {
+      "multi-v1": 1,
+      "multi-v2": 3,
+      "single-v1": 1,
+      "single-v2": 1
+     },
+     "file": "src/humanize/time.py",
+     "function": "naturaldelta",
+     "line": 206,
+     "kind": "comparison_boundary",
+     "original": "if 3600 <= delta.seconds:",
+     "mutated": "if 3600 < delta.seconds:"
+    },
+    {
+     "bug_id": "INJ-003",
+     "source": "injected",
+     "killing_tests": 3,
+     "found_by": {
+      "multi-v1": 1,
+      "multi-v2": 3,
+      "single-v1": 1,
+      "single-v2": 1
+     },
+     "runs": {
+      "multi-v1": 1,
+      "multi-v2": 3,
+      "single-v1": 1,
+      "single-v2": 1
+     },
+     "file": "src/humanize/time.py",
+     "function": "precisedelta",
+     "line": 626,
+     "kind": "comparison_boundary",
+     "original": "if minutes >= 60 and HOURS not in suppress_set:",
+     "mutated": "if minutes > 60 and HOURS not in suppress_set:"
+    }
+   ]
   }
- ]
+ ],
+ "reveal_commit": [
+  "afb0e6f182b3b44447e65552452d400587469eae",
+  "2026-11-29T21:09:21-05:00",
+  "Reveal: commit sealed answer keys, benchmark builds and oracle self-checks"
+ ],
+ "seal_verify": {
+  "ok": true,
+  "output": "OK       humanize-4.17.0-hist             manifest_sha256\nOK       humanize-4.17.0-hist             sealed_tree_sha256\nOK       humanize-4.17.0-hist             work_tree_sha256\nOK       humanize-4.17.0-t1-s20261129     manifest_sha256\nOK       humanize-4.17.0-t1-s20261129     sealed_tree_sha256\nOK       humanize-4.17.0-t1-s20261129     work_tree_sha256\nOK       humanize-dev                     manifest_sha256\nOK       humanize-dev                     sealed_tree_sha256\nOK       humanize-dev                     work_tree_sha256\nseal verified"
+ }
 }
