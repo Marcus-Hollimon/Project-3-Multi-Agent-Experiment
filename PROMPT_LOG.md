@@ -679,3 +679,23 @@ This file is meant to become the data source for the project-timeline / contribu
 ### What Claude did
 
 - Nothing to change. Explained that the line has to be entered as a command to compact, and that the push of 06af149 is still waiting for the student's OK.
+
+---
+
+## Entry 029 — 2026-11-29 — Phase: 7 Site
+
+### Student prompt (verbatim)
+
+> push it. Source has been turned to github actions as well.
+
+### Student decisions (recorded as student contribution)
+
+- Approved pushing the site to GitHub; enabled GitHub Pages with Source: GitHub Actions.
+
+### What Claude did
+
+- Logged this entry, committed, and pushed main (site, data and Pages workflow) to origin. Checked the Pages workflow run and the live site.
+
+### Claude's response (summary)
+
+- Reported the push, the workflow result and the live site URL.
