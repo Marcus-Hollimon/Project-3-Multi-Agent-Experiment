@@ -812,3 +812,23 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Confirmed the final scorecard and asked whether to push.
+
+---
+
+## Entry 035 — 2026-11-30 — Phase: 8 Summative evaluation
+
+### Student prompt (verbatim)
+
+> Push it
+
+### Student decisions (recorded as student contribution)
+
+- Approved pushing the summative evaluation, clean controls and control review to GitHub.
+
+### What Claude did
+
+- Logged this entry, committed and pushed main. Checked the Pages deploy and the live Conclusions page.
+
+### Claude's response (summary)
+
+- Reported that the live site shows the final results.
