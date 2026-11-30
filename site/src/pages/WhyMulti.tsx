@@ -36,7 +36,7 @@ export default function WhyMulti() {
       title: "3 · Specialization", concept: "Specialized prompts and tools",
       claim: "Four specialist hunters (boundaries, logic, errors, state) should find more than one generalist.",
       held: m("multi-v2", "recall") > m("multi-v2-generalist", "recall"),
-      result: `Generalist hunters reached recall ${fmt(m("multi-v2-generalist", "recall"))} vs ${fmt(m("multi-v2", "recall"))} for specialists, at lower cost.`,
+      result: `Generalist hunters reached recall ${fmt(m("multi-v2-generalist", "recall"))} vs ${fmt(m("multi-v2", "recall"))} for specialists, at lower cost. The specialists overlapped: four read each part of the library, and two thirds of their candidates were duplicates (see Conclusions).`,
       chart: <MetricBars summary={s} systems={["multi-v2", "multi-v2-generalist"]} metric="recall" domain={[0, 1]} height={170} />,
     },
     {

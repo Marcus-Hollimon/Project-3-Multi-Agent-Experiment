@@ -1,13 +1,64 @@
 import { useState } from "react";
-import { Bar, BarChart, Legend as RLegend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, Legend as RLegend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { axis, grid, tooltipStyle } from "../components/charts";
 import { Loading, More, PageHead, Section, Stat, Stats, Toggle } from "../components/ui";
 import { benchLabel, ROLES, Run, STAGE_ROLE, SYSTEM_ORDER, SYSTEMS, useData, usd } from "../data";
 
 const STAGES = ["map", "hunt", "triage", "prove", "check", "single"];
 
+type Dev = { source: string; models: string[]; calls: number;
+  total: { input_tokens: number; output_tokens: number; cache_read_input_tokens: number; cache_creation_input_tokens: number };
+  compactions: { ts: string; pre_tokens: number | null; trigger: string }[];
+  prompts: { ts: string; entry: number | null; calls: number; output_tokens: number }[];
+  series: { ts: string; context: number; output: number }[] };
+const M = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${Math.round(v / 1e3)}k` : String(v));
+
+/** The Claude Code conversation that built the project (spec 04): context size per call, with the manual compactions. */
+function DevTokens({ d }: { d: Dev }) {
+  const series = d.series.map((x, i) => ({ i: i + 1, ...x }));
+  const marks = d.compactions.map((c) => series.find((x) => x.ts >= c.ts)?.i).filter((x): x is number => !!x);
+  const prompts = d.prompts.map((p) => ({ name: p.entry ? `#${p.entry}` : "·", ...p }));
+  return (
+    <Section title="Development: the Claude Code session that built this"
+      takeaway={`${d.calls} model calls produced ${M(d.total.output_tokens)} output tokens and re-read ${M(d.total.cache_read_input_tokens)} tokens of cached context. The context grew until the student compacted it, ${d.compactions.length} times.`}>
+      <Stats>
+        <Stat value={M(d.total.output_tokens)} label="Output tokens (development)" />
+        <Stat value={M(d.total.cache_read_input_tokens)} label="Cached context re-read" sub="each call re-reads the conversation so far" />
+        <Stat value={d.compactions.length} label="Manual compactions" sub="dashed lines below" />
+      </Stats>
+      <h3>Context size per call</h3>
+      <ResponsiveContainer width="100%" height={220}>
+        <LineChart data={series} margin={{ top: 10, right: 10, bottom: 0, left: 0 }}>
+          {grid}
+          <XAxis dataKey="i" tick={axis} label={{ value: "model call", position: "insideBottomRight", offset: -2, fill: "var(--muted)", fontSize: 11 }} />
+          <YAxis tick={axis} tickFormatter={M} />
+          <Tooltip {...tooltipStyle} labelFormatter={(i) => `call ${i} · ${series[(i as number) - 1]?.ts.replace("T", " ").slice(0, 16)} UTC`}
+            formatter={(v) => [M(v as number), "context tokens"]} />
+          {marks.map((x) => <ReferenceLine key={x} x={x} stroke="#e0525a" strokeDasharray="4 3" />)}
+          <Line dataKey="context" stroke="#4f7cff" dot={false} strokeWidth={1.5} isAnimationActive={false} />
+        </LineChart>
+      </ResponsiveContainer>
+      <h3>Output tokens per student prompt</h3>
+      <ResponsiveContainer width="100%" height={200}>
+        <BarChart data={prompts} margin={{ top: 10, right: 10, bottom: 0, left: 0 }}>
+          {grid}
+          <XAxis dataKey="name" tick={{ ...axis, fontSize: 10 }} interval="preserveStartEnd" />
+          <YAxis tick={axis} tickFormatter={M} />
+          <Tooltip {...tooltipStyle} formatter={(v, _n, p) => [`${M(v as number)} (${(p.payload as { calls: number }).calls} calls)`, "output tokens"]}
+            labelFormatter={(l) => (l === "·" ? "prompt not logged as its own entry" : `PROMPT_LOG entry ${String(l).slice(1)}`)} />
+          <Bar dataKey="output_tokens" fill="#22a699" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+        </BarChart>
+      </ResponsiveContainer>
+      <p className="small muted">From <code>results/dev_tokens.json</code>, written by <code>harness/dev_tokens.py</code> from the local
+        transcript ({d.source}; models: {d.models.join(", ")}). Only numbers are exported, no transcript text. Bars are labelled with
+        the matching prompt-log entry on the <a href="#/timeline">Timeline</a>.</p>
+    </Section>
+  );
+}
+
 export default function Tokens() {
   const runs = useData<Run[]>("runs");
+  const dev = useData<Dev>("dev_tokens");
   const [bench, setBench] = useState("");
   const [measure, setMeasure] = useState<"cost_usd" | "output_tokens">("cost_usd");
   if (!runs) return <Loading />;
@@ -69,8 +120,8 @@ export default function Tokens() {
             </table>
           </div>
         </More>
-        <p className="small muted">Development tokens (this conversation with Claude Code, which built the project) are not metered per prompt, so they are not shown; the prompt log is on the Timeline page.</p>
       </Section>
+      {dev && <DevTokens d={dev} />}
     </>
   );
 }

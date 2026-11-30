@@ -742,3 +742,29 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported that the reveal is public and the live site shows the answer key.
+
+---
+
+## Entry 032 — 2026-11-30 — Phase: 8 Summative evaluation
+
+### Student prompt (verbatim)
+
+> What's the final polish? Let's do it now. I will come back after reviewing the site and also email my teacher about the project to see if she's alright with it. It seems this is a good lesson that multi agent stuff is mostly unjustified, and the work has to genuinely 100% parallel, like each agent splitting off to do reasearch and do entirely different searches. If many are looking at the same thing in this case, it didn't do much better than just 1.
+
+### Student decisions (recorded as student contribution)
+
+- Do the summative evaluation polish now.
+- The student's conclusion: multi-agent work pays off only when the agents' work is genuinely separate (different searches or pieces); many agents looking at the same thing did little better than one. Quoted verbatim on the Conclusions page.
+
+### What Claude did
+
+- Checked the specs for what the summative phase still owed: a success-criteria check, the iteration stop record, development tokens (promised in spec 04, missing on the site) and the README (still said "design phase").
+- Tested the student's conclusion by script: `harness/overlap.py` scores every hunter's raw candidates against the revealed key. Tier 1: specialist hunters produced 56 candidates per run, 67% duplicates, each located bug named by 3.3 hunters; 2 generalists produced 19 candidates, 8% duplicates, and located about as many bugs (16.3 vs 16.7 of 20). The team located ~80% of bugs but proved 58%, so proving, not finding, was the bottleneck.
+- Wrote `harness/dev_tokens.py`: development-session tokens from the Claude Code transcript (438 calls, 456k output tokens, 68.8M cached tokens re-read, 5 manual compactions), numbers only.
+- Wrote `specs/SUMMATIVE.md` (criteria scorecard, the four reasons, overlap, lessons with the student's words, limitations, next steps). Found that clean-control runs were never made; marked that criterion "not measured" rather than running agents unasked.
+- Site: new Conclusions page; development tokens on the Tokens page; a "What we learned" section on Home; two new critiques; a sentence on overlap in Why Multi-Agent. Checked in the browser preview (no console errors, no sideways scroll at phone width).
+- Added 3 self-tests (90 total), recorded D-037 and D-038, the stop note in ITERATIONS, updated spec 04, spec 05, README and STATUS. Committed (not pushed).
+
+### Claude's response (summary)
+
+- Explained the polish, agreed with the conclusion and showed the overlap numbers that support it, with one caveat: context isolation was not tested, so the result covers a small library one agent can read whole. Asked about pushing and about running the clean controls.

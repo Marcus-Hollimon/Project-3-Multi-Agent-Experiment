@@ -32,6 +32,12 @@ const ITEMS: { q: string; a: string; link?: [string, string] }[] = [
   { q: "The no-prover comparison is scored differently.",
     a: "It has no proofs, so its claims can only be scored by location (file and function). That rule is generous to it. On tier 1 it still produced no false alarms, which weakens the project's original motivation, and we say so.",
     link: ["#/problem", "The Problem"] },
+  { q: "The spec promised clean-control runs. Where are they?",
+    a: "Not run, and the Conclusions page marks that criterion as not measured. The nearest evidence: on tier 1 none of the team's proofs failed on the original library, so none would have been an alarm on clean code. Running the unmodified library through the pipeline is the first item under “what we would do next”.",
+    link: ["#/conclusions", "Conclusions"] },
+  { q: "Four hunters on the same code was a weak team design.",
+    a: "It was the design the specialization argument predicted would win, and we tested it against the alternative before concluding: two generalist hunters on separate halves matched or beat eight to ten specialists. The overlap is measured by script against the answer key, not argued.",
+    link: ["#/conclusions", "Conclusions"] },
 ];
 
 export default function Critiques() {

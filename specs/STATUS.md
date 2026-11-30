@@ -1,7 +1,7 @@
 # STATUS — read this first after a compact or a clear
 
 **Last updated:** 2026-11-29
-**Current phase:** 3 — Harness, iterating on the dev fixture. Iteration 1 (prompts v2) is **kept**: recall 0.667 → 1.0 in 3 of 3 runs; precision mean 0.69 (0.33–1.0), with the drop driven by real pre-existing `inf` crashes in humanize, now labelled separately (D-030); about $1.48 per run. See `specs/ITERATIONS.md`. D-031 (student): the site shows precision both officially and excluding possible pre-existing bugs. **Single-agent baseline built (D-032); prompt v2 requires coverage (D-033, student).** 85 self-tests. Dev checks: `single-v1` found 3/3 for $0.22 but never opened `i18n.py`; `single-v2` (`runs/single-v2-humanize-dev-20261129-130451`) read all 5 modules, found 3/3, precision 1.0, $0.22, 79 s. The dev fixture cannot separate the systems. **Official team runs done (3/3, tier 1, 20 bugs):** recall 0.70 / 0.65 / 0.40 (mean 0.58), precision 0.93 / 1.0 / 1.0, 0 false positives, $1.87 / $2.47 / $1.74 (mean $2.03). Ablations built (D-034, `--generalist`, `--no-prover`, `harness/grade_claims.py`); 87 self-tests. **Official tier-1 runs complete** (15 runs: team, single, no-skeptic, generalist, no-prover; ×3 each), tabulated in `specs/RESULTS.md` by `harness/compare.py`. Headline: the single agent matches the team (recall 0.60 vs 0.58, 0 false positives each) at ~1/8 of the cost; no-prover made no false alarms; generalist ≥ specialists. **Tier 3 (historical, 8 bugs) done:** team recall 0.17 vs single 0.125 (overlapping ranges), team 0 false positives vs single 0.33, $1.53 vs $0.49. **React site built** (`site/`, 12 pages, D-035): data from `harness/build_site_data.py` (re-run it and commit `site/public/data` after any new run), preview with `.claude/launch.json` → `site-preview`, deploy workflow `.github/workflows/pages.yml`. **Site live** at https://marcus-hollimon.github.io/Project-3-Multi-Agent-Experiment/ (Pages enabled, Source: GitHub Actions; every push touching `site/**` redeploys). **Reveal done** (afb0e6f, D-036): sealed/, build/ and oracle self-checks committed; `seal.py --verify` passes on a fresh clone; the Benchmark page shows the answer key and per-bug results, summarized in `specs/RESULTS.md`. **Next:** summative evaluation polish.
+**Current phase:** 8 — Summative evaluation done (2026-11-30, D-037/D-038, `specs/SUMMATIVE.md`, site page Conclusions). All official runs, the reveal and the site are complete. Earlier detail is in the Done list, `specs/RESULTS.md` and `specs/ITERATIONS.md`. **Headline:** proofs gave the team 0 false positives on tier 1, but one agent tied it on recall (0.60 vs 0.58) at ~1/9 of the cost; specialist hunters duplicated each other (67% of candidates), and 2 generalists located as many bugs. Development tokens are on the Tokens page (`harness/dev_tokens.py`). **Open:** the clean-control criterion was never run (marked "not measured"); running it costs agent runs and needs the student's OK. **Next:** the student reviews the site and checks with the teacher; then any fixes they ask for.
 
 ## Resume brief (context that isn't written down anywhere else)
 - **Student:** Marcus Hollimon (GitHub `Marcus-Hollimon`). Repo: https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment (public, branch `main`, pushes work without a prompt). Commit identity is set per repo to the noreply email.
@@ -16,7 +16,7 @@
 - **Survey clones** were in the session scratchpad (temporary). humanize 4.17.0 is now vendored in `benchmark/vendor/` (D-018). Historical-bug mining needs the full git history: `git clone --filter=blob:none https://github.com/python-humanize/humanize` into a scratch folder, then `benchmark/historical.py --repo <clone>` (rebuild takes ~2 min; the output is deterministic given the tag).
 - **Project venv:** `.venv\Scripts\python.exe` has pytest 9.2 + freezegun only (humanize deliberately NOT installed; tests use `PYTHONPATH=<copy>/src`).
 - **Injector facts:** 253 candidate sites in 25 of humanize's 37 functions, so one-bug-per-function caps a variant near 20–25 bugs. ~4 s per candidate. Spread over seeds 1-5 is in `benchmark/spread.json`. Avoid printing `sealed/` contents into the conversation; use `build/<id>/summary.json` (location-free).
-- **Last exchange:** PROMPT_LOG entry 031. The next entry is 032.
+- **Last exchange:** PROMPT_LOG entry 032. The next entry is 033.
 
 ## Done
 - Project chosen: proof-backed bug hunt (D-005)
@@ -38,10 +38,10 @@
 - [x] 1 Specs drafted
 - [x] 1 Specs approved by student
 - [x] 2 Benchmark built and sealed
-- [ ] 3 Harness and grader, with self-tests passing (all built; first live dry run done; iterating prompts on the dev fixture)
-- [ ] 4 Agents v1 and the first evaluated run
-- [ ] 5 Iterations
-- [ ] 6 Baseline and ablations
+- [x] 3 Harness and grader, with self-tests passing (all built; first live dry run done; iterating prompts on the dev fixture)
+- [x] 4 Agents v1 and the first evaluated run
+- [x] 5 Iterations
+- [x] 6 Baseline and ablations
 - [x] 7 Site live on GitHub Pages
 - [x] 7 Reveal: answer key committed and seal verified
-- [ ] 8 Summative evaluation
+- [x] 8 Summative evaluation

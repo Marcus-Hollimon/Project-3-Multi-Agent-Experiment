@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import compare  # noqa: E402
+import overlap  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "public" / "data"
@@ -249,6 +250,10 @@ def main() -> int:
     write("agents.json", agents())
     write("iterations.json", iterations())
     write("validation.json", validation(a.skip_tests))
+    overlap.main()   # hunter overlap, scored against the revealed key (D-037)
+    write("overlap.json", j(ROOT / "results" / "overlap.json"))
+    # development tokens: results/dev_tokens.json is made by harness/dev_tokens.py from the local transcript (D-038)
+    write("dev_tokens.json", j(ROOT / "results" / "dev_tokens.json"))
     write("meta.json", {"built_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "git_commit": git("rev-parse", "HEAD"),
                         "repo": REPO_URL})
     return 0

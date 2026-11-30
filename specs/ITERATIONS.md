@@ -76,3 +76,7 @@ Tuning uses only the **dev fixture** (`humanize-dev`, 3 bugs). The official benc
   - The grader is right not to credit it, because a proof must pass on the original (D-024).
   - But its reason label `broken_test` is misleading here: the test isn't broken, the bug is pre-existing.
   - The skeptic can't tell planted from pre-existing bugs by design. **Resolved by D-030 (student):** such findings are now labelled `fails_on_original` / `possible_preexisting` and listed separately. The v1 run was re-labelled into `grade.relabel-D030.json`.
+
+## Stopping (spec 04 stop rule)
+
+Tuning stopped after iteration 1 (v2 kept). The dev fixture was saturated: recall 1.0 in 3 of 3 v2 runs, so it could no longer show a gain, and the official benchmarks could not be used for tuning. So the stop was neither "success criteria met" on the official benchmark nor "two iterations without gain"; it was "no measurable signal left on the tuning set". Recorded in `specs/SUMMATIVE.md`, section 1.

@@ -1,0 +1,1239 @@
+{
+ "rule": "candidate names a planted bug's file + function (grade.bug_locations)",
+ "benchmarks": {
+  "humanize-4.17.0-hist": {
+   "multi-v2": {
+    "runs": [
+     {
+      "run": "multi-v2-humanize-4.17.0-hist-20261129-201616",
+      "hunters": 4,
+      "candidates": 6,
+      "triaged": 5,
+      "duplicate_share": 0.1667,
+      "bugs_planted": 8,
+      "bugs_located": 2,
+      "hunters_per_located_bug": 1.5,
+      "bugs_named_by_one_hunter": 1,
+      "named_by": {
+       "HIST-002": [
+        "hunter-errors-s1"
+       ],
+       "HIST-003": [
+        "hunter-generalist-s1",
+        "hunter-state-s1"
+       ]
+      }
+     },
+     {
+      "run": "multi-v2-humanize-4.17.0-hist-20261129-202114",
+      "hunters": 2,
+      "candidates": 4,
+      "triaged": 3,
+      "duplicate_share": 0.0,
+      "bugs_planted": 8,
+      "bugs_located": 2,
+      "hunters_per_located_bug": 1,
+      "bugs_named_by_one_hunter": 2,
+      "named_by": {
+       "HIST-003": [
+        "hunter-boundary-s1"
+       ],
+       "HIST-005": [
+        "hunter-boundary-s1"
+       ]
+      }
+     },
+     {
+      "run": "multi-v2-humanize-4.17.0-hist-20261129-202612",
+      "hunters": 1,
+      "candidates": 3,
+      "triaged": 2,
+      "duplicate_share": 0.0,
+      "bugs_planted": 8,
+      "bugs_located": 3,
+      "hunters_per_located_bug": 1,
+      "bugs_named_by_one_hunter": 3,
+      "named_by": {
+       "HIST-002": [
+        "hunter-errors-s1"
+       ],
+       "HIST-005": [
+        "hunter-errors-s1"
+       ],
+       "HIST-007": [
+        "hunter-errors-s1"
+       ]
+      }
+     }
+    ],
+    "mean": {
+     "hunters": 2.333,
+     "candidates": 4.333,
+     "triaged": 3.333,
+     "duplicate_share": 0.056,
+     "bugs_located": 2.333,
+     "hunters_per_located_bug": 1.167,
+     "bugs_named_by_one_hunter": 2
+    }
+   }
+  },
+  "humanize-4.17.0-t1-s20261129": {
+   "multi-v2-generalist": {
+    "runs": [
+     {
+      "run": "multi-v2-generalist-humanize-4.17.0-t1-s20261129-20261129-194309",
+      "hunters": 2,
+      "candidates": 20,
+      "triaged": 15,
+      "duplicate_share": 0.15,
+      "bugs_planted": 20,
+      "bugs_located": 16,
+      "hunters_per_located_bug": 1,
+      "bugs_named_by_one_hunter": 16,
+      "named_by": {
+       "INJ-001": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-002": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-003": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-004": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-006": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-007": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-008": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-011": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-013": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-014": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-015": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-016": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-017": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-018": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-019": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-020": [
+        "hunter-generalist-s2"
+       ]
+      }
+     },
+     {
+      "run": "multi-v2-generalist-humanize-4.17.0-t1-s20261129-20261129-194822",
+      "hunters": 2,
+      "candidates": 20,
+      "triaged": 17,
+      "duplicate_share": 0.1,
+      "bugs_planted": 20,
+      "bugs_located": 17,
+      "hunters_per_located_bug": 1,
+      "bugs_named_by_one_hunter": 17,
+      "named_by": {
+       "INJ-001": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-002": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-003": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-004": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-006": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-007": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-008": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-009": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-010": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-011": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-013": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-015": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-016": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-017": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-018": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-019": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-020": [
+        "hunter-generalist-s2"
+       ]
+      }
+     },
+     {
+      "run": "multi-v2-generalist-humanize-4.17.0-t1-s20261129-20261129-195406",
+      "hunters": 2,
+      "candidates": 17,
+      "triaged": 17,
+      "duplicate_share": 0.0,
+      "bugs_planted": 20,
+      "bugs_located": 16,
+      "hunters_per_located_bug": 1,
+      "bugs_named_by_one_hunter": 16,
+      "named_by": {
+       "INJ-001": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-002": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-003": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-004": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-006": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-007": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-008": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-009": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-010": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-013": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-015": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-016": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-017": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-018": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-019": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-020": [
+        "hunter-generalist-s2"
+       ]
+      }
+     }
+    ],
+    "mean": {
+     "hunters": 2,
+     "candidates": 19,
+     "triaged": 16.333,
+     "duplicate_share": 0.083,
+     "bugs_located": 16.333,
+     "hunters_per_located_bug": 1,
+     "bugs_named_by_one_hunter": 16.333
+    }
+   },
+   "multi-v2": {
+    "runs": [
+     {
+      "run": "multi-v2-humanize-4.17.0-t1-s20261129-20261129-130856",
+      "hunters": 8,
+      "candidates": 43,
+      "triaged": 15,
+      "duplicate_share": 0.5814,
+      "bugs_planted": 20,
+      "bugs_located": 16,
+      "hunters_per_located_bug": 2.562,
+      "bugs_named_by_one_hunter": 3,
+      "named_by": {
+       "INJ-001": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-002": [
+        "hunter-errors-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-003": [
+        "hunter-errors-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-004": [
+        "hunter-boundary-s1"
+       ],
+       "INJ-006": [
+        "hunter-errors-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-007": [
+        "hunter-boundary-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-008": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-010": [
+        "hunter-state-s1"
+       ],
+       "INJ-011": [
+        "hunter-errors-s2"
+       ],
+       "INJ-013": [
+        "hunter-boundary-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-015": [
+        "hunter-errors-s2",
+        "hunter-logic-s2"
+       ],
+       "INJ-016": [
+        "hunter-boundary-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-017": [
+        "hunter-errors-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-018": [
+        "hunter-errors-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-019": [
+        "hunter-boundary-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-020": [
+        "hunter-errors-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ]
+      }
+     },
+     {
+      "run": "multi-v2-humanize-4.17.0-t1-s20261129-20261129-131713",
+      "hunters": 10,
+      "candidates": 64,
+      "triaged": 16,
+      "duplicate_share": 0.7188,
+      "bugs_planted": 20,
+      "bugs_located": 17,
+      "hunters_per_located_bug": 3.765,
+      "bugs_named_by_one_hunter": 0,
+      "named_by": {
+       "INJ-001": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-002": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-003": [
+        "hunter-boundary-s2",
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-004": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-005": [
+        "hunter-generalist-s1",
+        "hunter-logic-s1"
+       ],
+       "INJ-006": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-007": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-008": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-010": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1"
+       ],
+       "INJ-011": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2"
+       ],
+       "INJ-013": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-015": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-016": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2"
+       ],
+       "INJ-017": [
+        "hunter-boundary-s2",
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-018": [
+        "hunter-boundary-s2",
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-019": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-020": [
+        "hunter-errors-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ]
+      }
+     },
+     {
+      "run": "multi-v2-humanize-4.17.0-t1-s20261129-20261129-132505",
+      "hunters": 10,
+      "candidates": 61,
+      "triaged": 17,
+      "duplicate_share": 0.7049,
+      "bugs_planted": 20,
+      "bugs_located": 17,
+      "hunters_per_located_bug": 3.471,
+      "bugs_named_by_one_hunter": 2,
+      "named_by": {
+       "INJ-001": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-002": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-003": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-004": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1"
+       ],
+       "INJ-006": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-007": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-008": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-009": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-010": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1"
+       ],
+       "INJ-011": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-013": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2"
+       ],
+       "INJ-015": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-016": [
+        "hunter-boundary-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-017": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-018": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-019": [
+        "hunter-boundary-s2",
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-020": [
+        "hunter-generalist-s2",
+        "hunter-state-s2"
+       ]
+      }
+     }
+    ],
+    "mean": {
+     "hunters": 9.333,
+     "candidates": 56,
+     "triaged": 16,
+     "duplicate_share": 0.668,
+     "bugs_located": 16.667,
+     "hunters_per_located_bug": 3.266,
+     "bugs_named_by_one_hunter": 1.667
+    }
+   },
+   "multi-v2-no-prover": {
+    "runs": [
+     {
+      "run": "multi-v2-no-prover-humanize-4.17.0-t1-s20261129-20261129-200037",
+      "hunters": 10,
+      "candidates": 55,
+      "triaged": 14,
+      "duplicate_share": 0.7273,
+      "bugs_planted": 20,
+      "bugs_located": 14,
+      "hunters_per_located_bug": 3.786,
+      "bugs_named_by_one_hunter": 0,
+      "named_by": {
+       "INJ-001": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-002": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-003": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-004": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-006": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-007": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1"
+       ],
+       "INJ-008": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-013": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-015": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-016": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2"
+       ],
+       "INJ-017": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-018": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-019": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-020": [
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ]
+      }
+     },
+     {
+      "run": "multi-v2-no-prover-humanize-4.17.0-t1-s20261129-20261129-200409",
+      "hunters": 10,
+      "candidates": 59,
+      "triaged": 16,
+      "duplicate_share": 0.7119,
+      "bugs_planted": 20,
+      "bugs_located": 16,
+      "hunters_per_located_bug": 3.562,
+      "bugs_named_by_one_hunter": 1,
+      "named_by": {
+       "INJ-001": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-002": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2"
+       ],
+       "INJ-003": [
+        "hunter-boundary-s2",
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-004": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-006": [
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-007": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-008": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-010": [
+        "hunter-errors-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-011": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-013": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-015": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-016": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-017": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-018": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-019": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-020": [
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ]
+      }
+     },
+     {
+      "run": "multi-v2-no-prover-humanize-4.17.0-t1-s20261129-20261129-200852",
+      "hunters": 10,
+      "candidates": 64,
+      "triaged": 17,
+      "duplicate_share": 0.7344,
+      "bugs_planted": 20,
+      "bugs_located": 16,
+      "hunters_per_located_bug": 3.75,
+      "bugs_named_by_one_hunter": 1,
+      "named_by": {
+       "INJ-001": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-002": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2"
+       ],
+       "INJ-003": [
+        "hunter-boundary-s2",
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-004": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-006": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-007": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1"
+       ],
+       "INJ-008": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-010": [
+        "hunter-generalist-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-011": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-013": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-015": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-016": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-017": [
+        "hunter-boundary-s2",
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-018": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-019": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-020": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ]
+      }
+     }
+    ],
+    "mean": {
+     "hunters": 10,
+     "candidates": 59.333,
+     "triaged": 15.667,
+     "duplicate_share": 0.725,
+     "bugs_located": 15.333,
+     "hunters_per_located_bug": 3.699,
+     "bugs_named_by_one_hunter": 0.667
+    }
+   },
+   "multi-v2-no-skeptic": {
+    "runs": [
+     {
+      "run": "multi-v2-no-skeptic-humanize-4.17.0-t1-s20261129-20261129-192529",
+      "hunters": 10,
+      "candidates": 59,
+      "triaged": 16,
+      "duplicate_share": 0.6441,
+      "bugs_planted": 20,
+      "bugs_located": 17,
+      "hunters_per_located_bug": 3.412,
+      "bugs_named_by_one_hunter": 3,
+      "named_by": {
+       "INJ-001": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-002": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2"
+       ],
+       "INJ-003": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-004": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1"
+       ],
+       "INJ-005": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-006": [
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-007": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-008": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-010": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-011": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-013": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-015": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-016": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-017": [
+        "hunter-boundary-s2",
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-018": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-019": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-020": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-state-s2"
+       ]
+      }
+     },
+     {
+      "run": "multi-v2-no-skeptic-humanize-4.17.0-t1-s20261129-20261129-193055",
+      "hunters": 10,
+      "candidates": 60,
+      "triaged": 15,
+      "duplicate_share": 0.6167,
+      "bugs_planted": 20,
+      "bugs_located": 18,
+      "hunters_per_located_bug": 3.278,
+      "bugs_named_by_one_hunter": 4,
+      "named_by": {
+       "INJ-001": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-002": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2"
+       ],
+       "INJ-003": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2"
+       ],
+       "INJ-004": [
+        "hunter-generalist-s1"
+       ],
+       "INJ-006": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-007": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1"
+       ],
+       "INJ-008": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-009": [
+        "hunter-state-s1"
+       ],
+       "INJ-010": [
+        "hunter-errors-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-011": [
+        "hunter-generalist-s2"
+       ],
+       "INJ-013": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-014": [
+        "hunter-errors-s2"
+       ],
+       "INJ-015": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-016": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-017": [
+        "hunter-boundary-s2",
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-018": [
+        "hunter-boundary-s2",
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-019": [
+        "hunter-boundary-s2",
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-020": [
+        "hunter-errors-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ]
+      }
+     },
+     {
+      "run": "multi-v2-no-skeptic-humanize-4.17.0-t1-s20261129-20261129-193716",
+      "hunters": 10,
+      "candidates": 59,
+      "triaged": 17,
+      "duplicate_share": 0.7119,
+      "bugs_planted": 20,
+      "bugs_located": 15,
+      "hunters_per_located_bug": 3.867,
+      "bugs_named_by_one_hunter": 0,
+      "named_by": {
+       "INJ-001": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-002": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-003": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-004": [
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-006": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-007": [
+        "hunter-boundary-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-008": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1",
+        "hunter-logic-s1",
+        "hunter-state-s1"
+       ],
+       "INJ-010": [
+        "hunter-boundary-s1",
+        "hunter-errors-s1",
+        "hunter-generalist-s1"
+       ],
+       "INJ-013": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2"
+       ],
+       "INJ-015": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-016": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-017": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-018": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-019": [
+        "hunter-boundary-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ],
+       "INJ-020": [
+        "hunter-errors-s2",
+        "hunter-generalist-s2",
+        "hunter-logic-s2",
+        "hunter-state-s2"
+       ]
+      }
+     }
+    ],
+    "mean": {
+     "hunters": 10,
+     "candidates": 59.333,
+     "triaged": 16,
+     "duplicate_share": 0.658,
+     "bugs_located": 16.667,
+     "hunters_per_located_bug": 3.519,
+     "bugs_named_by_one_hunter": 2.333
+    }
+   }
+  }
+ }
+}

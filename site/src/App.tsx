@@ -10,6 +10,7 @@ import Results from "./pages/Results";
 import Iterations from "./pages/Iterations";
 import Validation from "./pages/Validation";
 import Critiques from "./pages/Critiques";
+import Conclusions from "./pages/Conclusions";
 import Timeline from "./pages/Timeline";
 import Tokens from "./pages/Tokens";
 
@@ -24,6 +25,7 @@ const PAGES = [
   { path: "iterations", label: "Iterations", el: Iterations },
   { path: "validation", label: "Validation", el: Validation },
   { path: "critiques", label: "Critiques", el: Critiques },
+  { path: "conclusions", label: "Conclusions", el: Conclusions },
   { path: "timeline", label: "Timeline", el: Timeline },
   { path: "tokens", label: "Tokens", el: Tokens },
 ];

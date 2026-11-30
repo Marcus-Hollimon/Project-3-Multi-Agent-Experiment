@@ -322,5 +322,23 @@
   "decision": "**The reveal and the answer key on the site.** After the official runs, `benchmark/sealed/`, `benchmark/build/` and `runs/_checks/oracle-*` are committed (afb0e6f) and the seal verified from a fresh clone. `build_site_data.py` now adds the reveal commit, a fresh `seal.py --verify` result and, per benchmark, the answer key with how many official runs of each system proved each bug (from each graded run's `found_bug_ids`, over the same run set as `compare.py`). The no-prover ablation has no column, because it proves nothing and its location hits are not attributed to a bug",
   "options": "Publish key only / key plus per-bug results",
   "reason": "A skeptic can now check every grade against the key, and the per-bug table shows where systems differ, which the averages hide"
+ },
+ {
+  "id": "D-037",
+  "date": "2026-11-30",
+  "who": "Claude (student's conclusion)",
+  "student": false,
+  "decision": "**Summative evaluation and hunter-overlap measurement.** `harness/overlap.py` scores every hunter's raw candidates in the official team runs against the revealed key with the grader's location rule, and counts duplicates (candidates the triager merged) and distinct hunters per located bug. Written up in `specs/SUMMATIVE.md` and a new site page, **Conclusions**, which shows the success criteria against measured results (clean controls marked \"not measured\": none were run) and quotes the student's conclusion verbatim",
+  "options": "Leave the conclusion as prose / measure why the team tied",
+  "reason": "The student concluded that agents only pay off when their work is truly separate (PROMPT_LOG 032). The overlap numbers test that by script: 67% of specialist candidates were duplicates, while 2 generalists located as many bugs"
+ },
+ {
+  "id": "D-038",
+  "date": "2026-11-30",
+  "who": "Claude",
+  "student": false,
+  "decision": "**Development tokens from the transcript.** `harness/dev_tokens.py` reads the largest Claude Code transcript for this project (the development conversation), counts each API call once (deduplicated by message id), records the manual compactions and assigns calls to student prompts matched to PROMPT_LOG by verbatim text. Output is numbers, timestamps and entry numbers only; it is committed as `results/dev_tokens.json` because CI cannot read local transcripts",
+  "options": "Leave development tokens off the site / report from the transcript",
+  "reason": "Spec 04 promised development tokens with compactions marked; the site previously said they were not available"
  }
 ]

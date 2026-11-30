@@ -37,7 +37,7 @@ Likely early weaknesses (predictions to check, not assumptions): duplicate candi
 - Every agent call writes `usage.json`: input, output, cache-read and cache-write tokens, cost if the runner reports it, wall-clock time, model, agent role.
 - The orchestrator also logs its own overhead (normally zero tokens, since it is code).
 - Per-run totals are broken down by **stage** (map, hunt, triage, prove, check, report).
-- **Development-side tokens** (this Claude Code session building the project) are tracked separately with a script that reads the Claude Code transcript files. They are reported on the site's Tokens page, next to experiment tokens, with the effect of compactions marked.
+- **Development-side tokens** (this Claude Code session building the project) are tracked separately with a script that reads the Claude Code transcript files. They are reported on the site's Tokens page, next to experiment tokens, with the effect of compactions marked. **Implemented (D-038):** `harness/dev_tokens.py` reads the main conversation's transcript and writes `results/dev_tokens.json` (numbers only); subagents and the harness's sign-in checks are excluded.
 
 ## Budgets (protect the student's usage limits)
 - Each run has a hard token cap enforced by the orchestrator. Hitting it ends the run and marks it `status: complete, truncated: true`.

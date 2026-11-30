@@ -34,6 +34,7 @@ What that means in practice:
 | **Iterations** | Timeline of weakness → change → before/after metrics | REFINE / ITERATE |
 | **Validation** | Harness self-tests (grader fixtures, leak check) with pass/fail, plus CI run links | "Who checks the checker?" |
 | **Critiques** | Anticipated objections and our responses, with links to evidence | SUMMATIVE EVALUATION |
+| **Conclusions** | Success criteria vs measured, hunter overlap (D-037), the student's lesson, limitations, next steps (added 2026-11-30) | SUMMATIVE EVALUATION |
 | **Timeline & Contributions** | Every prompt (verbatim) and Claude's response summary, filterable; student decisions highlighted vs Claude's work | Project 2 item 3 |
 | **Tokens** | Experiment tokens by system, stage and agent; development tokens over time with compactions marked | Project 2 item 4, and the cost of multi-agent |
 

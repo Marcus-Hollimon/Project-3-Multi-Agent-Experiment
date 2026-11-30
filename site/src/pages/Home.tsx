@@ -57,6 +57,12 @@ export default function Home() {
         <p className="small muted">Details on the <a href="#/results">Results</a> page.</p>
       </Section>
 
+      <Section title="What we learned" takeaway={<>Extra agents only pay off when each one does genuinely different work. Our
+          specialist hunters mostly read the same code and repeated each other; two generalists on separate halves did as well.</>}>
+        <p className="small" style={{ margin: 0 }}>Success criteria, the overlap measurement and the lessons are on the{" "}
+          <a href="#/conclusions">Conclusions</a> page.</p>
+      </Section>
+
       <Section title="Check it yourself" takeaway="Three commands re-grade a run from the committed data, with no AI involved.">
         <div className="cmd">git clone {meta?.repo ?? "<repo>"}{"\n"}cd Project-3-Multi-Agent-Experiment</div>
         <div className="cmd">python benchmark/seal.py --verify        # the answer key matches the seal committed before the runs</div>

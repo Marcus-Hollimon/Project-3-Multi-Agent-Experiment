@@ -268,5 +268,23 @@
   "decisions": "- Reveal the answer key now that all official runs are done.",
   "did": "- Ran `benchmark/seal.py --verify` on the working copy: all 9 hashes match.\n- Removed the reveal entries from `.gitignore` and committed `benchmark/sealed/`, `benchmark/build/` and `runs/_checks/oracle-*` (afb0e6f). Cloned the repository fresh and ran `seal.py --verify` there: passed, so the committed bytes match `SEAL.txt` from 9a6aa8a (committed before the first agent run).\n- Extended `harness/build_site_data.py` to add the reveal commit, a fresh seal check and each benchmark's answer key with per-system counts of runs that proved each bug. Added the answer-key table and reveal note to the Benchmark page; updated the Validation page note. Checked it in the browser preview (no console errors, no sideways scroll at phone width).\n- Recorded D-036; added the per-bug results to `specs/RESULTS.md`, the reveal note to spec 02, and updated STATUS. Committed and pushed.",
   "response": "- Reported the verified reveal and the per-bug picture: tier 1 has 2 bugs nobody found and 5 found only by a team variant (none only by the single agent); tier 3 has 4 historical bugs nobody found."
+ },
+ {
+  "n": 31,
+  "date": "2026-11-30",
+  "phase": "7 Reveal",
+  "prompt": "Push it",
+  "decisions": "- Approved pushing the reveal (afb0e6f, 8364ccd) to GitHub.",
+  "did": "- Logged this entry, committed and pushed main. Checked the Pages deploy and the live Benchmark page.",
+  "response": "- Reported that the reveal is public and the live site shows the answer key."
+ },
+ {
+  "n": 32,
+  "date": "2026-11-30",
+  "phase": "8 Summative evaluation",
+  "prompt": "What's the final polish? Let's do it now. I will come back after reviewing the site and also email my teacher about the project to see if she's alright with it. It seems this is a good lesson that multi agent stuff is mostly unjustified, and the work has to genuinely 100% parallel, like each agent splitting off to do reasearch and do entirely different searches. If many are looking at the same thing in this case, it didn't do much better than just 1.",
+  "decisions": "- Do the summative evaluation polish now.\n- The student's conclusion: multi-agent work pays off only when the agents' work is genuinely separate (different searches or pieces); many agents looking at the same thing did little better than one. Quoted verbatim on the Conclusions page.",
+  "did": "- Checked the specs for what the summative phase still owed: a success-criteria check, the iteration stop record, development tokens (promised in spec 04, missing on the site) and the README (still said \"design phase\").\n- Tested the student's conclusion by script: `harness/overlap.py` scores every hunter's raw candidates against the revealed key. Tier 1: specialist hunters produced 56 candidates per run, 67% duplicates, each located bug named by 3.3 hunters; 2 generalists produced 19 candidates, 8% duplicates, and located about as many bugs (16.3 vs 16.7 of 20). The team located ~80% of bugs but proved 58%, so proving, not finding, was the bottleneck.\n- Wrote `harness/dev_tokens.py`: development-session tokens from the Claude Code transcript (438 calls, 456k output tokens, 68.8M cached tokens re-read, 5 manual compactions), numbers only.\n- Wrote `specs/SUMMATIVE.md` (criteria scorecard, the four reasons, overlap, lessons with the student's words, limitations, next steps). Found that clean-control runs were never made; marked that criterion \"not measured\" rather than running agents unasked.\n- Site: new Conclusions page; development tokens on the Tokens page; a \"What we learned\" section on Home; two new critiques; a sentence on overlap in Why Multi-Agent. Checked in the browser preview (no console errors, no sideways scroll at phone width).\n- Added 3 self-tests (90 total), recorded D-037 and D-038, the stop note in ITERATIONS, updated spec 04, spec 05, README and STATUS. Committed (not pushed).",
+  "response": "- Explained the polish, agreed with the conclusion and showed the overlap numbers that support it, with one caveat: context isolation was not tested, so the result covers a small library one agent can read whole. Asked about pushing and about running the clean controls."
  }
 ]

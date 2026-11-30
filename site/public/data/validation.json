@@ -1,18 +1,18 @@
 {
- "ran_at": "2026-11-29T21:13:16",
- "git_commit": "afb0e6f182b3b44447e65552452d400587469eae",
- "seconds": 56.4,
+ "ran_at": "2026-11-30T09:44:25",
+ "git_commit": "ea2f69dbaec34568db16b1d8213b0acbe1e4a89e",
+ "seconds": 55.8,
  "tests": [
   {
    "file": "harness/tests/test_grade.py",
    "name": "test_verdicts[TP1-TRUE_POSITIVE-BUG-1]",
-   "seconds": 2.79,
+   "seconds": 2.736,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_grade.py",
    "name": "test_verdicts[TP2-TRUE_POSITIVE-BUG-2]",
-   "seconds": 0.001,
+   "seconds": 0.0,
    "outcome": "passed"
   },
   {
@@ -36,7 +36,7 @@
   {
    "file": "harness/tests/test_grade.py",
    "name": "test_verdicts[IMPORT-INVALID_PROOF-None]",
-   "seconds": 0.0,
+   "seconds": 0.001,
    "outcome": "passed"
   },
   {
@@ -102,13 +102,13 @@
   {
    "file": "harness/tests/test_grade.py",
    "name": "test_control_run",
-   "seconds": 1.148,
+   "seconds": 1.157,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_grade.py",
    "name": "test_hanging_proof_does_not_sink_the_others",
-   "seconds": 28.608,
+   "seconds": 28.659,
    "outcome": "passed"
   },
   {
@@ -132,19 +132,19 @@
   {
    "file": "harness/tests/test_grade.py",
    "name": "test_real_agent_workspaces_have_no_leaks[humanize-4.17.0-hist]",
-   "seconds": 0.034,
+   "seconds": 0.033,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_grade.py",
    "name": "test_real_agent_workspaces_have_no_leaks[humanize-4.17.0-t1-s20261129]",
-   "seconds": 0.032,
+   "seconds": 0.031,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_grade.py",
    "name": "test_real_agent_workspaces_have_no_leaks[humanize-dev]",
-   "seconds": 0.038,
+   "seconds": 0.031,
    "outcome": "passed"
   },
   {
@@ -192,7 +192,7 @@
   {
    "file": "harness/tests/test_guard.py",
    "name": "test_allowed[Bash-inp7]",
-   "seconds": 0.002,
+   "seconds": 0.003,
    "outcome": "passed"
   },
   {
@@ -210,7 +210,7 @@
   {
    "file": "harness/tests/test_guard.py",
    "name": "test_denied[Read-inp0]",
-   "seconds": 0.003,
+   "seconds": 0.005,
    "outcome": "passed"
   },
   {
@@ -222,7 +222,7 @@
   {
    "file": "harness/tests/test_guard.py",
    "name": "test_denied[Glob-inp2]",
-   "seconds": 0.003,
+   "seconds": 0.002,
    "outcome": "passed"
   },
   {
@@ -264,7 +264,7 @@
   {
    "file": "harness/tests/test_guard.py",
    "name": "test_denied[Bash-inp9]",
-   "seconds": 0.003,
+   "seconds": 0.002,
    "outcome": "passed"
   },
   {
@@ -288,7 +288,7 @@
   {
    "file": "harness/tests/test_guard.py",
    "name": "test_denied[Bash-inp13]",
-   "seconds": 0.003,
+   "seconds": 0.002,
    "outcome": "passed"
   },
   {
@@ -300,19 +300,19 @@
   {
    "file": "harness/tests/test_guard.py",
    "name": "test_denied[Bash-inp15]",
-   "seconds": 0.002,
+   "seconds": 0.003,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_guard.py",
    "name": "test_denied[Bash-inp16]",
-   "seconds": 0.002,
+   "seconds": 0.003,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_guard.py",
    "name": "test_denied[Bash-inp17]",
-   "seconds": 0.002,
+   "seconds": 0.003,
    "outcome": "passed"
   },
   {
@@ -324,55 +324,55 @@
   {
    "file": "harness/tests/test_guard.py",
    "name": "test_denied[Bash-inp19]",
-   "seconds": 0.002,
+   "seconds": 0.003,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_guard.py",
    "name": "test_denied[Bash-inp20]",
-   "seconds": 0.002,
+   "seconds": 0.003,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_guard.py",
    "name": "test_own_tool_results_readable_only_for_this_workspace",
-   "seconds": 0.006,
+   "seconds": 0.007,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_guard.py",
    "name": "test_absolute_path_inside_workspace_is_fine",
-   "seconds": 0.004,
+   "seconds": 0.005,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_guard.py",
    "name": "test_hook_process_denies_and_logs",
-   "seconds": 0.27,
+   "seconds": 0.293,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_orchestrate.py",
    "name": "test_full_pipeline_then_grade",
-   "seconds": 5.549,
+   "seconds": 5.514,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_orchestrate.py",
    "name": "test_budget_cap_truncates",
-   "seconds": 0.389,
+   "seconds": 0.391,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_orchestrate.py",
    "name": "test_runs_are_append_only",
-   "seconds": 3.035,
+   "seconds": 2.918,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_orchestrate.py",
    "name": "test_no_skeptic_ablation",
-   "seconds": 2.804,
+   "seconds": 2.748,
    "outcome": "passed"
   },
   {
@@ -384,37 +384,37 @@
   {
    "file": "harness/tests/test_orchestrate.py",
    "name": "test_no_prover_ablation_reports_claims_and_scores_them_by_location",
-   "seconds": 0.332,
+   "seconds": 0.322,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_orchestrate.py",
    "name": "test_generalist_ablation_one_hunter_per_shard_with_the_same_allowance",
-   "seconds": 2.984,
+   "seconds": 2.898,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_single.py",
    "name": "test_single_run_prechecks_and_grades",
-   "seconds": 5.104,
+   "seconds": 4.961,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_single.py",
    "name": "test_test_file_outside_workspace_is_not_used",
-   "seconds": 0.28,
+   "seconds": 0.287,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_single.py",
    "name": "test_invalid_output_gets_one_repair_with_remaining_budget_then_salvage",
-   "seconds": 1.501,
+   "seconds": 1.483,
    "outcome": "passed"
   },
   {
    "file": "harness/tests/test_single.py",
    "name": "test_reference_cost_uses_complete_untruncated_runs_only",
-   "seconds": 0.038,
+   "seconds": 0.037,
    "outcome": "passed"
   },
   {
@@ -424,9 +424,27 @@
    "outcome": "passed"
   },
   {
+   "file": "harness/tests/test_summative.py",
+   "name": "test_overlap_counts_duplicates_and_hunters_per_bug",
+   "seconds": 0.005,
+   "outcome": "passed"
+  },
+  {
+   "file": "harness/tests/test_summative.py",
+   "name": "test_overlap_skips_runs_without_a_hunt_stage",
+   "seconds": 0.002,
+   "outcome": "passed"
+  },
+  {
+   "file": "harness/tests/test_summative.py",
+   "name": "test_dev_tokens_dedupes_calls_and_assigns_them_to_prompts",
+   "seconds": 0.004,
+   "outcome": "passed"
+  },
+  {
    "file": "benchmark/test_seal.py",
    "name": "test_same_content_same_hash",
-   "seconds": 0.005,
+   "seconds": 0.007,
    "outcome": "passed"
   },
   {
@@ -438,19 +456,19 @@
   {
    "file": "benchmark/test_seal.py",
    "name": "test_rename_or_extra_file_changes_hash",
-   "seconds": 0.006,
-   "outcome": "passed"
-  },
-  {
-   "file": "benchmark/test_seal.py",
-   "name": "test_line_endings_matter",
    "seconds": 0.004,
    "outcome": "passed"
   },
   {
    "file": "benchmark/test_seal.py",
+   "name": "test_line_endings_matter",
+   "seconds": 0.011,
+   "outcome": "passed"
+  },
+  {
+   "file": "benchmark/test_seal.py",
    "name": "test_caches_ignored",
-   "seconds": 0.006,
+   "seconds": 0.015,
    "outcome": "passed"
   },
   {
@@ -516,7 +534,7 @@
   {
    "file": "benchmark/test_inject.py",
    "name": "test_deterministic_on_real_library",
-   "seconds": 0.04,
+   "seconds": 0.036,
    "outcome": "passed"
   },
   {
