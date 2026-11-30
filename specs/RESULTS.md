@@ -110,4 +110,4 @@ Counts are official runs that proved the bug, out of 3 per system (from each run
 | Cost (USD) | 1.40 (1.26–1.55) |
 | Wall time (min) | 4.0 (3.7–4.5) |
 
-The 5 alarms (one run) are OverflowError crashes on `10**400` in five `number.py` functions whose docstrings promise a string; they await the student's review (`results/control_review.json`). Source: `results/compare-humanize-4.17.0-control.json`.
+The 5 alarms (one run) are OverflowError crashes on `10**400` in five `number.py` functions whose docstrings promise a string; the student reviewed them as a **real upstream bug** (PROMPT_LOG 034, `results/control_review.json`). Source: `results/compare-humanize-4.17.0-control.json`.

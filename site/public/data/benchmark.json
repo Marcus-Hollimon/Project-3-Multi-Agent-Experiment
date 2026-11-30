@@ -754,8 +754,8 @@
   "review": {
    "spec": "specs/03-grading.md: CONTROL_ALARM is reviewed by hand as false_alarm or real_upstream_bug; the count itself is the script's",
    "reviewer": "student",
-   "decision": null,
-   "decided": null,
+   "decision": "real_upstream_bug",
+   "decided": "2026-11-30 (PROMPT_LOG 034)",
    "claude_recommendation": "real_upstream_bug",
    "claude_reasons": [
     "All five are one root cause: float(value) in a finiteness check raises OverflowError for a huge int, and the except clause catches only TypeError/ValueError.",

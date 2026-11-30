@@ -792,3 +792,23 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported the control result and asked the student to classify the 5 alarms, and whether to push.
+
+---
+
+## Entry 034 — 2026-11-30 — Phase: 8 Summative evaluation
+
+### Student prompt (verbatim)
+
+> Real upstream bug
+
+### Student decisions (recorded as student contribution)
+
+- Hand review of the 5 clean-control alarms (spec 03): **real upstream bug**. The huge-integer OverflowError in `ordinal`, `apnumber`, `fractional`, `scientific` and `intword` is a bug already in humanize 4.17.0, not a false alarm.
+
+### What Claude did
+
+- Recorded the decision in `results/control_review.json`, regenerated the site data (the Conclusions page reads the decision: clean-control criterion now met, 3 of 5 criteria met) and updated SUMMATIVE, RESULTS and STATUS. Committed (not pushed).
+
+### Claude's response (summary)
+
+- Confirmed the final scorecard and asked whether to push.
