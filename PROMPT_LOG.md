@@ -667,3 +667,15 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Summarized the site, and explained that pushing deploys it once Pages is enabled in the repository settings (Source: GitHub Actions).
+
+---
+
+## Entry 028 — 2026-11-29 — Phase: 7 Site
+
+### Student prompt (verbatim)
+
+> (pasted the suggested `/compact ...` line as a message; it arrived as text, so no compaction ran)
+
+### What Claude did
+
+- Nothing to change. Explained that the line has to be entered as a command to compact, and that the push of 06af149 is still waiting for the student's OK.
