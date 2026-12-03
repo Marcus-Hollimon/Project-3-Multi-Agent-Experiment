@@ -844,3 +844,40 @@ This file is meant to become the data source for the project-timeline / contribu
 ### What Claude did
 
 - Nothing to change. Explained that the line must be entered as the `/compact` command itself to compact, and gave the updated line (next entry 037).
+
+---
+
+## Entry 037 — 2026-12-02 — Phase: 8 Summative evaluation (presentation)
+
+### Student prompt (verbatim)
+
+> Alright. We've completed everything. Lets make a pptx to present. Think back to the core requirements of this and maybe some different things we could have tried. This was the initial assignment. If what we did doesn't accomplish this then we can do a good bit more tonight if need be. The project is rather vague, and if anything what we did was very interesting. This class is experimental and things are crazy strict. I think we pass the bar on this one. Project 3 Description:vThis is the second option for project 3.  You will need to do something with a multi-agent pipeline.  
+>
+> DESIGN: Identify a problem for which a multi-agent system is a good solution.  Describe the problem and the reasons for selecting a multi-agent approach vs a single-agent approach. 
+>
+> IMPLEMENT: Create your multi-agent system.  Describe the agents and their roles.  Describe your process for specifying these agents.  
+>
+> TEST AND EVALUATE:  Run your multi-agent system and describe the outcome.  Examine your results and identify weaknesses in this system.  Describe what they are. 
+>
+> REFINE:  Address these weaknesses through changes in multi-agent specified behaviors.  Run the multi-agent system again and characterize how your changes impacted the performance of the system.  
+>
+> ITERATE: Repeat evaluation and refinement steps- describing as you make changes- until you are satisfied with system performance.
+>
+> SUMMATIVE EVALUATION: Identify places where an external reviewer may be critical of your choices or of multi-agent system behavior.  Describe how you would respond to those critiques.
+
+### Student decisions (recorded as student contribution)
+
+- Make a PowerPoint deck to present the project, checked against the assignment's six steps, including things we could have tried differently.
+- Open to more work tonight if the project falls short of the assignment.
+
+### What Claude did
+
+- Built `presentation/Proof-Backed-Bug-Hunt.pptx` (19 slides, speaker notes on every slide) from a script, `presentation/build_deck.js` (pptxgenjs 3.12.0). Every number is copied from committed results (RESULTS, ITERATIONS, SUMMATIVE, results/*.json). Each slide carries a chip naming the assignment step it covers: DESIGN, IMPLEMENT, TEST & EVALUATE, REFINE, ITERATE, SUMMATIVE EVALUATION.
+- Added a "What we could have tried instead" slide and the critique "You only iterated once" with its answer.
+- Checked the deck with the pptx skill's validator (passed) and rendered every slide to images to fix layout (an evaluation renderer; its watermark is only in the check images, not the deck).
+- Totalled agent spend from the run folders: 30 runs, $37.63.
+- Checked the work against the assignment. All six steps are covered; the thinnest is ITERATE: one refinement cycle (v1 → v2) on the 3-bug dev fixture, then the planned variants on the sealed benchmark.
+
+### Claude's response (summary)
+
+- Delivered the deck, gave the step-by-step assessment, and recommended an optional second refinement cycle (v3) tonight, evaluated on a freshly sealed benchmark, to strengthen ITERATE. Committed (not pushed).
