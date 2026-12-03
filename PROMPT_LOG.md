@@ -967,3 +967,23 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Explained the cause, delivered the PDF, and asked whether to push it.
+
+---
+
+## Entry 042 — 2026-12-02 — Phase: 8 Summative evaluation (presentation)
+
+### Student prompt (verbatim)
+
+> Push it
+
+### Student decisions (recorded as student contribution)
+
+- Approved pushing the presentation PDF to GitHub.
+
+### What Claude did
+
+- Logged this entry, committed and pushed main.
+
+### Claude's response (summary)
+
+- Confirmed the push and where the PDF is on GitHub.
