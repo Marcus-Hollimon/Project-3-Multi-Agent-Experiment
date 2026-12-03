@@ -16,6 +16,7 @@ Each run directory is append-only and contains:
 |---|---|---|
 | `single` | **One agent** with the same tools (read, run Python, write and run tests), the full task, and a token budget equal to the multi-agent run's mean | The baseline that has to be beaten. Built in `harness/single.py` (D-032): same code pre-check of proofs, no skeptic |
 | `multi-vN` | The full pipeline in `01-agents.md`, version N | The system under test |
+| `multi-v3` | Iteration 2 (D-040): v2 prompts, one generalist hunter per shard, and a second independent prover for every candidate left unproven or rejected | Moves budget from finding (overlap) to proving (the bottleneck) |
 | Ablation: `no-skeptic` | Multi-agent without the Skeptic stage | Does maker-checker add precision? |
 | Ablation: `generalist` | One generalist hunter per shard instead of 4 specialists | Does specialization add recall? |
 | Ablation: `no-prover` | Hunters' candidates reported directly (classic "AI reviewer"), after triage; scored by location, `harness/grade_claims.py` (D-034) | Shows the false-alarm problem we set out to fix |

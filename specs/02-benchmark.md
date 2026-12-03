@@ -80,6 +80,8 @@ Size limit found while building: humanize has only 37 functions, 25 with mutatio
 **Bug-type balance (D-020):** counts per type are random, but sampling picks a *type* uniformly first, then a site of that type, so types with few sites aren't crowded out. `benchmark/operator_spread.py` builds several seeds and flags any type that is consistently low (under 2 bugs in most seeds); a flagged type gets first pick up to a floor (`BOOST_FLOOR` in `inject.py`). Results are in `benchmark/spread.json`.
 Target: 15–25 injected bugs per variant.
 
+**Iteration 2 benchmark (D-040, 2026-12-02):** `humanize-4.17.0-t1-s20261202`, a second tier-1 build (20 bugs, same generator and rules, seed = build date). Sealed before any run; key and build are git-ignored until its reveal.
+
 ### Source 3: Clean controls
 **Built and run 2026-11-30 (D-039):** `benchmark/control.py` writes `benchmark/build/humanize-4.17.0-control/work`; the grader treats any `-control` id as having no bugs. Three team runs; results in `specs/RESULTS.md`.
 - The **unmodified** pinned library is run through the full pipeline as its own run.

@@ -3,6 +3,7 @@
     python harness/orchestrate.py --benchmark humanize-dev                # full pipeline
     python harness/orchestrate.py --benchmark humanize-dev --grade        # ... then run the grader
     python harness/orchestrate.py --benchmark humanize-dev --no-skeptic   # ablation
+    python harness/orchestrate.py --benchmark humanize-dev --v3           # iteration 2 (D-040)
 
 Stages: MAP (cartographer) -> HUNT (specialists x shards, parallel) -> TRIAGE ->
 PROVE <-> CHECK per candidate (parallel; prover and skeptic, at most `skeptic_rounds`
@@ -64,6 +65,14 @@ SPECIALISTS["generalist"] = ("Generalist", "every kind of bug: " + " Also ".join
     f"{t.lower()}: {f}" for t, f in (v for k, v in SPECIALISTS.items())))
 DEFAULT_SHARDS = [["number.py", "filesize.py", "lists.py"], ["time.py", "i18n.py"]]
 PROMPT_VERSION = "v2"   # v1 -> v2: specs/ITERATIONS.md, iteration 1
+# Iteration 2 (D-040): system multi-v3 = the v2 prompts with two orchestration changes taken from the
+# tier-1 evidence: one generalist hunter per shard (no overlapping hunters) and a second, independent
+# prover for every candidate the first proving attempt did not prove.
+SECOND_ATTEMPT_BLOCK = (
+    "- `previous_attempt.txt` — an earlier, independent prover worked on this candidate and did not get a "
+    "proof accepted; the file says why, and `previous_attempt_test.py` (if present) is its last test. Do "
+    "not repeat that approach: try a different input, a different documented example, or a closer reading "
+    "of the docs. If the docs really do not support the claim, report `cannot_prove`.\n")
 
 
 @dataclass
@@ -80,6 +89,7 @@ class Config:
     skeptic_rounds: int = 2
     no_skeptic: bool = False
     no_prover: bool = False              # ablation: triaged candidates reported without proof
+    prove_attempts: int = 1              # v3: 2 = a fresh prover retries every candidate left unproven
     workers: int = 4
     agent_budget_usd: float = 3.0
     run_budget_usd: float = 40.0
@@ -273,18 +283,24 @@ class Run:
         shutil.rmtree(scratch, ignore_errors=True)
         return status, output
 
-    def prove_one(self, cand: dict, cmap: dict) -> dict:
+    def prove_one(self, cand: dict, cmap: dict, attempt: int = 1, prior: dict | None = None) -> dict:
         tid, history = cand["id"], []
         feedback, prev_test = None, None
+        tag = "" if attempt == 1 else f"-a{attempt}"
         for rnd in range(1, self.cfg.skeptic_rounds + 2):
             inputs: dict[str, object] = {"candidate.json": cand, "map.json": cmap}
             retry = ""
+            if prior is not None and rnd == 1:      # fresh prover, told only why the earlier attempt failed
+                inputs["previous_attempt.txt"] = f"Outcome: {prior['state']}. Reason: {prior.get('reason')}\n"
+                if prior.get("test") and Path(prior["test"]).is_file():
+                    inputs["previous_attempt_test.py"] = Path(prior["test"])
+                retry = SECOND_ATTEMPT_BLOCK
             if feedback:
                 inputs["previous_test_proof.py"] = prev_test
                 inputs["reviewer_feedback.txt"] = feedback
                 retry = ("- `previous_test_proof.py` — your previous attempt, and `reviewer_feedback.txt` — "
                          "why it was rejected. Address the feedback; write a fresh `tests/test_proof.py`.\n")
-            pid = f"prover-{tid}-r{rnd}"
+            pid = f"prover-{tid}{tag}-r{rnd}"
             ws = self.workspace(pid, inputs)
             prompt = prompt_text("prover", self.cfg.prompt_version, retry_block=retry)
             proof = self.call("prove", "prover", pid, prompt, ws, "proof.json", "proof")
@@ -308,7 +324,7 @@ class Run:
                 continue
             if self.cfg.no_skeptic:
                 return {"state": "proven", "test": kept_test, "skeptic": "approve", "history": history}
-            sid = f"skeptic-{tid}-r{rnd}"
+            sid = f"skeptic-{tid}{tag}-r{rnd}"
             sws = self.workspace(sid, {"candidate.json": cand, "map.json": cmap, "proof.json": proof,
                                        "tests/test_proof.py": test, "failure_output.txt": output})
             verdict = self.call("check", "skeptic", sid, prompt_text("skeptic", self.cfg.prompt_version),
@@ -331,7 +347,17 @@ class Run:
                      "reason": "no-prover ablation: reported without a proof"} for c in cands]
         def job(c):
             try:
-                return self.prove_one(c, cmap)
+                o = self.prove_one(c, cmap)
+                for attempt in range(2, self.cfg.prove_attempts + 1):
+                    if o["state"] == "proven" or self.truncated:
+                        break
+                    o2 = self.prove_one(c, cmap, attempt=attempt, prior=o)
+                    o2["history"] = o["history"] + [{"attempt": attempt}] + o2["history"]
+                    o2["attempts"] = attempt
+                    if o2["state"] != "proven" and o.get("test") and not o2.get("test"):
+                        o2["test"], o2["skeptic"] = o["test"], o.get("skeptic")   # keep the earlier test
+                    o = o2
+                return o
             except Exception as e:  # one broken candidate must not sink the run
                 return {"state": "unproven", "reason": f"harness error: {e!r}", "history": []}
         with ThreadPoolExecutor(self.cfg.workers) as ex:
@@ -424,6 +450,8 @@ def main() -> int:
     ap.add_argument("--no-skeptic", action="store_true")
     ap.add_argument("--no-prover", action="store_true", help="ablation: report triaged claims without proof")
     ap.add_argument("--generalist", action="store_true", help="ablation: one generalist hunter per shard")
+    ap.add_argument("--v3", action="store_true",
+                    help="iteration 2 (D-040): generalist hunters + a second prover for unproven candidates")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--run-budget-usd", type=float, default=40.0)
     ap.add_argument("--model", default=DEFAULT_MODEL)
@@ -438,6 +466,11 @@ def main() -> int:
                  prompt_version=a.prompt_version,
                  system=f"multi-{a.prompt_version}{suffix}",
                  **({"specialists": ["generalist"]} if a.generalist else {}))
+    if a.v3:
+        if a.generalist or a.no_prover:
+            raise SystemExit("--v3 already uses generalist hunters and needs the prover")
+        cfg.specialists, cfg.prove_attempts = ["generalist"], 2
+        cfg.system = "multi-v3" + ("-no-skeptic" if a.no_skeptic else "")
     run = Run(cfg)
     status = run.execute()
     print(json.dumps({"run_dir": run.dir.relative_to(ROOT).as_posix(), **status,

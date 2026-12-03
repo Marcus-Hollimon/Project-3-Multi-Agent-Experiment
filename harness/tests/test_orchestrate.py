@@ -203,3 +203,37 @@ def test_generalist_ablation_one_hunter_per_shard_with_the_same_allowance(toy):
     prompt = prompts["hunter-generalist-s1"]
     assert f"up to {4 * cfg.max_candidates_per_hunter} candidates" in prompt
     assert all(t.lower() in prompt for t, _ in orchestrate.SPECIALISTS.values())
+
+
+def test_v3_second_prover_retries_only_unproven_candidates(toy):
+    """Iteration 2 (D-040): a fresh prover gets one more attempt at each candidate left unproven,
+    sees why the first attempt failed, and still goes through the code check and the skeptic."""
+    tmp, cfg = toy
+    cfg.specialists, cfg.prove_attempts = ["generalist"], 2
+    seen = {}
+    def runner(**k):
+        name, ws = Path(k["agent_dir"]).name, Path(k["workdir"])
+        if k["role"] == "prover" and "-a2-" in name:
+            if name.endswith("-r1"):     # only the first round of the second attempt gets the earlier outcome
+                seen[name] = (ws / "previous_attempt.txt").read_text(encoding="utf-8")
+                assert "previous_attempt.txt" in k["prompt"]
+            c = json.loads((ws / "candidate.json").read_text(encoding="utf-8"))
+            if c["description"] == "imagined bug":     # the second prover finds a real failing test
+                (ws / "tests").mkdir(exist_ok=True)
+                (ws / "tests" / "test_proof.py").write_text(GOOD["clamp"], encoding="utf-8")
+                (ws / "proof.json").write_text(json.dumps({"status": "proven", "claim": "clamp is wrong",
+                                                           "test_file": "tests/test_proof.py"}), encoding="utf-8")
+                Path(k["agent_dir"]).mkdir(parents=True, exist_ok=True)
+                return {"result": "DONE", "usage": {"role": "prover", "cost_usd": 0.01}, "compactions": [], "raw": {}}
+        return fake_runner(**k)
+    run = orchestrate.Run(cfg, runner=runner, run_id="v3", runs_dir=tmp / "runs")
+    run.execute()
+    agents = {p.name for p in (run.dir / "agents").iterdir()}
+    # only the unproven candidate is retried; its second attempt goes through the skeptic loop as usual
+    assert {n for n in agents if "-a2-" in n} == {"prover-T-003-a2-r1", "skeptic-T-003-a2-r1",
+                                                  "prover-T-003-a2-r2", "skeptic-T-003-a2-r2"}
+    assert seen["prover-T-003-a2-r1"].startswith("Outcome: unproven")
+    rep = json.loads((run.dir / "report.json").read_text(encoding="utf-8"))
+    assert [f["state"] for f in rep["findings"]] == ["proven", "proven", "proven"]
+    fnd = json.loads((run.dir / "findings.json").read_text(encoding="utf-8"))["findings"]
+    assert {"attempt": 2} in fnd[2]["rounds"]

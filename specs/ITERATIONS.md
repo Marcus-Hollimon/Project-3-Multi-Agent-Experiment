@@ -80,3 +80,27 @@ Tuning uses only the **dev fixture** (`humanize-dev`, 3 bugs). The official benc
 ## Stopping (spec 04 stop rule)
 
 Tuning stopped after iteration 1 (v2 kept). The dev fixture was saturated: recall 1.0 in 3 of 3 v2 runs, so it could no longer show a gain, and the official benchmarks could not be used for tuning. So the stop was neither "success criteria met" on the official benchmark nor "two iterations without gain"; it was "no measurable signal left on the tuning set". Recorded in `specs/SUMMATIVE.md`, section 1.
+
+## Iteration 2: v2 → v3, "hunters overlap, provers are the bottleneck" (pre-registered 2026-12-02)
+
+Written and committed **before** any v3 run and before any run on the new benchmark.
+
+**Observed weakness** (official tier 1, `humanize-4.17.0-t1-s20261129`, revealed; `results/overlap.json`):
+- **Overlap.** Four specialist hunters read each shard: 67% of their raw candidates were merged as duplicates, and each located bug was named by 3.3 hunters on average. Two generalist hunters located as many bugs (16.3 vs 16.7 of 20) with 8% duplicates.
+- **Proving is the bottleneck.** The team named the right function for 80% of bugs but proved 58%. Per run, 3 triaged candidates (0–6) ended unproven and some were rejected; each got one prover sequence only.
+
+**Hypothesis:** the specialists' extra cost buys repeats, not bugs. Moving that budget from finding to proving (a second, independent prover for each candidate the first one could not prove) should raise proven recall at the same or lower cost.
+
+**Change (orchestration only; prompts stay v2; `harness/orchestrate.py --v3`, system `multi-v3`, D-040):**
+1. Hunt: one generalist hunter per shard (as the `generalist` variant), with the same total candidate allowance per shard.
+2. Prove: when a candidate ends `unproven` or `rejected`, a fresh prover gets one more attempt. It sees the candidate, the map, `previous_attempt.txt` (the earlier outcome and reason) and the earlier test if there was one, and is told to try a different input, example or reading of the docs, or to report `cannot_prove`. Its test still goes through the code pre-check and the Skeptic (up to 2 rounds), exactly like the first attempt.
+
+**Test (fresh, sealed benchmark):** `humanize-4.17.0-t1-s20261202`: 20 injected bugs, seed by the D-022 date rule (the build date), built by the same script and sealed in `benchmark/SEAL.txt` before any run. Nobody has seen its bugs. 3 runs each of `multi-v2`, `multi-v3` and `single-v2` (budget = mean `multi-v2` cost on this benchmark, D-032).
+
+**Prediction:** v3 proven recall > v2 proven recall, precision ≥ 0.9 for both, v3 cost ≤ v2 cost.
+
+**Decision rule (fixed now):** v3 is **kept** if its mean proven recall is higher than v2's, its mean precision is ≥ 0.9 and its mean cost is no higher than v2's. Otherwise it is **reverted** (v2 stays the reference). With 3 runs, a difference smaller than the runs' spread is reported as "no clear difference" either way. Whatever the outcome, tuning stops after this iteration (time budget); recorded as the stop reason.
+
+**Also reported:** v3 vs the single agent; the second attempt's conversion (how many candidates it turned from unproven/rejected into proven); duplicate share and location recall (`harness/overlap.py`, after the reveal).
+
+**Result:** _to be filled in from `results/compare-humanize-4.17.0-t1-s20261202.json` after the runs and the reveal._
