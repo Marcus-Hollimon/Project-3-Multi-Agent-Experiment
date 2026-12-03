@@ -944,3 +944,26 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Reported the push and the live site state.
+
+---
+
+## Entry 041 — 2026-12-02 — Phase: 8 Summative evaluation (presentation)
+
+### Student prompts (verbatim)
+
+> Why can't I download and open the deck normally as a pptx? Is my computer missing the technology?
+
+> Lets just use a pdf.
+
+### Student decisions (recorded as student contribution)
+
+- Present from a PDF. Approved installing LibreOffice (winget) to export it.
+
+### What Claude did
+
+- Found that no program on the machine opens `.pptx` (no file association; no PowerPoint or LibreOffice). The file itself is valid.
+- Installed LibreOffice 26.8.3 with winget and exported `presentation/Proof-Backed-Bug-Hunt.pdf` (20 pages) from the deck; checked every page as an image. Speaker notes are not in the PDF; they stay in the `.pptx`.
+
+### Claude's response (summary)
+
+- Explained the cause, delivered the PDF, and asked whether to push it.
