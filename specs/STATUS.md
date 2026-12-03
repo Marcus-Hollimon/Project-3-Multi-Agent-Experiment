@@ -16,7 +16,7 @@
 - **Survey clones** were in the session scratchpad (temporary). humanize 4.17.0 is now vendored in `benchmark/vendor/` (D-018). Historical-bug mining needs the full git history: `git clone --filter=blob:none https://github.com/python-humanize/humanize` into a scratch folder, then `benchmark/historical.py --repo <clone>` (rebuild takes ~2 min; the output is deterministic given the tag).
 - **Project venv:** `.venv\Scripts\python.exe` has pytest 9.2 + freezegun only (humanize deliberately NOT installed; tests use `PYTHONPATH=<copy>/src`).
 - **Injector facts:** 253 candidate sites in 25 of humanize's 37 functions, so one-bug-per-function caps a variant near 20–25 bugs. ~4 s per candidate. Spread over seeds 1-5 is in `benchmark/spread.json`. Avoid printing `sealed/` contents into the conversation; use `build/<id>/summary.json` (location-free).
-- **Last exchange:** PROMPT_LOG entry 039. The next entry is 040.
+- **Last exchange:** PROMPT_LOG entry 040. The next entry is 041.
 - **Presentation (2026-12-02):** `presentation/Proof-Backed-Bug-Hunt.pptx`, built by `presentation/build_deck.js` (`cd presentation; npm install; node build_deck.js <path to the pptx skill's apply_theme.js>`, with NODE_PATH set to `presentation/node_modules`). Iteration 2 slides added.
 
 ## Done

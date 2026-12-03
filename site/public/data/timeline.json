@@ -349,5 +349,14 @@
   "decisions": "",
   "did": "- Checked the run folders and processes: all six team runs were still running (one finished). Explained that a real shutdown would kill local runs, which would then be kept and marked invalid, and asked the student to keep the computer awake for about 20 minutes.",
   "response": "- Yes, still running; keep the computer awake until the single-agent runs finish."
+ },
+ {
+  "n": 40,
+  "date": "2026-12-02",
+  "phase": "8 Summative evaluation",
+  "prompt": "Push it",
+  "decisions": "- Approved pushing the deck, iteration 2 (pre-registration, runs, reveal, write-up) and the D-041 fix to GitHub.",
+  "did": "- Logged this entry, committed and pushed main. Checked the Pages deploy and the live site.",
+  "response": "- Reported the push and the live site state."
  }
 ]
