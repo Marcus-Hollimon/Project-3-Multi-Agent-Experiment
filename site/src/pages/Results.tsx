@@ -10,7 +10,7 @@ export default function Results() {
   const [bench, setBench] = useState("");
   const [prec, setPrec] = useState<"precision" | "precision_excl_preexisting">("precision");
   if (!r || !runs) return <Loading />;
-  const b = bench || r.official.find((x) => x.includes("t1"))!;
+  const b = bench || r.official.find((x) => x.includes("t1-s20261129"))!;
   const s = r.benchmarks[b];
   const systems = SYSTEM_ORDER.filter((k) => s[k]);
   const proofSystems = systems.filter((k) => k !== "multi-v2-no-prover");

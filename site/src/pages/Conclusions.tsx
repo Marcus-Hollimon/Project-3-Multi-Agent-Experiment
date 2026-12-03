@@ -1,7 +1,7 @@
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { axis, grid, tooltipStyle } from "../components/charts";
 import { Chip, Loading, More, PageHead, Section, Stat, Stats } from "../components/ui";
-import { fmt, range, Results, sysColor, SYSTEMS, useData } from "../data";
+import { fmt, range, Results, sysColor, SYSTEMS, usd, useData } from "../data";
 import { tierIds } from "./Home";
 
 type OverlapMean = { hunters: number; candidates: number; triaged: number; duplicate_share: number; bugs_located: number;
@@ -34,7 +34,7 @@ export default function Conclusions() {
   const ctlVerdict: "yes" | "no" | "open" | "review" = !alarms.length ? "open"
     : alarms.every((a) => a <= 1) || rev?.decision === "real_upstream_bug" ? "yes"
     : rev?.decision === "false_alarm" ? "no" : "review";
-  const { t1, t3 } = tierIds(r);
+  const { t1, t3, t1b } = tierIds(r);
   const s = r.benchmarks[t1];
   const m = (sys: string, k: string, b = s) => range(b[sys], k)?.mean ?? NaN;
   const ov = o.benchmarks[t1];
@@ -110,7 +110,7 @@ export default function Conclusions() {
       )}
 
       <Section title="Why the team didn't beat one agent: its hunters looked at the same code"
-        takeaway={<>Four specialist hunters read each part of the library. {Math.round(spec.duplicate_share * 100)}% of their
+        takeaway={<>Four specialist hunters (plus a generalist in most runs, D-041) read each part of the library. {Math.round(spec.duplicate_share * 100)}% of their
           candidates repeated another hunter's, and each bug they located was named by {fmt(spec.hunters_per_located_bug, 1)} hunters.
           Two generalists, each on its own half, located about as many bugs ({fmt(gen.bugs_located, 1)} vs {fmt(spec.bugs_located, 1)} of 20) with
           almost no overlap.</>}>
@@ -146,6 +146,35 @@ export default function Conclusions() {
             reported anything per run; generalists: {fmt(gen.hunters, 0)}.</p>
         </More>
       </Section>
+
+      {t1b && r.benchmarks[t1b]?.["multi-v3"] && o.benchmarks[t1b]?.["multi-v3"] && (() => {
+        const s2 = r.benchmarks[t1b], o2 = o.benchmarks[t1b];
+        const v2 = o2["multi-v2"].mean, v3 = o2["multi-v3"].mean;
+        const row = (sys: string) => ({ rec: m(sys, "recall", s2), prec: m(sys, "precision", s2), cost: m(sys, "cost_usd", s2) });
+        const a = row("multi-v2"), b3 = row("multi-v3"), sg = row("single-v2");
+        return (
+          <Section title="Iteration 2: fix the weaknesses, test on bugs nobody had seen"
+            takeaway={<>v3 kept the v2 prompts but used one generalist hunter per shard and a second prover for every candidate left unproven.
+              On a freshly sealed set of 20 bugs it matched v2 (recall {fmt(b3.rec)} vs {fmt(a.rec)}) at {Math.round((1 - b3.cost / a.cost) * 100)}% lower
+              cost, so by the rule fixed in advance it was <b>reverted</b> (no recall gain). The single agent reached {fmt(sg.rec)} for {usd(sg.cost)}.</>}>
+            <Stats>
+              <Stat value={`${Math.round(v2.duplicate_share * 100)}% → ${Math.round(v3.duplicate_share * 100)}%`} label="Duplicate candidates, v2 → v3"
+                sub={`both located ${fmt(v2.bugs_located, 0)} of 20 bugs`} color={sysColor("multi-v3")} />
+              <Stat value={`${usd(a.cost)} → ${usd(b3.cost)}`} label="Cost per run, v2 → v3" color={sysColor("multi-v3")} />
+              <Stat value={`${fmt(a.rec)} / ${fmt(b3.rec)} / ${fmt(sg.rec)}`} label="Recall: v2 / v3 / single agent" sub="3 runs each; differences within the spread" />
+            </Stats>
+            <p>The overlap finding replicated on fresh bugs. But the second prover was triggered only twice in three runs and proved
+              neither: on this benchmark the first prover already proved nearly everything that survived triage. We had taken the
+              bottleneck from one benchmark; the new one lost its bugs earlier, in finding and triage.</p>
+            <More label="How this was kept honest">
+              <p className="small">The change, the prediction and the keep/revert rule were committed before any run, and the new
+                benchmark (seed = build date, same generator) was sealed in <code>benchmark/SEAL.txt</code> before any agent saw it.
+                Details: <code>specs/ITERATIONS.md</code>, iteration 2; decision D-040. While analysing it we found that most v2 runs had
+                4 specialists + 1 generalist per shard instead of 4 (a default-list bug, D-041); every run records its real list.</p>
+            </More>
+          </Section>
+        );
+      })()}
 
       <Section title="The lesson" takeaway={<><Chip color="#f2a93b">student conclusion</Chip> In the student's words, after seeing the results:</>}>
         <blockquote className="quote">{STUDENT_LESSON}</blockquote>

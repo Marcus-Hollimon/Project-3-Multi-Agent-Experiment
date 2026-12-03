@@ -39,7 +39,7 @@ no separate claim list. `no-prover` has no proofs, so it has no proof metrics.
 - **Removing the Skeptic** raised recall (0.58 → 0.67) and lowered precision (0.98 → 0.90; invalid
   proofs 0.33 → 1.33, false positives 0 → 0.33). It is a recall/precision trade-off, not a free gain.
 - **Specialization did not help:** one generalist hunter per shard reached recall 0.70 (0.60–0.75)
-  vs 0.58 for four specialists, at lower cost ($1.52 vs $2.02).
+  vs 0.58 for the team (four specialists per shard, plus a generalist in 2 of 3 runs, D-041), at lower cost ($1.52 vs $2.02).
 - **The "ordinary AI reviewer" (no-prover) made no false alarms here:** all of its claims named a
   function with a planted bug (location recall 0.75). On tier 1 the false-alarm problem the project set
   out to fix did not appear. Under D-034's generous rule a claim at the right function with the wrong
@@ -111,3 +111,24 @@ Counts are official runs that proved the bug, out of 3 per system (from each run
 | Wall time (min) | 4.0 (3.7–4.5) |
 
 The 5 alarms (one run) are OverflowError crashes on `10**400` in five `number.py` functions whose docstrings promise a string; the student reviewed them as a **real upstream bug** (PROMPT_LOG 034, `results/control_review.json`). Source: `results/compare-humanize-4.17.0-control.json`.
+
+## Tier 1, fresh seed: `humanize-4.17.0-t1-s20261202` (iteration 2, D-040)
+
+A second tier-1 build (20 injected bugs, seed = build date, sealed before any run), used to test v3. 3 runs per system; single-agent budget = mean `multi-v2` cost here ($2.26).
+
+| Metric | multi-v2 (n=3) | multi-v3 (n=3) | single-v2 (n=3) |
+|---|---|---|---|
+| Recall (proven) | 0.733 (0.65–0.8) | 0.717 (0.65–0.75) | 0.683 (0.65–0.75) |
+| Precision (official) | 0.957 (0.929–1) | 0.976 (0.929–1) | 0.933 (0.929–0.938) |
+| False positives | 0 | 0 | 0 |
+| Invalid proofs | 0.333 (0–1) | 0.333 (0–1) | 1 |
+| Unproven | 1 (0–2) | 0.667 (0–1) | 0 |
+| Claims | 16.3 (16–17) | 15.3 (14–16) | — |
+| Recall (claims, by location) | 0.8 (0.75–0.85) | 0.733 (0.7–0.75) | — |
+| Cost (USD) | 2.26 (2.18–2.37) | 1.47 (1.2–1.68) | 0.207 (0.193–0.218) |
+| Agent calls | 47.3 (44–50) | 38.7 (33–42) | 1 |
+| Wall time (min) | 7.7 (7.3–8) | 7.3 (5.5–8.4) | 1.53 (1.4–1.7) |
+
+- v3 (2 generalist hunters + a second prover) matched v2 (10 hunters) on recall and precision at 35% lower cost; the second prover was triggered twice in 3 runs and proved neither. Details and verdict: `specs/ITERATIONS.md`, iteration 2.
+- The single agent again came close to the team (0.68 vs 0.73) at about 1/11 of the cost.
+- Hunter composition (D-041): `multi-v2` here, and in 2 of the 3 tier-1 runs above, used 4 specialists + 1 generalist per shard.

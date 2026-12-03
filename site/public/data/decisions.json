@@ -349,5 +349,23 @@
   "decision": "**Clean controls.** `benchmark/control.py` builds the unmodified library in the exact workspace layout; the team (`multi-v2`, unchanged prompts and budget) ran 3 times; graded by `harness/grade.py` (every proven finding = `CONTROL_ALARM`). Result: 0, 5, 0 alarms. The hand review spec 03 requires is recorded as data in `results/control_review.json` (reviewer: student, decision pending), with Claude's evidence and recommendation; the site reads the decision from that file. `compare.py` gained a `control_alarms` metric",
   "options": "Skip controls / run them / have Claude classify the alarms",
   "reason": "The success criterion needs it. Classifying an alarm as a real bug is a judgment, so it stays with a person, as the spec says, and the raw count is always shown"
+ },
+ {
+  "id": "D-040",
+  "date": "2026-12-02",
+  "who": "Student (run a second iteration), Claude (design)",
+  "student": true,
+  "decision": "**Iteration 2: `multi-v3`** = v2 prompts with generalist hunters (one per shard) and a second, independent prover for every candidate left unproven or rejected (`orchestrate.py --v3`, `prove_attempts=2`). Tested on a **fresh benchmark** `humanize-4.17.0-t1-s20261202` (seed = build date, D-022 rule; key and build git-ignored until its reveal) against `multi-v2` and `single-v2`, 3 runs each, with a keep/revert rule fixed before running (`specs/ITERATIONS.md`, iteration 2)",
+  "options": "Stop at v2 / tune again on the revealed tier 1 / new sealed benchmark",
+  "reason": "Tier 1 is revealed and was used to find the weakness, so testing the fix there would fit the test. A new seed from the same generator is an untouched test of the same difficulty. The changes target the two measured weaknesses (overlap, proving bottleneck)"
+ },
+ {
+  "id": "D-041",
+  "date": "2026-12-02",
+  "who": "Claude (found and disclosed)",
+  "student": false,
+  "decision": "**Hunter-list bug disclosed, not re-run.** `Config.specialists` defaulted to `list(SPECIALISTS)`, which also held the `generalist` entry added for the D-034 ablation. So most `multi-v2` runs since then (tier 1: 2 of 3; tier 3, control, no-skeptic and no-prover: all; iteration 2: all) had 4 specialists + 1 generalist per shard. Fixed: the default is the four specialists, named explicitly, with a self-test. The affected runs stay as recorded (append-only) and the docs now describe them correctly",
+  "options": "Re-run every affected system / keep the runs and correct the description",
+  "reason": "Every run's `config.json` recorded its real hunter list, so no metric is wrong, only the label \"4 specialists\". The extra generalist makes the team larger and more overlapping, which strengthens rather than weakens the overlap conclusion. Re-running ~18 runs would cost about $35 and change no conclusion"
  }
 ]

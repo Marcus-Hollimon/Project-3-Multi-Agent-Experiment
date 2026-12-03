@@ -64,6 +64,10 @@ SPECIALISTS = {
 SPECIALISTS["generalist"] = ("Generalist", "every kind of bug: " + " Also ".join(
     f"{t.lower()}: {f}" for t, f in (v for k, v in SPECIALISTS.items())))
 DEFAULT_SHARDS = [["number.py", "filesize.py", "lists.py"], ["time.py", "i18n.py"]]
+# The team's hunters per shard, as spec 01 describes them. Named explicitly (D-041): this default used to be
+# list(SPECIALISTS), which silently gained the "generalist" entry above when the ablation was added, so most
+# recorded multi-v2 runs had 4 specialists + 1 generalist per shard. Each run's config.json records its list.
+TEAM_SPECIALISTS = ["boundary", "logic", "errors", "state"]
 PROMPT_VERSION = "v2"   # v1 -> v2: specs/ITERATIONS.md, iteration 1
 # Iteration 2 (D-040): system multi-v3 = the v2 prompts with two orchestration changes taken from the
 # tier-1 evidence: one generalist hunter per shard (no overlapping hunters) and a second, independent
@@ -83,7 +87,7 @@ class Config:
     model: str = DEFAULT_MODEL
     effort: str = DEFAULT_EFFORT
     shards: list[list[str]] = field(default_factory=lambda: [list(s) for s in DEFAULT_SHARDS])
-    specialists: list[str] = field(default_factory=lambda: list(SPECIALISTS))
+    specialists: list[str] = field(default_factory=lambda: list(TEAM_SPECIALISTS))
     max_candidates_per_hunter: int = 8
     max_triaged: int = 20
     skeptic_rounds: int = 2

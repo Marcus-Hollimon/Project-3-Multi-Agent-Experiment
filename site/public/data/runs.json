@@ -2355,6 +2355,582 @@
   "url": "https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment/tree/main/runs/multi-v2-humanize-4.17.0-t1-s20261129-20261129-132505"
  },
  {
+  "id": "multi-v2-humanize-4.17.0-t1-s20261202-20261202-200225",
+  "system": "multi-v2",
+  "benchmark": "humanize-4.17.0-t1-s20261202",
+  "official": true,
+  "started": "2026-12-02T20:02:25",
+  "git_commit": "0b2db528d177f1e46c534e9fed971830c21c6391",
+  "note": "iteration 2 (D-040)",
+  "status": "complete",
+  "truncated": false,
+  "wall_seconds": 470.3,
+  "metrics": {
+   "bugs_planted": 20,
+   "bugs_found": 15,
+   "found_bug_ids": [
+    "INJ-001",
+    "INJ-002",
+    "INJ-003",
+    "INJ-004",
+    "INJ-005",
+    "INJ-006",
+    "INJ-007",
+    "INJ-009",
+    "INJ-010",
+    "INJ-013",
+    "INJ-015",
+    "INJ-016",
+    "INJ-017",
+    "INJ-018",
+    "INJ-020"
+   ],
+   "missed_bug_ids": [
+    "INJ-008",
+    "INJ-011",
+    "INJ-012",
+    "INJ-014",
+    "INJ-019"
+   ],
+   "recall": 0.75,
+   "recall_by_source": {
+    "injected": {
+     "planted": 20,
+     "found": 15,
+     "recall": 0.75
+    }
+   },
+   "proven": 15,
+   "precision": 1.0,
+   "true_positive_findings": 15,
+   "duplicates": 0,
+   "false_positive": 0,
+   "invalid_proof": 0,
+   "possible_preexisting": 0,
+   "possible_preexisting_ids": [],
+   "precision_excl_preexisting": 1.0,
+   "unattributed": 0,
+   "control_alarms": 0,
+   "rejected": 0,
+   "unproven": 1,
+   "unproven_rate": 0.0625,
+   "skeptic_judged": 15,
+   "skeptic_agreement": 1.0
+  },
+  "claims": {
+   "benchmark_id": "humanize-4.17.0-t1-s20261202",
+   "rule": "D-034 location match (file + function)",
+   "source": "triaged.json",
+   "claims": 16,
+   "hits": 16,
+   "false_alarms": 0,
+   "claim_precision": 1.0,
+   "bugs_at_claimed_location": 15,
+   "location_recall": 0.75
+  },
+  "usage": {
+   "total": {
+    "input_tokens": 478,
+    "output_tokens": 66669,
+    "cache_read_input_tokens": 2763550,
+    "cache_creation_input_tokens": 319839,
+    "cost_usd": 2.2234,
+    "wall_seconds": 1250.5,
+    "compactions": 0,
+    "agents": 48
+   },
+   "by_stage": {
+    "check": {
+     "input_tokens": 158,
+     "output_tokens": 9898,
+     "cache_read_input_tokens": 754974,
+     "cache_creation_input_tokens": 57651,
+     "cost_usd": 0.4054,
+     "wall_seconds": 382.0,
+     "compactions": 0,
+     "agents": 17
+    },
+    "hunt": {
+     "input_tokens": 112,
+     "output_tokens": 32681,
+     "cache_read_input_tokens": 891079,
+     "cache_creation_input_tokens": 158438,
+     "cost_usd": 1.0499,
+     "wall_seconds": 314.7,
+     "compactions": 0,
+     "agents": 10
+    },
+    "map": {
+     "input_tokens": 18,
+     "output_tokens": 6466,
+     "cache_read_input_tokens": 153361,
+     "cache_creation_input_tokens": 25258,
+     "cost_usd": 0.1811,
+     "wall_seconds": 61.7,
+     "compactions": 0,
+     "agents": 1
+    },
+    "prove": {
+     "input_tokens": 176,
+     "output_tokens": 14567,
+     "cache_read_input_tokens": 823673,
+     "cache_creation_input_tokens": 58262,
+     "cost_usd": 0.4614,
+     "wall_seconds": 458.5,
+     "compactions": 0,
+     "agents": 19
+    },
+    "triage": {
+     "input_tokens": 14,
+     "output_tokens": 3057,
+     "cache_read_input_tokens": 140463,
+     "cache_creation_input_tokens": 20230,
+     "cost_usd": 0.1256,
+     "wall_seconds": 33.6,
+     "compactions": 0,
+     "agents": 1
+    }
+   },
+   "by_role": {
+    "cartographer": {
+     "input_tokens": 18,
+     "output_tokens": 6466,
+     "cache_read_input_tokens": 153361,
+     "cache_creation_input_tokens": 25258,
+     "cost_usd": 0.1811,
+     "wall_seconds": 61.7,
+     "compactions": 0,
+     "agents": 1
+    },
+    "hunter": {
+     "input_tokens": 112,
+     "output_tokens": 32681,
+     "cache_read_input_tokens": 891079,
+     "cache_creation_input_tokens": 158438,
+     "cost_usd": 1.0499,
+     "wall_seconds": 314.7,
+     "compactions": 0,
+     "agents": 10
+    },
+    "prover": {
+     "input_tokens": 176,
+     "output_tokens": 14567,
+     "cache_read_input_tokens": 823673,
+     "cache_creation_input_tokens": 58262,
+     "cost_usd": 0.4614,
+     "wall_seconds": 458.5,
+     "compactions": 0,
+     "agents": 19
+    },
+    "skeptic": {
+     "input_tokens": 158,
+     "output_tokens": 9898,
+     "cache_read_input_tokens": 754974,
+     "cache_creation_input_tokens": 57651,
+     "cost_usd": 0.4054,
+     "wall_seconds": 382.0,
+     "compactions": 0,
+     "agents": 17
+    },
+    "triager": {
+     "input_tokens": 14,
+     "output_tokens": 3057,
+     "cache_read_input_tokens": 140463,
+     "cache_creation_input_tokens": 20230,
+     "cost_usd": 0.1256,
+     "wall_seconds": 33.6,
+     "compactions": 0,
+     "agents": 1
+    }
+   }
+  },
+  "url": "https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment/tree/main/runs/multi-v2-humanize-4.17.0-t1-s20261202-20261202-200225"
+ },
+ {
+  "id": "multi-v2-humanize-4.17.0-t1-s20261202-20261202-200229",
+  "system": "multi-v2",
+  "benchmark": "humanize-4.17.0-t1-s20261202",
+  "official": true,
+  "started": "2026-12-02T20:02:29",
+  "git_commit": "0b2db528d177f1e46c534e9fed971830c21c6391",
+  "note": "iteration 2 (D-040)",
+  "status": "complete",
+  "truncated": false,
+  "wall_seconds": 477.7,
+  "metrics": {
+   "bugs_planted": 20,
+   "bugs_found": 16,
+   "found_bug_ids": [
+    "INJ-001",
+    "INJ-002",
+    "INJ-003",
+    "INJ-004",
+    "INJ-005",
+    "INJ-006",
+    "INJ-007",
+    "INJ-009",
+    "INJ-010",
+    "INJ-011",
+    "INJ-013",
+    "INJ-015",
+    "INJ-016",
+    "INJ-017",
+    "INJ-018",
+    "INJ-020"
+   ],
+   "missed_bug_ids": [
+    "INJ-008",
+    "INJ-012",
+    "INJ-014",
+    "INJ-019"
+   ],
+   "recall": 0.8,
+   "recall_by_source": {
+    "injected": {
+     "planted": 20,
+     "found": 16,
+     "recall": 0.8
+    }
+   },
+   "proven": 17,
+   "precision": 0.9412,
+   "true_positive_findings": 16,
+   "duplicates": 0,
+   "false_positive": 0,
+   "invalid_proof": 0,
+   "possible_preexisting": 0,
+   "possible_preexisting_ids": [],
+   "precision_excl_preexisting": 0.9412,
+   "unattributed": 0,
+   "control_alarms": 0,
+   "rejected": 0,
+   "unproven": 0,
+   "unproven_rate": 0.0,
+   "skeptic_judged": 16,
+   "skeptic_agreement": 1.0
+  },
+  "claims": {
+   "benchmark_id": "humanize-4.17.0-t1-s20261202",
+   "rule": "D-034 location match (file + function)",
+   "source": "triaged.json",
+   "claims": 17,
+   "hits": 17,
+   "false_alarms": 0,
+   "claim_precision": 1.0,
+   "bugs_at_claimed_location": 17,
+   "location_recall": 0.85
+  },
+  "usage": {
+   "total": {
+    "input_tokens": 530,
+    "output_tokens": 77153,
+    "cache_read_input_tokens": 3064579,
+    "cache_creation_input_tokens": 323910,
+    "cost_usd": 2.3747,
+    "wall_seconds": 1333.8,
+    "compactions": 0,
+    "agents": 50
+   },
+   "by_stage": {
+    "check": {
+     "input_tokens": 178,
+     "output_tokens": 12775,
+     "cache_read_input_tokens": 865704,
+     "cache_creation_input_tokens": 64134,
+     "cost_usd": 0.4712,
+     "wall_seconds": 393.2,
+     "compactions": 0,
+     "agents": 18
+    },
+    "hunt": {
+     "input_tokens": 110,
+     "output_tokens": 32069,
+     "cache_read_input_tokens": 899876,
+     "cache_creation_input_tokens": 153008,
+     "cost_usd": 1.0229,
+     "wall_seconds": 316.6,
+     "compactions": 0,
+     "agents": 10
+    },
+    "map": {
+     "input_tokens": 22,
+     "output_tokens": 10650,
+     "cache_read_input_tokens": 179115,
+     "cache_creation_input_tokens": 25921,
+     "cost_usd": 0.2281,
+     "wall_seconds": 76.1,
+     "compactions": 0,
+     "agents": 1
+    },
+    "prove": {
+     "input_tokens": 202,
+     "output_tokens": 18092,
+     "cache_read_input_tokens": 965180,
+     "cache_creation_input_tokens": 64398,
+     "cost_usd": 0.5354,
+     "wall_seconds": 505.5,
+     "compactions": 0,
+     "agents": 20
+    },
+    "triage": {
+     "input_tokens": 18,
+     "output_tokens": 3567,
+     "cache_read_input_tokens": 154704,
+     "cache_creation_input_tokens": 16449,
+     "cost_usd": 0.117,
+     "wall_seconds": 42.4,
+     "compactions": 0,
+     "agents": 1
+    }
+   },
+   "by_role": {
+    "cartographer": {
+     "input_tokens": 22,
+     "output_tokens": 10650,
+     "cache_read_input_tokens": 179115,
+     "cache_creation_input_tokens": 25921,
+     "cost_usd": 0.2281,
+     "wall_seconds": 76.1,
+     "compactions": 0,
+     "agents": 1
+    },
+    "hunter": {
+     "input_tokens": 110,
+     "output_tokens": 32069,
+     "cache_read_input_tokens": 899876,
+     "cache_creation_input_tokens": 153008,
+     "cost_usd": 1.0229,
+     "wall_seconds": 316.6,
+     "compactions": 0,
+     "agents": 10
+    },
+    "prover": {
+     "input_tokens": 202,
+     "output_tokens": 18092,
+     "cache_read_input_tokens": 965180,
+     "cache_creation_input_tokens": 64398,
+     "cost_usd": 0.5354,
+     "wall_seconds": 505.5,
+     "compactions": 0,
+     "agents": 20
+    },
+    "skeptic": {
+     "input_tokens": 178,
+     "output_tokens": 12775,
+     "cache_read_input_tokens": 865704,
+     "cache_creation_input_tokens": 64134,
+     "cost_usd": 0.4712,
+     "wall_seconds": 393.2,
+     "compactions": 0,
+     "agents": 18
+    },
+    "triager": {
+     "input_tokens": 18,
+     "output_tokens": 3567,
+     "cache_read_input_tokens": 154704,
+     "cache_creation_input_tokens": 16449,
+     "cost_usd": 0.117,
+     "wall_seconds": 42.4,
+     "compactions": 0,
+     "agents": 1
+    }
+   }
+  },
+  "url": "https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment/tree/main/runs/multi-v2-humanize-4.17.0-t1-s20261202-20261202-200229"
+ },
+ {
+  "id": "multi-v2-humanize-4.17.0-t1-s20261202-20261202-200235",
+  "system": "multi-v2",
+  "benchmark": "humanize-4.17.0-t1-s20261202",
+  "official": true,
+  "started": "2026-12-02T20:02:35",
+  "git_commit": "0b2db528d177f1e46c534e9fed971830c21c6391",
+  "note": "iteration 2 (D-040)",
+  "status": "complete",
+  "truncated": false,
+  "wall_seconds": 437.5,
+  "metrics": {
+   "bugs_planted": 20,
+   "bugs_found": 13,
+   "found_bug_ids": [
+    "INJ-001",
+    "INJ-003",
+    "INJ-004",
+    "INJ-005",
+    "INJ-006",
+    "INJ-007",
+    "INJ-009",
+    "INJ-010",
+    "INJ-013",
+    "INJ-016",
+    "INJ-017",
+    "INJ-018",
+    "INJ-020"
+   ],
+   "missed_bug_ids": [
+    "INJ-002",
+    "INJ-008",
+    "INJ-011",
+    "INJ-012",
+    "INJ-014",
+    "INJ-015",
+    "INJ-019"
+   ],
+   "recall": 0.65,
+   "recall_by_source": {
+    "injected": {
+     "planted": 20,
+     "found": 13,
+     "recall": 0.65
+    }
+   },
+   "proven": 14,
+   "precision": 0.9286,
+   "true_positive_findings": 13,
+   "duplicates": 0,
+   "false_positive": 0,
+   "invalid_proof": 1,
+   "possible_preexisting": 0,
+   "possible_preexisting_ids": [],
+   "precision_excl_preexisting": 0.9286,
+   "unattributed": 0,
+   "control_alarms": 0,
+   "rejected": 0,
+   "unproven": 2,
+   "unproven_rate": 0.125,
+   "skeptic_judged": 14,
+   "skeptic_agreement": 0.9286
+  },
+  "claims": {
+   "benchmark_id": "humanize-4.17.0-t1-s20261202",
+   "rule": "D-034 location match (file + function)",
+   "source": "triaged.json",
+   "claims": 16,
+   "hits": 16,
+   "false_alarms": 0,
+   "claim_precision": 1.0,
+   "bugs_at_claimed_location": 16,
+   "location_recall": 0.8
+  },
+  "usage": {
+   "total": {
+    "input_tokens": 438,
+    "output_tokens": 68699,
+    "cache_read_input_tokens": 2578154,
+    "cache_creation_input_tokens": 308371,
+    "cost_usd": 2.1792,
+    "wall_seconds": 1192.9,
+    "compactions": 0,
+    "agents": 44
+   },
+   "by_stage": {
+    "check": {
+     "input_tokens": 130,
+     "output_tokens": 7623,
+     "cache_read_input_tokens": 609791,
+     "cache_creation_input_tokens": 47849,
+     "cost_usd": 0.3289,
+     "wall_seconds": 301.6,
+     "compactions": 0,
+     "agents": 15
+    },
+    "hunt": {
+     "input_tokens": 100,
+     "output_tokens": 28125,
+     "cache_read_input_tokens": 781044,
+     "cache_creation_input_tokens": 151250,
+     "cost_usd": 0.9646,
+     "wall_seconds": 304.2,
+     "compactions": 0,
+     "agents": 10
+    },
+    "map": {
+     "input_tokens": 16,
+     "output_tokens": 10597,
+     "cache_read_input_tokens": 159791,
+     "cache_creation_input_tokens": 31491,
+     "cost_usd": 0.2479,
+     "wall_seconds": 68.5,
+     "compactions": 0,
+     "agents": 1
+    },
+    "prove": {
+     "input_tokens": 172,
+     "output_tokens": 14658,
+     "cache_read_input_tokens": 807228,
+     "cache_creation_input_tokens": 53087,
+     "cost_usd": 0.44,
+     "wall_seconds": 452.5,
+     "compactions": 0,
+     "agents": 17
+    },
+    "triage": {
+     "input_tokens": 20,
+     "output_tokens": 7696,
+     "cache_read_input_tokens": 220300,
+     "cache_creation_input_tokens": 24694,
+     "cost_usd": 0.1978,
+     "wall_seconds": 66.1,
+     "compactions": 0,
+     "agents": 1
+    }
+   },
+   "by_role": {
+    "cartographer": {
+     "input_tokens": 16,
+     "output_tokens": 10597,
+     "cache_read_input_tokens": 159791,
+     "cache_creation_input_tokens": 31491,
+     "cost_usd": 0.2479,
+     "wall_seconds": 68.5,
+     "compactions": 0,
+     "agents": 1
+    },
+    "hunter": {
+     "input_tokens": 100,
+     "output_tokens": 28125,
+     "cache_read_input_tokens": 781044,
+     "cache_creation_input_tokens": 151250,
+     "cost_usd": 0.9646,
+     "wall_seconds": 304.2,
+     "compactions": 0,
+     "agents": 10
+    },
+    "prover": {
+     "input_tokens": 172,
+     "output_tokens": 14658,
+     "cache_read_input_tokens": 807228,
+     "cache_creation_input_tokens": 53087,
+     "cost_usd": 0.44,
+     "wall_seconds": 452.5,
+     "compactions": 0,
+     "agents": 17
+    },
+    "skeptic": {
+     "input_tokens": 130,
+     "output_tokens": 7623,
+     "cache_read_input_tokens": 609791,
+     "cache_creation_input_tokens": 47849,
+     "cost_usd": 0.3289,
+     "wall_seconds": 301.6,
+     "compactions": 0,
+     "agents": 15
+    },
+    "triager": {
+     "input_tokens": 20,
+     "output_tokens": 7696,
+     "cache_read_input_tokens": 220300,
+     "cache_creation_input_tokens": 24694,
+     "cost_usd": 0.1978,
+     "wall_seconds": 66.1,
+     "compactions": 0,
+     "agents": 1
+    }
+   }
+  },
+  "url": "https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment/tree/main/runs/multi-v2-humanize-4.17.0-t1-s20261202-20261202-200235"
+ },
+ {
   "id": "multi-v2-humanize-dev-20261129-122313",
   "system": "multi-v2",
   "benchmark": "humanize-dev",
@@ -3821,6 +4397,582 @@
   "url": "https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment/tree/main/runs/multi-v2-no-skeptic-humanize-4.17.0-t1-s20261129-20261129-193716"
  },
  {
+  "id": "multi-v3-humanize-4.17.0-t1-s20261202-20261202-200227",
+  "system": "multi-v3",
+  "benchmark": "humanize-4.17.0-t1-s20261202",
+  "official": true,
+  "started": "2026-12-02T20:02:27",
+  "git_commit": "0b2db528d177f1e46c534e9fed971830c21c6391",
+  "note": "iteration 2 (D-040)",
+  "status": "complete",
+  "truncated": false,
+  "wall_seconds": 503.4,
+  "metrics": {
+   "bugs_planted": 20,
+   "bugs_found": 15,
+   "found_bug_ids": [
+    "INJ-001",
+    "INJ-002",
+    "INJ-003",
+    "INJ-004",
+    "INJ-005",
+    "INJ-006",
+    "INJ-007",
+    "INJ-009",
+    "INJ-010",
+    "INJ-013",
+    "INJ-015",
+    "INJ-016",
+    "INJ-017",
+    "INJ-018",
+    "INJ-020"
+   ],
+   "missed_bug_ids": [
+    "INJ-008",
+    "INJ-011",
+    "INJ-012",
+    "INJ-014",
+    "INJ-019"
+   ],
+   "recall": 0.75,
+   "recall_by_source": {
+    "injected": {
+     "planted": 20,
+     "found": 15,
+     "recall": 0.75
+    }
+   },
+   "proven": 15,
+   "precision": 1.0,
+   "true_positive_findings": 15,
+   "duplicates": 0,
+   "false_positive": 0,
+   "invalid_proof": 0,
+   "possible_preexisting": 0,
+   "possible_preexisting_ids": [],
+   "precision_excl_preexisting": 1.0,
+   "unattributed": 0,
+   "control_alarms": 0,
+   "rejected": 0,
+   "unproven": 1,
+   "unproven_rate": 0.0625,
+   "skeptic_judged": 15,
+   "skeptic_agreement": 1.0
+  },
+  "claims": {
+   "benchmark_id": "humanize-4.17.0-t1-s20261202",
+   "rule": "D-034 location match (file + function)",
+   "source": "triaged.json",
+   "claims": 16,
+   "hits": 16,
+   "false_alarms": 0,
+   "claim_precision": 1.0,
+   "bugs_at_claimed_location": 15,
+   "location_recall": 0.75
+  },
+  "usage": {
+   "total": {
+    "input_tokens": 434,
+    "output_tokens": 55959,
+    "cache_read_input_tokens": 2480988,
+    "cache_creation_input_tokens": 219011,
+    "cost_usd": 1.6846,
+    "wall_seconds": 1129.9,
+    "compactions": 0,
+    "agents": 41
+   },
+   "by_stage": {
+    "check": {
+     "input_tokens": 164,
+     "output_tokens": 11907,
+     "cache_read_input_tokens": 797046,
+     "cache_creation_input_tokens": 62910,
+     "cost_usd": 0.4507,
+     "wall_seconds": 397.7,
+     "compactions": 0,
+     "agents": 17
+    },
+    "hunt": {
+     "input_tokens": 24,
+     "output_tokens": 10083,
+     "cache_read_input_tokens": 203846,
+     "cache_creation_input_tokens": 36719,
+     "cost_usd": 0.2681,
+     "wall_seconds": 92.1,
+     "compactions": 0,
+     "agents": 2
+    },
+    "map": {
+     "input_tokens": 30,
+     "output_tokens": 8923,
+     "cache_read_input_tokens": 329170,
+     "cache_creation_input_tokens": 28445,
+     "cost_usd": 0.236,
+     "wall_seconds": 77.1,
+     "compactions": 0,
+     "agents": 1
+    },
+    "prove": {
+     "input_tokens": 188,
+     "output_tokens": 15611,
+     "cache_read_input_tokens": 888458,
+     "cache_creation_input_tokens": 63536,
+     "cost_usd": 0.4995,
+     "wall_seconds": 484.6,
+     "compactions": 0,
+     "agents": 20
+    },
+    "triage": {
+     "input_tokens": 28,
+     "output_tokens": 9435,
+     "cache_read_input_tokens": 262468,
+     "cache_creation_input_tokens": 27401,
+     "cost_usd": 0.2303,
+     "wall_seconds": 78.4,
+     "compactions": 0,
+     "agents": 1
+    }
+   },
+   "by_role": {
+    "cartographer": {
+     "input_tokens": 30,
+     "output_tokens": 8923,
+     "cache_read_input_tokens": 329170,
+     "cache_creation_input_tokens": 28445,
+     "cost_usd": 0.236,
+     "wall_seconds": 77.1,
+     "compactions": 0,
+     "agents": 1
+    },
+    "hunter": {
+     "input_tokens": 24,
+     "output_tokens": 10083,
+     "cache_read_input_tokens": 203846,
+     "cache_creation_input_tokens": 36719,
+     "cost_usd": 0.2681,
+     "wall_seconds": 92.1,
+     "compactions": 0,
+     "agents": 2
+    },
+    "prover": {
+     "input_tokens": 188,
+     "output_tokens": 15611,
+     "cache_read_input_tokens": 888458,
+     "cache_creation_input_tokens": 63536,
+     "cost_usd": 0.4995,
+     "wall_seconds": 484.6,
+     "compactions": 0,
+     "agents": 20
+    },
+    "skeptic": {
+     "input_tokens": 164,
+     "output_tokens": 11907,
+     "cache_read_input_tokens": 797046,
+     "cache_creation_input_tokens": 62910,
+     "cost_usd": 0.4507,
+     "wall_seconds": 397.7,
+     "compactions": 0,
+     "agents": 17
+    },
+    "triager": {
+     "input_tokens": 28,
+     "output_tokens": 9435,
+     "cache_read_input_tokens": 262468,
+     "cache_creation_input_tokens": 27401,
+     "cost_usd": 0.2303,
+     "wall_seconds": 78.4,
+     "compactions": 0,
+     "agents": 1
+    }
+   }
+  },
+  "url": "https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment/tree/main/runs/multi-v3-humanize-4.17.0-t1-s20261202-20261202-200227"
+ },
+ {
+  "id": "multi-v3-humanize-4.17.0-t1-s20261202-20261202-200233",
+  "system": "multi-v3",
+  "benchmark": "humanize-4.17.0-t1-s20261202",
+  "official": true,
+  "started": "2026-12-02T20:02:33",
+  "git_commit": "0b2db528d177f1e46c534e9fed971830c21c6391",
+  "note": "iteration 2 (D-040)",
+  "status": "complete",
+  "truncated": false,
+  "wall_seconds": 332.2,
+  "metrics": {
+   "bugs_planted": 20,
+   "bugs_found": 13,
+   "found_bug_ids": [
+    "INJ-001",
+    "INJ-003",
+    "INJ-004",
+    "INJ-006",
+    "INJ-007",
+    "INJ-009",
+    "INJ-010",
+    "INJ-013",
+    "INJ-015",
+    "INJ-016",
+    "INJ-017",
+    "INJ-018",
+    "INJ-020"
+   ],
+   "missed_bug_ids": [
+    "INJ-002",
+    "INJ-005",
+    "INJ-008",
+    "INJ-011",
+    "INJ-012",
+    "INJ-014",
+    "INJ-019"
+   ],
+   "recall": 0.65,
+   "recall_by_source": {
+    "injected": {
+     "planted": 20,
+     "found": 13,
+     "recall": 0.65
+    }
+   },
+   "proven": 14,
+   "precision": 0.9286,
+   "true_positive_findings": 13,
+   "duplicates": 0,
+   "false_positive": 0,
+   "invalid_proof": 1,
+   "possible_preexisting": 0,
+   "possible_preexisting_ids": [],
+   "precision_excl_preexisting": 0.9286,
+   "unattributed": 0,
+   "control_alarms": 0,
+   "rejected": 0,
+   "unproven": 0,
+   "unproven_rate": 0.0,
+   "skeptic_judged": 14,
+   "skeptic_agreement": 0.9286
+  },
+  "claims": {
+   "benchmark_id": "humanize-4.17.0-t1-s20261202",
+   "rule": "D-034 location match (file + function)",
+   "source": "triaged.json",
+   "claims": 14,
+   "hits": 14,
+   "false_alarms": 0,
+   "claim_precision": 1.0,
+   "bugs_at_claimed_location": 14,
+   "location_recall": 0.7
+  },
+  "usage": {
+   "total": {
+    "input_tokens": 322,
+    "output_tokens": 37541,
+    "cache_read_input_tokens": 1745518,
+    "cache_creation_input_tokens": 161129,
+    "cost_usd": 1.1951,
+    "wall_seconds": 792.4,
+    "compactions": 0,
+    "agents": 33
+   },
+   "by_stage": {
+    "check": {
+     "input_tokens": 124,
+     "output_tokens": 7307,
+     "cache_read_input_tokens": 584318,
+     "cache_creation_input_tokens": 46463,
+     "cost_usd": 0.3176,
+     "wall_seconds": 275.6,
+     "compactions": 0,
+     "agents": 14
+    },
+    "hunt": {
+     "input_tokens": 20,
+     "output_tokens": 8136,
+     "cache_read_input_tokens": 164193,
+     "cache_creation_input_tokens": 33186,
+     "cost_usd": 0.2306,
+     "wall_seconds": 76.5,
+     "compactions": 0,
+     "agents": 2
+    },
+    "map": {
+     "input_tokens": 26,
+     "output_tokens": 9009,
+     "cache_read_input_tokens": 282730,
+     "cache_creation_input_tokens": 29228,
+     "cost_usd": 0.2353,
+     "wall_seconds": 73.5,
+     "compactions": 0,
+     "agents": 1
+    },
+    "prove": {
+     "input_tokens": 142,
+     "output_tokens": 10606,
+     "cache_read_input_tokens": 656572,
+     "cache_creation_input_tokens": 44126,
+     "cost_usd": 0.3485,
+     "wall_seconds": 341.7,
+     "compactions": 0,
+     "agents": 15
+    },
+    "triage": {
+     "input_tokens": 10,
+     "output_tokens": 2483,
+     "cache_read_input_tokens": 57705,
+     "cache_creation_input_tokens": 8126,
+     "cost_usd": 0.0631,
+     "wall_seconds": 25.1,
+     "compactions": 0,
+     "agents": 1
+    }
+   },
+   "by_role": {
+    "cartographer": {
+     "input_tokens": 26,
+     "output_tokens": 9009,
+     "cache_read_input_tokens": 282730,
+     "cache_creation_input_tokens": 29228,
+     "cost_usd": 0.2353,
+     "wall_seconds": 73.5,
+     "compactions": 0,
+     "agents": 1
+    },
+    "hunter": {
+     "input_tokens": 20,
+     "output_tokens": 8136,
+     "cache_read_input_tokens": 164193,
+     "cache_creation_input_tokens": 33186,
+     "cost_usd": 0.2306,
+     "wall_seconds": 76.5,
+     "compactions": 0,
+     "agents": 2
+    },
+    "prover": {
+     "input_tokens": 142,
+     "output_tokens": 10606,
+     "cache_read_input_tokens": 656572,
+     "cache_creation_input_tokens": 44126,
+     "cost_usd": 0.3485,
+     "wall_seconds": 341.7,
+     "compactions": 0,
+     "agents": 15
+    },
+    "skeptic": {
+     "input_tokens": 124,
+     "output_tokens": 7307,
+     "cache_read_input_tokens": 584318,
+     "cache_creation_input_tokens": 46463,
+     "cost_usd": 0.3176,
+     "wall_seconds": 275.6,
+     "compactions": 0,
+     "agents": 14
+    },
+    "triager": {
+     "input_tokens": 10,
+     "output_tokens": 2483,
+     "cache_read_input_tokens": 57705,
+     "cache_creation_input_tokens": 8126,
+     "cost_usd": 0.0631,
+     "wall_seconds": 25.1,
+     "compactions": 0,
+     "agents": 1
+    }
+   }
+  },
+  "url": "https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment/tree/main/runs/multi-v3-humanize-4.17.0-t1-s20261202-20261202-200233"
+ },
+ {
+  "id": "multi-v3-humanize-4.17.0-t1-s20261202-20261202-200237",
+  "system": "multi-v3",
+  "benchmark": "humanize-4.17.0-t1-s20261202",
+  "official": true,
+  "started": "2026-12-02T20:02:37",
+  "git_commit": "0b2db528d177f1e46c534e9fed971830c21c6391",
+  "note": "iteration 2 (D-040)",
+  "status": "complete",
+  "truncated": false,
+  "wall_seconds": 480.4,
+  "metrics": {
+   "bugs_planted": 20,
+   "bugs_found": 15,
+   "found_bug_ids": [
+    "INJ-001",
+    "INJ-002",
+    "INJ-003",
+    "INJ-004",
+    "INJ-005",
+    "INJ-006",
+    "INJ-007",
+    "INJ-009",
+    "INJ-010",
+    "INJ-013",
+    "INJ-015",
+    "INJ-016",
+    "INJ-017",
+    "INJ-018",
+    "INJ-020"
+   ],
+   "missed_bug_ids": [
+    "INJ-008",
+    "INJ-011",
+    "INJ-012",
+    "INJ-014",
+    "INJ-019"
+   ],
+   "recall": 0.75,
+   "recall_by_source": {
+    "injected": {
+     "planted": 20,
+     "found": 15,
+     "recall": 0.75
+    }
+   },
+   "proven": 15,
+   "precision": 1.0,
+   "true_positive_findings": 15,
+   "duplicates": 0,
+   "false_positive": 0,
+   "invalid_proof": 0,
+   "possible_preexisting": 0,
+   "possible_preexisting_ids": [],
+   "precision_excl_preexisting": 1.0,
+   "unattributed": 0,
+   "control_alarms": 0,
+   "rejected": 0,
+   "unproven": 1,
+   "unproven_rate": 0.0625,
+   "skeptic_judged": 15,
+   "skeptic_agreement": 1.0
+  },
+  "claims": {
+   "benchmark_id": "humanize-4.17.0-t1-s20261202",
+   "rule": "D-034 location match (file + function)",
+   "source": "triaged.json",
+   "claims": 16,
+   "hits": 16,
+   "false_alarms": 0,
+   "claim_precision": 1.0,
+   "bugs_at_claimed_location": 15,
+   "location_recall": 0.75
+  },
+  "usage": {
+   "total": {
+    "input_tokens": 428,
+    "output_tokens": 45635,
+    "cache_read_input_tokens": 2250034,
+    "cache_creation_input_tokens": 211150,
+    "cost_usd": 1.5268,
+    "wall_seconds": 1001.7,
+    "compactions": 0,
+    "agents": 42
+   },
+   "by_stage": {
+    "check": {
+     "input_tokens": 170,
+     "output_tokens": 11518,
+     "cache_read_input_tokens": 823307,
+     "cache_creation_input_tokens": 69881,
+     "cost_usd": 0.4774,
+     "wall_seconds": 372.1,
+     "compactions": 0,
+     "agents": 18
+    },
+    "hunt": {
+     "input_tokens": 22,
+     "output_tokens": 7889,
+     "cache_read_input_tokens": 181426,
+     "cache_creation_input_tokens": 34977,
+     "cost_usd": 0.237,
+     "wall_seconds": 73.1,
+     "compactions": 0,
+     "agents": 2
+    },
+    "map": {
+     "input_tokens": 26,
+     "output_tokens": 6825,
+     "cache_read_input_tokens": 234788,
+     "cache_creation_input_tokens": 21146,
+     "cost_usd": 0.1764,
+     "wall_seconds": 58.8,
+     "compactions": 0,
+     "agents": 1
+    },
+    "prove": {
+     "input_tokens": 198,
+     "output_tokens": 16818,
+     "cache_read_input_tokens": 935893,
+     "cache_creation_input_tokens": 74394,
+     "cost_usd": 0.5597,
+     "wall_seconds": 468.4,
+     "compactions": 0,
+     "agents": 20
+    },
+    "triage": {
+     "input_tokens": 12,
+     "output_tokens": 2585,
+     "cache_read_input_tokens": 74620,
+     "cache_creation_input_tokens": 10752,
+     "cost_usd": 0.0763,
+     "wall_seconds": 29.3,
+     "compactions": 0,
+     "agents": 1
+    }
+   },
+   "by_role": {
+    "cartographer": {
+     "input_tokens": 26,
+     "output_tokens": 6825,
+     "cache_read_input_tokens": 234788,
+     "cache_creation_input_tokens": 21146,
+     "cost_usd": 0.1764,
+     "wall_seconds": 58.8,
+     "compactions": 0,
+     "agents": 1
+    },
+    "hunter": {
+     "input_tokens": 22,
+     "output_tokens": 7889,
+     "cache_read_input_tokens": 181426,
+     "cache_creation_input_tokens": 34977,
+     "cost_usd": 0.237,
+     "wall_seconds": 73.1,
+     "compactions": 0,
+     "agents": 2
+    },
+    "prover": {
+     "input_tokens": 198,
+     "output_tokens": 16818,
+     "cache_read_input_tokens": 935893,
+     "cache_creation_input_tokens": 74394,
+     "cost_usd": 0.5597,
+     "wall_seconds": 468.4,
+     "compactions": 0,
+     "agents": 20
+    },
+    "skeptic": {
+     "input_tokens": 170,
+     "output_tokens": 11518,
+     "cache_read_input_tokens": 823307,
+     "cache_creation_input_tokens": 69881,
+     "cost_usd": 0.4774,
+     "wall_seconds": 372.1,
+     "compactions": 0,
+     "agents": 18
+    },
+    "triager": {
+     "input_tokens": 12,
+     "output_tokens": 2585,
+     "cache_read_input_tokens": 74620,
+     "cache_creation_input_tokens": 10752,
+     "cost_usd": 0.0763,
+     "wall_seconds": 29.3,
+     "compactions": 0,
+     "agents": 1
+    }
+   }
+  },
+  "url": "https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment/tree/main/runs/multi-v3-humanize-4.17.0-t1-s20261202-20261202-200237"
+ },
+ {
   "id": "single-v1-humanize-dev-20261129-130012",
   "system": "single-v1",
   "benchmark": "humanize-dev",
@@ -4478,6 +5630,312 @@
    }
   },
   "url": "https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment/tree/main/runs/single-v2-humanize-4.17.0-t1-s20261129-20261129-192914"
+ },
+ {
+  "id": "single-v2-humanize-4.17.0-t1-s20261202-20261202-201145",
+  "system": "single-v2",
+  "benchmark": "humanize-4.17.0-t1-s20261202",
+  "official": true,
+  "started": "2026-12-02T20:11:45",
+  "git_commit": "0b2db528d177f1e46c534e9fed971830c21c6391+dirty",
+  "note": "iteration 2 (D-040) budget: {\"mean_cost_of\": \"multi-v2\", \"runs\": [\"multi-v2-humanize-4.17.0-t1-s20261202-20261202-200225\", \"multi-v2-humanize-4.17.0-t1-s20261202-20261202-200229\", \"multi-v2-humanize-4.17.0-t1-s20261202-20261202-200235\"]}",
+  "status": "complete",
+  "truncated": false,
+  "wall_seconds": 99.6,
+  "metrics": {
+   "bugs_planted": 20,
+   "bugs_found": 13,
+   "found_bug_ids": [
+    "INJ-001",
+    "INJ-003",
+    "INJ-004",
+    "INJ-005",
+    "INJ-007",
+    "INJ-008",
+    "INJ-009",
+    "INJ-010",
+    "INJ-013",
+    "INJ-015",
+    "INJ-016",
+    "INJ-017",
+    "INJ-018"
+   ],
+   "missed_bug_ids": [
+    "INJ-002",
+    "INJ-006",
+    "INJ-011",
+    "INJ-012",
+    "INJ-014",
+    "INJ-019",
+    "INJ-020"
+   ],
+   "recall": 0.65,
+   "recall_by_source": {
+    "injected": {
+     "planted": 20,
+     "found": 13,
+     "recall": 0.65
+    }
+   },
+   "proven": 14,
+   "precision": 0.9286,
+   "true_positive_findings": 13,
+   "duplicates": 0,
+   "false_positive": 0,
+   "invalid_proof": 1,
+   "possible_preexisting": 0,
+   "possible_preexisting_ids": [],
+   "precision_excl_preexisting": 0.9286,
+   "unattributed": 0,
+   "control_alarms": 0,
+   "rejected": 0,
+   "unproven": 0,
+   "unproven_rate": 0.0,
+   "skeptic_judged": 0,
+   "skeptic_agreement": null
+  },
+  "claims": null,
+  "usage": {
+   "total": {
+    "input_tokens": 18,
+    "output_tokens": 7588,
+    "cache_read_input_tokens": 184723,
+    "cache_creation_input_tokens": 30849,
+    "cost_usd": 0.2178,
+    "wall_seconds": 74.9,
+    "compactions": 0,
+    "agents": 1
+   },
+   "by_stage": {
+    "single": {
+     "input_tokens": 18,
+     "output_tokens": 7588,
+     "cache_read_input_tokens": 184723,
+     "cache_creation_input_tokens": 30849,
+     "cost_usd": 0.2178,
+     "wall_seconds": 74.9,
+     "compactions": 0,
+     "agents": 1
+    }
+   },
+   "by_role": {
+    "single": {
+     "input_tokens": 18,
+     "output_tokens": 7588,
+     "cache_read_input_tokens": 184723,
+     "cache_creation_input_tokens": 30849,
+     "cost_usd": 0.2178,
+     "wall_seconds": 74.9,
+     "compactions": 0,
+     "agents": 1
+    }
+   }
+  },
+  "url": "https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment/tree/main/runs/single-v2-humanize-4.17.0-t1-s20261202-20261202-201145"
+ },
+ {
+  "id": "single-v2-humanize-4.17.0-t1-s20261202-20261202-201148",
+  "system": "single-v2",
+  "benchmark": "humanize-4.17.0-t1-s20261202",
+  "official": true,
+  "started": "2026-12-02T20:11:48",
+  "git_commit": "0b2db528d177f1e46c534e9fed971830c21c6391+dirty",
+  "note": "iteration 2 (D-040) budget: {\"mean_cost_of\": \"multi-v2\", \"runs\": [\"multi-v2-humanize-4.17.0-t1-s20261202-20261202-200225\", \"multi-v2-humanize-4.17.0-t1-s20261202-20261202-200229\", \"multi-v2-humanize-4.17.0-t1-s20261202-20261202-200235\"]}",
+  "status": "complete",
+  "truncated": false,
+  "wall_seconds": 89.7,
+  "metrics": {
+   "bugs_planted": 20,
+   "bugs_found": 15,
+   "found_bug_ids": [
+    "INJ-001",
+    "INJ-003",
+    "INJ-004",
+    "INJ-005",
+    "INJ-006",
+    "INJ-007",
+    "INJ-009",
+    "INJ-010",
+    "INJ-013",
+    "INJ-015",
+    "INJ-016",
+    "INJ-017",
+    "INJ-018",
+    "INJ-019",
+    "INJ-020"
+   ],
+   "missed_bug_ids": [
+    "INJ-002",
+    "INJ-008",
+    "INJ-011",
+    "INJ-012",
+    "INJ-014"
+   ],
+   "recall": 0.75,
+   "recall_by_source": {
+    "injected": {
+     "planted": 20,
+     "found": 15,
+     "recall": 0.75
+    }
+   },
+   "proven": 16,
+   "precision": 0.9375,
+   "true_positive_findings": 15,
+   "duplicates": 0,
+   "false_positive": 0,
+   "invalid_proof": 1,
+   "possible_preexisting": 0,
+   "possible_preexisting_ids": [],
+   "precision_excl_preexisting": 0.9375,
+   "unattributed": 0,
+   "control_alarms": 0,
+   "rejected": 0,
+   "unproven": 0,
+   "unproven_rate": 0.0,
+   "skeptic_judged": 0,
+   "skeptic_agreement": null
+  },
+  "claims": null,
+  "usage": {
+   "total": {
+    "input_tokens": 20,
+    "output_tokens": 6291,
+    "cache_read_input_tokens": 189654,
+    "cache_creation_input_tokens": 27788,
+    "cost_usd": 0.1931,
+    "wall_seconds": 60.2,
+    "compactions": 0,
+    "agents": 1
+   },
+   "by_stage": {
+    "single": {
+     "input_tokens": 20,
+     "output_tokens": 6291,
+     "cache_read_input_tokens": 189654,
+     "cache_creation_input_tokens": 27788,
+     "cost_usd": 0.1931,
+     "wall_seconds": 60.2,
+     "compactions": 0,
+     "agents": 1
+    }
+   },
+   "by_role": {
+    "single": {
+     "input_tokens": 20,
+     "output_tokens": 6291,
+     "cache_read_input_tokens": 189654,
+     "cache_creation_input_tokens": 27788,
+     "cost_usd": 0.1931,
+     "wall_seconds": 60.2,
+     "compactions": 0,
+     "agents": 1
+    }
+   }
+  },
+  "url": "https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment/tree/main/runs/single-v2-humanize-4.17.0-t1-s20261202-20261202-201148"
+ },
+ {
+  "id": "single-v2-humanize-4.17.0-t1-s20261202-20261202-201151",
+  "system": "single-v2",
+  "benchmark": "humanize-4.17.0-t1-s20261202",
+  "official": true,
+  "started": "2026-12-02T20:11:51",
+  "git_commit": "0b2db528d177f1e46c534e9fed971830c21c6391+dirty",
+  "note": "iteration 2 (D-040) budget: {\"mean_cost_of\": \"multi-v2\", \"runs\": [\"multi-v2-humanize-4.17.0-t1-s20261202-20261202-200225\", \"multi-v2-humanize-4.17.0-t1-s20261202-20261202-200229\", \"multi-v2-humanize-4.17.0-t1-s20261202-20261202-200235\"]}",
+  "status": "complete",
+  "truncated": false,
+  "wall_seconds": 85.1,
+  "metrics": {
+   "bugs_planted": 20,
+   "bugs_found": 13,
+   "found_bug_ids": [
+    "INJ-001",
+    "INJ-003",
+    "INJ-004",
+    "INJ-005",
+    "INJ-007",
+    "INJ-009",
+    "INJ-010",
+    "INJ-013",
+    "INJ-015",
+    "INJ-016",
+    "INJ-017",
+    "INJ-018",
+    "INJ-020"
+   ],
+   "missed_bug_ids": [
+    "INJ-002",
+    "INJ-006",
+    "INJ-008",
+    "INJ-011",
+    "INJ-012",
+    "INJ-014",
+    "INJ-019"
+   ],
+   "recall": 0.65,
+   "recall_by_source": {
+    "injected": {
+     "planted": 20,
+     "found": 13,
+     "recall": 0.65
+    }
+   },
+   "proven": 15,
+   "precision": 0.9333,
+   "true_positive_findings": 14,
+   "duplicates": 1,
+   "false_positive": 0,
+   "invalid_proof": 1,
+   "possible_preexisting": 0,
+   "possible_preexisting_ids": [],
+   "precision_excl_preexisting": 0.9333,
+   "unattributed": 0,
+   "control_alarms": 0,
+   "rejected": 0,
+   "unproven": 0,
+   "unproven_rate": 0.0,
+   "skeptic_judged": 0,
+   "skeptic_agreement": null
+  },
+  "claims": null,
+  "usage": {
+   "total": {
+    "input_tokens": 18,
+    "output_tokens": 7123,
+    "cache_read_input_tokens": 209908,
+    "cache_creation_input_tokens": 29382,
+    "cost_usd": 0.2098,
+    "wall_seconds": 59.5,
+    "compactions": 0,
+    "agents": 1
+   },
+   "by_stage": {
+    "single": {
+     "input_tokens": 18,
+     "output_tokens": 7123,
+     "cache_read_input_tokens": 209908,
+     "cache_creation_input_tokens": 29382,
+     "cost_usd": 0.2098,
+     "wall_seconds": 59.5,
+     "compactions": 0,
+     "agents": 1
+    }
+   },
+   "by_role": {
+    "single": {
+     "input_tokens": 18,
+     "output_tokens": 7123,
+     "cache_read_input_tokens": 209908,
+     "cache_creation_input_tokens": 29382,
+     "cost_usd": 0.2098,
+     "wall_seconds": 59.5,
+     "compactions": 0,
+     "agents": 1
+    }
+   }
+  },
+  "url": "https://github.com/Marcus-Hollimon/Project-3-Multi-Agent-Experiment/tree/main/runs/single-v2-humanize-4.17.0-t1-s20261202-20261202-201151"
  },
  {
   "id": "single-v2-humanize-dev-20261129-130451",

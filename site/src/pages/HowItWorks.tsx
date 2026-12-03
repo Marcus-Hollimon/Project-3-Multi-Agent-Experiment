@@ -8,7 +8,7 @@ const NODES: { role: string; x: number; y: number; text: string; schema?: string
   { role: "cartographer", x: 10, y: 70, text: "Map", schema: "map",
     job: "Reads the docs and writes a map of what each public function promises. It must quote written text, never the code's behavior." },
   { role: "hunter", x: 150, y: 70, text: "8 hunters", schema: "candidates",
-    job: "Four specialists (boundaries, logic, errors & None, state & data) × two shards of modules, in parallel. Each reports up to 8 candidates with the documented behavior they violate." },
+    job: "Four specialists (boundaries, logic, errors & None, state & data) × two shards of modules, in parallel. Each reports up to 8 candidates with the documented behavior they violate. (Most recorded v2 runs also had one generalist per shard, D-041; v3 uses only the generalist.)" },
   { role: "triager", x: 290, y: 70, text: "Triage", schema: "triaged",
     job: "Merges duplicates, drops claims without a documented contract, keeps at most 20, ranked." },
   { role: "prover", x: 430, y: 70, text: "Prover", schema: "proof",

@@ -7,13 +7,13 @@ Written 2026-11-30, after all official runs and the reveal. Every number here is
 | Criterion | Target | Measured (tier 1, 20 injected bugs, mean of 3 runs) | Met? |
 |---|---|---|---|
 | Precision | ≥ 0.9 | Team 0.98; single 0.95; generalist 0.98; no-skeptic 0.90 | **Yes** |
-| Recall on injected bugs | ≥ 0.6 | Team 0.58 (runs 0.40–0.70); single 0.60; generalist 0.70 | **No for the team** (just under, within its own spread); yes for single and generalist |
+| Recall on injected bugs | ≥ 0.6 | Team 0.58 (runs 0.40–0.70); single 0.60; generalist 0.70 | **No for the team** (just under, within its own spread); yes for single and generalist. On iteration 2's fresh benchmark the team reached 0.73 (v2) and 0.72 (v3), but the criterion was set on the official tier 1, so the verdict stands |
 | Recall on historical bugs | reported separately | Team 0.17, single 0.125 (8 bugs) | Reported |
 | Clean controls | ≤ 1 false alarm per clean run | 3 team runs on the unmodified library (D-039): **0, 5, 0** proven alarms. The 5 are one root cause: huge integers make `ordinal`, `apnumber`, `fractional`, `scientific` and `intword` raise OverflowError although their docstrings promise a string. The hunters raised 1, 6 and 4 suspicions | **Yes.** The student reviewed the 5 alarms as a **real upstream bug** (PROMPT_LOG 034), so there were 0 false alarms per clean run |
-| Beats the single-agent baseline | more proven bugs at a comparable budget, or explain why not | Tie on recall (0.58 vs 0.60) at about 8.7× the cost | **No, explained in §3** |
+| Beats the single-agent baseline | more proven bugs at a comparable budget, or explain why not | Tie on recall (0.58 vs 0.60) at about 8.7× the cost. Fresh benchmark (iteration 2): 0.73 vs 0.68 at about 11×, within the spread | **No, explained in §3** |
 | Every number reproducible | from committed data and scripts | The seal verifies from a fresh clone; the grader, comparison and site-data scripts run offline; 90 self-tests | **Yes** |
 
-The iteration stop rule (spec 04) also needs recording: **one iteration (prompts v2) was kept, then tuning stopped**, because the dev fixture was saturated (recall 1.0 in 3 of 3 v2 runs). It could no longer show a gain, and tuning on the official benchmarks was not allowed. The "too easy" rule (v1 recall ≥ 0.9 and single ≥ 0.8) was not triggered, so the official tier stayed at tier 1. Tier 3 was then run as planned.
+The iteration stop rule (spec 04) also needs recording. **Iteration 1 (prompts v2) was kept**; the dev fixture was then saturated (recall 1.0 in 3 of 3 v2 runs), and tuning on the official benchmarks was not allowed. **Iteration 2 (`multi-v3`, D-040, added 2026-12-02)** targeted the weaknesses the official runs exposed and was tested on a fresh sealed benchmark; it was **reverted** by its pre-registered rule (no recall gain), though it cut cost 35% (§3b). Tuning then stopped. The "too easy" rule (v1 recall ≥ 0.9 and single ≥ 0.8) was not triggered, so the official tier stayed at tier 1. Tier 3 was then run as planned.
 
 ### Clean controls in detail (added 2026-11-30)
 
@@ -29,7 +29,7 @@ The iteration stop rule (spec 04) also needs recording: **one iteration (prompts
 |---|---|---|
 | Parallel, independent work (concurrent fan-out) | Wall-clock time and recall vs single | **Not supported.** Single 1.5 min vs team 6.6 min per run, same recall |
 | Context isolation (context protection) | Recall as the codebase grows | **Not tested at scale.** humanize (~1.7k lines) fits in one context; the single agent needed no compaction |
-| Specialization (prompts and tools) | Generalist vs specialist hunters | **Not supported.** 2 generalist hunters: recall 0.70 at $1.52; 8–10 specialists: 0.58 at $2.03 |
+| Specialization (prompts and tools) | Generalist vs specialist hunters | **Not supported, twice.** Tier 1: 2 generalist hunters reached recall 0.70 at $1.52; the 8–10-hunter team 0.58 at $2.02. Fresh benchmark: removing the 4 specialists per shard (v3) kept recall (0.72 vs 0.73) and cut cost 35% |
 | Maker-checker (separate skeptic) | With vs without the skeptic | **A trade-off.** Precision 0.98 → 0.90 without it, recall 0.58 → 0.67 |
 
 The proof requirement, the part that is not multi-agent, was the part that worked: 0 false positives for the team, and the single agent's own claims passed the same script check.
@@ -47,9 +47,16 @@ The proof requirement, the part that is not multi-agent, was the part that worke
 | Distinct hunters naming each located bug | **3.3** | 1.0 |
 | Located bugs named by only one hunter | 1.7 | 16.3 |
 
-- The specialist hunters split the library into shards, but four specialists read each shard. They mostly found the same obvious bugs: two thirds of their output was repeats.
+- The specialist hunters split the library into shards, but four specialists (and, in 2 of 3 runs, a generalist too, D-041) read each shard. They mostly found the same obvious bugs: two thirds of their output was repeats.
 - Two generalists, each on a different half of the code, located just as many bugs with almost no overlap, for less money.
 - The team pointed at the right function for about 80% of bugs (location recall 0.80) but proved only 58%. The loss is in triage and proving, not in finding. More hunters cannot fix that.
+
+## 3b. Iteration 2 on a fresh benchmark (added 2026-12-02, D-040)
+
+- **Change:** `multi-v3` = v2 prompts, one generalist hunter per shard instead of the specialists, and a second, independent prover for every candidate the first attempt left unproven or rejected. Pre-registered with a keep/revert rule before any run.
+- **Test:** a new sealed tier-1 build, `humanize-4.17.0-t1-s20261202` (20 bugs nobody had seen), 3 runs each of v2, v3 and the single agent.
+- **Result:** recall v2 0.733, v3 0.717, single 0.683; precision 0.96, 0.98, 0.93; cost $2.26, $1.47, $0.21. Duplicates among raw candidates: 72% (v2) vs 4% (v3); both teams' hunters named 17 of 20 bug locations.
+- **Verdict: reverted** (recall not higher). The overlap finding replicated on fresh bugs, and removing the specialists saved a third of the cost. But the second prover was triggered only twice in 3 runs and proved neither: on this benchmark proving was not the bottleneck. We had generalised the bottleneck from one benchmark, and the new one showed the loss happens earlier, in finding and triage.
 
 ## 4. Lessons
 
@@ -60,13 +67,14 @@ The proof requirement, the part that is not multi-agent, was the part that worke
 The overlap numbers in §3 support this directly. Our additions:
 
 - **Split the work, not the viewpoint.** Agents earn their cost when each one gets a different piece of the problem: a different shard, source or search. Several agents looking at the same code with different "personalities" mostly repeat each other.
-- **The bottleneck decides.** Here, finding was easy and proving was hard. Adding finders added cost, not bugs.
+- **The bottleneck decides, and it has to be measured, not assumed.** On tier 1, finding was easy and proving was hard, so adding finders added cost, not bugs. Iteration 2 moved budget to proving and found that on fresh bugs proving was no longer where bugs were lost.
 - **Measure against one strong agent first.** With the same tools and the same script check, one agent was the baseline to beat, and it was hard to beat. The lecture's 3–10× cost warning held: we measured 8.7× on tier 1 and 3.1× on tier 3.
 - **Where our result does not reach.** We could not test context isolation. A codebase too large for one context, or tasks that need many independent searches, are where the lecture says splitting is necessary. Our evidence is about a small library that one agent can read whole.
 
 ## 5. Limitations
 
 - 3 runs per system. The team's tier-1 recall ranged 0.40–0.70, so smaller differences are not claimed.
+- The team's hunter list was not what the spec described in most runs: 4 specialists + 1 generalist per shard (D-041). Every run records its real list, and the conclusions about overlap hold either way.
 - One library, one model (Sonnet 5.5, medium effort), one prompt version per system.
 - Clean controls were run for the team only, not the single agent; one of three control runs produced 5 alarms, which the student reviewed as a real upstream bug (§1).
 - No-prover claims are scored by location, which is generous to that ablation.

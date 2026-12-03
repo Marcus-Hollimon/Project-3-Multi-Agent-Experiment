@@ -304,5 +304,50 @@
   "decisions": "- Hand review of the 5 clean-control alarms (spec 03): **real upstream bug**. The huge-integer OverflowError in `ordinal`, `apnumber`, `fractional`, `scientific` and `intword` is a bug already in humanize 4.17.0, not a false alarm.",
   "did": "- Recorded the decision in `results/control_review.json`, regenerated the site data (the Conclusions page reads the decision: clean-control criterion now met, 3 of 5 criteria met) and updated SUMMATIVE, RESULTS and STATUS. Committed (not pushed).",
   "response": "- Confirmed the final scorecard and asked whether to push."
+ },
+ {
+  "n": 35,
+  "date": "2026-11-30",
+  "phase": "8 Summative evaluation",
+  "prompt": "Push it",
+  "decisions": "- Approved pushing the summative evaluation, clean controls and control review to GitHub.",
+  "did": "- Logged this entry, committed and pushed main. Checked the Pages deploy and the live Conclusions page.",
+  "response": "- Reported that the live site shows the final results."
+ },
+ {
+  "n": 36,
+  "date": "2026-11-30",
+  "phase": "8 Summative evaluation",
+  "prompt": "(pasted the suggested `/compact ...` line as a message; it arrived as text, so no compaction ran)",
+  "decisions": "",
+  "did": "- Nothing to change. Explained that the line must be entered as the `/compact` command itself to compact, and gave the updated line (next entry 037).",
+  "response": ""
+ },
+ {
+  "n": 37,
+  "date": "2026-12-02",
+  "phase": "8 Summative evaluation (presentation)",
+  "prompt": "Alright. We've completed everything. Lets make a pptx to present. Think back to the core requirements of this and maybe some different things we could have tried. This was the initial assignment. If what we did doesn't accomplish this then we can do a good bit more tonight if need be. The project is rather vague, and if anything what we did was very interesting. This class is experimental and things are crazy strict. I think we pass the bar on this one. Project 3 Description:vThis is the second option for project 3.  You will need to do something with a multi-agent pipeline.  \n\nDESIGN: Identify a problem for which a multi-agent system is a good solution.  Describe the problem and the reasons for selecting a multi-agent approach vs a single-agent approach. \n\nIMPLEMENT: Create your multi-agent system.  Describe the agents and their roles.  Describe your process for specifying these agents.  \n\nTEST AND EVALUATE:  Run your multi-agent system and describe the outcome.  Examine your results and identify weaknesses in this system.  Describe what they are. \n\nREFINE:  Address these weaknesses through changes in multi-agent specified behaviors.  Run the multi-agent system again and characterize how your changes impacted the performance of the system.  \n\nITERATE: Repeat evaluation and refinement steps- describing as you make changes- until you are satisfied with system performance.\n\nSUMMATIVE EVALUATION: Identify places where an external reviewer may be critical of your choices or of multi-agent system behavior.  Describe how you would respond to those critiques.",
+  "decisions": "- Make a PowerPoint deck to present the project, checked against the assignment's six steps, including things we could have tried differently.\n- Open to more work tonight if the project falls short of the assignment.",
+  "did": "- Built `presentation/Proof-Backed-Bug-Hunt.pptx` (19 slides, speaker notes on every slide) from a script, `presentation/build_deck.js` (pptxgenjs 3.12.0). Every number is copied from committed results (RESULTS, ITERATIONS, SUMMATIVE, results/*.json). Each slide carries a chip naming the assignment step it covers: DESIGN, IMPLEMENT, TEST & EVALUATE, REFINE, ITERATE, SUMMATIVE EVALUATION.\n- Added a \"What we could have tried instead\" slide and the critique \"You only iterated once\" with its answer.\n- Checked the deck with the pptx skill's validator (passed) and rendered every slide to images to fix layout (an evaluation renderer; its watermark is only in the check images, not the deck).\n- Totalled agent spend from the run folders: 30 runs, $37.63.\n- Checked the work against the assignment. All six steps are covered; the thinnest is ITERATE: one refinement cycle (v1 → v2) on the 3-bug dev fixture, then the planned variants on the sealed benchmark.",
+  "response": "- Delivered the deck, gave the step-by-step assessment, and recommended an optional second refinement cycle (v3) tonight, evaluated on a freshly sealed benchmark, to strengthen ITERATE. Committed (not pushed)."
+ },
+ {
+  "n": 38,
+  "date": "2026-12-02",
+  "phase": "5/8 Iterate (iteration 2) and summative update",
+  "prompt": "Yes, run v3",
+  "decisions": "- Run a second refinement cycle (v3) tonight on a freshly sealed benchmark, as Claude proposed.",
+  "did": "- Designed v3 from the official-run evidence (D-040): v2 prompts, one generalist hunter per shard, and a second, independent prover for every candidate left unproven or rejected (`orchestrate.py --v3`). Self-test added.\n- Built a fresh tier-1 benchmark `humanize-4.17.0-t1-s20261202` (20 bugs, seed = build date by the D-022 rule), sealed it, and committed the pre-registration (change, prediction, keep/revert rule) before any run (0b2db52). Its key and build were git-ignored until the reveal.\n- Ran 3 × `multi-v2`, 3 × `multi-v3`, then 3 × `single-v2` (budget = v2 mean, D-032), all graded by script. $11.80 in total.\n- Result: recall v2 0.733, v3 0.717, single 0.683; precision 0.96 / 0.98 / 0.93; cost $2.26 / $1.47 / $0.21. Duplicates 72% vs 4%; both teams located 17 of 20 bugs. The second prover ran for 2 suspects in 3 runs and proved neither. By the pre-registered rule, v3 is **reverted** (no recall gain), though 35% cheaper. Tuning stopped.\n- Revealed the new key with the runs (8e23514); the seal verifies for all four benchmarks.\n- **Found and disclosed a bug (D-041):** the team's default hunter list included the generalist added for the ablation, so most v2 runs had 4 specialists + 1 generalist per shard. Run records were always correct; fixed the default (explicit list + self-test) and corrected the wording in specs, site and deck. Not re-run (no conclusion changes; about $35).\n- Updated ITERATIONS (iteration 2 result, stop), RESULTS, SUMMATIVE (§1, §2, new §3b, lessons, limitations), specs 01/02/04, DECISIONS (D-040, D-041), STATUS; site: Conclusions iteration-2 section, \"Tier 1, fresh seed\" label, v3 colour, new critique, How It Works note; refreshed dev tokens; 95 self-tests pass; site builds.\n- Deck: 20 slides now. Rewrote the ITERATE slide (two cycles: kept, reverted), added an iteration-2 results slide, and updated the totals (39 runs, $49.43), scorecard, specialization row, critique and \"what we could have tried\".",
+  "response": "- Reported the iteration-2 result, the D-041 disclosure, and asked whether to push."
+ },
+ {
+  "n": 39,
+  "date": "2026-12-02",
+  "phase": "5 Iterate (iteration 2)",
+  "prompt": "Are they still running my computer shut off.",
+  "decisions": "",
+  "did": "- Checked the run folders and processes: all six team runs were still running (one finished). Explained that a real shutdown would kill local runs, which would then be kept and marked invalid, and asked the student to keep the computer awake for about 20 minutes.",
+  "response": "- Yes, still running; keep the computer awake until the single-agent runs finish."
  }
 ]

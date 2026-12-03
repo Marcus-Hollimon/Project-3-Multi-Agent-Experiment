@@ -86,7 +86,7 @@ Tuning stopped after iteration 1 (v2 kept). The dev fixture was saturated: recal
 Written and committed **before** any v3 run and before any run on the new benchmark.
 
 **Observed weakness** (official tier 1, `humanize-4.17.0-t1-s20261129`, revealed; `results/overlap.json`):
-- **Overlap.** Four specialist hunters read each shard: 67% of their raw candidates were merged as duplicates, and each located bug was named by 3.3 hunters on average. Two generalist hunters located as many bugs (16.3 vs 16.7 of 20) with 8% duplicates.
+- **Overlap.** Four specialist hunters read each shard (plus one generalist in 2 of the 3 runs, found later: D-041): 67% of their raw candidates were merged as duplicates, and each located bug was named by 3.3 hunters on average. Two generalist hunters located as many bugs (16.3 vs 16.7 of 20) with 8% duplicates.
 - **Proving is the bottleneck.** The team named the right function for 80% of bugs but proved 58%. Per run, 3 triaged candidates (0–6) ended unproven and some were rejected; each got one prover sequence only.
 
 **Hypothesis:** the specialists' extra cost buys repeats, not bugs. Moving that budget from finding to proving (a second, independent prover for each candidate the first one could not prove) should raise proven recall at the same or lower cost.
@@ -103,4 +103,32 @@ Written and committed **before** any v3 run and before any run on the new benchm
 
 **Also reported:** v3 vs the single agent; the second attempt's conversion (how many candidates it turned from unproven/rejected into proven); duplicate share and location recall (`harness/overlap.py`, after the reveal).
 
-**Result:** _to be filled in from `results/compare-humanize-4.17.0-t1-s20261202.json` after the runs and the reveal._
+**Result** (filled in after the runs and the reveal; `results/compare-humanize-4.17.0-t1-s20261202.json`, `results/overlap.json`; 3 runs each, 2026-12-02):
+
+| Metric | multi-v2 | multi-v3 | single-v2 |
+|---|---|---|---|
+| Recall (proven) | 0.733 (0.65–0.80) | 0.717 (0.65–0.75) | 0.683 (0.65–0.75) |
+| Precision (official) | 0.957 (0.929–1) | 0.976 (0.929–1) | 0.933 (0.929–0.938) |
+| False positives | 0 | 0 | 0 |
+| Unproven | 1 (0–2) | 0.67 (0–1) | 0 |
+| Cost per run (USD) | 2.26 (2.18–2.37) | **1.47 (1.20–1.68)** | 0.21 (0.19–0.22) |
+| Hunt-stage cost (USD) | 1.01 | 0.25 | — |
+| Agent calls | 47.3 | 38.7 | 1 |
+| Wall time (min) | 7.7 | 7.3 | 1.5 |
+| Hunters / raw candidates | 10 / 64 | 2 / 17.7 | — |
+| Raw candidates merged as duplicates | **72%** | **4%** | — |
+| Planted bugs some hunter named (of 20) | 17 | 17 | — |
+| Recall of the triaged claims, by location | 0.80 | 0.73 | — |
+
+- **Overlap removed, nothing lost in finding.** The two generalist hunters named the same 17 of 20 bug locations as the ten v2 hunters, with 4% duplicates instead of 72%. The hunt stage cost a quarter as much ($0.25 vs $1.01), and the whole run 35% less.
+- **The second prover almost never ran.** In 3 v3 runs only 2 candidates ended unproven or rejected after the first attempt, and the second attempt proved neither. On this benchmark the first prover already proved nearly every triaged candidate (v2: 1 unproven per run). The 0.80 → 0.58 drop from location to proof seen on tier 1 did not recur (0.80 → 0.73 for v2 here). So the "proving is the bottleneck" half of the hypothesis is **not supported**: the bugs were lost earlier, by no hunter naming them (3 of 20) and in triage (v3's triaged claims cover 0.73 of the bug locations although its hunters named 0.85).
+- **Recall did not rise:** 0.717 vs 0.733, a difference of a third of a bug and well inside both runs' spread.
+- **Verdict (pre-registered rule): reverted.** v3's mean recall is not higher than v2's, so v2 stays the reference, although v3 matched it at 35% lower cost with equal precision. Read plainly: no clear difference in bugs found, a clear saving in cost.
+- **Single agent again:** recall 0.683 vs the team's 0.733 (one bug fewer on average, within the spread) at about 1/11 of v2's cost. The tier-1 result (a tie at a fraction of the cost) replicated on fresh bugs.
+
+**Found during iteration 2 (D-041):** the v2 team's default hunter list was `list(SPECIALISTS)`, which also contained the `generalist` entry added for the ablation. So 2 of the 3 official tier-1 v2 runs, all tier-3, control, no-skeptic and no-prover runs, and the 3 v2 runs here had **4 specialists + 1 generalist per shard (10 hunters)**, not 8. Each run's `config.json` always recorded its real list, so no number changes; only the description was wrong. It makes the comparison here cleaner: v3 is v2 with the four specialists removed. The default is now the four specialists, named explicitly, with a self-test.
+
+## Stopping after iteration 2
+
+Tuning stopped here, as fixed in the pre-registration (time budget). Iteration 1 was kept (recall 0.67 → 1.0 on the dev fixture); iteration 2 was reverted by its rule (no recall gain), though it showed the specialists cost money without finding more.
+

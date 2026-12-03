@@ -237,3 +237,8 @@ def test_v3_second_prover_retries_only_unproven_candidates(toy):
     assert [f["state"] for f in rep["findings"]] == ["proven", "proven", "proven"]
     fnd = json.loads((run.dir / "findings.json").read_text(encoding="utf-8"))["findings"]
     assert {"attempt": 2} in fnd[2]["rounds"]
+
+
+def test_default_team_is_the_four_specialists_only():
+    """D-041: the default hunter list must not pick up the generalist ablation's entry."""
+    assert orchestrate.Config(benchmark="x").specialists == ["boundary", "logic", "errors", "state"]

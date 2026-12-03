@@ -57,11 +57,12 @@ export const SYSTEMS: Record<string, { label: string; short: string; color: stri
   "single-v2": { label: "Single agent", short: "Single", color: "#f08c2e" },
   "multi-v2-no-skeptic": { label: "Team without skeptic", short: "No skeptic", color: "#9b6bff" },
   "multi-v2-generalist": { label: "Team with generalist hunters", short: "Generalist", color: "#22a699" },
+  "multi-v3": { label: "Team v3 (iteration 2)", short: "Team v3", color: "#1f9d55" },
   "multi-v2-no-prover": { label: "No prover (ordinary AI reviewer)", short: "No prover", color: "#e0525a" },
   "multi-v1": { label: "Team, prompts v1", short: "Team v1", color: "#8aa4ff" },
   "single-v1": { label: "Single agent, prompt v1", short: "Single v1", color: "#f5b678" },
 };
-export const SYSTEM_ORDER = ["multi-v2", "single-v2", "multi-v2-no-skeptic", "multi-v2-generalist", "multi-v2-no-prover", "multi-v1", "single-v1"];
+export const SYSTEM_ORDER = ["multi-v2", "multi-v3", "single-v2", "multi-v2-no-skeptic", "multi-v2-generalist", "multi-v2-no-prover", "multi-v1", "single-v1"];
 export const sysLabel = (s: string) => SYSTEMS[s]?.label ?? s;
 export const sysColor = (s: string) => SYSTEMS[s]?.color ?? "#888";
 
@@ -89,5 +90,6 @@ export const fmt = (v: number | null | undefined, digits = 2) =>
 export const usd = (v: number | null | undefined) => (v === null || v === undefined ? "—" : `$${v.toFixed(2)}`);
 export const pct = (v: number | null | undefined) => (v === null || v === undefined ? "—" : `${Math.round(v * 100)}%`);
 export const benchLabel = (b: string) =>
-  b.includes("hist") ? "Tier 3 · real historical bugs" : b.includes("t1") ? "Tier 1 · injected bugs"
+  b.includes("hist") ? "Tier 3 · real historical bugs" : b.endsWith("s20261202") ? "Tier 1, fresh seed · iteration 2"
+    : b.includes("t1") ? "Tier 1 · injected bugs"
     : b.endsWith("-control") ? "Clean control · no bugs" : "Dev fixture";

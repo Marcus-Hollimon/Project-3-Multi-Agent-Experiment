@@ -881,3 +881,46 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Delivered the deck, gave the step-by-step assessment, and recommended an optional second refinement cycle (v3) tonight, evaluated on a freshly sealed benchmark, to strengthen ITERATE. Committed (not pushed).
+
+---
+
+## Entry 038 — 2026-12-02 — Phase: 5/8 Iterate (iteration 2) and summative update
+
+### Student prompt (verbatim)
+
+> Yes, run v3
+
+### Student decisions (recorded as student contribution)
+
+- Run a second refinement cycle (v3) tonight on a freshly sealed benchmark, as Claude proposed.
+
+### What Claude did
+
+- Designed v3 from the official-run evidence (D-040): v2 prompts, one generalist hunter per shard, and a second, independent prover for every candidate left unproven or rejected (`orchestrate.py --v3`). Self-test added.
+- Built a fresh tier-1 benchmark `humanize-4.17.0-t1-s20261202` (20 bugs, seed = build date by the D-022 rule), sealed it, and committed the pre-registration (change, prediction, keep/revert rule) before any run (0b2db52). Its key and build were git-ignored until the reveal.
+- Ran 3 × `multi-v2`, 3 × `multi-v3`, then 3 × `single-v2` (budget = v2 mean, D-032), all graded by script. $11.80 in total.
+- Result: recall v2 0.733, v3 0.717, single 0.683; precision 0.96 / 0.98 / 0.93; cost $2.26 / $1.47 / $0.21. Duplicates 72% vs 4%; both teams located 17 of 20 bugs. The second prover ran for 2 suspects in 3 runs and proved neither. By the pre-registered rule, v3 is **reverted** (no recall gain), though 35% cheaper. Tuning stopped.
+- Revealed the new key with the runs (8e23514); the seal verifies for all four benchmarks.
+- **Found and disclosed a bug (D-041):** the team's default hunter list included the generalist added for the ablation, so most v2 runs had 4 specialists + 1 generalist per shard. Run records were always correct; fixed the default (explicit list + self-test) and corrected the wording in specs, site and deck. Not re-run (no conclusion changes; about $35).
+- Updated ITERATIONS (iteration 2 result, stop), RESULTS, SUMMATIVE (§1, §2, new §3b, lessons, limitations), specs 01/02/04, DECISIONS (D-040, D-041), STATUS; site: Conclusions iteration-2 section, "Tier 1, fresh seed" label, v3 colour, new critique, How It Works note; refreshed dev tokens; 95 self-tests pass; site builds.
+- Deck: 20 slides now. Rewrote the ITERATE slide (two cycles: kept, reverted), added an iteration-2 results slide, and updated the totals (39 runs, $49.43), scorecard, specialization row, critique and "what we could have tried".
+
+### Claude's response (summary)
+
+- Reported the iteration-2 result, the D-041 disclosure, and asked whether to push.
+
+---
+
+## Entry 039 — 2026-12-02 — Phase: 5 Iterate (iteration 2)
+
+### Student prompt (verbatim)
+
+> Are they still running my computer shut off.
+
+### What Claude did
+
+- Checked the run folders and processes: all six team runs were still running (one finished). Explained that a real shutdown would kill local runs, which would then be kept and marked invalid, and asked the student to keep the computer awake for about 20 minutes.
+
+### Claude's response (summary)
+
+- Yes, still running; keep the computer awake until the single-agent runs finish.

@@ -106,7 +106,7 @@ Implemented in `harness/agent_runner.py`:
 This is the "save the plan to memory" idea from the lecture's Research system.
 
 ## Orchestrator (`harness/orchestrate.py`, implemented 2026-11-29)
-- **Shards (default):** `number.py + filesize.py + lists.py` and `time.py + i18n.py`, about 800 lines each. 2 shards × 4 specialists = 8 hunters.
+- **Shards (default):** `number.py + filesize.py + lists.py` and `time.py + i18n.py`, about 800 lines each. 2 shards × 4 specialists = 8 hunters. (Most recorded `multi-v2` runs also had a generalist per shard, 10 hunters in all, because of a default-list bug found in iteration 2, D-041; each run's `config.json` has its real list.)
 - **Fresh workspace per agent:** a copy of `build/<id>/work` in a temp folder outside the repo, plus that stage's input files. It is leak-checked before the agent starts, and the run stops if anything leaks.
 - **Schemas enforced:** each agent writes one JSON file, checked against `agents/schemas/`. A failure gets one repair attempt, recorded as `<agent>-repair`.
 - **Proof pre-check (D-028):** before a skeptic sees a proof, the orchestrator re-runs the test on a **fresh** copy of the buggy code with the grader's own runner. A test that doesn't fail goes back to the prover as a rejection, with the pytest output. The skeptic never spends tokens on a proof that doesn't fail.

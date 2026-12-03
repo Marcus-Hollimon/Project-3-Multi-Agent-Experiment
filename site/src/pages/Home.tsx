@@ -5,7 +5,8 @@ import { benchLabel, fmt, range, Results, sysColor, useData, usd } from "../data
 export const MAIN = ["multi-v2", "single-v2"];
 
 export function tierIds(r: Results) {
-  return { t1: r.official.find((b) => b.includes("t1"))!, t3: r.official.find((b) => b.includes("hist"))! };
+  return { t1: r.official.find((b) => b.includes("t1-s20261129"))!, t3: r.official.find((b) => b.includes("hist"))!,
+           t1b: r.official.find((b) => b.includes("t1-s20261202")) };   // t1b: iteration 2's fresh benchmark (D-040)
 }
 
 export default function Home() {
