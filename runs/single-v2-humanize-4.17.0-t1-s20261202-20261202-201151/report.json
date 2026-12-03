@@ -1,0 +1,141 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261202",
+  "run_id": "single-v2-humanize-4.17.0-t1-s20261202-20261202-201151",
+  "findings": [
+    {
+      "id": "S-001",
+      "state": "proven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 36,
+      "description": "Two-item case uses item_list[1] twice.",
+      "test_file": "proofs/S-001.py"
+    },
+    {
+      "id": "S-002",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 108,
+      "description": "Rounding carry check uses > base instead of >=, so 1000.0 kB isn't promoted.",
+      "test_file": "proofs/S-002.py"
+    },
+    {
+      "id": "S-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 148,
+      "description": "String branch returns non-finite text when the value IS finite (inverted condition).",
+      "test_file": "proofs/S-003.py"
+    },
+    {
+      "id": "S-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 338,
+      "description": "Missing whole_number==0 case; prints '0 3/10'.",
+      "test_file": "proofs/S-004.py"
+    },
+    {
+      "id": "S-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "clamp",
+      "line": 420,
+      "description": "Callable check inverted; callable format raises ValueError.",
+      "test_file": "proofs/S-005.py"
+    },
+    {
+      "id": "S-006",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 575,
+      "description": "exponent > 3 should be >= 3, so 1500 gets no kilo prefix.",
+      "test_file": "proofs/S-006.py"
+    },
+    {
+      "id": "S-007",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 83,
+      "description": "Inverted condition: translation only loaded if already cached -> KeyError.",
+      "test_file": "proofs/S-007.py"
+    },
+    {
+      "id": "S-008",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 158,
+      "description": "3600 < delta.seconds excludes exactly 3600 seconds, falling through to '0 years'.",
+      "test_file": "proofs/S-008.py"
+    },
+    {
+      "id": "S-009",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 253,
+      "description": "'or' instead of 'and': numbers lack tzinfo -> AttributeError.",
+      "test_file": "proofs/S-009.py"
+    },
+    {
+      "id": "S-010",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 300,
+      "description": "Never appends year; always returns naturalday.",
+      "test_file": "proofs/S-010.py"
+    },
+    {
+      "id": "S-011",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 345,
+      "description": "Returns undefined msg instead of min_unit.",
+      "test_file": "proofs/S-011.py"
+    },
+    {
+      "id": "S-012",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 363,
+      "description": "Returns min_unit instead of suppress set.",
+      "test_file": "proofs/S-012.py"
+    },
+    {
+      "id": "S-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 690,
+      "description": "Returns format string instead of computed value.",
+      "test_file": "proofs/S-013.py"
+    },
+    {
+      "id": "S-014",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 560,
+      "description": "Crashes (via _suitable_minimum_unit) so documented example fails.",
+      "test_file": "proofs/S-014.py"
+    },
+    {
+      "id": "S-015",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "_format_not_finite",
+      "line": 86,
+      "description": "Condition inverted: +inf yields '-Inf'.",
+      "test_file": "proofs/S-015.py"
+    }
+  ]
+}

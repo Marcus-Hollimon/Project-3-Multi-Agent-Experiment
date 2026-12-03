@@ -1,0 +1,150 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261202",
+  "run_id": "single-v2-humanize-4.17.0-t1-s20261202-20261202-201148",
+  "findings": [
+    {
+      "id": "S-001",
+      "state": "proven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 40,
+      "description": "docstring example",
+      "test_file": "proofs/S-001.py"
+    },
+    {
+      "id": "S-002",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 100,
+      "description": "Rounding carry check uses > instead of >=; mantissa rounds to 1000.0 kB",
+      "test_file": "proofs/S-002.py"
+    },
+    {
+      "id": "S-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "_format_not_finite",
+      "line": 85,
+      "description": "Inverted condition makes +inf return -Inf",
+      "test_file": "proofs/S-003.py"
+    },
+    {
+      "id": "S-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 190,
+      "description": "docstring: intcomma('1000') -> '1,000'; isfinite check inverted",
+      "test_file": "proofs/S-004.py"
+    },
+    {
+      "id": "S-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 300,
+      "description": "docstring: intword('100') -> '100'; missing value<1000 guard",
+      "test_file": "proofs/S-005.py"
+    },
+    {
+      "id": "S-006",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 430,
+      "description": "docstring: fractional(0.3) -> '3/10'",
+      "test_file": "proofs/S-006.py"
+    },
+    {
+      "id": "S-007",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "clamp",
+      "line": 520,
+      "description": "docstring example; callable check inverted",
+      "test_file": "proofs/S-007.py"
+    },
+    {
+      "id": "S-008",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 560,
+      "description": "docstring example; exponent > 3 should be >= 3",
+      "test_file": "proofs/S-008.py"
+    },
+    {
+      "id": "S-009",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 75,
+      "description": "inverted membership check never loads new translation",
+      "test_file": "proofs/S-009.py"
+    },
+    {
+      "id": "S-010",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 160,
+      "description": "3600 < seconds should be <=",
+      "test_file": "proofs/S-010.py"
+    },
+    {
+      "id": "S-011",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 330,
+      "description": "docstring: append year for dates >~5 months away",
+      "test_file": "proofs/S-011.py"
+    },
+    {
+      "id": "S-012",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 350,
+      "description": "docs: naturaltime accepts int/float",
+      "test_file": "proofs/S-012.py"
+    },
+    {
+      "id": "S-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 440,
+      "description": "docstring example; returns msg",
+      "test_file": "proofs/S-013.py"
+    },
+    {
+      "id": "S-014",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 460,
+      "description": "docstring example",
+      "test_file": "proofs/S-014.py"
+    },
+    {
+      "id": "S-015",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 690,
+      "description": "docstring example; returns format instead of value",
+      "test_file": "proofs/S-015.py"
+    },
+    {
+      "id": "S-016",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 650,
+      "description": "docstring example; single text gets empty head (other helpers patched in test)",
+      "test_file": "proofs/S-016.py"
+    }
+  ]
+}

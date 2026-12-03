@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring example metric(1500, \"V\") -> '1.50 kV' is explicit; test asserts it and fails because code (exponent > 3 check) returns '1.50 V'. The extra 1000 -> '1.00 kV' assertion follows from the same rule. No test mistakes.","feedback":""}

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"precisedelta docstring/README show default output like '2 days, 1 hour and 33.12 seconds'; a 90s delta should give '1 minute and 30 seconds'. The test fails because _suitable_minimum_unit ends with 'return msg' (unbound) instead of 'return min_unit', contradicting its docstring (HOURS -> 'HOURS').","feedback":""}

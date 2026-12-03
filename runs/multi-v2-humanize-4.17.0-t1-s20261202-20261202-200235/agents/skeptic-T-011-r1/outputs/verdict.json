@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"naturaldelta rounds to the nearest sensible unit; 3599s and 3601s give 'an hour' but exactly 3600s gives '0 years' because the branch uses `3600 < delta.seconds` (time.py:206) and the prior branch is `< 3600`. Test is correct and deterministic; correct code returns 'an hour'.","feedback":""}

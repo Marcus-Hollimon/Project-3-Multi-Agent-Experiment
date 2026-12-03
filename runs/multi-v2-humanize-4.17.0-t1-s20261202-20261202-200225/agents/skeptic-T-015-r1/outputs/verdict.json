@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The docstring of _rounding_by_fmt promises an int for '%d' and a float for '%.2f'. The code computes the converted value but ends with 'return format', so it returns the format string. Both tests assert the documented types and values (3 as int, 1.5 as float). They fail only because the string is returned.","feedback":""}

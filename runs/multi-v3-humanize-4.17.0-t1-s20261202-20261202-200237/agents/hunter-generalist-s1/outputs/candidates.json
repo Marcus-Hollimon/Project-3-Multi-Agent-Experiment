@@ -1,0 +1,92 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/number.py",
+   "function": "_format_not_finite",
+   "line": 1,
+   "bug_class": "generalist",
+   "description": "Condition inverted: +inf returns '-Inf'",
+   "trigger_input": "ordinal(float('inf'))",
+   "expected": "'+Inf'",
+   "actual": "'-Inf'",
+   "contract_citation": "code branches: -Inf for negative inf, +Inf for positive inf"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 1,
+   "bug_class": "generalist",
+   "description": "String values that are finite return _format_not_finite (inverted isfinite check)",
+   "trigger_input": "intcomma('1000')",
+   "expected": "'1,000'",
+   "actual": "'-Inf'",
+   "contract_citation": "docstring: >>> intcomma(\"1000\") -> '1,000'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 1,
+   "bug_class": "generalist",
+   "description": "Values below 1000 are not returned as-is",
+   "trigger_input": "intword('100')",
+   "expected": "'100'",
+   "actual": "'1.0 thousand'",
+   "contract_citation": "docstring: >>> intword(\"100\") -> '100'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 1,
+   "bug_class": "generalist",
+   "description": "Whole part 0 should give plain fraction",
+   "trigger_input": "fractional(0.3)",
+   "expected": "'3/10'",
+   "actual": "'0 3/10'",
+   "contract_citation": "docstring: >>> fractional(0.3) -> '3/10'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "clamp",
+   "line": 1,
+   "bug_class": "generalist",
+   "description": "Inverted callable check: callable format raises ValueError",
+   "trigger_input": "clamp(1, format=intword, floor=1e6, floor_token='under ')",
+   "expected": "'under 1.0 million'",
+   "actual": "ValueError Invalid format",
+   "contract_citation": "docstring: >>> clamp(1, format=intword, floor=1e6, floor_token=\"under \") -> 'under 1.0 million'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "metric",
+   "line": 1,
+   "bug_class": "generalist",
+   "description": "exponent > 3 should be >= 3, so 1000-9999 get no 'k' prefix",
+   "trigger_input": "metric(1500,'V')",
+   "expected": "'1.50 kV'",
+   "actual": "'1.50 V'",
+   "contract_citation": "docstring: >>> metric(1500, \"V\") -> '1.50 kV'"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 1,
+   "bug_class": "generalist",
+   "description": "Rounding carry check uses > base instead of >=",
+   "trigger_input": "naturalsize(999999)",
+   "expected": "'1.0 MB'",
+   "actual": "'1000.0 kB'",
+   "contract_citation": "code comment: 999999 formats to '1000.0 kB'; step up so result reads '1.0 MB'"
+  },
+  {
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 1,
+   "bug_class": "generalist",
+   "description": "Two-item case uses item_list[1] twice",
+   "trigger_input": "natural_list(['one','two'])",
+   "expected": "'one and two'",
+   "actual": "'two and two'",
+   "contract_citation": "docstring: >>> natural_list([\"one\", \"two\"]) -> 'one and two'"
+  }
+ ]
+}

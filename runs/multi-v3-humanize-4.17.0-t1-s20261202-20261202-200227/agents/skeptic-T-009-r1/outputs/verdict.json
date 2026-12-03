@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"naturaldate docstring says it appends a year for dates more than ~five months away. The test uses frozen time and dates about 200 days away in each direction, and asserts only that the year appears. The code computes delta but returns naturalday(original_value), so it returns Dec 18 and Nov 12 with no year.","feedback":""}

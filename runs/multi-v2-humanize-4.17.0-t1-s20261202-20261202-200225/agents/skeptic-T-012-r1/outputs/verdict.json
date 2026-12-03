@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"naturaltime docstring says value may be int/float seconds, past tense unless future=True; helper docstring says pass through other types. Test asserts naturaltime(30, future=False)=='30 seconds ago'; it fails with AttributeError because `isinstance(...) or value.tzinfo` is evaluated for an int.","feedback":""}

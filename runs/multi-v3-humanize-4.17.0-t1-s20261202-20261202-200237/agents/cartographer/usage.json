@@ -1,0 +1,34 @@
+{
+  "role": "cartographer",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "compact_at": 300000,
+  "input_tokens": 26,
+  "output_tokens": 6825,
+  "cache_read_input_tokens": 234788,
+  "cache_creation_input_tokens": 21146,
+  "cost_usd": 0.1763648,
+  "num_turns": 15,
+  "wall_seconds": 58.8,
+  "compactions": 0,
+  "is_error": false,
+  "exit_code": 0,
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 6825,
+      "cacheReadInputTokens": 234788,
+      "cacheCreationInputTokens": 21146,
+      "webSearchRequests": 0,
+      "costUSD": 0.1763648,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 426,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21146,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

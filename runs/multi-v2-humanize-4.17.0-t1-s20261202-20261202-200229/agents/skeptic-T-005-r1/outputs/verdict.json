@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The in-code comment in filesize.py explicitly says 999999 formats to 1000.0 kB and must step up to read 1.0 MB. The test asserts that. It fails because the check uses > base, so a mantissa of exactly 1000.0 is not carried, and the code returns 1000.0 kB. The test has no test-side errors and is deterministic.","feedback":""}

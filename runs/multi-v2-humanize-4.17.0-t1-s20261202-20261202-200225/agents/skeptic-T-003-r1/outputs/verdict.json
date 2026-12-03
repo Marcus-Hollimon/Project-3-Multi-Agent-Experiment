@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The intcomma docstring promises intcomma(\"1000\") -> 1,000 and intcomma(\"14308.40\", 1) -> 14,308.4. The test asserts exactly these. It fails because number.py:185 has an inverted isfinite check, so finite strings go to _format_not_finite and return -Inf.","feedback":""}

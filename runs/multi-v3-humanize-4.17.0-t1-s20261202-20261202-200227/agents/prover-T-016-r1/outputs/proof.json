@@ -1,0 +1,1 @@
+{"status":"cannot_prove","claim":"naturaldelta(2y300d)='3 years' is consistent with the docstring 'rounded to the nearest unit that makes sense'; the 1-year branch also rounds (729 days -> '2 years'), so rounding appears intended and no documented contract requires flooring.","test_file":"","observed_failure":"","notes":"Only weak citation; docs allow both behaviors."}

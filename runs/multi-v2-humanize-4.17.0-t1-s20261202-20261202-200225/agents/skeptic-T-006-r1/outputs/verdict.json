@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"In-code comment in naturalsize states a mantissa rounding to base must step up a suffix, naming 999999 -> 1.0 MB. Code uses > base so 1000.0 is not caught; test fails for that reason. 999950 also yields 1000.0 kB (999.95 formats to 1000.0).","feedback":""}

@@ -1,0 +1,162 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261202",
+  "run_id": "multi-v2-humanize-4.17.0-t1-s20261202-20261202-200235",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 275,
+      "description": "Values below 1000 not guarded; bisect index -1 picks googol power, result is '1.0 thousand'.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 185,
+      "description": "isfinite check inverted for string input; finite strings return not-finite text.",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 38,
+      "description": "Two-item case uses item_list[1] twice.",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "clamp",
+      "line": 525,
+      "description": "Callable check inverted; callable formats raise ValueError.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 598,
+      "description": "Prefix check uses exponent > 3 instead of >= 3; no 'k' for 1000..9999.",
+      "test_file": "proofs/T-005.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-006",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 455,
+      "description": "Returns undefined `msg` instead of min_unit when not suppressed; every default precisedelta call crashes.",
+      "test_file": "proofs/T-006.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-007",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 375,
+      "description": "Zero whole part emits '0 3/10' instead of bare fraction (negative sign also lost).",
+      "test_file": "proofs/T-007.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-008",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 320,
+      "description": "'or' instead of 'and': non-datetime values (int/timedelta) hit value.tzinfo -> AttributeError; naturaltime fails for numbers and timedeltas."
+    },
+    {
+      "id": "T-009",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 91,
+      "description": "Inverted condition: new locales never loaded; KeyError on first activation.",
+      "test_file": "proofs/T-009.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-010",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "description": "Rounding carry check uses > base instead of >=; 1000.0 not stepped to next suffix.",
+      "test_file": "proofs/T-010.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-011",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "`3600 < delta.seconds` should be `<=`; exactly 3600s falls through to the years branch.",
+      "test_file": "proofs/T-011.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-012",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 380,
+      "description": "Computed delta unused; never appends year for dates >~5 months away.",
+      "test_file": "proofs/T-012.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 471,
+      "description": "Returns min_unit instead of the extended suppress set; precisedelta(suppress=...) raises TypeError.",
+      "test_file": "proofs/T-013.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-014",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 697,
+      "description": "Returns the format string instead of the rounded value.",
+      "test_file": "proofs/T-014.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-015",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "_format_not_finite",
+      "line": 87,
+      "description": "Inverted condition: +inf returns '-Inf', -inf returns ''; '+Inf' branch unreachable.",
+      "test_file": "proofs/T-015.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-016",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 673,
+      "description": "Single-component result: head from texts[:-1] is empty, giving ' and X' via '%s and %s'. Currently masked by the helper crashes (not directly reproducible)."
+    }
+  ]
+}

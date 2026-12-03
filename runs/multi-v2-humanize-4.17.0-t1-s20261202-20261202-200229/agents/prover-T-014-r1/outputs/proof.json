@@ -1,0 +1,4 @@
+{"status":"proven","claim":"_suppress_lower_units(Unit.SECONDS,[Unit.DAYS]) returns Unit.SECONDS (min_unit) instead of the extended suppress set {MICROSECONDS, MILLISECONDS, DAYS} promised by its docstring; it ends with 'return min_unit' instead of 'return suppress'",
+"test_file":"tests/test_proof.py",
+"observed_failure":"TypeError: 'Unit' object is not iterable on sorted(result) in tests/test_proof.py:8",
+"notes":"Docstring example is the cited contract. Private function, but its docstring documents the return value."}

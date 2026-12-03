@@ -1,0 +1,54 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 432,
+   "description": "Non-suppressed path returns undefined `msg` instead of min_unit, so every precisedelta call with default args crashes.",
+   "trigger_input": "precisedelta(dt.timedelta(seconds=5))",
+   "expected": "'5 seconds' / docstring '2 days, 1 hour and 33.12 seconds'",
+   "actual": "UnboundLocalError: cannot access local variable 'msg'",
+   "contract_citation": "doctest: >>> _suitable_minimum_unit(Unit.HOURS, []).name -> 'HOURS'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 446,
+   "description": "Returns min_unit (a Unit) instead of the suppress set, so `in suppress_set` raises TypeError.",
+   "trigger_input": "precisedelta(1, suppress=['days'])",
+   "expected": "set of suppressed units; precisedelta(delta, suppress=['days']) -> '49 hours and 33.12 seconds'",
+   "actual": "TypeError: argument of type 'Unit' is not iterable",
+   "contract_citation": "doctest: _suppress_lower_units(Unit.SECONDS,[Unit.DAYS]) -> ['MICROSECONDS','MILLISECONDS','DAYS']"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 320,
+   "description": "Accesses value.tzinfo on non-datetime values (int/float/str/timedelta), crashing naturaltime for numbers of seconds.",
+   "trigger_input": "naturaltime(30)",
+   "expected": "'30 seconds ago'",
+   "actual": "AttributeError: 'int' object has no attribute 'tzinfo'",
+   "contract_citation": "naturaltime docstring: 'value: A datetime, a timedelta, or a number of seconds.'"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 91,
+   "description": "Inverted condition: translation is only loaded if locale is already cached, so first activation raises KeyError.",
+   "trigger_input": "activate('fr_FR')",
+   "expected": "returns translation object for fr_FR",
+   "actual": "KeyError: 'fr_FR'",
+   "contract_citation": "docstring: 'Set `locale` as the current locale for the calling thread. Returns: gettext.NullTranslations: Translation object for the selected locale.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "precisedelta",
+   "line": 598,
+   "description": "Single-unit results build head from empty texts[:-1], producing ' and X' (and _rounding_by_fmt returns format string); also zero texts would IndexError.",
+   "trigger_input": "precisedelta(dt.timedelta(seconds=90, microseconds=100), suppress=['seconds','milliseconds','microseconds'])",
+   "expected": "'1.50 minutes'",
+   "actual": "not reachable due to crashes; code always formats via _('%s and %s') with empty head",
+   "contract_citation": "docstring: \">>> precisedelta(delta, suppress=['seconds', 'milliseconds', 'microseconds'])\" -> '1.50 minutes'"
+  }
+ ]
+}

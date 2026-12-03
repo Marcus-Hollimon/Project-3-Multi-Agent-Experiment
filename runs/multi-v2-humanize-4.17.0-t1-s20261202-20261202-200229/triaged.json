@@ -1,0 +1,307 @@
+{
+  "candidates": [
+    {
+      "merged_from": [
+        "H-005",
+        "H-007",
+        "H-014",
+        "H-019",
+        "H-026"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 185,
+      "description": "For string input, the finiteness check is inverted, so every finite string returns _format_not_finite output.",
+      "trigger_input": "intcomma('1000')",
+      "expected": "'1,000'",
+      "actual": "'-Inf'",
+      "contract_citation": "docstring: \">>> intcomma(\\\"1000\\\")\" -> '1,000'",
+      "rank": 1,
+      "id": "T-001"
+    },
+    {
+      "merged_from": [
+        "H-004",
+        "H-013",
+        "H-017",
+        "H-018",
+        "H-025"
+      ],
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 149,
+      "description": "Two-item case uses item_list[1] for both items.",
+      "trigger_input": "natural_list(['one','two'])",
+      "expected": "'one and two'",
+      "actual": "'two and two'",
+      "contract_citation": "docstring: \">>> natural_list([\\\"one\\\", \\\"two\\\"])\" -> 'one and two'",
+      "rank": 2,
+      "id": "T-002"
+    },
+    {
+      "merged_from": [
+        "H-002",
+        "H-008",
+        "H-028"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 275,
+      "description": "Values below 1000 lack the early return; bisect gives index -1 so powers[-1] (googol) is used.",
+      "trigger_input": "intword('100')",
+      "expected": "'100'",
+      "actual": "'1.0 thousand' (intword(999) also '1.0 thousand')",
+      "contract_citation": "docstring: \">>> intword(\\\"100\\\")\" -> '100'",
+      "rank": 3,
+      "id": "T-003"
+    },
+    {
+      "merged_from": [
+        "H-003",
+        "H-011",
+        "H-024",
+        "H-031"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 598,
+      "description": "Kilo prefix threshold uses 'exponent > 3' instead of '>= 3', so values 1000..9999 get no prefix.",
+      "trigger_input": "metric(1500, 'V')",
+      "expected": "'1.50 kV'",
+      "actual": "'1.50 V'",
+      "contract_citation": "docstring: \">>> metric(1500, \\\"V\\\")\" -> '1.50 kV'",
+      "rank": 4,
+      "id": "T-004"
+    },
+    {
+      "merged_from": [
+        "H-001",
+        "H-012",
+        "H-021",
+        "H-032"
+      ],
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 107,
+      "description": "Rounding carry check uses '> base' instead of '>= base', so mantissas rounding to exactly 1000 are not stepped up to the next suffix.",
+      "trigger_input": "naturalsize(999999)",
+      "expected": "'1.0 MB' (per code comment)",
+      "actual": "'1000.0 kB'",
+      "contract_citation": "comment: 'rounding can push it up to `base` (e.g. 999999 is 999.999 kB, which formats to \"1000.0 kB\"). When that happens ... step up one suffix so the result reads \"1.0 MB\"'",
+      "rank": 5,
+      "id": "T-005"
+    },
+    {
+      "merged_from": [
+        "H-010",
+        "H-016",
+        "H-022",
+        "H-030"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "clamp",
+      "line": 525,
+      "description": "Inverted callable check: callable formats raise ValueError, non-callables would be called.",
+      "trigger_input": "clamp(1, format=intword, floor=1e6, floor_token='under ')",
+      "expected": "'under 1.0 million'",
+      "actual": "ValueError: Invalid format...",
+      "contract_citation": ">>> clamp(1, format=intword, floor=1e6, floor_token=\"under \") -> 'under 1.0 million'",
+      "rank": 6,
+      "id": "T-006"
+    },
+    {
+      "merged_from": [
+        "H-006",
+        "H-015",
+        "H-020",
+        "H-027"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "_format_not_finite",
+      "line": 87,
+      "description": "Condition inverted: `not (isinf and value<0)` returns '-Inf' for +inf, so '+Inf' branch is unreachable.",
+      "trigger_input": "ordinal(float('inf'))",
+      "expected": "'+Inf' for positive infinity, '-Inf' only for negative",
+      "actual": "'-Inf'",
+      "contract_citation": "_format_not_finite: handles infinite and nan cases (+Inf / -Inf)",
+      "rank": 7,
+      "id": "T-007"
+    },
+    {
+      "merged_from": [
+        "H-009",
+        "H-023",
+        "H-029"
+      ],
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 407,
+      "description": "Whole part 0 is always printed and sign is lost for |x|<1, so 0.3 gives '0 3/10' and -0.3 loses its sign.",
+      "trigger_input": "fractional(0.3) / fractional(-0.3)",
+      "expected": "'3/10' (and '-3/10')",
+      "actual": "'0 3/10' for both",
+      "contract_citation": ">>> fractional(0.3) -> '3/10'",
+      "rank": 8,
+      "id": "T-008"
+    },
+    {
+      "merged_from": [
+        "H-036",
+        "H-044",
+        "H-054",
+        "H-057"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 296,
+      "description": "Condition `isinstance(value, datetime) or value.tzinfo is not None` accesses .tzinfo on non-datetimes (ints/floats/timedelta) and converts every datetime; should only convert values whose tzinfo is not None.",
+      "trigger_input": "naturaltime(30)",
+      "expected": "'30 seconds ago' (value: 'a number of seconds')",
+      "actual": "AttributeError: 'int' object has no attribute 'tzinfo'",
+      "contract_citation": "naturaltime docstring: 'value (datetime.datetime, datetime.timedelta, int or float): A datetime, a timedelta, or a number of seconds.'",
+      "rank": 9,
+      "id": "T-009"
+    },
+    {
+      "merged_from": [
+        "H-037",
+        "H-043",
+        "H-049",
+        "H-059"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 397,
+      "description": "Returns `msg` (unbound) instead of `min_unit` when min unit is not suppressed; precisedelta always crashes.",
+      "trigger_input": "precisedelta(dt.timedelta(seconds=90))",
+      "expected": "'1 minute and 30 seconds'",
+      "actual": "UnboundLocalError: msg",
+      "contract_citation": "docstring: '>>> _suitable_minimum_unit(Unit.HOURS, []).name' -> 'HOURS'; precisedelta example '2 days, 1 hour and 33.12 seconds'",
+      "rank": 10,
+      "id": "T-010"
+    },
+    {
+      "merged_from": [
+        "H-042",
+        "H-046",
+        "H-055",
+        "H-064"
+      ],
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 92,
+      "description": "Inverted condition `if not (locale not in _TRANSLATIONS)` loads translation only if already cached, so new locales are never loaded.",
+      "trigger_input": "activate('fr_FR')",
+      "expected": "returns French translation object",
+      "actual": "KeyError: 'fr_FR'",
+      "contract_citation": "docstring: 'Set `locale` as the current locale for the calling thread. Search for locale in directory `path`.'",
+      "rank": 11,
+      "id": "T-011"
+    },
+    {
+      "merged_from": [
+        "H-034",
+        "H-041",
+        "H-053",
+        "H-058"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 380,
+      "description": "The computed delta is never compared to a ~five month threshold; naturaldate always returns naturalday(original_value) without a year.",
+      "trigger_input": "naturaldate(date.today()+timedelta(days=200))",
+      "expected": "date with year appended, e.g. 'Jun 20 2027'",
+      "actual": "'Jun 20'",
+      "contract_citation": "docstring: 'Like `naturalday`, but append a year for dates more than ~five months away.'",
+      "rank": 12,
+      "id": "T-012"
+    },
+    {
+      "merged_from": [
+        "H-033",
+        "H-035",
+        "H-052",
+        "H-056"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "Hour branch uses `3600 < delta.seconds` instead of `<=`, so exactly 3600 seconds matches no branch (minutes branch ends at <3600) and falls through to the years fallback.",
+      "trigger_input": "naturaldelta(3600)",
+      "expected": "'an hour' (rounded to nearest unit that makes sense)",
+      "actual": "'0 years'",
+      "contract_citation": "docstring: 'The timedelta will be rounded to the nearest unit that makes sense.'",
+      "rank": 13,
+      "id": "T-013"
+    },
+    {
+      "merged_from": [
+        "H-038",
+        "H-045",
+        "H-050",
+        "H-060"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 412,
+      "description": "Returns min_unit rather than the extended suppress set.",
+      "trigger_input": "_suppress_lower_units(Unit.SECONDS,[Unit.DAYS])",
+      "expected": "set of MICROSECONDS, MILLISECONDS, DAYS",
+      "actual": "returns Unit.SECONDS (not a set)",
+      "contract_citation": "docstring: \"[x.name for x in sorted(_suppress_lower_units(Unit.SECONDS, [Unit.DAYS]))]\" -> ['MICROSECONDS', 'MILLISECONDS', 'DAYS']",
+      "rank": 14,
+      "id": "T-014"
+    },
+    {
+      "merged_from": [
+        "H-039",
+        "H-047",
+        "H-051",
+        "H-061"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 603,
+      "description": "Returns `format` string instead of the rounded numeric value.",
+      "trigger_input": "_rounding_by_fmt('%0.2f', 1.5)",
+      "expected": "1.5 (float; int for '%d')",
+      "actual": "'%0.2f'",
+      "contract_citation": "docstring: 'If we are using a format which truncates the value, such as \"%d\"... the returned value will be of type int.'; _quotient_and_remainder example -> (1.5, 0)",
+      "rank": 15,
+      "id": "T-015"
+    },
+    {
+      "merged_from": [
+        "H-040",
+        "H-048",
+        "H-062"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "precisedelta",
+      "line": 560,
+      "description": "With a single text unit, head is empty and result becomes ' and X' style via '%s and %s'; no single-element branch.",
+      "trigger_input": "precisedelta(dt.timedelta(seconds=1), minimum_unit='minutes') (after other fixes)",
+      "expected": "'0.02 minutes'",
+      "actual": "' and 0.02 minutes'-style output",
+      "contract_citation": "docstring: \">>> precisedelta(delta, minimum_unit=\\\"minutes\\\")\" -> '0.02 minutes'",
+      "rank": 16,
+      "id": "T-016"
+    },
+    {
+      "merged_from": [
+        "H-063"
+      ],
+      "file": "src/humanize/time.py",
+      "function": "Unit.__lt__",
+      "line": 46,
+      "description": "Returns `other` instead of NotImplemented for mismatched types.",
+      "trigger_input": "Unit.DAYS < 5",
+      "expected": "TypeError",
+      "actual": "5 (truthy)",
+      "contract_citation": "functools.total_ordering comparison protocol",
+      "rank": 17,
+      "id": "T-017"
+    }
+  ],
+  "dropped": []
+}

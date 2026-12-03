@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The docstring doctest of _suppress_lower_units promises ['MICROSECONDS','MILLISECONDS','DAYS'] for (Unit.SECONDS,[Unit.DAYS]); the test asserts exactly that. It fails because the function builds the set but returns min_unit (line 471), so sorted() raises TypeError.","feedback":""}

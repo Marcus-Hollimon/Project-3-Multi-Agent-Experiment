@@ -1,0 +1,1 @@
+{"status":"proven","claim":"metric(1500, 'V') returns '1.50 V' but the docstring promises '1.50 kV'","test_file":"tests/test_proof.py","observed_failure":"assert '1.50 V' == '1.50 kV'","notes":"kilo prefix not applied at exponent 3"}

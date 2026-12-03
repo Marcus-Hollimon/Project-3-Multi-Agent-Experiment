@@ -1,0 +1,1 @@
+{"status":"proven","claim":"intword('100') returns '1.0 thousand' but the docstring promises '100'","test_file":"tests/test_proof.py","observed_failure":"assert '1.0 thousand' == '100'","notes":"values below 1000 are not guarded; also intword(999) gives '1.0 thousand'. Run with PYTHONPATH=src if humanize is not installed."}

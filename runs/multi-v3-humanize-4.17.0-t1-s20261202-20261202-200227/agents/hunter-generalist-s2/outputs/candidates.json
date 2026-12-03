@@ -1,0 +1,114 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 206,
+   "bug_class": "generalist",
+   "description": "Condition `3600 < delta.seconds` excludes exactly 3600 s, so no branch returns and it falls to the years code.",
+   "trigger_input": "naturaldelta(3600)",
+   "expected": "'an hour'",
+   "actual": "'0 years'",
+   "contract_citation": "docstring: 'Return a natural representation of a timedelta or number of seconds.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 256,
+   "bug_class": "generalist",
+   "description": "Years for >=2 years use round(days/365) instead of floor, inconsistent with years computed earlier (floor); 2 years 300 days reports 3 years.",
+   "trigger_input": "naturaldelta(dt.timedelta(days=2*365+300))",
+   "expected": "'2 years'",
+   "actual": "'3 years'",
+   "contract_citation": "docstring: 'rounded to the nearest unit that makes sense'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 320,
+   "bug_class": "generalist",
+   "description": "`or` instead of `and`: non-datetime values (int, timedelta) lack tzinfo, raising AttributeError; naturaltime crashes for numbers/timedeltas.",
+   "trigger_input": "naturaltime(30)",
+   "expected": "'30 seconds ago'",
+   "actual": "AttributeError: 'int' object has no attribute 'tzinfo'",
+   "contract_citation": "docstring naturaltime: 'value (datetime.datetime, datetime.timedelta, int or float)'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldate",
+   "line": 381,
+   "bug_class": "generalist",
+   "description": "Never appends year for dates more than ~five months away; always returns naturalday(original) with default format.",
+   "trigger_input": "naturaldate(date.today()+timedelta(days=200))",
+   "expected": "date with year",
+   "actual": "'Jun 20'",
+   "contract_citation": "docstring: 'append a year for dates more than ~five months away.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 455,
+   "bug_class": "generalist",
+   "description": "Returns undefined `msg` instead of min_unit when not suppressed -> UnboundLocalError; precisedelta always crashes.",
+   "trigger_input": "precisedelta(timedelta(seconds=90))",
+   "expected": "'1 minute and 30 seconds'",
+   "actual": "UnboundLocalError: msg",
+   "contract_citation": "docstring: 'If not suppressed, return the same unit' -> 'HOURS'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 471,
+   "bug_class": "generalist",
+   "description": "Returns min_unit instead of the extended suppress set.",
+   "trigger_input": "_suppress_lower_units(Unit.SECONDS,[Unit.DAYS])",
+   "expected": "['MICROSECONDS','MILLISECONDS','DAYS']",
+   "actual": "returns Unit.SECONDS (not iterable)",
+   "contract_citation": "docstring example in function"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 697,
+   "bug_class": "generalist",
+   "description": "Returns the format string instead of the rounded numeric value.",
+   "trigger_input": "_rounding_by_fmt('%0.2f',1.5)",
+   "expected": "1.5 (float)",
+   "actual": "'%0.2f'",
+   "contract_citation": "docstring: 'the returned value will be of type int ... we will return a float.'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "precisedelta",
+   "line": 673,
+   "bug_class": "generalist",
+   "description": "With a single text part, head is empty so output would be ' and X' instead of just X (no single-part handling).",
+   "trigger_input": "precisedelta(timedelta(minutes=1))",
+   "expected": "'1 minute'",
+   "actual": "' and 1 minute' (by reading; blocked by other bug)",
+   "contract_citation": "docstring example: '0 minutes'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "Unit.__lt__",
+   "line": 46,
+   "bug_class": "generalist",
+   "description": "Returns `other` instead of NotImplemented for non-Unit comparison.",
+   "trigger_input": "Unit.DAYS < 5",
+   "expected": "TypeError",
+   "actual": "5",
+   "contract_citation": "comparison protocol / total_ordering"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 73,
+   "bug_class": "generalist",
+   "description": "Inverted condition: translation loaded only if locale already cached; new locale raises KeyError.",
+   "trigger_input": "activate('fr_FR')",
+   "expected": "Translation object",
+   "actual": "KeyError: 'fr_FR'",
+   "contract_citation": "docstring: 'Set `locale` as the current locale for the calling thread. Search for locale in directory `path`.'"
+  }
+ ]
+}

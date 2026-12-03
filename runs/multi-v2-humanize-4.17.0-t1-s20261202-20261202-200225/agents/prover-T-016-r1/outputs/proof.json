@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "naturaldelta(timedelta(days=1000)) returns '3 years' although it is only 2 years 270 days; the final branch uses round(days/365) while the earlier computation uses days // 365 (floor)",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "assert '3 years' == '2 years' in tests/test_proof.py::test_naturaldelta_years_not_overstated",
+ "notes": "Weak contract: docs only say 'natural representation'. Expectation is implied by the floor-based years computation (years = days // 365) and the '1 year, N days' branch. A reviewer could argue rounding to nearest is allowed."}

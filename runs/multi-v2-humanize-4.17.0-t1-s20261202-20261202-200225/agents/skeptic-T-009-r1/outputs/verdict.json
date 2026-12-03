@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"README documents naturaltime of 3600s as an hour ago, and the docstring says to round to the nearest sensible unit. The test asserts naturaldelta(3600s)==an hour. It fails because `3600 < delta.seconds` skips exactly 3600 and falls through to the years branch, returning 0 years.","feedback":""}

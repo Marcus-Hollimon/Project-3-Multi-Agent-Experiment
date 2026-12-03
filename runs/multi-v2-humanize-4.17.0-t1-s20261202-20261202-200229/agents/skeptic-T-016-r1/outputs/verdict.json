@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The precisedelta docstring promises precisedelta(timedelta(seconds=1), minimum_unit='minutes') -> '0.02 minutes' and 0.1s -> '0 minutes'. The tests assert exactly these. They fail because _suitable_minimum_unit ends with 'return msg' (unbound) instead of 'return min_unit', which raises UnboundLocalError.","feedback":""}

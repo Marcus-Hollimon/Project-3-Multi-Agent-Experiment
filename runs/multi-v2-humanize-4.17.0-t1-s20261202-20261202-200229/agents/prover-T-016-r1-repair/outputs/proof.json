@@ -1,0 +1,4 @@
+{"status":"proven","claim":"precisedelta(timedelta(seconds=1), minimum_unit='minutes') crashes with UnboundLocalError instead of returning '0.02 minutes' as the docstring promises",
+"test_file":"tests/test_proof.py",
+"observed_failure":"UnboundLocalError: cannot access local variable 'msg' where it is not associated with a value (src/humanize/time.py:455, _suitable_minimum_unit 'return msg' should be 'return min_unit')",
+"notes":"Actual failure differs from the candidate description (' and X' output): the crash is earlier, in _suitable_minimum_unit, whenever the minimum unit is not suppressed. The ' and X' single-element issue could not be checked because of this crash."}

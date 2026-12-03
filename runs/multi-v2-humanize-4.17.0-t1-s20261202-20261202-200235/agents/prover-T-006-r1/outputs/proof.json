@@ -1,0 +1,1 @@
+{"status":"proven","claim":"precisedelta(timedelta(seconds=5)) crashes with UnboundLocalError (_suitable_minimum_unit returns undefined msg instead of min_unit) instead of '5 seconds'","test_file":"tests/test_proof.py","observed_failure":"src/humanize/time.py:455: UnboundLocalError: cannot access local variable 'msg'","notes":"Any default precisedelta call hits this."}

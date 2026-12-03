@@ -1,0 +1,1 @@
+{"status":"proven","claim":"intcomma('1000') returns '-Inf' but the docstring promises '1,000' (inverted isfinite check for str input)","test_file":"tests/test_proof.py","observed_failure":"AssertionError: assert '-Inf' == '1,000'","notes":"Same for intcomma('14308.40', 1)"}

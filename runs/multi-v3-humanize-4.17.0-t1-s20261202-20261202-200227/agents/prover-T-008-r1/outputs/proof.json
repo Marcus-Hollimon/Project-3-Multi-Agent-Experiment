@@ -1,0 +1,4 @@
+{"status":"proven","claim":"naturaltime(30) raises AttributeError ('int' has no attribute 'tzinfo') instead of '30 seconds ago'; _convert_aware_datetime uses `or` so non-datetime values hit value.tzinfo; same for timedelta, though docstring says value may be a datetime, timedelta, or number of seconds",
+"test_file":"tests/test_proof.py",
+"observed_failure":"AttributeError: 'int' object has no attribute 'tzinfo' at src/humanize/time.py:320; also 'datetime.timedelta' object has no attribute 'tzinfo'",
+"notes":"2 tests fail. The timedelta expectation '30 seconds ago' assumes a positive timedelta is read as past, which is a guess; the crash itself is the key evidence."}

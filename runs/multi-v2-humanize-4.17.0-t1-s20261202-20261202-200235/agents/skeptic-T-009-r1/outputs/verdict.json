@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"activate docstring promises a Translation object for the selected locale; the load condition is inverted (if not (locale not in _TRANSLATIONS)), so a new locale like fr_FR is never loaded and KeyError is raised. fr_FR locale files exist, so correct code passes.","feedback":""}

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"naturaldelta rounds to the nearest sensible unit; 3599s and 3601s give 'an hour' but exactly 3600s falls through (`3600 < delta.seconds` excludes it) to the years branch and returns '0 years'. Reproduced. Expected 'an hour' is unambiguous.","feedback":""}

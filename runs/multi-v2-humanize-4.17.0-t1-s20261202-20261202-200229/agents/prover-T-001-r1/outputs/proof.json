@@ -1,0 +1,1 @@
+{"status":"proven","claim":"intcomma('1000') returns '-Inf' but the docstring promises '1,000'","test_file":"tests/test_proof.py","observed_failure":"assert '-Inf' == '1,000' (tests/test_proof.py:6)","notes":"Run with PYTHONPATH=src (src is not installed)."}

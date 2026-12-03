@@ -1,0 +1,1 @@
+{"status":"proven","claim":"_suitable_minimum_unit returns undefined msg (UnboundLocalError) when min_unit is not suppressed; docstring promises Unit.HOURS, and precisedelta(timedelta(seconds=5)) crashes","test_file":"tests/test_proof.py","observed_failure":"UnboundLocalError: cannot access local variable 'msg' where it is not associated with a value","notes":"both tests fail"}

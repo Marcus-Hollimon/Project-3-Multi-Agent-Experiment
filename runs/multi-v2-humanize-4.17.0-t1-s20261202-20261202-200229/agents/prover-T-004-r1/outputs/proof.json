@@ -1,0 +1,1 @@
+{"status":"proven","claim":"metric(1500, 'V') returns '1.50 V' but the docstring promises '1.50 kV'; values 1000..9999 get no kilo prefix","test_file":"tests/test_proof.py","observed_failure":"AssertionError: assert '1.50 V' == '1.50 kV'; assert '1.00' == '1.00 k'","notes":"Second test (metric(1000)=='1.00 k') is implied by the same kilo rule."}

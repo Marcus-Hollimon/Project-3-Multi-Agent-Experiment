@@ -1,0 +1,1 @@
+{"status":"proven","claim":"clamp(1, format=intword, floor=1e6, floor_token='under ') raises ValueError (callable format rejected) but docstring promises 'under 1.0 million'","test_file":"tests/test_proof.py","observed_failure":"ValueError: Invalid format. Must be either a valid formatting string, or a function...","notes":"callable check inverted in clamp"}

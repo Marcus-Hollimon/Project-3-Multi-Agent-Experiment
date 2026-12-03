@@ -1,0 +1,208 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/number.py",
+   "function": "_format_not_finite",
+   "line": 95,
+   "description": "_format_not_finite has inverted checks: finite values return '-Inf' (e.g. intcomma('1000')), +inf returns '-Inf', -inf returns ''",
+   "trigger_input": "intcomma('1000'); intword(float('inf'))",
+   "expected": "'1,000'; '+Inf'",
+   "actual": "'-Inf'; '-Inf'",
+   "contract_citation": "docstring: >>> intcomma(\"1000\") '1,000'",
+   "merged_from": [
+    "H-001",
+    "H-002"
+   ],
+   "rank": 1
+  },
+  {
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 36,
+   "description": "two-item list uses item 1 twice",
+   "trigger_input": "natural_list(['one','two'])",
+   "expected": "'one and two'",
+   "actual": "'two and two'",
+   "contract_citation": "docstring: natural_list([\"one\", \"two\"]) 'one and two'",
+   "merged_from": [
+    "H-008"
+   ],
+   "rank": 2
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "clamp",
+   "line": 395,
+   "description": "callable format rejected: check inverted",
+   "trigger_input": "clamp(1, format=intword, floor=1e6, floor_token='under ')",
+   "expected": "'under 1.0 million'",
+   "actual": "ValueError",
+   "contract_citation": "docstring: >>> clamp(1, format=intword, floor=1e6, floor_token=\"under \") 'under 1.0 million'",
+   "merged_from": [
+    "H-005"
+   ],
+   "rank": 3
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "metric",
+   "line": 450,
+   "description": "kilo prefix not applied for exponent 3 (> vs >=)",
+   "trigger_input": "metric(1500,'V')",
+   "expected": "'1.50 kV'",
+   "actual": "'1.50 V'",
+   "contract_citation": "docstring: >>> metric(1500, \"V\") '1.50 kV'",
+   "merged_from": [
+    "H-006"
+   ],
+   "rank": 4
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 290,
+   "description": "Zero whole part printed as '0 3/10' instead of '3/10'; negative proper fraction loses its sign",
+   "trigger_input": "fractional(0.3); fractional(-0.3)",
+   "expected": "'3/10'; '-3/10'",
+   "actual": "'0 3/10'; '0 3/10'",
+   "contract_citation": "docstring: >>> fractional(0.3) '3/10'",
+   "merged_from": [
+    "H-004"
+   ],
+   "rank": 5
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 235,
+   "description": "Values below 1000 not returned unchanged; bisect index -1 picks googol/thousand",
+   "trigger_input": "intword('100')",
+   "expected": "'100'",
+   "actual": "'1.0 thousand'",
+   "contract_citation": "docstring: >>> intword(\"100\") '100'",
+   "merged_from": [
+    "H-003"
+   ],
+   "rank": 6
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 455,
+   "description": "Returns undefined `msg` instead of `min_unit` when not suppressed -> UnboundLocalError; breaks precisedelta.",
+   "trigger_input": "precisedelta(90)",
+   "expected": "'1 minute and 30 seconds'",
+   "actual": "UnboundLocalError: cannot access local variable 'msg'",
+   "contract_citation": "docstring: `_suitable_minimum_unit(Unit.HOURS, []).name` -> 'HOURS'",
+   "merged_from": [
+    "H-013"
+   ],
+   "rank": 7
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 320,
+   "description": "Missing guard: non-datetime values (int, timedelta) hit `value.tzinfo` and raise AttributeError.",
+   "trigger_input": "naturaltime(30)",
+   "expected": "'30 seconds ago'",
+   "actual": "AttributeError: 'int' object has no attribute 'tzinfo'",
+   "contract_citation": "naturaltime docstring: value is 'a `datetime`, a `timedelta`, or a number of seconds.'",
+   "merged_from": [
+    "H-010",
+    "H-011"
+   ],
+   "rank": 8
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 91,
+   "description": "Inverted condition `not (locale not in _TRANSLATIONS)`: translation only loaded if already cached, so first activation raises KeyError.",
+   "trigger_input": "activate('fr_FR')",
+   "expected": "returns translation, sets locale",
+   "actual": "KeyError: 'fr_FR'",
+   "contract_citation": "docstring: 'Returns: gettext.NullTranslations: Translation object for the selected locale.'",
+   "merged_from": [
+    "H-017"
+   ],
+   "rank": 9
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldate",
+   "line": 381,
+   "description": "Computes delta but returns naturalday(original_value) without ever appending the year for far dates.",
+   "trigger_input": "naturaldate(date.today()+timedelta(days=300))",
+   "expected": "includes year",
+   "actual": "'Sep 28'",
+   "contract_citation": "docstring: 'append a year for dates more than ~five months away.'",
+   "merged_from": [
+    "H-012"
+   ],
+   "rank": 10
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 206,
+   "description": "`3600 < delta.seconds` should be `<=`; exactly one hour falls through all branches to the years code.",
+   "trigger_input": "naturaldelta(3600)",
+   "expected": "'an hour'",
+   "actual": "'0 years'",
+   "contract_citation": "docstring: 'The timedelta will be rounded to the nearest unit that makes sense.'",
+   "merged_from": [
+    "H-009"
+   ],
+   "rank": 11
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 95,
+   "description": "rounding carry check uses > base instead of >=",
+   "trigger_input": "naturalsize(999999)",
+   "expected": "'1.0 MB'",
+   "actual": "'1000.0 kB'",
+   "contract_citation": "code comment: 999999 ... formats to '1000.0 kB' ... so the result reads '1.0 MB'",
+   "merged_from": [
+    "H-007"
+   ],
+   "rank": 12
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 697,
+   "description": "Returns `format` string instead of rounded `value`.",
+   "trigger_input": "_quotient_and_remainder(36,24,Unit.DAYS,Unit.DAYS,[],'%0.2f')",
+   "expected": "(1.5, 0)",
+   "actual": "('%0.2f', 0)",
+   "contract_citation": "docstring: '(1.5, 0)'",
+   "merged_from": [
+    "H-015"
+   ],
+   "rank": 13
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 471,
+   "description": "Returns min_unit instead of the extended suppress set.",
+   "trigger_input": "_suppress_lower_units(Unit.SECONDS,[Unit.DAYS])",
+   "expected": "set of MICROSECONDS, MILLISECONDS, DAYS",
+   "actual": "returns Unit.SECONDS",
+   "contract_citation": "docstring example of _suppress_lower_units",
+   "merged_from": [
+    "H-014"
+   ],
+   "rank": 14
+  }
+ ],
+ "dropped": [
+  {
+   "id": "H-016",
+   "reason": "not reproducible on current code (precisedelta crashes earlier via H-013); claimed actual only 'once other bugs fixed'"
+  }
+ ]
+}

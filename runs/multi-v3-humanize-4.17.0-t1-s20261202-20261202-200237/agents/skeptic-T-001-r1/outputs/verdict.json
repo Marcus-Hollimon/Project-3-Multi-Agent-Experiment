@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring examples intcomma(\"1000\") -> 1,000 and intcomma(\"14308.40\",1) -> 14,308.4 are asserted verbatim; code returns _format_not_finite for finite strings (inverted isfinite check at number.py:185), giving -Inf.","feedback":""}

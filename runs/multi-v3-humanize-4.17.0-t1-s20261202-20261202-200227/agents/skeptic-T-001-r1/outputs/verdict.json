@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The intcomma docstring example promises intcomma(\"1000\") -> '1,000'; the test asserts exactly that and fails because the code returns '-Inf' (inverted isfinite check on string input). No locale or test mistakes.","feedback":""}

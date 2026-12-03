@@ -1,0 +1,11 @@
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -400,8 +400,6 @@
+         # instead of emitting a degenerate "0/1" or "2 1/1".
+         return f"{whole_number + numerator:.0f}"
+ 
+-    if not whole_number:
+-        return f"{numerator:.0f}/{denominator:.0f}"
+ 
+     # int() truncates toward zero, so for a negative number both
+     # whole_number and numerator carry the minus sign, which prints as

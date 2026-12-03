@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring example metric(1500, \"V\") -> 1.50 kV is explicit; test asserts it; fails because code uses exponent > 3 so exponent 3 gets no prefix and returns 1.50 V. The 1000 case follows from the same rule and precision=3 format.","feedback":""}

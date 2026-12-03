@@ -1,0 +1,59 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 107,
+   "bug_class": "boundary",
+   "description": "Rounding carry check uses '> base' instead of '>= base', so mantissas rounding to exactly 1000 are not stepped up to the next suffix.",
+   "trigger_input": "naturalsize(999999)",
+   "expected": "'1.0 MB' (per code comment)",
+   "actual": "'1000.0 kB'",
+   "contract_citation": "comment: 'rounding can push it up to `base` (e.g. 999999 is 999.999 kB, which formats to \"1000.0 kB\"). When that happens ... step up one suffix so the result reads \"1.0 MB\"'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 275,
+   "bug_class": "boundary",
+   "description": "Values below 1000 lack the early return; bisect gives index -1 so powers[-1] (googol) is used.",
+   "trigger_input": "intword('100')",
+   "expected": "'100'",
+   "actual": "'1.0 thousand' (intword(999) also '1.0 thousand')",
+   "contract_citation": "docstring: \">>> intword(\\\"100\\\")\" -> '100'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "metric",
+   "line": 598,
+   "bug_class": "boundary",
+   "description": "Kilo prefix threshold uses 'exponent > 3' instead of '>= 3', so values 1000..9999 get no prefix.",
+   "trigger_input": "metric(1500, 'V')",
+   "expected": "'1.50 kV'",
+   "actual": "'1.50 V'",
+   "contract_citation": "docstring: \">>> metric(1500, \\\"V\\\")\" -> '1.50 kV'"
+  },
+  {
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 149,
+   "bug_class": "boundary",
+   "description": "Two-item case uses item_list[1] for both items.",
+   "trigger_input": "natural_list(['one','two'])",
+   "expected": "'one and two'",
+   "actual": "'two and two'",
+   "contract_citation": "docstring: \">>> natural_list([\\\"one\\\", \\\"two\\\"])\" -> 'one and two'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 185,
+   "bug_class": "boundary",
+   "description": "For string input, the finiteness check is inverted, so every finite string returns _format_not_finite output.",
+   "trigger_input": "intcomma('1000')",
+   "expected": "'1,000'",
+   "actual": "'-Inf'",
+   "contract_citation": "docstring: \">>> intcomma(\\\"1000\\\")\" -> '1,000'"
+  }
+ ]
+}

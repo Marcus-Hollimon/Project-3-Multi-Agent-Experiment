@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "naturaltime(30) and naturaltime(timedelta) raise AttributeError instead of returning '30 seconds ago' as the docstring promises (value may be a timedelta or number of seconds)",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "src/humanize/time.py:320: AttributeError: 'int' object has no attribute 'tzinfo' (and 'datetime.timedelta' object has no attribute 'tzinfo'); 2 failed",
+ "notes": "_convert_aware_datetime uses 'isinstance(value, datetime) or value.tzinfo is not None'; should be 'and'."}

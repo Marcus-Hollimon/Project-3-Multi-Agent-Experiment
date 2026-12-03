@@ -1,0 +1,11 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -378,8 +378,6 @@
+         # Date arguments out of range
+         return str(value)
+     delta = _abs_timedelta(value - today)
+-    if delta.days >= 5 * 365 / 12:
+-        return naturalday(original_value, "%b %d %Y")
+     return naturalday(original_value)
+ 
+ 

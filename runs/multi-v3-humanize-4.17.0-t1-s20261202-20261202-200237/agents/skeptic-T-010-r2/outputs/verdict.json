@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"activate() docstring promises it returns the Translation object for the selected locale. The test builds its own valid .mo and passes an explicit path. It fails with KeyError at i18n.py:95 because `if not (locale not in _TRANSLATIONS)` loads only when already cached. Correct code would pass.","feedback":""}

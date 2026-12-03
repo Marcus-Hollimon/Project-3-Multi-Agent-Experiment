@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring doctest and return annotation (set[Unit]) promise the extended set [MICROSECONDS, MILLISECONDS, DAYS]; code builds the set but returns min_unit, so sorted() raises TypeError. Test is correct and matches the doctest.","feedback":""}

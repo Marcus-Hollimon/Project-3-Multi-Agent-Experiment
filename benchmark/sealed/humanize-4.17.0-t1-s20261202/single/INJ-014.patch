@@ -1,0 +1,11 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -259,7 +259,7 @@
+ 
+ def naturaltime(
+     value: dt.datetime | dt.timedelta | float,
+-    future: bool = False,
++    future: bool = True,
+     months: bool = True,
+     minimum_unit: str = "seconds",
+     when: dt.datetime | None = None,

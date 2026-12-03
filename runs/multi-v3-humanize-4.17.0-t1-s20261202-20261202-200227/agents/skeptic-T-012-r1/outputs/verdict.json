@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"README documents 3600 seconds as an hour (naturaltime(3600s) -> an hour ago, which uses naturaldelta). The 60<=s<3600 branch ends at 3600 and the next uses 3600 < s, so exactly 3600 falls through to the years code and returns 0 years. Test is a plain, deterministic assertion on a valid input.","feedback":""}

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The clamp docstring example promises clamp(1, format=intword, floor=1e6, floor_token=\"under \") -> \"under 1.0 million\". The test asserts exactly that. It fails because the callable check is inverted (`if not callable(format)` calls format; callables fall through to ValueError).","feedback":""}

@@ -1,0 +1,396 @@
+{
+  "findings": [
+    {
+      "id": "S-001",
+      "state": "proven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 36,
+      "description": "two-item list repeats the last item",
+      "test_file": "proofs/S-001.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/lists.py",
+        "function": "natural_list",
+        "line": 36,
+        "description": "two-item list repeats the last item",
+        "trigger_input": "natural_list(['one','two'])",
+        "expected": "'one and two'",
+        "actual": "'two and two'",
+        "contract_citation": "docstring example",
+        "status": "proven",
+        "test_file": "tests/proof_1.py",
+        "id": "S-001"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    },
+    {
+      "id": "S-002",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 104,
+      "description": "rounding step-up uses > base instead of >=",
+      "test_file": "proofs/S-002.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/filesize.py",
+        "function": "naturalsize",
+        "line": 104,
+        "description": "rounding step-up uses > base instead of >=",
+        "trigger_input": "naturalsize(999999)",
+        "expected": "'1.0 MB'",
+        "actual": "'1000.0 kB'",
+        "contract_citation": "code comment: step up so result reads '1.0 MB'",
+        "status": "proven",
+        "test_file": "tests/proof_2.py",
+        "id": "S-002"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    },
+    {
+      "id": "S-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "_format_not_finite",
+      "line": 76,
+      "description": "+inf returns '-Inf' due to inverted condition",
+      "test_file": "proofs/S-003.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/number.py",
+        "function": "_format_not_finite",
+        "line": 76,
+        "description": "+inf returns '-Inf' due to inverted condition",
+        "trigger_input": "intword(float('inf'))",
+        "expected": "'+Inf'",
+        "actual": "'-Inf'",
+        "contract_citation": "_format_not_finite semantics",
+        "status": "proven",
+        "test_file": "tests/proof_3.py",
+        "id": "S-003"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    },
+    {
+      "id": "S-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 160,
+      "description": "isfinite check inverted for strings",
+      "test_file": "proofs/S-004.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/number.py",
+        "function": "intcomma",
+        "line": 160,
+        "description": "isfinite check inverted for strings",
+        "trigger_input": "intcomma('1000')",
+        "expected": "'1,000'",
+        "actual": "'-Inf'",
+        "contract_citation": "docstring example",
+        "status": "proven",
+        "test_file": "tests/proof_4.py",
+        "id": "S-004"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    },
+    {
+      "id": "S-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "clamp",
+      "line": 420,
+      "description": "callable format rejected",
+      "test_file": "proofs/S-005.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/number.py",
+        "function": "clamp",
+        "line": 420,
+        "description": "callable format rejected",
+        "trigger_input": "clamp(1, format=intword, floor=1e6, floor_token='under ')",
+        "expected": "'under 1.0 million'",
+        "actual": "ValueError",
+        "contract_citation": "docstring example",
+        "status": "proven",
+        "test_file": "tests/proof_5.py",
+        "id": "S-005"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:crash:ValueError"
+        }
+      ]
+    },
+    {
+      "id": "S-006",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 480,
+      "description": "exponent > 3 should be >= 3; no k prefix for 1000-9999",
+      "test_file": "proofs/S-006.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/number.py",
+        "function": "metric",
+        "line": 480,
+        "description": "exponent > 3 should be >= 3; no k prefix for 1000-9999",
+        "trigger_input": "metric(1500,'V')",
+        "expected": "'1.50 kV'",
+        "actual": "'1.50 V'",
+        "contract_citation": "docstring example",
+        "status": "proven",
+        "test_file": "tests/proof_6.py",
+        "id": "S-006"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    },
+    {
+      "id": "S-007",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 330,
+      "description": "whole part 0 emitted for pure fractions",
+      "test_file": "proofs/S-007.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/number.py",
+        "function": "fractional",
+        "line": 330,
+        "description": "whole part 0 emitted for pure fractions",
+        "trigger_input": "fractional(0.3)",
+        "expected": "'3/10'",
+        "actual": "'0 3/10'",
+        "contract_citation": "docstring example",
+        "status": "proven",
+        "test_file": "tests/proof_7.py",
+        "id": "S-007"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    },
+    {
+      "id": "S-008",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "scientific",
+      "line": 370,
+      "description": "default precision 3 instead of 2",
+      "test_file": "proofs/S-008.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/number.py",
+        "function": "scientific",
+        "line": 370,
+        "description": "default precision 3 instead of 2",
+        "trigger_input": "scientific(0.3)",
+        "expected": "'3.00 x 10\u207b\u00b9'",
+        "actual": "'3.000 x 10\u207b\u00b9'",
+        "contract_citation": "docstring example",
+        "status": "proven",
+        "test_file": "tests/proof_8.py",
+        "id": "S-008"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    },
+    {
+      "id": "S-009",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 140,
+      "description": "3600 seconds falls through to years branch (3600 < seconds should be <=)",
+      "test_file": "proofs/S-009.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/time.py",
+        "function": "naturaldelta",
+        "line": 140,
+        "description": "3600 seconds falls through to years branch (3600 < seconds should be <=)",
+        "trigger_input": "naturaldelta(3600)",
+        "expected": "'an hour'",
+        "actual": "'0 years'",
+        "contract_citation": "naturaldelta rounding to nearest unit",
+        "status": "proven",
+        "test_file": "tests/proof_9.py",
+        "id": "S-009"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    },
+    {
+      "id": "S-010",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 270,
+      "description": "numbers lack tzinfo -> AttributeError in naturaltime",
+      "test_file": "proofs/S-010.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/time.py",
+        "function": "_convert_aware_datetime",
+        "line": 270,
+        "description": "numbers lack tzinfo -> AttributeError in naturaltime",
+        "trigger_input": "naturaltime(3)",
+        "expected": "'3 seconds ago'",
+        "actual": "AttributeError",
+        "contract_citation": "naturaltime docs: accepts number of seconds",
+        "status": "proven",
+        "test_file": "tests/proof_10.py",
+        "id": "S-010"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:crash:AttributeError"
+        }
+      ]
+    },
+    {
+      "id": "S-011",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 318,
+      "description": "never appends year",
+      "test_file": "proofs/S-011.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/time.py",
+        "function": "naturaldate",
+        "line": 318,
+        "description": "never appends year",
+        "trigger_input": "naturaldate(date(2020,1,15)) in 2024",
+        "expected": "contains year",
+        "actual": "'Jan 15'",
+        "contract_citation": "docstring: append a year for dates more than ~five months away",
+        "status": "proven",
+        "test_file": "tests/proof_11.py",
+        "id": "S-011"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:assertion"
+        }
+      ]
+    },
+    {
+      "id": "S-012",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 70,
+      "description": "inverted condition: translation never loaded for new locale -> KeyError",
+      "test_file": "proofs/S-012.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/i18n.py",
+        "function": "activate",
+        "line": 70,
+        "description": "inverted condition: translation never loaded for new locale -> KeyError",
+        "trigger_input": "activate('de_DE')",
+        "expected": "German translation active",
+        "actual": "KeyError",
+        "contract_citation": "activate docstring",
+        "status": "proven",
+        "test_file": "tests/proof_12.py",
+        "id": "S-012"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:crash:KeyError"
+        }
+      ]
+    },
+    {
+      "id": "S-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 395,
+      "description": "returns undefined msg instead of min_unit; breaks precisedelta",
+      "test_file": "proofs/S-013.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/time.py",
+        "function": "_suitable_minimum_unit",
+        "line": 395,
+        "description": "returns undefined msg instead of min_unit; breaks precisedelta",
+        "trigger_input": "_suitable_minimum_unit(Unit.HOURS, [])",
+        "expected": "HOURS",
+        "actual": "UnboundLocalError",
+        "contract_citation": "docstring example",
+        "status": "proven",
+        "test_file": "tests/proof_13.py",
+        "id": "S-013"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:crash:UnboundLocalError"
+        }
+      ]
+    },
+    {
+      "id": "S-014",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 410,
+      "description": "returns min_unit instead of the suppress set",
+      "test_file": "proofs/S-014.py",
+      "reason": null,
+      "candidate": {
+        "file": "src/humanize/time.py",
+        "function": "_suppress_lower_units",
+        "line": 410,
+        "description": "returns min_unit instead of the suppress set",
+        "trigger_input": "_suppress_lower_units(Unit.SECONDS,[Unit.DAYS])",
+        "expected": "set of units",
+        "actual": "TypeError",
+        "contract_citation": "docstring example",
+        "status": "proven",
+        "test_file": "tests/proof_14.py",
+        "id": "S-014"
+      },
+      "rounds": [
+        {
+          "orchestrator_check": "fail:crash:TypeError"
+        }
+      ]
+    }
+  ]
+}

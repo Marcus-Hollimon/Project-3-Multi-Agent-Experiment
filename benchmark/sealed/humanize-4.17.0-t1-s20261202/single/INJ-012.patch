@@ -1,0 +1,11 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -65,7 +65,7 @@
+ 
+ 
+ def _date_and_delta(
+-    value: Any, *, now: dt.datetime | None = None, precise: bool = False
++    value: Any, *, now: dt.datetime | None = None, precise: bool = True
+ ) -> tuple[Any, Any]:
+     """Turn a value into a date and a timedelta which represents how long ago it was.
+ 

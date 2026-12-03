@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring of _rounding_by_fmt promises an int for %d and a float for %.2f; the code ends with `return format` instead of the computed value, so tests get the format string. Expected values (1.23, 3) are correct and the tests have no mistakes.","feedback":""}

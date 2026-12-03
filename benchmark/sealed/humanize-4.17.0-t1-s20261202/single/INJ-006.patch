@@ -1,0 +1,11 @@
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -271,8 +271,6 @@
+     else:
+         negative_prefix = ""
+ 
+-    if value < powers[0]:
+-        return f"{negative_prefix}{value}"
+ 
+     ordinal = bisect.bisect_right(powers, value)
+     largest_ordinal = ordinal == len(powers)

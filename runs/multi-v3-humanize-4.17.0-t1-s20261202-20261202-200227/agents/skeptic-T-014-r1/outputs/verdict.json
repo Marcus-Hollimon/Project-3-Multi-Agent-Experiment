@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The docstring of _rounding_by_fmt promises int for truncating formats (%d) and float for rounding formats (%.2f). The code computes value but ends with return format, so it returns the format string. Correct code would return 3 and 1.5, which match the test.","feedback":""}

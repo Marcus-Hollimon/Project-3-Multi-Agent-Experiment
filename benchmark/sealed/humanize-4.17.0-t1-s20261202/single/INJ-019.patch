@@ -1,0 +1,11 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -671,8 +671,6 @@
+         if unit == min_unit:
+             break
+ 
+-    if len(texts) == 1:
+-        return texts[0]
+ 
+     head = ", ".join(texts[:-1])
+     tail = texts[-1]

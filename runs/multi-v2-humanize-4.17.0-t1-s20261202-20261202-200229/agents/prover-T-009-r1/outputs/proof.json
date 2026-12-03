@@ -1,0 +1,1 @@
+{"status":"proven","claim":"naturaltime(30) raises AttributeError (int has no tzinfo) in _convert_aware_datetime, though the docstring accepts a number of seconds","test_file":"tests/test_proof.py","observed_failure":"AttributeError: 'int' object has no attribute 'tzinfo' at time.py:320 (value.tzinfo)","notes":"Expected '30 seconds ago' per docstring and naturaldelta semantics."}

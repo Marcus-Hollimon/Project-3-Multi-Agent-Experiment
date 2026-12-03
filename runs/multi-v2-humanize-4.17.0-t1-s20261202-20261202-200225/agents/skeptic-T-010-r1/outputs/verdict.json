@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"Docstring of naturaldate promises a year for dates more than ~five months away. The test freezes time at 2024-01-15 and uses dates 200 days ahead and about 228 days back, both well past 5 months. It fails because the code computes delta but returns naturalday(original_value), which gives \"Aug 03\" with no year.","feedback":""}

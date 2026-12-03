@@ -1,0 +1,1 @@
+{"status":"proven","claim":"fractional(0.3) returns '0 3/10' but the docstring promises '3/10'","test_file":"tests/test_proof.py","observed_failure":"Assert '0 3/10' == '3/10'","notes":"negative fractions like -0.3 also give '0 3/10' (sign lost)"}

@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "intcomma('1000') returns '-Inf' but the docstring promises '1,000' (finite string inputs are treated as non-finite)",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "AssertionError: assert '-Inf' == '14,308.4' (and '-Inf' == '1,000' for intcomma('1000'))",
+ "notes": "Integer input intcomma(1000) works; only string inputs are affected. Both tests mirror docstring examples."}

@@ -1,0 +1,58 @@
+{
+  "benchmark": "humanize-4.17.0-t1-s20261202",
+  "system": "single-v2",
+  "prompt_version": "v2",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "shards": [
+    [
+      "number.py",
+      "filesize.py",
+      "lists.py"
+    ],
+    [
+      "time.py",
+      "i18n.py"
+    ]
+  ],
+  "specialists": [
+    "boundary",
+    "logic",
+    "errors",
+    "state",
+    "generalist"
+  ],
+  "max_candidates_per_hunter": 8,
+  "max_triaged": 20,
+  "skeptic_rounds": 2,
+  "no_skeptic": false,
+  "no_prover": false,
+  "prove_attempts": 1,
+  "workers": 1,
+  "agent_budget_usd": 2.2591,
+  "run_budget_usd": 2.2591,
+  "agent_timeout_s": 3600,
+  "package_dir": "src/humanize",
+  "work_dir": null,
+  "note": "iteration 2 (D-040) budget: {\"mean_cost_of\": \"multi-v2\", \"runs\": [\"multi-v2-humanize-4.17.0-t1-s20261202-20261202-200225\", \"multi-v2-humanize-4.17.0-t1-s20261202-20261202-200229\", \"multi-v2-humanize-4.17.0-t1-s20261202-20261202-200235\"]}",
+  "run_id": "single-v2-humanize-4.17.0-t1-s20261202-20261202-201148",
+  "started": "2026-12-02T20:11:48",
+  "git_commit": "0b2db528d177f1e46c534e9fed971830c21c6391+dirty",
+  "seal": {
+    "manifest_sha256": "3916ee2d377a2780e222a38dc5ba174f3e537cb7d40a2861e6b5c5142945ee70",
+    "sealed_tree_sha256": "df6b5f5d527a7689b9cf3bd8cac3f5acf4da3af9b8110f1241a5d7a0adcc04e3",
+    "work_tree_sha256": "4cfe398207aab57ab89d2be00019d47a8fa8ed26eb03dd511df32f6564bce730"
+  },
+  "work_tree_sha256": "4cfe398207aab57ab89d2be00019d47a8fa8ed26eb03dd511df32f6564bce730",
+  "prompts": {
+    "single.v2.md": "05088c96c71a7bd9cd2bea0c683be23c2f1ed768b06baccd6caf5dc3143b9a25"
+  },
+  "schemas": {
+    "bugs.json": "779c1779f34a2282a0efda7f9cdd6370ea184a9c5651865a562441b632bc42c0",
+    "candidates.json": "985d17e3a4bb2e0322e003a718a3e49a1818d462b8e6690438327ae40d06cd63",
+    "map.json": "8ec59c93ca8ea836203104da8eb5fab790d53be8b3e22a6681854a525306561e",
+    "proof.json": "125e1f942f77121c2d83ed552ce0c7cfe35f40452799fab20b606a2ad677a9bd",
+    "triaged.json": "50bfa8ba95939375f892c81f72c1d9a96c6b9aece17c8872b079af0e586ff50d",
+    "verdict.json": "9be30a29dac3dffb5866fea1938e8e4232d7f6d2f3dad3ac05f936f2c032d44a"
+  }
+}

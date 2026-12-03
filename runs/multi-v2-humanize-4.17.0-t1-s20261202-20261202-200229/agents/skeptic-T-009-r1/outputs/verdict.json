@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"naturaltime docstring accepts a number of seconds and says ints/floats are past tense by default; naturaltime(30) should be \"30 seconds ago\" but _convert_aware_datetime accesses value.tzinfo on an int and raises AttributeError (the test failure matches).","feedback":""}

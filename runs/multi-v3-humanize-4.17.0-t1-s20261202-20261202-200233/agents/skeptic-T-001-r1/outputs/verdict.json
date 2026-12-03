@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"intcomma docstring example (line 154) promises intcomma(\"1000\") == '1,000'; code returns '-Inf' because _format_not_finite's `if not (isinf and <0)` returns '-Inf' for all finite/+inf values. The +Inf/-Inf expectations follow from the function's own branches (clearly intended labels). Failure is due to the library, not test error.","feedback":""}

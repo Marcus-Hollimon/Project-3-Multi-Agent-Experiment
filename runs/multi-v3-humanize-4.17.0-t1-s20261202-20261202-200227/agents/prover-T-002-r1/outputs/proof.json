@@ -1,0 +1,1 @@
+{"status":"proven","claim":"natural_list(['one','two']) returns 'two and two' but docstring promises 'one and two'","test_file":"tests/test_proof.py","observed_failure":"AssertionError: assert 'two and two' == 'one and two'","notes":"two-item branch uses item_list[1] twice"}

@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The docstring example intword(\"100\") -> 100 is explicit. The test asserts it, and the code returns 1.0 thousand because values below 1000 are not guarded and bisect gives index -1. The 999 assertion follows from the same rule.","feedback":""}

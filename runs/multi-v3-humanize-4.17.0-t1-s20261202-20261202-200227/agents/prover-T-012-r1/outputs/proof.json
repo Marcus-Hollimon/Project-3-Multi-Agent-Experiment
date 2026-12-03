@@ -1,0 +1,1 @@
+{"status":"proven","claim":"naturaldelta(3600) returns '0 years' instead of 'an hour' because the branch uses `3600 < delta.seconds`","test_file":"tests/test_proof.py","observed_failure":"AssertionError: assert '0 years' == 'an hour'","notes":"3599 and 3601 both give 'an hour'; only exactly 3600 falls through."}

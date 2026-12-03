@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The intword docstring example says intword(\"100\") -> \"100\". The test asserts that, and the int 100 case follows the same rule. It fails because the code has no below-threshold early return and bisects to the thousand power, giving 1.0 thousand.","feedback":""}

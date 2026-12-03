@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The docstring example natural_list([\"one\",\"two\"]) -> 'one and two'; the test asserts exactly that; it fails because the two-item branch uses item_list[1] twice and returns 'two and two'.","feedback":""}

@@ -1,0 +1,164 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261202",
+  "run_id": "multi-v2-humanize-4.17.0-t1-s20261202-20261202-200225",
+  "findings": [
+    {
+      "id": "T-001",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intword",
+      "line": 258,
+      "description": "No early return for values below 1000; bisect gives index -1 so powers[-1] is used and values under 1000 get scaled.",
+      "test_file": "proofs/T-001.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-002",
+      "state": "proven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 33,
+      "description": "Two-item case uses item_list[1] twice instead of [0] and [1].",
+      "test_file": "proofs/T-002.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 185,
+      "description": "Condition inverted: finite string values return _format_not_finite instead of being formatted.",
+      "test_file": "proofs/T-003.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "clamp",
+      "line": 525,
+      "description": "Callable check inverted: callable formats raise ValueError.",
+      "test_file": "proofs/T-004.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 590,
+      "description": "Prefix selection uses exponent > 3 instead of >= 3, so values in [1e3,1e4) get no kilo prefix.",
+      "test_file": "proofs/T-005.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-006",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 95,
+      "description": "Rounding carry check uses > base instead of >=, so a mantissa rounding to exactly 1000.0 is not stepped up.",
+      "test_file": "proofs/T-006.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-007",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "_format_not_finite",
+      "line": 87,
+      "description": "Inverted condition: any non-NaN value (including +inf) returns '-Inf'; the '+Inf' branch is unreachable.",
+      "test_file": "proofs/T-007.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-008",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 399,
+      "description": "Missing zero-whole-number case: fractions below 1 render with a leading '0 '.",
+      "test_file": "proofs/T-008.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-009",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 206,
+      "description": "`if 3600 < delta.seconds` excludes exactly 3600 seconds (should be <=), so 3600s falls through all branches to the years computation.",
+      "test_file": "proofs/T-009.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-010",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 381,
+      "description": "The five-month threshold is missing: delta is computed but unused and naturalday(original_value) is returned, so far dates never get a year.",
+      "test_file": "proofs/T-010.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-011",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 91,
+      "description": "Inverted condition: translation is loaded only if locale is already cached, so a new locale is never loaded.",
+      "test_file": "proofs/T-011.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-012",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 320,
+      "description": "`or` instead of `and`: int/float values hit `.tzinfo`, and naive datetimes get converted.",
+      "test_file": "proofs/T-012.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 455,
+      "description": "Returns unbound `msg` instead of `min_unit` when not suppressed.",
+      "test_file": "proofs/T-013.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-014",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 471,
+      "description": "Returns `min_unit` instead of the extended `suppress` set.",
+      "test_file": "proofs/T-014.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-015",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_rounding_by_fmt",
+      "line": 697,
+      "description": "Returns `format` string instead of the rounded `value`.",
+      "test_file": "proofs/T-015.py",
+      "skeptic": "approve"
+    },
+    {
+      "id": "T-016",
+      "state": "unproven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 256,
+      "description": "Final return uses round(delta.days/365) instead of floor; 1000 days -> '3 years' (weaker contract: only 'rounded to nearest unit')"
+    }
+  ]
+}

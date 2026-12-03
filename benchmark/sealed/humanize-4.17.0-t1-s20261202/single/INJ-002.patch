@@ -1,0 +1,11 @@
+--- a/src/humanize/i18n.py
++++ b/src/humanize/i18n.py
+@@ -88,7 +88,7 @@
+             "You need to pass the path explicitly."
+         )
+         raise FileNotFoundError(msg)
+-    if locale not in _TRANSLATIONS:
++    if not (locale not in _TRANSLATIONS):
+         translation = gettext_module.translation("humanize", path, [locale])
+         _TRANSLATIONS[locale] = translation
+     _CURRENT.locale = locale

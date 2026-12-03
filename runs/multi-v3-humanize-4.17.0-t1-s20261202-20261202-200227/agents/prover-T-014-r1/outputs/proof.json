@@ -1,0 +1,1 @@
+{"status":"proven","claim":"_rounding_by_fmt returns the format string instead of the rounded number (docstring promises int for '%d', float for '%.2f')","test_file":"tests/test_proof.py","observed_failure":"AssertionError: assert ('%d' == 3); same for '%0.2f' vs 1.5","notes":"Function ends with 'return format' instead of 'return value'. Tests call the private helper directly."}

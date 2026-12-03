@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The metric() docstring explicitly promises metric(1500,'V') -> '1.50 kV'; code returns '1.50 V' because `if exponent > 3` should be `>= 3`, so 1000-9999 get no prefix. The second assertion (metric(1000)=='1.00 k') is implied by the kilo rule and the '1.23 M' example. No test mistakes.","feedback":""}

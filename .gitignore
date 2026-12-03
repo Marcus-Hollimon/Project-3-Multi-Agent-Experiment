@@ -23,6 +23,4 @@ node_modules/
 site/dist/
 # Grader self-checks (runs/_checks/oracle-*) were revealed with benchmark/sealed/
 
-# Iteration 2 benchmark (D-040): sealed answer key and build stay out of git until its reveal
-benchmark/sealed/humanize-4.17.0-t1-s20261202/
-benchmark/build/humanize-4.17.0-t1-s20261202/
+# Iteration 2 benchmark (D-040): key and build were git-ignored until its reveal (2026-12-02); now committed

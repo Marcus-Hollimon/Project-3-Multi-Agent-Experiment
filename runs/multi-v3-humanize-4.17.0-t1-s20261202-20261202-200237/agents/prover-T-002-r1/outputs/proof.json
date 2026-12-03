@@ -1,0 +1,1 @@
+{"status":"proven","claim":"intword('100') returns '1.0 thousand' but the docstring promises '100'","test_file":"tests/test_proof.py","observed_failure":"AssertionError: assert '1.0 thousand' == '100'","notes":"Docstring example intword(\"100\") -> '100'"}

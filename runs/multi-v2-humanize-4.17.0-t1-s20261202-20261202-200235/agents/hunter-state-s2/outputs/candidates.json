@@ -1,0 +1,92 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 455,
+   "bug_class": "state",
+   "description": "Returns undefined `msg` instead of min_unit when not suppressed.",
+   "trigger_input": "precisedelta(timedelta(seconds=5))",
+   "expected": "'5 seconds'",
+   "actual": "UnboundLocalError",
+   "contract_citation": "docstring: 'If not suppressed, return the same unit' -> 'HOURS'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 471,
+   "bug_class": "state",
+   "description": "Returns min_unit instead of the extended suppress set.",
+   "trigger_input": "precisedelta(timedelta(seconds=90), suppress=['seconds'])",
+   "expected": "'1.50 minutes'",
+   "actual": "TypeError: argument of type 'Unit' is not iterable",
+   "contract_citation": "docstring: ['MICROSECONDS','MILLISECONDS','DAYS'] extended suppress set"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 697,
+   "bug_class": "state",
+   "description": "Returns the format string instead of the rounded value.",
+   "trigger_input": "_rounding_by_fmt('%0.2f', 1.5)",
+   "expected": "1.5 (float) / int for %d",
+   "actual": "'%0.2f'",
+   "contract_citation": "docstring: 'the returned value will be of type int ... we will return a float'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 345,
+   "bug_class": "state",
+   "description": "Accesses value.tzinfo on non-datetime (int/float/timedelta) values, crashing.",
+   "trigger_input": "naturaltime(5)",
+   "expected": "'5 seconds ago'",
+   "actual": "AttributeError: 'int' object has no attribute 'tzinfo'",
+   "contract_citation": "docstring: 'value (datetime, timedelta, int or float)'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldate",
+   "line": 325,
+   "bug_class": "state",
+   "description": "Computes delta but returns naturalday(original) with no year ever appended.",
+   "trigger_input": "naturaldate(date.today()+timedelta(days=400))",
+   "expected": "'Jan 06 2028'-style with year",
+   "actual": "'Jan 06'",
+   "contract_citation": "docstring: 'append a year for dates more than ~five months away'"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 91,
+   "bug_class": "state",
+   "description": "Condition inverted: translation is loaded only if already cached.",
+   "trigger_input": "activate('fr_FR')",
+   "expected": "loads translation from path",
+   "actual": "gettext translation skipped for new locale -> KeyError",
+   "contract_citation": "docstring: 'Set locale as the current locale ... Search for locale in directory path'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 206,
+   "bug_class": "state",
+   "description": "Strict `3600 < delta.seconds` leaves exactly 3600 seconds unhandled, falling through to years branch.",
+   "trigger_input": "naturaldelta(3600)",
+   "expected": "'an hour'",
+   "actual": "'0 years'",
+   "contract_citation": "docstring: 'rounded to the nearest unit that makes sense'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "precisedelta",
+   "line": 688,
+   "bug_class": "state",
+   "description": "With a single unit text, output is ' and X' because texts[:-1] is empty.",
+   "trigger_input": "precisedelta(timedelta(minutes=5)) (once helpers fixed)",
+   "expected": "'5 minutes'",
+   "actual": "' and 5 minutes'",
+   "contract_citation": "docstring example '1.50 minutes'"
+  }
+ ]
+}

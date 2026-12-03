@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The metric() docstring example promises metric(1500, 'V') -> '1.50 kV' (and 123_000 -> '123 k'). The test asserts exactly that. It fails because the code returns '1.50 V', with no k prefix.","feedback":""}

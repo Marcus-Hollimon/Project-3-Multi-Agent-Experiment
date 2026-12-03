@@ -1,0 +1,1 @@
+{"verdict": "approve", "reason": "The natural_list docstring example promises natural_list([\"one\", \"two\"]) -> \"one and two\". The test asserts exactly that. It fails because the two-item branch in lists.py formats item_list[1] twice and returns \"two and two\".", "feedback": ""}

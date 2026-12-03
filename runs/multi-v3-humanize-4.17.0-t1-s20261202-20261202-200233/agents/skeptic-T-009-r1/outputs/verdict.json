@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"activate docstring promises a Translation object for the selected locale; fr_FR locale exists in the package; the inverted condition skips loading on first activation so the code raises KeyError at _TRANSLATIONS[locale]. The test clears the cache and asserts a NullTranslations instance, with no test mistakes.","feedback":""}

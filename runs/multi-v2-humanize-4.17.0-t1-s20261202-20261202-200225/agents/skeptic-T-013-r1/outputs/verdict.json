@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"_suitable_minimum_unit docstring says 'If not suppressed, return the same unit' (example Unit.HOURS, [] -> 'HOURS'); test asserts that. Code returns unbound `msg` (line 455) -> UnboundLocalError, which also breaks every precisedelta call, including the documented examples. Test is correct and not flaky.","feedback":""}

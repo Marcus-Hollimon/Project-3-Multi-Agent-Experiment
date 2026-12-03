@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The intcomma docstring example promises intcomma(\"1000\") == \"1,000\". The test asserts exactly that. It fails because the string branch calls _format_not_finite when the value IS finite (inverted check), so it returns \"-Inf\".","feedback":""}

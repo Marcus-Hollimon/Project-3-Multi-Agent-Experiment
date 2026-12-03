@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "_suitable_minimum_unit returns undefined local `msg` when min_unit is not suppressed (UnboundLocalError), so precisedelta always crashes; docstring promises Unit.HOURS -> 'HOURS'",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "UnboundLocalError: cannot access local variable 'msg' where it is not associated with a value (time.py:455 return msg)",
+ "notes": "Second test uses precisedelta(timedelta(seconds=90)) == '1 minute and 30 seconds'."}

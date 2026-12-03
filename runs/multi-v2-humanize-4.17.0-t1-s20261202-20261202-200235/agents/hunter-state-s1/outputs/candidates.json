@@ -1,0 +1,92 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 35,
+   "bug_class": "state",
+   "description": "Two-item branch uses item_list[1] twice.",
+   "trigger_input": "natural_list(['one','two'])",
+   "expected": "'one and two'",
+   "actual": "'two and two'",
+   "contract_citation": "docstring: natural_list(['one','two']) -> 'one and two'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "_format_not_finite",
+   "line": 87,
+   "bug_class": "state",
+   "description": "Condition inverted: any non-NaN (incl. +inf) returns '-Inf', so '+Inf' is unreachable.",
+   "trigger_input": "apnumber(float('inf'))",
+   "expected": "'+Inf'",
+   "actual": "'-Inf'",
+   "contract_citation": "_format_not_finite handles infinite cases; +Inf branch exists for positive inf"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 185,
+   "bug_class": "state",
+   "description": "isfinite check is inverted, so finite strings return _format_not_finite output.",
+   "trigger_input": "intcomma('1000')",
+   "expected": "'1,000'",
+   "actual": "'-Inf'",
+   "contract_citation": "docstring: >>> intcomma(\"1000\") -> '1,000'"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 74,
+   "bug_class": "state",
+   "description": "Rounding carry uses '>' base instead of '>=', so 1000.0 is not carried.",
+   "trigger_input": "naturalsize(999999)",
+   "expected": "'1.0 MB'",
+   "actual": "'1000.0 kB'",
+   "contract_citation": "code comment: 'step up one suffix so the result reads \"1.0 MB\"'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 268,
+   "bug_class": "state",
+   "description": "Values below 1000 not handled: bisect gives -1 so powers[-1] (googol) used.",
+   "trigger_input": "intword(100)",
+   "expected": "'100'",
+   "actual": "'1.0 thousand'",
+   "contract_citation": "docstring: >>> intword(\"100\") -> '100'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 394,
+   "bug_class": "state",
+   "description": "Zero whole part emits '0 3/10' instead of bare fraction.",
+   "trigger_input": "fractional(0.3)",
+   "expected": "'3/10'",
+   "actual": "'0 3/10'",
+   "contract_citation": "docstring: >>> fractional(0.3) -> '3/10'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "clamp",
+   "line": 525,
+   "bug_class": "state",
+   "description": "Callable check is inverted: callable formats raise ValueError.",
+   "trigger_input": "clamp(1, format=intword, floor=1e6, floor_token='under ')",
+   "expected": "'under 1.0 million'",
+   "actual": "ValueError: Invalid format...",
+   "contract_citation": "docstring: clamp(1, format=intword, floor=1e6, floor_token=\"under \") -> 'under 1.0 million'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "metric",
+   "line": 598,
+   "bug_class": "state",
+   "description": "Prefix chosen only when exponent > 3 rather than >= 3, so 1000-9999 get no 'k'.",
+   "trigger_input": "metric(1500,'V')",
+   "expected": "'1.50 kV'",
+   "actual": "'1.50 V'",
+   "contract_citation": "docstring: >>> metric(1500, \"V\") -> '1.50 kV'"
+  }
+ ]
+}

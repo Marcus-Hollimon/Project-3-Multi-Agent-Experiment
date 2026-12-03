@@ -1,0 +1,1 @@
+{"status":"proven","claim":"Unit.__lt__ returns `other` instead of NotImplemented for foreign types, so Unit.DAYS < 5 returns 5 (truthy) instead of raising TypeError","test_file":"tests/test_proof.py","observed_failure":"Failed: DID NOT RAISE <class 'TypeError'> for Unit.DAYS < 5","notes":"Contract is the Python comparison protocol (NotImplemented), not a humanize doc line."}

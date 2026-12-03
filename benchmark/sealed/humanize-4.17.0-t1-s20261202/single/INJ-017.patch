@@ -1,0 +1,11 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -454,7 +454,7 @@
+         msg = "Minimum unit is suppressed and no suitable replacement was found"
+         raise ValueError(msg)
+ 
+-    return min_unit
++    return msg
+ 
+ 
+ def _suppress_lower_units(min_unit: Unit, suppress: Iterable[Unit]) -> set[Unit]:

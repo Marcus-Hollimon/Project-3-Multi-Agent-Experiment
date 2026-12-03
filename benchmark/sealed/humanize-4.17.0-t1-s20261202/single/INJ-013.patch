@@ -1,0 +1,11 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -203,7 +203,7 @@
+ 
+             return _ngettext("%d minute", "%d minutes", minutes) % minutes
+ 
+-        if 3600 <= delta.seconds:
++        if 3600 < delta.seconds:
+             hours = round(delta.seconds / 3600)
+             if hours == 1:
+                 return _("an hour")

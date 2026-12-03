@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The metric() docstring example promises metric(1500, \"V\") == \"1.50 kV\". The test asserts exactly that. It fails because the code checks `exponent > 3` instead of `>= 3`, so it returns \"1.50 V\".","feedback":""}

@@ -1,0 +1,4 @@
+{"status": "proven", "claim": "naturaldate computes delta but returns naturalday(original), so dates ~200 days away get no year (e.g. 'Dec 18' instead of including 2023)",
+ "test_file": "tests/test_proof.py",
+ "observed_failure": "AssertionError: assert '2022' in 'Nov 12' (and similarly for the future date); 2 failed",
+ "notes": "Docstring: 'append a year for dates more than ~five months away.' Tests use frozen time at 2023-06-01 with dates ~200 days away; only assert the year appears, not exact format."}

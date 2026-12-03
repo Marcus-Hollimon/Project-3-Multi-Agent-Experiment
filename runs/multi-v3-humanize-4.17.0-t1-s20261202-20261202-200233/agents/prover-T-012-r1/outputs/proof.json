@@ -1,0 +1,1 @@
+{"status":"proven","claim":"naturalsize(999999) returns '1000.0 kB' but the code comment/intent says it should step up to '1.0 MB'; carry check uses > base instead of >= base","test_file":"tests/test_proof.py","observed_failure":"assert '1000.0 kB' == '1.0 MB'; assert '1024.0 KiB' == '1.0 MiB'","notes":"Contract is the in-code comment at filesize.py ~line 92."}

@@ -1,0 +1,1 @@
+{"status":"proven","claim":"fractional(0.3) returns '0 3/10' but docstring promises '3/10'; fractional(-0.3) returns '0 3/10', losing the sign","test_file":"tests/test_proof.py","observed_failure":"assert '0 3/10' == '3/10'; assert '0 3/10' == '-3/10'","notes":"Negative expectation is implied by the docstring example pattern (proper fraction without whole part)."}

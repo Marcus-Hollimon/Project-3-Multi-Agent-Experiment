@@ -1,0 +1,92 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/number.py",
+   "function": "_format_not_finite",
+   "line": 0,
+   "bug_class": "generalist",
+   "description": "Condition inverted: +inf returns '-Inf'.",
+   "trigger_input": "intcomma(float('inf')) / apnumber(float('inf'))",
+   "expected": "'+Inf'",
+   "actual": "'-Inf'",
+   "contract_citation": "_format_not_finite handles infinite cases; +Inf branch unreachable"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 0,
+   "bug_class": "generalist",
+   "description": "Finite string inputs are routed to _format_not_finite (inverted isfinite check).",
+   "trigger_input": "intcomma('1000')",
+   "expected": "'1,000'",
+   "actual": "'-Inf'",
+   "contract_citation": "docstring: >>> intcomma(\"1000\") -> '1,000'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 0,
+   "bug_class": "generalist",
+   "description": "No guard for values below 1000; bisect index -1 selects googol power.",
+   "trigger_input": "intword('100')",
+   "expected": "'100'",
+   "actual": "'1.0 thousand' (intword(500) also)",
+   "contract_citation": "docstring: >>> intword(\"100\") -> '100'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "fractional",
+   "line": 0,
+   "bug_class": "generalist",
+   "description": "Whole part 0 yields '0 3/10' instead of '3/10'.",
+   "trigger_input": "fractional(0.3)",
+   "expected": "'3/10'",
+   "actual": "'0 3/10'",
+   "contract_citation": "docstring: >>> fractional(0.3) -> '3/10'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "clamp",
+   "line": 0,
+   "bug_class": "generalist",
+   "description": "Callable check inverted: callable format raises ValueError, non-callable called.",
+   "trigger_input": "clamp(1, format=intword, floor=1e6, floor_token='under ')",
+   "expected": "'under 1.0 million'",
+   "actual": "ValueError: Invalid format...",
+   "contract_citation": "docstring: >>> clamp(1, format=intword, floor=1e6, floor_token=\"under \") -> 'under 1.0 million'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "metric",
+   "line": 0,
+   "bug_class": "generalist",
+   "description": "Exponent 3 (thousands) gets no prefix: condition should be >= 3.",
+   "trigger_input": "metric(1500,'V')",
+   "expected": "'1.50 kV'",
+   "actual": "'1.50 V'",
+   "contract_citation": "docstring: >>> metric(1500, \"V\") -> '1.50 kV'"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 0,
+   "bug_class": "generalist",
+   "description": "Rounding carry check uses > instead of >=, so 1000.0 kB not promoted.",
+   "trigger_input": "naturalsize(999999)",
+   "expected": "'1.0 MB'",
+   "actual": "'1000.0 kB'",
+   "contract_citation": "comment/intent: step up so result reads '1.0 MB'; docs show compact units"
+  },
+  {
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 0,
+   "bug_class": "generalist",
+   "description": "Two-item case uses item_list[1] twice.",
+   "trigger_input": "natural_list(['one','two'])",
+   "expected": "'one and two'",
+   "actual": "'two and two'",
+   "contract_citation": "docstring: >>> natural_list([\"one\", \"two\"]) -> 'one and two'"
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+  "benchmark_id": "humanize-4.17.0-t1-s20261202",
+  "run_id": "single-v2-humanize-4.17.0-t1-s20261202-20261202-201145",
+  "findings": [
+    {
+      "id": "S-001",
+      "state": "proven",
+      "file": "src/humanize/lists.py",
+      "function": "natural_list",
+      "line": 36,
+      "description": "two-item list repeats the last item",
+      "test_file": "proofs/S-001.py"
+    },
+    {
+      "id": "S-002",
+      "state": "proven",
+      "file": "src/humanize/filesize.py",
+      "function": "naturalsize",
+      "line": 104,
+      "description": "rounding step-up uses > base instead of >=",
+      "test_file": "proofs/S-002.py"
+    },
+    {
+      "id": "S-003",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "_format_not_finite",
+      "line": 76,
+      "description": "+inf returns '-Inf' due to inverted condition",
+      "test_file": "proofs/S-003.py"
+    },
+    {
+      "id": "S-004",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "intcomma",
+      "line": 160,
+      "description": "isfinite check inverted for strings",
+      "test_file": "proofs/S-004.py"
+    },
+    {
+      "id": "S-005",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "clamp",
+      "line": 420,
+      "description": "callable format rejected",
+      "test_file": "proofs/S-005.py"
+    },
+    {
+      "id": "S-006",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "metric",
+      "line": 480,
+      "description": "exponent > 3 should be >= 3; no k prefix for 1000-9999",
+      "test_file": "proofs/S-006.py"
+    },
+    {
+      "id": "S-007",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "fractional",
+      "line": 330,
+      "description": "whole part 0 emitted for pure fractions",
+      "test_file": "proofs/S-007.py"
+    },
+    {
+      "id": "S-008",
+      "state": "proven",
+      "file": "src/humanize/number.py",
+      "function": "scientific",
+      "line": 370,
+      "description": "default precision 3 instead of 2",
+      "test_file": "proofs/S-008.py"
+    },
+    {
+      "id": "S-009",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldelta",
+      "line": 140,
+      "description": "3600 seconds falls through to years branch (3600 < seconds should be <=)",
+      "test_file": "proofs/S-009.py"
+    },
+    {
+      "id": "S-010",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_convert_aware_datetime",
+      "line": 270,
+      "description": "numbers lack tzinfo -> AttributeError in naturaltime",
+      "test_file": "proofs/S-010.py"
+    },
+    {
+      "id": "S-011",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "naturaldate",
+      "line": 318,
+      "description": "never appends year",
+      "test_file": "proofs/S-011.py"
+    },
+    {
+      "id": "S-012",
+      "state": "proven",
+      "file": "src/humanize/i18n.py",
+      "function": "activate",
+      "line": 70,
+      "description": "inverted condition: translation never loaded for new locale -> KeyError",
+      "test_file": "proofs/S-012.py"
+    },
+    {
+      "id": "S-013",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suitable_minimum_unit",
+      "line": 395,
+      "description": "returns undefined msg instead of min_unit; breaks precisedelta",
+      "test_file": "proofs/S-013.py"
+    },
+    {
+      "id": "S-014",
+      "state": "proven",
+      "file": "src/humanize/time.py",
+      "function": "_suppress_lower_units",
+      "line": 410,
+      "description": "returns min_unit instead of the suppress set",
+      "test_file": "proofs/S-014.py"
+    }
+  ]
+}

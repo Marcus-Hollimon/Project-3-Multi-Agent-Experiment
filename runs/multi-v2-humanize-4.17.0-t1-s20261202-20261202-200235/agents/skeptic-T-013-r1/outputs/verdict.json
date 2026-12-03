@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The doctest and the set[Unit] annotation promise {MICROSECONDS, MILLISECONDS, DAYS} for _suppress_lower_units(Unit.SECONDS,[Unit.DAYS]). The code ends with return min_unit and returns Unit.SECONDS, so the isinstance(set) assert fails. The test imports and calls the function correctly.","feedback":""}

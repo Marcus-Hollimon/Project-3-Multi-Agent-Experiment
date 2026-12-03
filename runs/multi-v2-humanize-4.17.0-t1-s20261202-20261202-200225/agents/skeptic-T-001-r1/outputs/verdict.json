@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The intword docstring example promises intword(\"100\") -> '100'. The test asserts that, and 999 -> \"999\" follows from the same rule. It fails because there is no early return for values under 1000, so powers[-1] scales 100 to 1.0 thousand.","feedback":""}

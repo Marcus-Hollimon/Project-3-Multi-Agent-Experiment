@@ -1,0 +1,59 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/number.py",
+   "function": "_format_not_finite",
+   "line": 87,
+   "bug_class": "errors",
+   "description": "Sign logic inverted: +inf gives '-Inf', -inf gives ''.",
+   "trigger_input": "apnumber(float('-inf')) / intword(float('inf'))",
+   "expected": "'-Inf' for -inf, '+Inf' for +inf",
+   "actual": "'' for -inf, '-Inf' for +inf",
+   "contract_citation": "helper docstring: 'handle infinite and nan cases'; returns '+Inf' branch for positive inf"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 185,
+   "bug_class": "errors",
+   "description": "Condition inverted for string input: any finite numeric string returns _format_not_finite result.",
+   "trigger_input": "intcomma('1000')",
+   "expected": "'1,000'",
+   "actual": "'-Inf'",
+   "contract_citation": "docstring: >>> intcomma(\"1000\") -> '1,000'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intword",
+   "line": 275,
+   "bug_class": "errors",
+   "description": "Values below 1000 are not guarded; bisect gives -1 index, picking googol and returning a wrong unit.",
+   "trigger_input": "intword('100')",
+   "expected": "'100'",
+   "actual": "'1.0 thousand'",
+   "contract_citation": "docstring: >>> intword(\"100\") -> '100'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "clamp",
+   "line": 525,
+   "bug_class": "errors",
+   "description": "Callable check inverted: callable format raises ValueError, non-callable non-str gets called.",
+   "trigger_input": "clamp(1, format=intword, floor=1e6, floor_token='under ')",
+   "expected": "'under 1.0 million'",
+   "actual": "ValueError: Invalid format...",
+   "contract_citation": "docstring: >>> clamp(1, format=intword, floor=1e6, floor_token=\"under \") -> 'under 1.0 million'"
+  },
+  {
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 149,
+   "bug_class": "errors",
+   "description": "Two-item case uses item_list[1] twice.",
+   "trigger_input": "natural_list(['one','two'])",
+   "expected": "'one and two'",
+   "actual": "'two and two'",
+   "contract_citation": "docstring: >>> natural_list([\"one\", \"two\"]) -> 'one and two'"
+  }
+ ]
+}

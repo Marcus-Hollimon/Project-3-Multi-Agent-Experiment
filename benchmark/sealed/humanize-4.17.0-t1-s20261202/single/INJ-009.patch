@@ -1,0 +1,11 @@
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -526,7 +526,7 @@
+     if isinstance(format, str):
+         return token + format.format(value)
+ 
+-    if callable(format):
++    if not (callable(format)):
+         return token + format(value)
+ 
+     msg = (

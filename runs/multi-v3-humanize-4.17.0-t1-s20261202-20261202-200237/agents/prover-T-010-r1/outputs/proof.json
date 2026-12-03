@@ -1,0 +1,1 @@
+{"status":"proven","claim":"activate('fr_FR') raises KeyError on first activation instead of returning a Translation object, as its docstring promises","test_file":"tests/test_proof.py","observed_failure":"KeyError: 'fr_FR' at return _TRANSLATIONS[locale] in i18n.activate","notes":"condition 'not (locale not in _TRANSLATIONS)' is inverted"}

@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/lists.py",
+   "function": "natural_list",
+   "line": 43,
+   "bug_class": "state",
+   "description": "Two-item branch uses item_list[1] twice, dropping first item.",
+   "trigger_input": "natural_list(['one','two'])",
+   "expected": "'one and two'",
+   "actual": "'two and two'",
+   "contract_citation": "docstring: natural_list(['one','two']) -> 'one and two'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "intcomma",
+   "line": 137,
+   "bug_class": "state",
+   "description": "String branch returns _format_not_finite when value IS finite (inverted check), so any numeric string yields '-Inf'.",
+   "trigger_input": "intcomma('1000')",
+   "expected": "'1,000'",
+   "actual": "'-Inf'",
+   "contract_citation": "docstring: intcomma(\"1000\") -> '1,000'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "_format_not_finite",
+   "line": 96,
+   "bug_class": "state",
+   "description": "Condition inverted: +inf gives '-Inf', -inf gives ''.",
+   "trigger_input": "intcomma(float('inf')) / intcomma(float('-inf'))",
+   "expected": "'+Inf' / '-Inf'",
+   "actual": "'-Inf' / ''",
+   "contract_citation": "code: returns '+Inf' for positive infinity, '-Inf' for negative"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "clamp",
+   "line": 395,
+   "bug_class": "state",
+   "description": "Callable check is inverted: callable formats raise ValueError.",
+   "trigger_input": "clamp(1, format=intword, floor=1e6, floor_token='under ')",
+   "expected": "'under 1.0 million'",
+   "actual": "ValueError Invalid format",
+   "contract_citation": "docstring: clamp(1, format=intword, floor=1e6, floor_token='under ') -> 'under 1.0 million'"
+  },
+  {
+   "file": "src/humanize/number.py",
+   "function": "metric",
+   "line": 441,
+   "bug_class": "state",
+   "description": "Thousands bucket uses `exponent > 3` instead of >= 3, so no 'k' prefix for 1000-9999.",
+   "trigger_input": "metric(1500,'V')",
+   "expected": "'1.50 kV'",
+   "actual": "'1.50 V'",
+   "contract_citation": "docstring: metric(1500, \"V\") -> '1.50 kV'"
+  },
+  {
+   "file": "src/humanize/filesize.py",
+   "function": "naturalsize",
+   "line": 83,
+   "bug_class": "state",
+   "description": "Rounding carry check uses > base instead of >= base, so 999999 yields '1000.0 kB'.",
+   "trigger_input": "naturalsize(999999)",
+   "expected": "'1.0 MB'",
+   "actual": "'1000.0 kB'",
+   "contract_citation": "code comment: 999999 ... formats to '1000.0 kB'... step up so result reads '1.0 MB'"
+  }
+ ]
+}

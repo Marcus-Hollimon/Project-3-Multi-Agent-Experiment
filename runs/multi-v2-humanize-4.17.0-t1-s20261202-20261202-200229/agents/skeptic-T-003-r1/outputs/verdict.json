@@ -1,0 +1,1 @@
+{"verdict":"approve","reason":"The docstring example promises intword(\"100\") -> '100'; the test asserts that (and the implied 999 -> '999'). It fails because values below 1000 have no early return, so bisect gives index -1 and the code returns '1.0 thousand'.","feedback":""}

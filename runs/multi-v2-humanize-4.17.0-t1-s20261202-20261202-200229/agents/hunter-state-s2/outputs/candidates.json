@@ -1,0 +1,81 @@
+{
+ "candidates": [
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suitable_minimum_unit",
+   "line": 250,
+   "bug_class": "state",
+   "description": "Returns undefined `msg` instead of min_unit when not suppressed; precisedelta crashes.",
+   "trigger_input": "precisedelta(dt.timedelta(seconds=90))",
+   "expected": "'1 minute and 30 seconds'",
+   "actual": "UnboundLocalError",
+   "contract_citation": "docstring: 'If not suppressed, return the same unit'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_suppress_lower_units",
+   "line": 268,
+   "bug_class": "state",
+   "description": "Returns min_unit rather than the extended suppress set.",
+   "trigger_input": "_suppress_lower_units(Unit.SECONDS,[Unit.DAYS])",
+   "expected": "['MICROSECONDS','MILLISECONDS','DAYS']",
+   "actual": "returns Unit.SECONDS",
+   "contract_citation": "docstring doctest of _suppress_lower_units"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_rounding_by_fmt",
+   "line": 520,
+   "bug_class": "state",
+   "description": "Returns `format` string instead of the rounded value.",
+   "trigger_input": "_rounding_by_fmt('%.2f',1.5)",
+   "expected": "1.5 (float)",
+   "actual": "'%.2f'",
+   "contract_citation": "docstring: 'the returned value will be of type int ... we will return a float'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldelta",
+   "line": 206,
+   "bug_class": "state",
+   "description": "Condition `3600 < delta.seconds` excludes exactly 3600 seconds, falling through to the years branch.",
+   "trigger_input": "naturaldelta(3600)",
+   "expected": "'an hour'",
+   "actual": "'0 years'",
+   "contract_citation": "docstring: 'natural representation of the amount of time'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "naturaldate",
+   "line": 381,
+   "bug_class": "state",
+   "description": "Always returns naturalday(value) with no year appended; computed delta unused.",
+   "trigger_input": "naturaldate(dt.date(2000,1,1))",
+   "expected": "'Jan 01 2000'",
+   "actual": "'Jan 01'",
+   "contract_citation": "docstring: 'append a year for dates more than ~five months away'"
+  },
+  {
+   "file": "src/humanize/time.py",
+   "function": "_convert_aware_datetime",
+   "line": 320,
+   "bug_class": "state",
+   "description": "Condition uses `or value.tzinfo is not None`, so ints/floats/timedelta raise AttributeError; naive datetimes get round-tripped.",
+   "trigger_input": "naturaltime(30)",
+   "expected": "'30 seconds ago'",
+   "actual": "AttributeError: 'int' object has no attribute 'tzinfo'",
+   "contract_citation": "docstring: 'value: A datetime, a timedelta, or a number of seconds.'"
+  },
+  {
+   "file": "src/humanize/i18n.py",
+   "function": "activate",
+   "line": 91,
+   "bug_class": "state",
+   "description": "Inverted condition: translation is only loaded when already cached, so first activation raises KeyError.",
+   "trigger_input": "activate('fr_FR')",
+   "expected": "returns translation, locale activated",
+   "actual": "KeyError('fr_FR')",
+   "contract_citation": "docstring: 'Set locale as the current locale for the calling thread.'"
+  }
+ ]
+}

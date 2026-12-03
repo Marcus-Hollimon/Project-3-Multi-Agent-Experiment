@@ -1,0 +1,1 @@
+{"status":"proven","claim":"naturaldelta(timedelta(seconds=3600)) returns '0 years' instead of 'an hour' because the hour branch uses 3600 < delta.seconds","test_file":"tests/test_proof.py","observed_failure":"AssertionError: assert '0 years' == 'an hour' (- an hour / + 0 years)","notes":"3601s correctly gives 'an hour'; only the boundary is broken."}
