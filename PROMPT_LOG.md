@@ -987,3 +987,26 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Confirmed the push and where the PDF is on GitHub.
+
+---
+
+## Entry 043 — 2026-12-07 — Phase: 8 Summative evaluation (presentation)
+
+### Student prompt (verbatim)
+
+> I have to present that slide tomorrow. We aren't expected to make it some big grand thing. 5 minutes is enough. I also need to practice and would like there to be a good bit of simple quick explanations of things on the slides as well. Help me out here.
+
+### Student decisions (recorded as student contribution)
+
+- The talk is 5 minutes, not a full walk-through. Slides should carry short, simple explanations, and the student needs material to practise from.
+
+### What Claude did
+
+- Added a 7-slide, 5-minute deck, `presentation/Proof-Backed-Bug-Hunt-5min.pptx` and `.pdf`, built by `presentation/build_short.js`. It uses the same theme and committed numbers as the full deck. Every slide has an "In plain words" box (what an agent is, what a test proves, recall and precision, the detective-squad and same-room comparisons). Slides: title, the idea, team vs one agent, fair test, results, why and what changed (refine kept, iterate reverted), lessons.
+- Wrote `presentation/SCRIPT-5min.md`: a timed script (about 4½ minutes), one key line per slide for practising without the script, and one-line answers to likely questions. The script is also in each slide's speaker notes.
+- Validated the pptx, exported the PDF with LibreOffice and checked every page as an image. The 20-slide deck is unchanged and stays as the backup and the full record.
+- Recorded D-042.
+
+### Claude's response (summary)
+
+- Delivered the short deck, PDF and practice script, with tips for rehearsing.
