@@ -1010,3 +1010,23 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Delivered the short deck, PDF and practice script, with tips for rehearsing.
+
+---
+
+## Entry 044 — 2026-12-07 — Phase: 8 Summative evaluation (presentation)
+
+### Student prompt (verbatim)
+
+> Push it
+
+### Student decisions (recorded as student contribution)
+
+- Approved pushing the 5-minute deck, PDF and practice script to GitHub.
+
+### What Claude did
+
+- Logged this entry, committed and pushed main.
+
+### Claude's response (summary)
+
+- Confirmed the push and where the short deck and script are on GitHub.
