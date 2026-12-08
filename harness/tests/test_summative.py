@@ -40,6 +40,24 @@ def test_overlap_counts_duplicates_and_hunters_per_bug(tmp_path):
     assert r["named_by"]["INJ-001"] == ["h-errors-s1", "h-logic-s1", "h-state-s1"]
 
 
+def test_overlap_separates_a_stray_generalist_from_the_specialists(tmp_path):
+    # D-043: a specialist team run that also had a generalist (D-041) is measured with and without it
+    run = tmp_path / "run"
+    run.mkdir()
+    cands = [dict(cand("hunter-logic-s1", "src/lib/a.py", "f"), id="H-1"),
+             dict(cand("hunter-state-s1", "src/lib/a.py", "f"), id="H-2"),
+             dict(cand("hunter-generalist-s1", "src/lib/a.py", "f"), id="H-3"),
+             dict(cand("hunter-generalist-s1", "src/lib/b.py", "g"), id="H-4")]
+    (run / "candidates.json").write_text(json.dumps({"candidates": cands}))
+    (run / "triaged.json").write_text(json.dumps({"candidates": [
+        {"merged_from": ["H-1", "H-2", "H-3"]}, {"merged_from": ["H-4"]}], "dropped": []}))
+    r = overlap.run_overlap(run, BUGS)
+    assert r["generalist_in_team"] and r["duplicate_share"] == 0.5 and r["bugs_located"] == 2
+    sp = r["specialists_only"]
+    assert sp["candidates"] == 2 and sp["duplicate_share"] == 0.5   # H-1 and H-2 still merged together
+    assert sp["bugs_located"] == 1 and sp["hunters_per_located_bug"] == 2.0
+
+
 def test_overlap_skips_runs_without_a_hunt_stage(tmp_path):
     (tmp_path / "single").mkdir()
     assert overlap.run_overlap(tmp_path / "single", BUGS) is None

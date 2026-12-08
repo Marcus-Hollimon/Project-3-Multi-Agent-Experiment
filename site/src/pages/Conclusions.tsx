@@ -6,7 +6,11 @@ import { tierIds } from "./Home";
 
 type OverlapMean = { hunters: number; candidates: number; triaged: number; duplicate_share: number; bugs_located: number;
   hunters_per_located_bug: number; bugs_named_by_one_hunter: number };
-type Overlap = { rule: string; benchmarks: Record<string, Record<string, { mean: OverlapMean }>> };
+type OverlapRun = { run: string; generalist_in_team: boolean; duplicate_share: number; hunters_per_located_bug: number;
+  specialists_only?: { duplicate_share: number; hunters_per_located_bug: number } };
+type OverlapSys = { mean: OverlapMean; runs: OverlapRun[]; runs_with_generalist?: number;
+  specialists_only_mean?: { duplicate_share: number; hunters_per_located_bug: number; bugs_located: number } };
+type Overlap = { rule: string; benchmarks: Record<string, Record<string, OverlapSys>> };
 type Alarm = { run: string; id: string; function: string; trigger_input: string; contract_citation: string;
   result_on_original: string; proof: string };
 type Review = { reviewer: string; decision: "real_upstream_bug" | "false_alarm" | null; decided: string | null;
@@ -39,6 +43,10 @@ export default function Conclusions() {
   const m = (sys: string, k: string, b = s) => range(b[sys], k)?.mean ?? NaN;
   const ov = o.benchmarks[t1];
   const spec = ov["multi-v2"].mean, gen = ov["multi-v2-generalist"].mean;
+  const spOnly = ov["multi-v2"].specialists_only_mean;
+  const cleanRun = ov["multi-v2"].runs.find((x) => !x.generalist_in_team);
+  const spAll = [...ov["multi-v2"].runs, ...(t1b ? o.benchmarks[t1b]?.["multi-v2"]?.runs ?? [] : [])]
+    .map((x) => x.specialists_only ?? x).map((x) => x.duplicate_share);
   const pair = [{ name: "Specialists (team)", system: "multi-v2", ...spec }, { name: "Generalists", system: "multi-v2-generalist", ...gen }];
   const criteria: { c: string; target: string; got: string; v: "yes" | "no" | "open" | "review" }[] = [
     { c: "Precision", target: "≥ 0.9", v: m("multi-v2", "precision") >= 0.9 ? "yes" : "no",
@@ -139,6 +147,19 @@ export default function Conclusions() {
             </div>
           ))}
         </div>
+        {spOnly && (
+          <p>
+            <b>Was it the stray generalist?</b> No. Most team runs also had one generalist hunter per shard (D-041), so we
+            measured the specialists alone (D-043). Hunters work in parallel and never see each other's output, so leaving
+            the generalist's candidates out shows what the four specialists produced by themselves.
+            {cleanRun && <> The one tier-1 run without a generalist had {Math.round(cleanRun.duplicate_share * 100)}% duplicates
+              and {fmt(cleanRun.hunters_per_located_bug, 1)} hunters per located bug.</>} Across all six team runs on both
+            20-bug sets, the specialists alone made {Math.round(Math.min(...spAll) * 100)}–{Math.round(Math.max(...spAll) * 100)}%
+            duplicates (tier 1 mean {Math.round(spOnly.duplicate_share * 100)}%, {fmt(spOnly.hunters_per_located_bug, 1)} hunters per
+            bug), against {Math.round(gen.duplicate_share * 100)}% for two generalists. The generalist added a few points; the
+            overlap comes from the specialists.
+          </p>
+        )}
         <More label="How this is measured">
           <p className="small"><code>harness/overlap.py</code> reads every hunter's raw candidates in the official runs and scores
             them against the revealed answer key with the grader's own rule ({o.rule}). No AI is involved. Duplicates are

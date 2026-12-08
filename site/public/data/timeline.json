@@ -358,5 +358,77 @@
   "decisions": "- Approved pushing the deck, iteration 2 (pre-registration, runs, reveal, write-up) and the D-041 fix to GitHub.",
   "did": "- Logged this entry, committed and pushed main. Checked the Pages deploy and the live site.",
   "response": "- Reported the push and the live site state."
+ },
+ {
+  "n": 41,
+  "date": "2026-12-02",
+  "phase": "8 Summative evaluation (presentation)",
+  "prompt": "",
+  "decisions": "- Present from a PDF. Approved installing LibreOffice (winget) to export it.",
+  "did": "- Found that no program on the machine opens `.pptx` (no file association; no PowerPoint or LibreOffice). The file itself is valid.\n- Installed LibreOffice 26.8.3 with winget and exported `presentation/Proof-Backed-Bug-Hunt.pdf` (20 pages) from the deck; checked every page as an image. Speaker notes are not in the PDF; they stay in the `.pptx`.",
+  "response": "- Explained the cause, delivered the PDF, and asked whether to push it."
+ },
+ {
+  "n": 42,
+  "date": "2026-12-02",
+  "phase": "8 Summative evaluation (presentation)",
+  "prompt": "Push it",
+  "decisions": "- Approved pushing the presentation PDF to GitHub.",
+  "did": "- Logged this entry, committed and pushed main.",
+  "response": "- Confirmed the push and where the PDF is on GitHub."
+ },
+ {
+  "n": 43,
+  "date": "2026-12-07",
+  "phase": "8 Summative evaluation (presentation)",
+  "prompt": "I have to present that slide tomorrow. We aren't expected to make it some big grand thing. 5 minutes is enough. I also need to practice and would like there to be a good bit of simple quick explanations of things on the slides as well. Help me out here.",
+  "decisions": "- The talk is 5 minutes, not a full walk-through. Slides should carry short, simple explanations, and the student needs material to practise from.",
+  "did": "- Added a 7-slide, 5-minute deck, `presentation/Proof-Backed-Bug-Hunt-5min.pptx` and `.pdf`, built by `presentation/build_short.js`. It uses the same theme and committed numbers as the full deck. Every slide has an \"In plain words\" box (what an agent is, what a test proves, recall and precision, the detective-squad and same-room comparisons). Slides: title, the idea, team vs one agent, fair test, results, why and what changed (refine kept, iterate reverted), lessons.\n- Wrote `presentation/SCRIPT-5min.md`: a timed script (about 4½ minutes), one key line per slide for practising without the script, and one-line answers to likely questions. The script is also in each slide's speaker notes.\n- Validated the pptx, exported the PDF with LibreOffice and checked every page as an image. The 20-slide deck is unchanged and stays as the backup and the full record.\n- Recorded D-042.",
+  "response": "- Delivered the short deck, PDF and practice script, with tips for rehearsing."
+ },
+ {
+  "n": 44,
+  "date": "2026-12-07",
+  "phase": "8 Summative evaluation (presentation)",
+  "prompt": "Push it",
+  "decisions": "- Approved pushing the 5-minute deck, PDF and practice script to GitHub.",
+  "did": "- Logged this entry, committed and pushed main.",
+  "response": "- Confirmed the push and where the short deck and script are on GitHub."
+ },
+ {
+  "n": 45,
+  "date": "2026-12-07",
+  "phase": "8 Summative evaluation (presentation)",
+  "prompt": "I also need to walk through the actual site of course, so add notes on the slides for where to show it on the site, if you didn't already do that.",
+  "decisions": "- The talk includes a walk-through of the live site, tied to the slides.",
+  "did": "- Added an \"ON THE SITE → page\" tag to the top right of every slide in the 5-minute deck (Home, Findings, How It Works, Benchmark, Results, Conclusions, Conclusions), and put a \"SITE\" direction at the top of each slide's speaker notes saying what to point at (for example, \"The story of one bug\" on Findings, the seal time on Benchmark).\n- Updated `presentation/SCRIPT-5min.md`: open the site pages as browser tabs beforehand, a site step under each slide with its time, and which two visits are optional. With the visits the talk runs just under 6 minutes, or about 5½ without the optional ones.\n- Rebuilt, validated and re-exported the PDF; checked the pages.",
+  "response": "- Explained the site cues, the tab set-up and the timing."
+ },
+ {
+  "n": 46,
+  "date": "2026-12-07",
+  "phase": "8 Summative evaluation (presentation)",
+  "prompt": "Push it",
+  "decisions": "- Approved pushing the 5-minute deck with site cues and the updated script.",
+  "did": "- Logged this entry, committed and pushed main.",
+  "response": "- Confirmed the push."
+ },
+ {
+  "n": 47,
+  "date": "2026-12-08",
+  "phase": "8 Summative evaluation",
+  "prompt": "Alright. Do you think that one generalist that slipped in caused the overlap seen with the specialists or no?",
+  "decisions": "",
+  "did": "- Recomputed the overlap for every official `multi-v2` run on both tier-1 benchmarks (s20261129 and s20261202), once with all hunters and once with the stray generalist's candidates removed. It used the same location rule and triage merge groups as `harness/overlap.py`, in a scratch script; nothing in `results/` was changed.\n- Result: the one tier-1 run without the generalist had 58% duplicates and 2.6 hunters per located bug. With the generalist removed, the other five runs had 64–66% duplicates and 2.8–2.9 hunters per located bug (70–73% and 3.5–3.9 with it). The specialists located the same number of bugs, give or take one, without it.",
+  "response": "- No: the generalist adds about 6–8 points of duplication, but the four specialists overlap heavily on their own (58–66%), against 8% for two generalists on separate halves. Hunters run in parallel without seeing each other, so removing the generalist's candidates is a fair stand-in for a run without it. Offered to add this check to `harness/overlap.py` and the write-up."
+ },
+ {
+  "n": 48,
+  "date": "2026-12-08",
+  "phase": "8 Summative evaluation",
+  "prompt": "Yes, add it",
+  "decisions": "- Add the with-and-without-generalist overlap check (entry 047) to the scripts, results and write-up.",
+  "did": "- `harness/overlap.py`: for a specialist team run that also had a generalist (D-041), it now also reports `specialists_only` (the same measures without the generalist's candidates, reusing the triager's merge groups), plus `generalist_in_team` per run and `specialists_only_mean` per system. Earlier numbers are unchanged. Added a self-test; all 96 self-tests pass (79 harness, 17 benchmark).\n- Regenerated `results/overlap.json` and the site data. On tier 1 the specialists alone made 62% duplicates (2.8 hunters per located bug), and 65% (2.9) on the fresh set. The one run without a generalist had 58%. Two generalists made 8%.\n- `specs/SUMMATIVE.md` §3 and limitations, D-043 in `specs/DECISIONS.md`, and a \"Was it the stray generalist?\" paragraph on the site's Conclusions page. Checked the page in a local preview.",
+  "response": "- Summarised the change and the numbers; nothing pushed."
  }
 ]

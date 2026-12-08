@@ -367,5 +367,23 @@
   "decision": "**Hunter-list bug disclosed, not re-run.** `Config.specialists` defaulted to `list(SPECIALISTS)`, which also held the `generalist` entry added for the D-034 ablation. So most `multi-v2` runs since then (tier 1: 2 of 3; tier 3, control, no-skeptic and no-prover: all; iteration 2: all) had 4 specialists + 1 generalist per shard. Fixed: the default is the four specialists, named explicitly, with a self-test. The affected runs stay as recorded (append-only) and the docs now describe them correctly",
   "options": "Re-run every affected system / keep the runs and correct the description",
   "reason": "Every run's `config.json` recorded its real hunter list, so no metric is wrong, only the label \"4 specialists\". The extra generalist makes the team larger and more overlapping, which strengthens rather than weakens the overlap conclusion. Re-running ~18 runs would cost about $35 and change no conclusion"
+ },
+ {
+  "id": "D-042",
+  "date": "2026-12-07",
+  "who": "Student (5-minute talk, simple explanations), Claude (content)",
+  "student": true,
+  "decision": "**A 5-minute presentation deck** (`presentation/build_short.js`, 7 slides) alongside the full 20-slide deck, with an \"In plain words\" box on every slide and a timed practice script (`presentation/SCRIPT-5min.md`)",
+  "options": "Cut the 20-slide deck down / build a separate short deck",
+  "reason": "The talk is 5 minutes, about 45 seconds a slide. A separate deck keeps the full one intact as the complete record. Every number is copied from the full deck, which is copied from committed results; nothing new was measured"
+ },
+ {
+  "id": "D-043",
+  "date": "2026-12-08",
+  "who": "Student (asked, approved adding it), Claude (method)",
+  "student": true,
+  "decision": "**Overlap measured with and without the stray generalist.** For a specialist team run that also had a generalist (D-041), `harness/overlap.py` now also reports `specialists_only`: the same measures with the generalist's candidates left out and the triager's merge groups reused. `results/overlap.json` gains `generalist_in_team`, `specialists_only` per run and `specialists_only_mean` per system; earlier numbers are unchanged",
+  "options": "Leave the question open / re-run pure-specialist teams (~$14 for 6 runs) / measure from the recorded runs",
+  "reason": "Hunters run in parallel and never see each other's output, so the specialists' candidates in a run with the generalist are what they would have produced without it; only the triager's merges could differ. Result: the specialists alone made 58–66% duplicates (the one run without a generalist: 58%) against 8% for two generalists, so the overlap conclusion does not depend on the D-041 bug"
  }
 ]

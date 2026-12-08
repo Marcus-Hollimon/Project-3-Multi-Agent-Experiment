@@ -1089,3 +1089,25 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - No: the generalist adds about 6–8 points of duplication, but the four specialists overlap heavily on their own (58–66%), against 8% for two generalists on separate halves. Hunters run in parallel without seeing each other, so removing the generalist's candidates is a fair stand-in for a run without it. Offered to add this check to `harness/overlap.py` and the write-up.
+
+---
+
+## Entry 048 — 2026-12-08 — Phase: 8 Summative evaluation
+
+### Student prompt (verbatim)
+
+> Yes, add it
+
+### Student decisions (recorded as student contribution)
+
+- Add the with-and-without-generalist overlap check (entry 047) to the scripts, results and write-up.
+
+### What Claude did
+
+- `harness/overlap.py`: for a specialist team run that also had a generalist (D-041), it now also reports `specialists_only` (the same measures without the generalist's candidates, reusing the triager's merge groups), plus `generalist_in_team` per run and `specialists_only_mean` per system. Earlier numbers are unchanged. Added a self-test; all 96 self-tests pass (79 harness, 17 benchmark).
+- Regenerated `results/overlap.json` and the site data. On tier 1 the specialists alone made 62% duplicates (2.8 hunters per located bug), and 65% (2.9) on the fresh set. The one run without a generalist had 58%. Two generalists made 8%.
+- `specs/SUMMATIVE.md` §3 and limitations, D-043 in `specs/DECISIONS.md`, and a "Was it the stray generalist?" paragraph on the site's Conclusions page. Checked the page in a local preview.
+
+### Claude's response (summary)
+
+- Summarised the change and the numbers; nothing pushed.

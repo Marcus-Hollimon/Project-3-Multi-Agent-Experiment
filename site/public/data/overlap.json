@@ -22,6 +22,15 @@
         "hunter-generalist-s1",
         "hunter-state-s1"
        ]
+      },
+      "generalist_in_team": true,
+      "specialists_only": {
+       "hunters": 3,
+       "candidates": 5,
+       "duplicate_share": 0.0,
+       "bugs_located": 2,
+       "hunters_per_located_bug": 1,
+       "bugs_named_by_one_hunter": 2
       }
      },
      {
@@ -41,7 +50,8 @@
        "HIST-005": [
         "hunter-boundary-s1"
        ]
-      }
+      },
+      "generalist_in_team": false
      },
      {
       "run": "multi-v2-humanize-4.17.0-hist-20261129-202612",
@@ -63,7 +73,8 @@
        "HIST-007": [
         "hunter-errors-s1"
        ]
-      }
+      },
+      "generalist_in_team": false
      }
     ],
     "mean": {
@@ -74,7 +85,14 @@
      "bugs_located": 2.333,
      "hunters_per_located_bug": 1.167,
      "bugs_named_by_one_hunter": 2
-    }
+    },
+    "specialists_only_mean": {
+     "candidates": 4,
+     "duplicate_share": 0.0,
+     "bugs_located": 2.333,
+     "hunters_per_located_bug": 1
+    },
+    "runs_with_generalist": 1
    }
   },
   "humanize-4.17.0-t1-s20261129": {
@@ -139,7 +157,8 @@
        "INJ-020": [
         "hunter-generalist-s2"
        ]
-      }
+      },
+      "generalist_in_team": false
      },
      {
       "run": "multi-v2-generalist-humanize-4.17.0-t1-s20261129-20261129-194822",
@@ -203,7 +222,8 @@
        "INJ-020": [
         "hunter-generalist-s2"
        ]
-      }
+      },
+      "generalist_in_team": false
      },
      {
       "run": "multi-v2-generalist-humanize-4.17.0-t1-s20261129-20261129-195406",
@@ -264,7 +284,8 @@
        "INJ-020": [
         "hunter-generalist-s2"
        ]
-      }
+      },
+      "generalist_in_team": false
      }
     ],
     "mean": {
@@ -363,7 +384,8 @@
         "hunter-logic-s2",
         "hunter-state-s2"
        ]
-      }
+      },
+      "generalist_in_team": false
      },
      {
       "run": "multi-v2-humanize-4.17.0-t1-s20261129-20261129-131713",
@@ -474,6 +496,15 @@
         "hunter-logic-s2",
         "hunter-state-s2"
        ]
+      },
+      "generalist_in_team": true,
+      "specialists_only": {
+       "hunters": 8,
+       "candidates": 48,
+       "duplicate_share": 0.6458,
+       "bugs_located": 17,
+       "hunters_per_located_bug": 2.824,
+       "bugs_named_by_one_hunter": 2
       }
      },
      {
@@ -580,6 +611,15 @@
         "hunter-generalist-s2",
         "hunter-state-s2"
        ]
+      },
+      "generalist_in_team": true,
+      "specialists_only": {
+       "hunters": 8,
+       "candidates": 45,
+       "duplicate_share": 0.6444,
+       "bugs_located": 15,
+       "hunters_per_located_bug": 2.867,
+       "bugs_named_by_one_hunter": 1
       }
      }
     ],
@@ -591,7 +631,14 @@
      "bugs_located": 16.667,
      "hunters_per_located_bug": 3.266,
      "bugs_named_by_one_hunter": 1.667
-    }
+    },
+    "specialists_only_mean": {
+     "candidates": 45.333,
+     "duplicate_share": 0.624,
+     "bugs_located": 16,
+     "hunters_per_located_bug": 2.751
+    },
+    "runs_with_generalist": 2
    },
    "multi-v2-no-prover": {
     "runs": [
@@ -687,6 +734,15 @@
         "hunter-logic-s2",
         "hunter-state-s2"
        ]
+      },
+      "generalist_in_team": true,
+      "specialists_only": {
+       "hunters": 8,
+       "candidates": 40,
+       "duplicate_share": 0.65,
+       "bugs_located": 14,
+       "hunters_per_located_bug": 2.786,
+       "bugs_named_by_one_hunter": 0
       }
      },
      {
@@ -789,6 +845,15 @@
         "hunter-logic-s2",
         "hunter-state-s2"
        ]
+      },
+      "generalist_in_team": true,
+      "specialists_only": {
+       "hunters": 8,
+       "candidates": 42,
+       "duplicate_share": 0.6429,
+       "bugs_located": 15,
+       "hunters_per_located_bug": 2.8,
+       "bugs_named_by_one_hunter": 1
       }
      },
      {
@@ -894,6 +959,15 @@
         "hunter-logic-s2",
         "hunter-state-s2"
        ]
+      },
+      "generalist_in_team": true,
+      "specialists_only": {
+       "hunters": 8,
+       "candidates": 45,
+       "duplicate_share": 0.6667,
+       "bugs_located": 15,
+       "hunters_per_located_bug": 2.933,
+       "bugs_named_by_one_hunter": 2
       }
      }
     ],
@@ -905,7 +979,14 @@
      "bugs_located": 15.333,
      "hunters_per_located_bug": 3.699,
      "bugs_named_by_one_hunter": 0.667
-    }
+    },
+    "specialists_only_mean": {
+     "candidates": 42.333,
+     "duplicate_share": 0.653,
+     "bugs_located": 14.667,
+     "hunters_per_located_bug": 2.84
+    },
+    "runs_with_generalist": 3
    },
    "multi-v2-no-skeptic": {
     "runs": [
@@ -1012,6 +1093,15 @@
         "hunter-generalist-s2",
         "hunter-state-s2"
        ]
+      },
+      "generalist_in_team": true,
+      "specialists_only": {
+       "hunters": 8,
+       "candidates": 42,
+       "duplicate_share": 0.5952,
+       "bugs_located": 14,
+       "hunters_per_located_bug": 2.929,
+       "bugs_named_by_one_hunter": 1
       }
      },
      {
@@ -1120,6 +1210,15 @@
         "hunter-logic-s2",
         "hunter-state-s2"
        ]
+      },
+      "generalist_in_team": true,
+      "specialists_only": {
+       "hunters": 8,
+       "candidates": 46,
+       "duplicate_share": 0.5652,
+       "bugs_located": 16,
+       "hunters_per_located_bug": 2.812,
+       "bugs_named_by_one_hunter": 2
       }
      },
      {
@@ -1221,6 +1320,15 @@
         "hunter-logic-s2",
         "hunter-state-s2"
        ]
+      },
+      "generalist_in_team": true,
+      "specialists_only": {
+       "hunters": 8,
+       "candidates": 43,
+       "duplicate_share": 0.6279,
+       "bugs_located": 15,
+       "hunters_per_located_bug": 2.867,
+       "bugs_named_by_one_hunter": 0
       }
      }
     ],
@@ -1232,7 +1340,14 @@
      "bugs_located": 16.667,
      "hunters_per_located_bug": 3.519,
      "bugs_named_by_one_hunter": 2.333
-    }
+    },
+    "specialists_only_mean": {
+     "candidates": 43.667,
+     "duplicate_share": 0.596,
+     "bugs_located": 15,
+     "hunters_per_located_bug": 2.869
+    },
+    "runs_with_generalist": 3
    }
   },
   "humanize-4.17.0-t1-s20261202": {
@@ -1344,6 +1459,15 @@
         "hunter-logic-s2",
         "hunter-state-s2"
        ]
+      },
+      "generalist_in_team": true,
+      "specialists_only": {
+       "hunters": 8,
+       "candidates": 47,
+       "duplicate_share": 0.6383,
+       "bugs_located": 16,
+       "hunters_per_located_bug": 2.938,
+       "bugs_named_by_one_hunter": 1
       }
      },
      {
@@ -1455,6 +1579,15 @@
         "hunter-logic-s2",
         "hunter-state-s2"
        ]
+      },
+      "generalist_in_team": true,
+      "specialists_only": {
+       "hunters": 8,
+       "candidates": 47,
+       "duplicate_share": 0.6596,
+       "bugs_located": 16,
+       "hunters_per_located_bug": 2.938,
+       "bugs_named_by_one_hunter": 0
       }
      },
      {
@@ -1567,6 +1700,15 @@
         "hunter-logic-s2",
         "hunter-state-s2"
        ]
+      },
+      "generalist_in_team": true,
+      "specialists_only": {
+       "hunters": 8,
+       "candidates": 46,
+       "duplicate_share": 0.6522,
+       "bugs_located": 16,
+       "hunters_per_located_bug": 2.875,
+       "bugs_named_by_one_hunter": 1
       }
      }
     ],
@@ -1578,7 +1720,14 @@
      "bugs_located": 17,
      "hunters_per_located_bug": 3.734,
      "bugs_named_by_one_hunter": 1
-    }
+    },
+    "specialists_only_mean": {
+     "candidates": 46.667,
+     "duplicate_share": 0.65,
+     "bugs_located": 16,
+     "hunters_per_located_bug": 2.917
+    },
+    "runs_with_generalist": 3
    },
    "multi-v3": {
     "runs": [
@@ -1644,7 +1793,8 @@
        "INJ-020": [
         "hunter-generalist-s2"
        ]
-      }
+      },
+      "generalist_in_team": false
      },
      {
       "run": "multi-v3-humanize-4.17.0-t1-s20261202-20261202-200233",
@@ -1708,7 +1858,8 @@
        "INJ-020": [
         "hunter-generalist-s2"
        ]
-      }
+      },
+      "generalist_in_team": false
      },
      {
       "run": "multi-v3-humanize-4.17.0-t1-s20261202-20261202-200237",
@@ -1772,7 +1923,8 @@
        "INJ-020": [
         "hunter-generalist-s2"
        ]
-      }
+      },
+      "generalist_in_team": false
      }
     ],
     "mean": {

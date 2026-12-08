@@ -49,6 +49,7 @@ The proof requirement, the part that is not multi-agent, was the part that worke
 
 - The specialist hunters split the library into shards, but four specialists (and, in 2 of 3 runs, a generalist too, D-041) read each shard. They mostly found the same obvious bugs: two thirds of their output was repeats.
 - Two generalists, each on a different half of the code, located just as many bugs with almost no overlap, for less money.
+- **The stray generalist did not cause the overlap (D-043).** `harness/overlap.py` also measures the specialists alone, leaving out the generalist's candidates (hunters run in parallel and never see each other's output). The one tier-1 run without a generalist had 58% duplicates and 2.6 hunters per located bug. Across all six team runs on both 20-bug sets, the specialists alone made 58–66% duplicates (tier-1 mean 62%, 2.8 hunters per bug; fresh set 65%, 2.9), against 8% for two generalists. The generalist added about 6–8 points.
 - The team pointed at the right function for about 80% of bugs (location recall 0.80) but proved only 58%. The loss is in triage and proving, not in finding. More hunters cannot fix that.
 
 ## 3b. Iteration 2 on a fresh benchmark (added 2026-12-02, D-040)
@@ -74,7 +75,7 @@ The overlap numbers in §3 support this directly. Our additions:
 ## 5. Limitations
 
 - 3 runs per system. The team's tier-1 recall ranged 0.40–0.70, so smaller differences are not claimed.
-- The team's hunter list was not what the spec described in most runs: 4 specialists + 1 generalist per shard (D-041). Every run records its real list, and the conclusions about overlap hold either way.
+- The team's hunter list was not what the spec described in most runs: 4 specialists + 1 generalist per shard (D-041). Every run records its real list, and the conclusions about overlap hold either way: the specialists alone overlapped 58–66% (D-043).
 - One library, one model (Sonnet 5.5, medium effort), one prompt version per system.
 - Clean controls were run for the team only, not the single agent; one of three control runs produced 5 alarms, which the student reviewed as a real upstream bug (§1).
 - No-prover claims are scored by location, which is generous to that ablation.
