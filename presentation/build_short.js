@@ -121,6 +121,12 @@ function plainBox(slide, text, y, h) {
   T(slide, text, { x: 2.35, y: y + 0.08, w: 7.0, h: h - 0.16, fontSize: 13, color: C.text1, margin: 0, valign: "middle" });
 }
 
+
+// "On the site" cue, top right: tells the presenter (and the room) which site page goes with this slide.
+function siteCue(slide, page, dark) {
+  chip(slide, "ON THE SITE  →  " + page.toUpperCase(), 9.5, dark ? 0.55 : 0.18, dark ? C.background2 : C.text2, dark ? C.text2 : C.background1, true);
+}
+
 // ---------- 1. Title ----------
 pres.addSection({ title: "Talk" });
 {
@@ -139,7 +145,10 @@ pres.addSection({ title: "Talk" });
     { text: " ", options: { breakLine: true, fontSize: 6 } },
     { text: "We built a team of them to hunt bugs in a real Python library called humanize." },
   ], { x: 6.75, y: 1.85, w: 2.6, h: 1.85, fontSize: 13, color: C.background2, margin: 0, valign: "top" });
-  s.addNotes("SCRIPT (about 20 s): Hi, I'm Marcus. My project asks one question: if you make AI agents prove every bug they report, does a team of agents find more bugs than a single agent? An agent here just means an AI model that has tools, like reading files and running code, and a job. We pointed them at a real Python library called humanize.");
+  siteCue(s, "Home", true);
+  s.addNotes(`SITE (Home page, ~10 s): open the site's front page. Point at the headline chart: bugs found and cost per run, team vs one agent. Say: everything I show is on this site. Then back to the slides.
+
+SCRIPT (about 20 s): Hi, I'm Marcus. My project asks one question: if you make AI agents prove every bug they report, does a team of agents find more bugs than a single agent? An agent here just means an AI model that has tools, like reading files and running code, and a job. We pointed them at a real Python library called humanize.`);
 }
 
 // ---------- 2. The idea ----------
@@ -160,7 +169,10 @@ pres.addSection({ title: "Talk" });
   s.addShape(S.line, { x: 5.7, y: 3.0, w: 3.6, h: 0, line: { color: C.accent5, width: 0.5 } });
   T(s, "Both true  →  a proven bug", { x: 5.7, y: 3.12, w: 3.6, h: 0.5, fontSize: 15, bold: true, color: C.accent1, margin: 0 });
   plainBox(s, "A test is a tiny program that checks the code does what it should. If it fails on the broken code but passes on the original, the bug is real. Opinion out, evidence in.");
-  s.addNotes("SCRIPT (about 40 s): The problem: AI code reviewers flag lots of things that aren't really bugs, so developers learn to ignore them. So my rule was: no proof, no bug. An agent has to write a test, a tiny program that checks the code. If that test fails on the broken code and passes on the original, the bug is real. And a plain script checks that, so no AI is grading the AI.");
+  siteCue(s, "Findings");
+  s.addNotes(`SITE (Findings, ~15 s): open Findings and scroll to 'The story of one bug'. Click through the steps: a hunter suspects it, a prover writes the test, the skeptic checks it, and the grader runs it on the buggy and the original code. Optional: The Problem page shows the same claims with and without proof.
+
+SCRIPT (about 40 s): The problem: AI code reviewers flag lots of things that aren't really bugs, so developers learn to ignore them. So my rule was: no proof, no bug. An agent has to write a test, a tiny program that checks the code. If that test fails on the broken code and passes on the original, the bug is real. And a plain script checks that, so no AI is grading the AI.`);
 }
 
 // ---------- 3. Team vs one ----------
@@ -184,7 +196,10 @@ pres.addSection({ title: "Talk" });
   T(s, bullets(["Same AI model", "Same tools", "Same budget", "Does every job alone"]),
     { x: 6.65, y: 1.82, w: 2.7, h: 1.85, fontSize: 13, color: C.text1, paraSpaceAfter: 4, valign: "top" });
   plainBox(s, "Like a squad of detectives splitting up a case versus one detective doing all of it. The squad costs more, so it has to find more to be worth it.");
-  s.addNotes("SCRIPT (about 40 s): Here's the team. A Python script runs six kinds of agent: one maps the code, about ten hunters look for suspicious spots at the same time, one sorts out repeats, provers write the tests, a skeptic double-checks each proof and can send it back, and one writes the report. To compare, I gave a single agent the same model, the same tools and the same budget, and let it do every job alone. Think detective squad versus one detective.");
+  siteCue(s, "How It Works");
+  s.addNotes(`SITE (How It Works, ~10 s): open How It Works. Point at 'The pipeline' diagram, then scroll to 'The single-agent baseline' box.
+
+SCRIPT (about 40 s): Here's the team. A Python script runs six kinds of agent: one maps the code, about ten hunters look for suspicious spots at the same time, one sorts out repeats, provers write the tests, a skeptic double-checks each proof and can send it back, and one writes the report. To compare, I gave a single agent the same model, the same tools and the same budget, and let it do every job alone. Think detective squad versus one detective.`);
 }
 
 // ---------- 4. Fair test ----------
@@ -206,7 +221,10 @@ pres.addSection({ title: "Talk" });
     { text: "Recall", options: { bold: true } }, { text: " = how many of the 20 bugs got proven (0.60 means 12 of 20).", options: { breakLine: true } },
     { text: "Precision", options: { bold: true } }, { text: " = how many reported bugs were actually real (0.98 = almost all)." },
   ], 3.75, 1.2);
-  s.addNotes("SCRIPT (about 40 s): To keep it fair, a script planted 20 small bugs in the library, and the agents didn't know where. I locked the answer key before any official run by publishing its fingerprint, so I couldn't tune anything to it. A script did all the grading, and each system ran three times. Two words you'll hear: recall is how many of the 20 bugs got proven, and precision is how many of the reported bugs were real.");
+  siteCue(s, "Benchmark");
+  s.addNotes(`SITE (Benchmark, ~10 s): open Benchmark. Point at 'Did we rig the test?': the seal was committed before the first agent run, with both times shown.
+
+SCRIPT (about 40 s): To keep it fair, a script planted 20 small bugs in the library, and the agents didn't know where. I locked the answer key before any official run by publishing its fingerprint, so I couldn't tune anything to it. A script did all the grading, and each system ran three times. Two words you'll hear: recall is how many of the 20 bugs got proven, and precision is how many of the reported bugs were real.`);
 }
 
 // ---------- 5. Results ----------
@@ -226,7 +244,10 @@ pres.addSection({ title: "Talk" });
     T(s, sub, { x: x + 0.15, y: 2.78, w: 2.56, h: 0.75, fontSize: 12.5, color: C.text1, margin: 0, valign: "top" });
   });
   plainBox(s, "Making agents prove their bugs got rid of the false alarms. But a whole team of agents didn't find more bugs than one, and they cost about nine times as much.", 3.9, 1.05);
-  s.addNotes("SCRIPT (about 45 s): Here's what happened. The proof rule worked: precision was 0.98, so almost every bug the team reported was real, and on code with no planted bugs it raised no false alarms. But the team proved 58 percent of the bugs and the single agent proved 60 percent. That's a tie, since the team's own runs ranged from 40 to 70 percent. And the team cost about two dollars a run versus 23 cents. So: proof worked, the team didn't win.");
+  siteCue(s, "Results");
+  s.addNotes(`SITE (Results, ~15 s): open Results (tier 1 is the default). Point at the Recall bars (team and single agent about the same), then the Cost bars.
+
+SCRIPT (about 45 s): Here's what happened. The proof rule worked: precision was 0.98, so almost every bug the team reported was real, and on code with no planted bugs it raised no false alarms. But the team proved 58 percent of the bugs and the single agent proved 60 percent. That's a tie, since the team's own runs ranged from 40 to 70 percent. And the team cost about two dollars a run versus 23 cents. So: proof worked, the team didn't win.`);
 }
 
 // ---------- 6. Why, and what we changed ----------
@@ -249,7 +270,10 @@ pres.addSection({ title: "Talk" });
     T(s, b, { x: 3.85, y: y + 0.45, w: 5.5, h: 0.68, fontSize: 11.5, color: C.text1, margin: 0, valign: "top" });
   });
   plainBox(s, "It was like ten people searching the same room. Better instructions helped; fewer searchers saved money but didn't find more. I set the keep-or-revert rule before each test.", 4.0, 1.0);
-  s.addNotes("SCRIPT (about 50 s): Why didn't the team win? I scored every hunter's list with a script: two thirds of the team's suspects were repeats. The specialist hunters were all reading the same code, like ten people searching the same room. I refined it twice. First I told the agents to quote the documentation instead of guessing, which took practice recall from two thirds to all of them, so I kept it. Then I cut the hunters and added a second prover, and tested it on 20 brand-new bugs. Same recall, 35 percent cheaper, but my rule, set in advance, was keep it only if recall goes up, so I reverted it.");
+  siteCue(s, "Conclusions");
+  s.addNotes(`SITE (Conclusions, ~15 s): open Conclusions. Scroll to 'Why the team didn't beat one agent' (the 67% duplicates), then to 'Iteration 2'. Optional: the Iterations page has the full log.
+
+SCRIPT (about 50 s): Why didn't the team win? I scored every hunter's list with a script: two thirds of the team's suspects were repeats. The specialist hunters were all reading the same code, like ten people searching the same room. I refined it twice. First I told the agents to quote the documentation instead of guessing, which took practice recall from two thirds to all of them, so I kept it. Then I cut the hunters and added a second prover, and tested it on 20 brand-new bugs. Same recall, 35 percent cheaper, but my rule, set in advance, was keep it only if recall goes up, so I reverted it.`);
 }
 
 // ---------- 7. Lessons ----------
@@ -270,7 +294,10 @@ pres.addSection({ title: "Talk" });
   T(s, "Scorecard: 3 of 5 goals set in advance were met. Every run, proof and decision is on the site:",
     { x: 0.6, y: 4.15, w: 8.9, h: 0.32, fontSize: 12, color: C.background2, margin: 0 });
   T(s, SITE, { x: 0.6, y: 4.5, w: 8.9, h: 0.3, fontSize: 12, color: C.accent1, margin: 0 });
-  s.addNotes("SCRIPT (about 30 s): Three takeaways. One: proof beats opinion; that part worked no matter how many agents. Two: split the work, not the viewpoint; agents only help when each one does genuinely different work. Three: always test against one strong agent first, because more agents always cost more. I met 3 of the 5 goals I set at the start, and everything is on the site. Thanks, happy to take questions.");
+  siteCue(s, "Conclusions", true);
+  s.addNotes(`SITE (Conclusions, ~10 s): scroll to the top of Conclusions, 'Did we meet our own success criteria?' (the 3 of 5 met), and end on 'The lesson'.
+
+SCRIPT (about 30 s): Three takeaways. One: proof beats opinion; that part worked no matter how many agents. Two: split the work, not the viewpoint; agents only help when each one does genuinely different work. Three: always test against one strong agent first, because more agents always cost more. I met 3 of the 5 goals I set at the start, and everything is on the site. Thanks, happy to take questions.`);
 }
 
 (async () => {

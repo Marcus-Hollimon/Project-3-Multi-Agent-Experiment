@@ -1030,3 +1030,25 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Confirmed the push and where the short deck and script are on GitHub.
+
+---
+
+## Entry 045 — 2026-12-07 — Phase: 8 Summative evaluation (presentation)
+
+### Student prompt (verbatim)
+
+> I also need to walk through the actual site of course, so add notes on the slides for where to show it on the site, if you didn't already do that.
+
+### Student decisions (recorded as student contribution)
+
+- The talk includes a walk-through of the live site, tied to the slides.
+
+### What Claude did
+
+- Added an "ON THE SITE → page" tag to the top right of every slide in the 5-minute deck (Home, Findings, How It Works, Benchmark, Results, Conclusions, Conclusions), and put a "SITE" direction at the top of each slide's speaker notes saying what to point at (for example, "The story of one bug" on Findings, the seal time on Benchmark).
+- Updated `presentation/SCRIPT-5min.md`: open the site pages as browser tabs beforehand, a site step under each slide with its time, and which two visits are optional. With the visits the talk runs just under 6 minutes, or about 5½ without the optional ones.
+- Rebuilt, validated and re-exported the PDF; checked the pages.
+
+### Claude's response (summary)
+
+- Explained the site cues, the tab set-up and the timing.
