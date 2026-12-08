@@ -1111,3 +1111,23 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Summarised the change and the numbers; nothing pushed.
+
+---
+
+## Entry 049 — 2026-12-08 — Phase: 8 Summative evaluation
+
+### Student prompt (verbatim)
+
+> Push it
+
+### Student decisions (recorded as student contribution)
+
+- Approved pushing the D-043 overlap check (script, results, write-up, site).
+
+### What Claude did
+
+- Logged this entry, committed, pushed main, and checked that the site deploy ran.
+
+### Claude's response (summary)
+
+- Confirmed the push and the live site update.
