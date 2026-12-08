@@ -1072,3 +1072,20 @@ This file is meant to become the data source for the project-timeline / contribu
 ### Claude's response (summary)
 
 - Confirmed the push.
+
+---
+
+## Entry 047 — 2026-12-08 — Phase: 8 Summative evaluation
+
+### Student prompt (verbatim)
+
+> Alright. Do you think that one generalist that slipped in caused the overlap seen with the specialists or no?
+
+### What Claude did
+
+- Recomputed the overlap for every official `multi-v2` run on both tier-1 benchmarks (s20261129 and s20261202), once with all hunters and once with the stray generalist's candidates removed. It used the same location rule and triage merge groups as `harness/overlap.py`, in a scratch script; nothing in `results/` was changed.
+- Result: the one tier-1 run without the generalist had 58% duplicates and 2.6 hunters per located bug. With the generalist removed, the other five runs had 64–66% duplicates and 2.8–2.9 hunters per located bug (70–73% and 3.5–3.9 with it). The specialists located the same number of bugs, give or take one, without it.
+
+### Claude's response (summary)
+
+- No: the generalist adds about 6–8 points of duplication, but the four specialists overlap heavily on their own (58–66%), against 8% for two generalists on separate halves. Hunters run in parallel without seeing each other, so removing the generalist's candidates is a fair stand-in for a run without it. Offered to add this check to `harness/overlap.py` and the write-up.
